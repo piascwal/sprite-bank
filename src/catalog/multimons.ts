@@ -31,23 +31,31 @@ export const MULTIMON_ART =
 const KIND =
   'Créature entièrement originale (ne ressemble à aucun personnage existant de jeu, de dessin animé ou de film). Jamais effrayante, violente ni menaçante : même ses formes les plus puissantes restent sympathiques pour un enfant de 7 ans.';
 
+/** Une lueur floue se mêle au fond magenta et laisse un liseré rose une fois le fond retiré. */
+const CRISP_EFFECTS =
+  'Auras, flammes, éclairs et autres effets : bords nets et opaques, sans halo flou ni lueur diffuse qui se fondrait dans le fond magenta.';
+
+/** Rappelle à l'IA que les 12 formes doivent former une échelle très étirée. */
+const POWER_SCALE =
+  "Les 12 évolutions vont d'un bébé tout mignon (1) à un quasi-dieu aux pouvoirs démesurés (12) : chaque évolution doit être nettement plus puissante que la précédente, sans paliers timides.";
+
 /**
  * Paliers de puissance communs à tous les multimon, du bébé à la forme ultime. Le cadrage grandit avec
  * eux : la créature prend de plus en plus de place dans l'image, ce qui se voit aussi en jeu.
  */
 export const TIERS = [
-  'bébé : minuscule et tout rond, proportions chibi (tête aussi grosse que le corps), immenses yeux brillants, air adorable et un peu maladroit',
-  'tout petit : encore rond et mignon, un peu plus assuré, premiers signes de son élément',
-  'petit : joueur et espiègle, son élément devient visible sur son corps',
-  "jeune : vif et curieux, posture d'action, proportions un peu moins rondes",
-  "ado : courageux, son élément l'entoure légèrement",
-  'jeune adulte : silhouette plus élancée, regard déterminé, plus grand et plus fort',
-  'combattant aguerri : musculature nette, armure naturelle qui apparaît',
-  'champion : puissant et fier, aura de son élément bien visible',
-  'forme héroïque : imposante, ornements élaborés, aura intense',
-  'forme mythique : majestueuse, éléments qui flottent autour de lui',
-  'forme légendaire : colossale, énergie qui déborde, posture de titan',
-  'forme ultime : la plus puissante de toutes, divine et éblouissante, halo derrière la tête, aura immense — épique mais toujours bienveillante',
+  "bébé nouveau-né : minuscule boule toute ronde, proportions chibi extrêmes (tête plus grosse que le corps), pattes minuscules, immenses yeux brillants, joues rondes, aucune armure ni arme : l'adorable absolu",
+  'bébé qui tient debout : toujours chibi et rond, un seul petit signe de son élément (une flammèche, une goutte, une feuille…), air curieux et maladroit',
+  "petit enfant : le corps devient plus long que la tête, premières marques de l'élément sur le corps, posture joueuse",
+  "jeune : proportions d'un jeune animal, membres plus longs, l'élément visible sur plusieurs parties du corps, posture d'élan",
+  "adolescent : silhouette nettement plus grande et athlétique, premiers attributs de combat (griffes, cornes, nageoires tranchantes…), particules de l'élément autour de lui",
+  "jeune adulte : silhouette élancée et puissante, regard déterminé, l'élément dessine des motifs lumineux sur tout le corps, petite aura",
+  'guerrier : se tient fièrement, armure naturelle épaisse (plaques, écorce, cristal, carapace…), attributs doublés (deux queues, quatre ailes…), aura bien visible',
+  "champion : carrure massive, ornements dorés, l'élément jaillit de son corps en gerbes, aura vive qui l'entoure entièrement",
+  "héros mythique : très grand et majestueux, immenses ailes ou excroissances spectaculaires, l'élément tourbillonne autour de lui, yeux lumineux",
+  'légende : flotte au-dessus du sol, objets de son élément en orbite autour de lui, couronne naturelle, aura immense tout autour de lui',
+  "titan : colossal et surpuissant, corps parcouru d'énergie pure, plusieurs paires d'ailes ou d'appendices, tempête de son élément déchaînée autour de lui, yeux qui brillent comme des soleils",
+  "dieu : divinité suprême de son élément, sublime et d'une puissance écrasante : corps en partie fait d'énergie lumineuse, halo et couronne radieux, multiples ailes déployées, anneaux de pouvoir et symboles sacrés en orbite, rayons de lumière divine, l'élément déchaîné jaillit dans toutes les directions ; il doit paraître infiniment plus puissant que toutes les formes précédentes, épique mais toujours bienveillant",
 ] as const;
 
 /** Hauteur de la créature dans l'image (en %), du bébé (45 %) à la forme ultime (95 %). */
@@ -78,16 +86,18 @@ export function buildMultimonPrompt(m: Multimon, index: number): string {
     `Crée l'évolution ${index + 1} sur ${total} de « ${stage.name} », un multimon (créature compagnon) de type ${m.typeLabel}.`,
     `Style : ${MULTIMON_ART}. ${KIND}`,
     `Identité, à garder à TOUTES les évolutions : ${m.identity}. Couleurs dominantes ${m.color} et ${m.accent}.`,
-    `Stade ${index + 1}/${total} — ${stageTier(index, total)}.`,
+    `Stade ${index + 1}/${total}, ${stageTier(index, total)}.`,
+    `Niveau de puissance : ${index + 1} sur ${total}. ${POWER_SCALE}`,
     `Cette forme : ${stage.look}.`,
   ];
   if (previous)
     lines.push(
-      `Image de référence jointe : l'évolution précédente, « ${previous.name} ». Garde la même créature, reconnaissable au premier coup d'œil (couleurs, marque « × », yeux), mais nettement plus grande, plus forte et plus impressionnante. Ne recopie pas la référence à côté : une seule créature dans l'image.`,
+      `Image de référence jointe : l'évolution précédente, « ${previous.name} ». Garde la même créature, reconnaissable au premier coup d'œil (couleurs, marque « × », yeux), mais l'écart avec elle doit sauter aux yeux, même en petite vignette : nouvelle silhouette, au moins deux attributs nouveaux et bien visibles, effets de l'élément nettement plus forts. Pas une simple variante. Ne recopie pas la référence à côté : une seule créature dans l'image.`,
     );
   lines.push(
     `Cadrage : créature entière, de trois quarts face, centrée, en pose fière et dynamique ; elle occupe environ ${stageFraming(index, total)} % de la hauteur de l'image.`,
     BACKGROUND,
+    CRISP_EFFECTS,
     FORMAT,
   );
   return lines.join('\n');
