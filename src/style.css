@@ -1413,3 +1413,21 @@ body.netfight #pauseBtn {
 #tabs .nav {
   flex: none;
 }
+/* objets attendus par un jeu : une carte large par demande */
+.propReq {
+  grid-column: 1 / -1;
+  align-items: stretch;
+  text-align: left;
+  padding: 8px;
+}
+.propReq .cl {
+  min-height: 0;
+  justify-content: flex-start;
+}
+.propReq .badge {
+  align-self: flex-start;
+}
+.propReq .note {
+  margin: 4px 0;
+  font-size: 12px;
+}

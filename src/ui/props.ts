@@ -1,7 +1,8 @@
 /* Onglet « Objets de décor » de l'atelier : les objets de la banque (props/), par catégorie, avec leurs
-   variantes, leur largeur relative et leur origine. Consultation seulement pour l'instant. */
+   variantes, leur largeur relative et leur origine. En tête, les objets qu'un jeu attend encore, avec leur prompt. */
 import { escapeHtml } from '../core/text';
 import { $, on } from './dom';
+import { onRequestClick, requestsHtml } from './prop-requests';
 
 /** Fiche d'un objet de décor (props/<id>/prop.json). */
 interface Prop {
@@ -60,14 +61,16 @@ function card(prop: Prop): string {
 
 function renderList(): void {
   const categories = [...new Set(props.map((p) => p.category))];
-  $('#propList').innerHTML = props.length
-    ? categories
-        .map((c) => {
-          const items = props.filter((p) => p.category === c);
-          return `<h3 class="gridTitle">${escapeHtml(c.toUpperCase())} (${items.length})</h3><div class="propGrid">${items.map(card).join('')}</div>`;
-        })
-        .join('')
-    : 'Aucun objet de décor dans la banque.';
+  $('#propList').innerHTML =
+    requestsHtml(new Set(props.map((p) => p.id))) +
+    (props.length
+      ? categories
+          .map((c) => {
+            const items = props.filter((p) => p.category === c);
+            return `<h3 class="gridTitle">${escapeHtml(c.toUpperCase())} (${items.length})</h3><div class="propGrid">${items.map(card).join('')}</div>`;
+          })
+          .join('')
+      : 'Aucun objet de décor dans la banque.');
 }
 
 /** Détail d'un objet : toutes ses variantes en grand, sa largeur, son origine. */
@@ -91,6 +94,14 @@ function showDetail(prop: Prop): void {
 
 export function initProps(): void {
   on('#propList', (event) => {
+    const target = event.target as HTMLElement;
+    if (target.closest('[data-req-prompt], [data-req-ref]')) {
+      void onRequestClick(target, (id) => {
+        const prop = props.find((p) => p.id === id);
+        return prop ? imageUrl(prop, prop.files[0]!) : null;
+      });
+      return;
+    }
     const button = (event.target as HTMLElement).closest<HTMLElement>('[data-prop]');
     const prop = props.find((p) => p.id === button?.dataset.prop);
     if (prop) showDetail(prop);
