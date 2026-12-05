@@ -1,0 +1,59 @@
+{
+  "id": "germillon",
+  "name": "Germillon",
+  "type": "plante",
+  "typeLabel": "Plante",
+  "color": "#39d353",
+  "accent": "#ff8fc8",
+  "identity": "être-bourgeon vert tendre à l'allure de chaton, une feuille en forme d'hélice sur la tête, joues roses, pattes comme des petites racines, ventre vert pâle, une marque « × » formée de deux brindilles sur le front, yeux vert émeraude",
+  "stages": [
+    {
+      "name": "Germillon",
+      "look": "graine toute ronde avec une seule pousse sur la tête, minuscules pattes"
+    },
+    {
+      "name": "Pousseton",
+      "look": "deux feuilles sur la tête, petite queue en vrille"
+    },
+    {
+      "name": "Bourgeonet",
+      "look": "petites fleurs blanches qui éclosent sur son dos"
+    },
+    {
+      "name": "Feuillard",
+      "look": "corps de jeune félin, crinière de feuilles, queue en liane"
+    },
+    {
+      "name": "Florissimo",
+      "look": "collier de pétales roses, lianes enroulées autour des pattes"
+    },
+    {
+      "name": "Sylvaneau",
+      "look": "silhouette de lynx des bois, petits bois en branches sur la tête, mousse sur les épaules"
+    },
+    {
+      "name": "Écorcier",
+      "look": "se tient debout, armure d'écorce, ramure plus grande couverte de fleurs"
+    },
+    {
+      "name": "Ronceroi",
+      "look": "épines protectrices sur les bras, aura verte, lianes qui flottent autour de lui"
+    },
+    {
+      "name": "Sylvacorne",
+      "look": "grand cerf-félin végétal, ramure en arbre fleuri, champignons lumineux sur le dos"
+    },
+    {
+      "name": "Floralys",
+      "look": "majestueux, cape de pétales, pollen doré qui flotte dans l'air"
+    },
+    {
+      "name": "Gaïamorph",
+      "look": "titan-forêt colossal, un arbre entier pousse sur son dos, cascades de lianes"
+    },
+    {
+      "name": "Sylvadivin",
+      "look": "esprit éternel de la forêt, ramure d'arbre-monde aux feuilles d'or, le « × » en brindilles dorées lumineuses, pluie de pétales et de lucioles"
+    }
+  ]
+}

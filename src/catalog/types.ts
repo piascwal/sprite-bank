@@ -37,6 +37,8 @@ export interface GameNeeds {
   props?: string[];
   /** Ennemis, PNJ et boss demandés (npcs/) : identifiants, catégories, ou « * » pour tous. */
   npcs?: string[];
+  /** Multimon demandés (multimons/) : identifiants, types, ou « * » pour tous. */
+  multimons?: string[];
 }
 
 /** Apparence du pantin (mannequin guide, et vignette d'un personnage sans image). */

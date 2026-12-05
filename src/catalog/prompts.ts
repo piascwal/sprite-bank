@@ -9,9 +9,9 @@ import type { Character, GameStyle } from './types';
 export const ART_DIRECTION =
   "pixel art 32 bits détaillé, façon jeux de combat d'arcade des années 90 : pixels nets et bien visibles, contours sombres, ombrages en aplats et en tramages, sans flou ni dégradé lisse";
 const STYLE = `Style : sprite de jeu de combat 2D en ${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence.`;
-const BACKGROUND =
+export const BACKGROUND =
   "Fond : aplat uni magenta pur #FF00FF sur toute l'image, sans dégradé, sans ombre portée, sans sol, sans décor, sans texte, sans cadre. Aucune teinte magenta ou rose vif sur le sujet lui-même.";
-const FORMAT = 'Format carré 1024×1024.';
+export const FORMAT = 'Format carré 1024×1024.';
 
 /** Hauteur d'un personnage debout dans l'image générée (en % de l'image). */
 const STANDING_FRAME = 80;

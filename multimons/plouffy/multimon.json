@@ -1,0 +1,59 @@
+{
+  "id": "plouffy",
+  "name": "Plouffy",
+  "type": "eau",
+  "typeLabel": "Eau",
+  "color": "#2bc8ff",
+  "accent": "#7bf0e0",
+  "identity": "axolotl aquatique turquoise et bleu, ventre bleu pâle, branchies frisées en forme de petites vagues de chaque côté de la tête, nageoire dorsale translucide, une marque « × » en écaille nacrée sur le front, yeux bleu nuit",
+  "stages": [
+    {
+      "name": "Plouffy",
+      "look": "bébé axolotl tout rond, branchies minuscules, une bulle posée sur la tête"
+    },
+    {
+      "name": "Bulloplic",
+      "look": "un peu plus long, queue en nageoire, entouré de petites bulles"
+    },
+    {
+      "name": "Clapotin",
+      "look": "branchies en vagues plus grandes, petites taches de nacre sur le dos"
+    },
+    {
+      "name": "Ondulix",
+      "look": "corps de jeune triton, nageoires aux pattes, un petit jet d'eau jaillit de la queue"
+    },
+    {
+      "name": "Remousse",
+      "look": "un tourbillon d'eau s'enroule autour de sa queue, crête dorsale en forme de vague"
+    },
+    {
+      "name": "Maréor",
+      "look": "triton élancé qui se tient debout, nageoires en ailerons, écailles nacrées sur les épaules"
+    },
+    {
+      "name": "Torrentis",
+      "look": "armure de coquillages et de corail, nageoires plus grandes, regard décidé"
+    },
+    {
+      "name": "Abyssol",
+      "look": "corps plus massif, taches bioluminescentes bleues, aura d'eau qui ondule"
+    },
+    {
+      "name": "Tsunamorph",
+      "look": "serpent-dragon aquatique, crête en vague géante, nageoires qui deviennent des ailes"
+    },
+    {
+      "name": "Coralys",
+      "look": "majestueux, couronne de corail et de perles, sphères d'eau en orbite"
+    },
+    {
+      "name": "Léviaflot",
+      "look": "léviathan colossal au corps en spirale, entouré de vagues immenses"
+    },
+    {
+      "name": "Océanis Prime",
+      "look": "divinité de l'océan, couronne de nacre, le « × » devenu une perle lumineuse, halo d'eau scintillante et cascade d'étoiles"
+    }
+  ]
+}

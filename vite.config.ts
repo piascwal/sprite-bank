@@ -2,7 +2,7 @@ import { cpSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
-/** Le site de l'atelier embarque les images de la banque (characters/, props/, npcs/) : il les affiche telles quelles. */
+/** Le site de l'atelier embarque les images de la banque (characters/, props/, npcs/, multimons/) : il les affiche telles quelles. */
 const copyCharacters = (): Plugin => ({
   name: 'sb-characters',
   apply: 'build',
@@ -10,6 +10,7 @@ const copyCharacters = (): Plugin => ({
     cpSync('characters', 'dist/characters', { recursive: true });
     cpSync('props', 'dist/props', { recursive: true });
     cpSync('npcs', 'dist/npcs', { recursive: true });
+    cpSync('multimons', 'dist/multimons', { recursive: true });
   },
 });
 

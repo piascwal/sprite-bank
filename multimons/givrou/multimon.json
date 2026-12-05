@@ -1,0 +1,59 @@
+{
+  "id": "givrou",
+  "name": "Givrou",
+  "type": "glace",
+  "typeLabel": "Glace",
+  "color": "#9fe8ff",
+  "accent": "#e8f7ff",
+  "identity": "chouette des neiges : plumage blanc et bleu glacier, grands yeux bleu clair, aigrettes en forme de flocons de neige, bec et pattes bleu cristal, une marque « × » en cristal de glace sur le front",
+  "stages": [
+    {
+      "name": "Givrou",
+      "look": "poussin boule de duvet, minuscules ailes, un flocon posé sur la tête"
+    },
+    {
+      "name": "Flocounet",
+      "look": "aigrettes en petits flocons, écharpe de givre autour du cou"
+    },
+    {
+      "name": "Frimasson",
+      "look": "premières plumes de cristal au bout des ailes"
+    },
+    {
+      "name": "Glacinelle",
+      "look": "jeune chouette, ailes de cristal, traînée de neige derrière elle"
+    },
+    {
+      "name": "Givralis",
+      "look": "plumes de la queue en stalactites, souffle glacé"
+    },
+    {
+      "name": "Cristalou",
+      "look": "hibou élancé, plastron de cristal facetté"
+    },
+    {
+      "name": "Blizzarion",
+      "look": "armure de glace, serres de cristal, flocons qui tournoient"
+    },
+    {
+      "name": "Polarok",
+      "look": "grand hibou de glace, cornes de cristal, aura bleu pâle"
+    },
+    {
+      "name": "Aurorian",
+      "look": "ailes immenses aux reflets d'aurore boréale"
+    },
+    {
+      "name": "Cryostral",
+      "look": "majestueux, couronne de cristaux, prismes de glace qui flottent"
+    },
+    {
+      "name": "Glaciathan",
+      "look": "titan de glace, ailes de cristal colossales, tempête de neige autour de lui"
+    },
+    {
+      "name": "Boréalis",
+      "look": "esprit de l'aurore boréale, plumes de cristal irisé, le « × » devenu un diamant lumineux, halo d'aurore"
+    }
+  ]
+}

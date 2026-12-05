@@ -1,0 +1,59 @@
+{
+  "id": "braizou",
+  "name": "Braizou",
+  "type": "feu",
+  "typeLabel": "Feu",
+  "color": "#ff6a2b",
+  "accent": "#ffd23f",
+  "identity": "renard-salamandre de braise : pelage orange vif et rouge, ventre crème, oreilles pointues aux bouts incandescents, queue terminée par une flamme, une marque en forme de « × » dorée sur le front, yeux ambre",
+  "stages": [
+    {
+      "name": "Braizou",
+      "look": "boule de poils orange toute ronde, une minuscule flammèche au bout de la queue, le « × » doré encore tout petit"
+    },
+    {
+      "name": "Flamèchon",
+      "look": "queue plus longue avec deux flammèches, tient fièrement sur ses quatre pattes, petites étincelles autour"
+    },
+    {
+      "name": "Tisonnard",
+      "look": "pattes aux braises rougeoyantes, une crinière de petites flammes commence à pousser"
+    },
+    {
+      "name": "Brasillon",
+      "look": "corps de renardeau plus élancé, crinière de feu courte, le « × » du front luit"
+    },
+    {
+      "name": "Fournaxe",
+      "look": "deux queues de flamme, griffes noires comme le charbon, pluie d'étincelles autour de lui"
+    },
+    {
+      "name": "Pyrolynx",
+      "look": "silhouette de lynx de feu, oreilles à pinceaux enflammés, rayures de lave sur les flancs"
+    },
+    {
+      "name": "Incandor",
+      "look": "se dresse sur ses pattes arrière, plastron de roche volcanique, trois queues de feu"
+    },
+    {
+      "name": "Magmaréon",
+      "look": "armure de roche volcanique fissurée de lave, cornes de braise, aura orange visible"
+    },
+    {
+      "name": "Volcanox",
+      "look": "grand quadrupède majestueux, dos hérissé de petits volcans fumants, crinière de flammes aux pointes bleues"
+    },
+    {
+      "name": "Solarix",
+      "look": "grandes ailes de flammes déployées, le « × » devenu un soleil gravé sur le front, flammes blanches et dorées"
+    },
+    {
+      "name": "Infernalion",
+      "look": "colosse de feu ailé, crinière de flammes immense, anneaux de feu en orbite autour de lui"
+    },
+    {
+      "name": "Astrabraise",
+      "look": "être céleste de feu solaire, couronne de flammes, neuf queues de feu en éventail, le « × » doré rayonne comme une étoile, halo solaire derrière lui"
+    }
+  ]
+}

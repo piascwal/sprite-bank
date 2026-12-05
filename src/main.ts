@@ -10,14 +10,17 @@ import { CHARACTERS_HTML, initCharacters, openCharacters } from './ui/characters
 import { tickPoseModal } from './ui/pose-modal';
 import { NPCS_HTML, initNpcs, openNpcs } from './ui/npcs';
 import { PROPS_HTML, initProps, openProps } from './ui/props';
+import { MULTIMONS_HTML, initMultimons, openMultimons } from './ui/multimons';
+import './ui/multimons.css';
 import { $ } from './ui/dom';
 
-/** Onglets de l'atelier : les personnages, les objets de décor, les ennemis et PNJ. */
+/** Onglets de l'atelier : les personnages, les objets de décor, les ennemis et PNJ, les multimon. */
 const TABS_HTML = `
   <nav id="tabs">
     <button class="nav sm on" data-tab="chars">PERSONNAGES</button>
     <button class="nav sm alt" data-tab="props">DÉCOR</button>
     <button class="nav sm alt" data-tab="npcs">ENNEMIS &amp; PNJ</button>
+    <button class="nav sm alt" data-tab="multimons">MULTIMON</button>
   </nav>`;
 
 function initTabs(): void {
@@ -31,8 +34,10 @@ function initTabs(): void {
       $('#s-chars').classList.toggle('on', name === 'chars');
       $('#s-props').classList.toggle('on', name === 'props');
       $('#s-npcs').classList.toggle('on', name === 'npcs');
+      $('#s-multimons').classList.toggle('on', name === 'multimons');
       if (name === 'props') void openProps();
       if (name === 'npcs') void openNpcs();
+      if (name === 'multimons') void openMultimons();
     });
   }
 }
@@ -45,11 +50,12 @@ async function boot(): Promise<void> {
   // banque injoignable (hors ligne) : un personnage vide pour que l'atelier reste utilisable
   if (!roster.length)
     addCharacter({ id: 'recrue', name: 'RECRUE', style: STYLE_IDS[0] ?? '', color: '#ff6a2b', custom: true });
-  $('#ui').innerHTML = TABS_HTML + CHARACTERS_HTML + PROPS_HTML + NPCS_HTML;
+  $('#ui').innerHTML = TABS_HTML + CHARACTERS_HTML + PROPS_HTML + NPCS_HTML + MULTIMONS_HTML;
   $('#s-chars').classList.add('on');
   initTabs();
   initProps();
   initNpcs();
+  initMultimons();
   // l'atelier n'a qu'un écran : le bouton Retour ne sert pas
   $('#chBack').classList.add('hidden');
   initCharacters(() => {});
