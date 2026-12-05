@@ -240,7 +240,8 @@ function poseCard(char: Character, spec: SpritePoseSpec, extraBadge?: string): H
 
 /** Où en est le personnage pour chaque jeu qui utilise la banque : images fournies sur images demandées. */
 function gamesHtml(char: Character): string {
-  const rows = GAMES.map((game) => {
+  // un jeu qui ne demande aucune image de personnage (ex. multimon seulement) n'est pas listé
+  const rows = GAMES.filter((game) => gamePoses(game, char.styleId).length).map((game) => {
     const keys = gamePoses(game, char.styleId);
     const done = keys.filter((key) => hasSprite(char.id, key)).length;
     const mark = done === keys.length ? '✓' : `il en manque ${keys.length - done}`;

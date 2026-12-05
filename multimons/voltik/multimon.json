@@ -1,0 +1,59 @@
+{
+  "id": "voltik",
+  "name": "Voltik",
+  "type": "foudre",
+  "typeLabel": "Foudre",
+  "color": "#ffd23f",
+  "accent": "#b967ff",
+  "identity": "scarabée électrique : carapace jaune vif aux reflets violets, deux antennes en forme d'éclair, ventre noir mat, yeux cyan lumineux, une marque « × » électrique sur la carapace",
+  "stages": [
+    {
+      "name": "Voltik",
+      "look": "scarabée tout rond et minuscule, antennes courtes, une petite étincelle au-dessus de la tête"
+    },
+    {
+      "name": "Zippik",
+      "look": "minuscules ailes translucides, son corps crépite"
+    },
+    {
+      "name": "Étincelor",
+      "look": "carapace parcourue de lignes lumineuses comme un circuit"
+    },
+    {
+      "name": "Ampéroc",
+      "look": "petite corne en fourche sur la tête, solide sur ses six pattes"
+    },
+    {
+      "name": "Jouléon",
+      "look": "ailes plus grandes qui bourdonnent, petits arcs électriques entre les antennes"
+    },
+    {
+      "name": "Volthorn",
+      "look": "grande corne en forme d'éclair, carapace segmentée et brillante"
+    },
+    {
+      "name": "Fulgurix",
+      "look": "se dresse sur ses pattes arrière, bras-pinces chargés d'électricité, armure de chitine"
+    },
+    {
+      "name": "Orageon",
+      "look": "carapace en armure lourde, un nuage d'orage miniature gronde au-dessus de lui"
+    },
+    {
+      "name": "Tonnerax",
+      "look": "scarabée-titan ailé, ailes d'énergie bleue, éclairs tout autour"
+    },
+    {
+      "name": "Électrarque",
+      "look": "majestueux, couronne de cornes, sphères de plasma en orbite"
+    },
+    {
+      "name": "Tempestor",
+      "look": "colosse à l'armure étincelante, ailes d'éclairs immenses, tempête autour de lui"
+    },
+    {
+      "name": "Fulminex",
+      "look": "divinité de l'orage, carapace dorée et violette, le « × » devenu un éclair éclatant, halo d'éclairs"
+    }
+  ]
+}

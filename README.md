@@ -37,6 +37,10 @@ npcs/                        ennemis, PNJ et boss (images sources de DKK), un do
   <id>/npc.json              fiche : nom, catégorie, taille relative, variantes (image, animation), origine
   <id>/<n>.png               image source d'une variante
   <id>/<n>-anim.png          sa planche d'animation (décrite dans npc.json : taille d'une image, lignes, vitesse)
+multimons/                   multimon : créatures compagnons qui évoluent (12 évolutions chacune)
+  index.json                 liste des identifiants
+  <id>/multimon.json         fiche : nom, type, couleurs, identité, et chaque évolution (nom, apparence, image)
+  <id>/<nn>.webp             image d'une évolution (01.webp à 12.webp), fond transparent
 games/<jeu>.json             besoins d'un jeu : poses communes, poses et accessoire de chaque style
                              (publié par le jeu lui-même, ex. `npm run needs` dans Fighting Friends)
 format.json                  version du format des fichiers (numéro majeur des versions)
@@ -119,6 +123,24 @@ mesure 20) ou, pour les grands boss, `width`. L'onglet **Ennemis & PNJ** de l'at
 
 Un jeu les demande dans ses besoins (`"npcs": ["boss", "fetard"]`, ou `"*"`), et `copy-for-game.mjs` les
 copie dans un 4e dossier.
+
+## Multimon
+
+Les multimon sont des créatures compagnons originales, une par type (feu, eau, plante, foudre, glace,
+cosmos), qui évoluent du bébé tout mignon à une forme ultime extrêmement puissante, en 12 évolutions. Leur
+fiche (`multimons/<id>/multimon.json`) donne l'**identité** gardée à toutes les évolutions (couleurs, marque
+« × », yeux…) et, pour chaque évolution, son nom et ce qui la distingue (`look`), plus son image (`file`)
+une fois générée. Les règles de jeu (points pour évoluer…) restent dans le jeu.
+
+L'onglet **Multimon** de l'atelier donne le prompt de chaque évolution (`src/catalog/multimons.ts`) : un
+prompt **complet** (style, identité, palier de puissance commun à tous les multimon, apparence, cadrage qui
+grandit de 45 % à 95 % de l'image) plutôt que relatif (« encore plus puissant »), qui dérive vite. À partir de
+la 2e évolution, on joint l'image de l'évolution précédente pour que la créature reste reconnaissable. Les
+images s'importent dans l'atelier (le fond magenta est retiré) puis s'exportent en `.zip` à déposer dans
+`multimons/`.
+
+Un jeu les demande dans ses besoins (`"multimons": ["*"]`, des identifiants ou des types), et
+`copy-for-game.mjs` les copie dans un 5e dossier.
 
 ## Les looks d'un personnage
 

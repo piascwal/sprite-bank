@@ -4,7 +4,9 @@
    - objets de décor (props/) : index.json liste des objets qui existent, chaque fiche prop.json a un nom,
      une catégorie, une largeur et des images présentes ;
    - ennemis, PNJ et boss (npcs/) : de même, avec une hauteur ou une largeur, et pour chaque variante une
-     image source ou une planche d'animation (dont la description tient dans la planche).
+     image source ou une planche d'animation (dont la description tient dans la planche) ;
+   - multimon (multimons/) : de même, chaque fiche multimon.json a un nom, un type, une identité et des
+     évolutions nommées et décrites ; les images des évolutions sont facultatives (à générer).
    Sans dépendance : node scripts/validate.mjs */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -13,6 +15,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const CHARACTERS = join(ROOT, 'characters');
 const PROPS = join(ROOT, 'props');
 const NPCS = join(ROOT, 'npcs');
+const MULTIMONS = join(ROOT, 'multimons');
 /** Images acceptées dans un dossier de personnage. */
 const IMAGE = /\.(webp|png|jpe?g)$/i;
 /** Au-delà, une image est probablement restée en grand format par erreur (octets). */
@@ -123,6 +126,43 @@ if (existsSync(NPCS)) {
     if (new Set(npcs).size !== npcs.length) errors.push('identifiant en double dans npcs/index.json');
     for (const id of npcs) checkNpc(id);
     console.log(`npcs : ${npcs.length} ennemis, PNJ et boss`);
+  }
+}
+
+function checkMultimon(id) {
+  const dir = join(MULTIMONS, id);
+  if (!existsSync(dir))
+    return errors.push(`multimon ${id} : listé dans multimons/index.json mais dossier absent`);
+  const m = readJson(join(dir, 'multimon.json'));
+  if (!m) return;
+  if (m.id !== id) errors.push(`multimon ${id} : multimon.json annonce l'id « ${m.id} »`);
+  if (!m.name || !m.type || !m.typeLabel || !m.identity)
+    errors.push(`multimon ${id} : nom, type ou identité manquant`);
+  if (!Array.isArray(m.stages) || !m.stages.length) return errors.push(`multimon ${id} : aucune évolution`);
+  const cited = new Set();
+  m.stages.forEach((s, i) => {
+    if (!s.name || !s.look) errors.push(`multimon ${id} : évolution ${i + 1} sans nom ou sans description`);
+    if (!s.file) return;
+    cited.add(s.file);
+    if (!existsSync(join(dir, s.file))) errors.push(`multimon ${id} : image citée absente : ${s.file}`);
+  });
+  for (const name of readdirSync(dir)) {
+    if (IMAGE.test(name) && !cited.has(name))
+      warnings.push(`multimon ${id} : image non citée dans multimon.json : ${name}`);
+  }
+}
+
+if (existsSync(MULTIMONS)) {
+  const multimons = readJson(join(MULTIMONS, 'index.json'));
+  if (!Array.isArray(multimons)) errors.push('multimons/index.json doit être une liste d’identifiants');
+  else {
+    if (new Set(multimons).size !== multimons.length)
+      errors.push('identifiant en double dans multimons/index.json');
+    for (const id of multimons) checkMultimon(id);
+    const ready = multimons.flatMap((id) => readJson(join(MULTIMONS, id, 'multimon.json'))?.stages ?? []);
+    console.log(
+      `multimons : ${multimons.length} multimon, ${ready.filter((s) => s.file).length} / ${ready.length} évolutions dessinées`,
+    );
   }
 }
 

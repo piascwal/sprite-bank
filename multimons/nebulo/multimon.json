@@ -1,0 +1,59 @@
+{
+  "id": "nebulo",
+  "name": "Nébulo",
+  "type": "cosmos",
+  "typeLabel": "Cosmos",
+  "color": "#8b5cf6",
+  "accent": "#ffd23f",
+  "identity": "être d’étoile et de nuit : corps violet profond parsemé de petites étoiles scintillantes, deux petites oreilles en pointe d'étoile, grands yeux dorés, queue en traînée de comète, une marque « × » en étoile dorée sur le front",
+  "stages": [
+    {
+      "name": "Nébulo",
+      "look": "petite boule de nuit qui flotte, deux étoiles minuscules autour d'elle"
+    },
+    {
+      "name": "Lunichou",
+      "look": "un croissant de lune sur la tête"
+    },
+    {
+      "name": "Astrillon",
+      "look": "bras minuscules, une constellation dessinée sur le ventre"
+    },
+    {
+      "name": "Comètin",
+      "look": "queue de comète plus longue, file à toute vitesse"
+    },
+    {
+      "name": "Orbitron",
+      "look": "une petite lune tourne en orbite autour de lui"
+    },
+    {
+      "name": "Stellarion",
+      "look": "silhouette féline qui flotte, crinière de nébuleuse"
+    },
+    {
+      "name": "Nébulard",
+      "look": "armure de météorites, deux lunes en orbite"
+    },
+    {
+      "name": "Gravitor",
+      "look": "aura de gravité violette, anneaux planétaires autour du corps"
+    },
+    {
+      "name": "Supernovax",
+      "look": "ailes en nébuleuses colorées, un cœur d'étoile brille sur son torse"
+    },
+    {
+      "name": "Galaxior",
+      "look": "majestueux, cape de voie lactée, planètes miniatures en orbite"
+    },
+    {
+      "name": "Cosmotitan",
+      "look": "titan cosmique dont le corps contient des galaxies, anneaux géants"
+    },
+    {
+      "name": "Infinitus",
+      "look": "divinité de l'univers, couronne d'étoiles, le « × » devenu une étoile filante éclatante, halo galactique"
+    }
+  ]
+}

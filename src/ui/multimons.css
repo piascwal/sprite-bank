@@ -1,0 +1,46 @@
+/* Onglet « Multimon » : vignettes des multimon et liste des évolutions. */
+.mmCard img,
+.mmThumb img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+}
+.mmEmpty {
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto;
+  border: 2px dashed var(--c);
+  border-radius: 50%;
+  color: var(--c);
+  font-size: 26px;
+  opacity: 0.7;
+}
+#mmDetail {
+  background: var(--pn);
+  border-left: 4px solid var(--y);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+.mmStage {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #ffffff1a;
+}
+.mmThumb {
+  flex: none;
+}
+.mmInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mmInfo .row {
+  margin: 4px 0 0;
+}
+.mmNew {
+  color: var(--y);
+}
