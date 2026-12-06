@@ -14,57 +14,57 @@
     },
     {
       "name": "Pousseton",
-      "look": "deux feuilles sur la tête, petite queue en vrille",
+      "look": "deux feuilles sur la tête et une petite queue en vrille",
       "file": "02.webp"
     },
     {
       "name": "Bourgeonet",
-      "look": "petites fleurs blanches qui éclosent sur son dos",
+      "look": "de petites fleurs blanches qui éclosent sur son dos",
       "file": "03.webp"
     },
     {
       "name": "Feuillard",
-      "look": "corps de jeune félin, crinière de feuilles, queue en liane",
+      "look": "un corps de jeune félin, une crinière de feuilles et une queue en liane",
       "file": "04.webp"
     },
     {
       "name": "Florissimo",
-      "look": "collier de pétales roses, lianes enroulées autour des pattes",
+      "look": "un collier de pétales roses et des lianes enroulées autour des pattes",
       "file": "05.webp"
     },
     {
       "name": "Sylvaneau",
-      "look": "silhouette de lynx des bois, petits bois en branches sur la tête, mousse sur les épaules",
+      "look": "une silhouette de lynx des bois, de petits bois en branches sur la tête et de la mousse sur les épaules",
       "file": "06.webp"
     },
     {
       "name": "Écorcier",
-      "look": "se tient debout, armure d'écorce, ramure plus grande couverte de fleurs",
+      "look": "il se tient debout, avec une armure d'écorce et une ramure plus grande",
       "file": "07.webp"
     },
     {
       "name": "Ronceroi",
-      "look": "épines protectrices sur les bras, aura verte, lianes qui flottent autour de lui",
+      "look": "des épines protectrices sur les bras, des gantelets de bois noueux et un bouclier de feuilles géantes",
       "file": "08.webp"
     },
     {
       "name": "Sylvacorne",
-      "look": "grand cerf-félin végétal, ramure en arbre fleuri, champignons lumineux sur le dos",
+      "look": "un grand corps de cerf-félin, une ramure en arbre fleuri et des champignons lumineux sur le dos",
       "file": "09.webp"
     },
     {
       "name": "Floralys",
-      "look": "majestueux, cape de pétales, pollen doré qui flotte dans l'air",
+      "look": "une cape de pétales, une armure de bois sculpté aux reflets dorés et un sceptre-branche en fleurs",
       "file": "10.webp"
     },
     {
       "name": "Gaïamorph",
-      "look": "titan-forêt colossal, un arbre entier pousse sur son dos, cascades de lianes",
+      "look": "une taille de titan-forêt : un arbre entier pousse sur son dos, des racines-griffes énormes et une armure de pierre moussue",
       "file": "11.webp"
     },
     {
       "name": "Sylvadivin",
-      "look": "esprit éternel de la forêt, ramure d'arbre-monde aux feuilles d'or, le « × » en brindilles dorées lumineuses, pluie de pétales et de lucioles",
+      "look": "un esprit éternel de la forêt : corps de bois d'or et de feuilles lumineuses, ramure d'arbre-monde, cape de fleurs, le « × » en brindilles dorées qui brille",
       "file": "12.webp"
     }
   ]

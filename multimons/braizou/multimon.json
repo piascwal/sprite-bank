@@ -9,62 +9,62 @@
   "stages": [
     {
       "name": "Braizou",
-      "look": "boule de poils orange toute ronde, une minuscule flammèche au bout de la queue, le « × » doré encore tout petit",
+      "look": "boule de poils orange toute ronde, pattes minuscules, une minuscule flammèche au bout de la queue, le « × » doré encore tout petit",
       "file": "01.webp"
     },
     {
       "name": "Flamèchon",
-      "look": "queue plus longue avec deux flammèches, tient fièrement sur ses quatre pattes, petites étincelles autour",
+      "look": "une queue plus longue avec deux flammèches, il tient fièrement sur ses quatre pattes",
       "file": "02.webp"
     },
     {
       "name": "Tisonnard",
-      "look": "pattes aux braises rougeoyantes, une crinière de petites flammes commence à pousser",
+      "look": "des pattes aux coussinets de braise rougeoyante et une petite crinière de flammes",
       "file": "03.webp"
     },
     {
       "name": "Brasillon",
-      "look": "corps de renardeau plus élancé, crinière de feu courte, le « × » du front luit",
+      "look": "un corps de renardeau élancé et des oreilles plus grandes aux pointes enflammées",
       "file": "04.webp"
     },
     {
       "name": "Fournaxe",
-      "look": "deux queues de flamme, griffes noires comme le charbon, pluie d'étincelles autour de lui",
+      "look": "deux queues de flamme et des griffes noires comme le charbon",
       "file": "05.webp"
     },
     {
       "name": "Pyrolynx",
-      "look": "silhouette de lynx de feu, oreilles à pinceaux enflammés, rayures de lave sur les flancs",
+      "look": "une silhouette de lynx de feu, des pinceaux de flammes aux oreilles et des rayures de lave sur les flancs",
       "file": "06.webp"
     },
     {
       "name": "Incandor",
-      "look": "se dresse sur ses pattes arrière, plastron de roche volcanique, trois queues de feu",
+      "look": "il se dresse sur ses pattes arrière, avec un plastron de roche volcanique et trois queues de feu",
       "file": "07.webp"
     },
     {
       "name": "Magmaréon",
-      "look": "armure de roche volcanique fissurée de lave, cornes de braise, aura orange visible",
+      "look": "une armure complète de roche volcanique fissurée de lave, des cornes de braise et des gantelets de magma",
       "file": "08.webp"
     },
     {
       "name": "Volcanox",
-      "look": "grand quadrupède majestueux, dos hérissé de petits volcans fumants, crinière de flammes aux pointes bleues",
+      "look": "une carrure de grand fauve, des épaulières en forme de petits cratères, une crinière de flammes aux pointes bleues",
       "file": "09.webp"
     },
     {
       "name": "Solarix",
-      "look": "grandes ailes de flammes déployées, le « × » devenu un soleil gravé sur le front, flammes blanches et dorées",
+      "look": "de grandes ailes de flammes, un casque-couronne d'obsidienne et le « × » devenu un soleil gravé sur le front",
       "file": "10.webp"
     },
     {
       "name": "Infernalion",
-      "look": "colosse de feu ailé, crinière de flammes immense, anneaux de feu en orbite autour de lui",
+      "look": "une taille colossale, quatre ailes de feu, une armure d'or et de lave, et six queues de flamme",
       "file": "11.webp"
     },
     {
       "name": "Astrabraise",
-      "look": "être céleste de feu solaire, couronne de flammes, neuf queues de feu en éventail, le « × » doré rayonne comme une étoile, halo solaire derrière lui",
+      "look": "un corps de feu solaire blanc et doré, une couronne de flammes, neuf queues en éventail, une armure céleste d'or ciselé et le « × » qui brille comme une étoile",
       "file": "12.webp"
     }
   ]

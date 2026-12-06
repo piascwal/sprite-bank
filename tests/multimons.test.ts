@@ -1,4 +1,4 @@
-/* Multimon : chaque évolution a un prompt complet, qui grandit du bébé à la forme ultime. */
+/* Multimon : un prompt complet pour la 1re évolution, puis des prompts courts qui ne disent que les ajouts. */
 import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -28,20 +28,36 @@ describe('multimon', () => {
     expect(new Set(all.map((m) => m.type)).size).toBe(all.length);
   });
 
-  it.each(all.map((m) => [m.id, m] as const))('%s : un prompt complet par évolution', (_id, m) => {
+  it.each(all.map((m) => [m.id, m] as const))('%s : prompt complet puis prompts courts', (_id, m) => {
     m.stages.forEach((stage, i) => {
       const prompt = buildMultimonPrompt(m, i);
       expect(prompt).toContain(stage.name);
-      expect(prompt).toContain(m.identity);
+      expect(prompt).toContain(stage.look);
       expect(prompt).toContain('#FF00FF');
-      // à partir de la 2e évolution, l'image précédente sert de référence
-      expect(prompt.includes('évolution précédente'), stage.name).toBe(i > 0);
+      // seule la 1re évolution redonne l'identité ; les suivantes partent de l'image précédente
+      expect(prompt.includes(m.identity), stage.name).toBe(i === 0);
+      if (i > 0) {
+        expect(prompt).toContain(`« ${m.stages[i - 1]!.name} » (image jointe)`);
+        expect(prompt.length, stage.name).toBeLessThan(600);
+      }
     });
   });
+
+  it.each(all.map((m) => [m.id, m] as const))(
+    '%s : la puissance vient du personnage, pas de ce qui l’entoure',
+    (_id, m) => {
+      for (const stage of m.stages)
+        expect(stage.look, stage.name).not.toMatch(
+          /aura|halo|orbite|autour de lui|particule|tempête|tourbillon/i,
+        );
+    },
+  );
 
   it('du bébé à la forme ultime, la créature grandit dans l’image', () => {
     expect(stageFraming(0, 12)).toBe(45);
     expect(stageFraming(11, 12)).toBe(95);
+    expect(stageTier(0, 12)).toBe('bébé');
+    expect(stageTier(11, 12)).toBe('dieu');
     expect(stageTier(0, 12)).toBe(TIERS[0]);
     expect(stageTier(11, 12)).toBe(TIERS[TIERS.length - 1]);
     expect(stageTier(4, 6)).toBe(TIERS[9]);
