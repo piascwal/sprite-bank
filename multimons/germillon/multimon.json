@@ -9,51 +9,63 @@
   "stages": [
     {
       "name": "Germillon",
-      "look": "graine toute ronde avec une seule pousse sur la tête, minuscules pattes"
+      "look": "graine toute ronde avec une seule pousse sur la tête, minuscules pattes",
+      "file": "01.webp"
     },
     {
       "name": "Pousseton",
-      "look": "deux feuilles sur la tête, petite queue en vrille"
+      "look": "deux feuilles sur la tête, petite queue en vrille",
+      "file": "02.webp"
     },
     {
       "name": "Bourgeonet",
-      "look": "petites fleurs blanches qui éclosent sur son dos"
+      "look": "petites fleurs blanches qui éclosent sur son dos",
+      "file": "03.webp"
     },
     {
       "name": "Feuillard",
-      "look": "corps de jeune félin, crinière de feuilles, queue en liane"
+      "look": "corps de jeune félin, crinière de feuilles, queue en liane",
+      "file": "04.webp"
     },
     {
       "name": "Florissimo",
-      "look": "collier de pétales roses, lianes enroulées autour des pattes"
+      "look": "collier de pétales roses, lianes enroulées autour des pattes",
+      "file": "05.webp"
     },
     {
       "name": "Sylvaneau",
-      "look": "silhouette de lynx des bois, petits bois en branches sur la tête, mousse sur les épaules"
+      "look": "silhouette de lynx des bois, petits bois en branches sur la tête, mousse sur les épaules",
+      "file": "06.webp"
     },
     {
       "name": "Écorcier",
-      "look": "se tient debout, armure d'écorce, ramure plus grande couverte de fleurs"
+      "look": "se tient debout, armure d'écorce, ramure plus grande couverte de fleurs",
+      "file": "07.webp"
     },
     {
       "name": "Ronceroi",
-      "look": "épines protectrices sur les bras, aura verte, lianes qui flottent autour de lui"
+      "look": "épines protectrices sur les bras, aura verte, lianes qui flottent autour de lui",
+      "file": "08.webp"
     },
     {
       "name": "Sylvacorne",
-      "look": "grand cerf-félin végétal, ramure en arbre fleuri, champignons lumineux sur le dos"
+      "look": "grand cerf-félin végétal, ramure en arbre fleuri, champignons lumineux sur le dos",
+      "file": "09.webp"
     },
     {
       "name": "Floralys",
-      "look": "majestueux, cape de pétales, pollen doré qui flotte dans l'air"
+      "look": "majestueux, cape de pétales, pollen doré qui flotte dans l'air",
+      "file": "10.webp"
     },
     {
       "name": "Gaïamorph",
-      "look": "titan-forêt colossal, un arbre entier pousse sur son dos, cascades de lianes"
+      "look": "titan-forêt colossal, un arbre entier pousse sur son dos, cascades de lianes",
+      "file": "11.webp"
     },
     {
       "name": "Sylvadivin",
-      "look": "esprit éternel de la forêt, ramure d'arbre-monde aux feuilles d'or, le « × » en brindilles dorées lumineuses, pluie de pétales et de lucioles"
+      "look": "esprit éternel de la forêt, ramure d'arbre-monde aux feuilles d'or, le « × » en brindilles dorées lumineuses, pluie de pétales et de lucioles",
+      "file": "12.webp"
     }
   ]
 }
