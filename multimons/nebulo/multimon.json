@@ -9,51 +9,63 @@
   "stages": [
     {
       "name": "Nébulo",
-      "look": "petite boule de nuit qui flotte, minuscules nageoires de nuage"
+      "look": "petite boule de nuit qui flotte, minuscules nageoires de nuage",
+      "file": "01.webp"
     },
     {
       "name": "Lunichou",
-      "look": "un croissant de lune sur la tête"
+      "look": "un croissant de lune sur la tête",
+      "file": "02.webp"
     },
     {
       "name": "Astrillon",
-      "look": "des bras minuscules et une constellation dessinée sur le ventre"
+      "look": "des bras minuscules et une constellation dessinée sur le ventre",
+      "file": "03.webp"
     },
     {
       "name": "Comètin",
-      "look": "une queue de comète plus longue"
+      "look": "une queue de comète plus longue",
+      "file": "04.webp"
     },
     {
       "name": "Orbitron",
-      "look": "des oreilles plus longues et des anneaux d'étoiles autour des poignets"
+      "look": "des oreilles plus longues et des anneaux d'étoiles autour des poignets",
+      "file": "05.webp"
     },
     {
       "name": "Stellarion",
-      "look": "une silhouette féline et une crinière de nébuleuse"
+      "look": "une silhouette féline et une crinière de nébuleuse",
+      "file": "06.webp"
     },
     {
       "name": "Nébulard",
-      "look": "une armure de météorites"
+      "look": "une armure de météorites",
+      "file": "07.webp"
     },
     {
       "name": "Gravitor",
-      "look": "un corps plus massif, des épaulières en forme de planètes à anneaux et des gantelets de gravité"
+      "look": "un corps plus massif, des épaulières en forme de planètes à anneaux et des gantelets de gravité",
+      "file": "08.webp"
     },
     {
       "name": "Supernovax",
-      "look": "des ailes en nébuleuses colorées et un cœur d'étoile qui brille sur son torse"
+      "look": "des ailes en nébuleuses colorées et un cœur d'étoile qui brille sur son torse",
+      "file": "09.webp"
     },
     {
       "name": "Galaxior",
-      "look": "une cape de voie lactée, une armure d'étoiles et un sceptre en forme de comète"
+      "look": "une cape de voie lactée, une armure d'étoiles et un sceptre en forme de comète",
+      "file": "10.webp"
     },
     {
       "name": "Cosmotitan",
-      "look": "une taille de titan cosmique : un corps qui contient des galaxies, quatre ailes de nébuleuse, une armure de météores"
+      "look": "une taille de titan cosmique : un corps qui contient des galaxies, quatre ailes de nébuleuse, une armure de météores",
+      "file": "11.webp"
     },
     {
       "name": "Infinitus",
-      "look": "une divinité de l'univers : corps de cosmos scintillant, six ailes de nébuleuse, couronne d'étoiles, armure céleste dorée et le « × » devenu une étoile filante éclatante"
+      "look": "une divinité de l'univers : corps de cosmos scintillant, six ailes de nébuleuse, couronne d'étoiles, armure céleste dorée et le « × » devenu une étoile filante éclatante",
+      "file": "12.webp"
     }
   ]
 }
