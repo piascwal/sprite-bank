@@ -44,23 +44,28 @@
     },
     {
       "name": "Orageon",
-      "look": "une armure lourde à plaques violettes, des épaulières en bobines électriques et des pinces géantes"
+      "look": "une armure lourde à plaques violettes, des épaulières en bobines électriques et des pinces géantes",
+      "file": "08.webp"
     },
     {
       "name": "Tonnerax",
-      "look": "une taille de scarabée-titan, des ailes d'énergie bleue et une corne double crépitante"
+      "look": "une taille de scarabée-titan, des ailes d'énergie bleue et une corne double crépitante",
+      "file": "09.webp"
     },
     {
       "name": "Électrarque",
-      "look": "une couronne de cornes, une armure dorée gravée de circuits et une lance-éclair"
+      "look": "une couronne de cornes, une armure dorée gravée de circuits et une lance-éclair",
+      "file": "10.webp"
     },
     {
       "name": "Tempestor",
-      "look": "une carrure colossale, quatre ailes d'éclairs, des gantelets-condensateurs et une armure étincelante"
+      "look": "une carrure colossale, quatre ailes d'éclairs, des gantelets-condensateurs et une armure étincelante",
+      "file": "11.webp"
     },
     {
       "name": "Fulminex",
-      "look": "une divinité de l'orage : carapace dorée et violette en armure sacrée, corps veiné d'éclairs, six ailes de foudre, couronne de cornes et le « × » devenu un éclair éclatant"
+      "look": "une divinité de l'orage : carapace dorée et violette en armure sacrée, corps veiné d'éclairs, six ailes de foudre, couronne de cornes et le « × » devenu un éclair éclatant",
+      "file": "12.webp"
     }
   ]
 }
