@@ -9,51 +9,63 @@
   "stages": [
     {
       "name": "Givrou",
-      "look": "poussin boule de duvet, minuscules ailes, un flocon posé sur la tête"
+      "look": "poussin boule de duvet, minuscules ailes, un flocon posé sur la tête",
+      "file": "01.webp"
     },
     {
       "name": "Flocounet",
-      "look": "des aigrettes en petits flocons et une écharpe de givre autour du cou"
+      "look": "des aigrettes en petits flocons et une écharpe de givre autour du cou",
+      "file": "02.webp"
     },
     {
       "name": "Frimasson",
-      "look": "les premières plumes de cristal au bout des ailes"
+      "look": "les premières plumes de cristal au bout des ailes",
+      "file": "03.webp"
     },
     {
       "name": "Glacinelle",
-      "look": "un corps de jeune chouette et des ailes de cristal"
+      "look": "un corps de jeune chouette et des ailes de cristal",
+      "file": "04.webp"
     },
     {
       "name": "Givralis",
-      "look": "des plumes de queue en stalactites et des serres plus longues"
+      "look": "des plumes de queue en stalactites et des serres plus longues",
+      "file": "05.webp"
     },
     {
       "name": "Cristalou",
-      "look": "une silhouette de hibou élancé et un plastron de cristal facetté"
+      "look": "une silhouette de hibou élancé et un plastron de cristal facetté",
+      "file": "06.webp"
     },
     {
       "name": "Blizzarion",
-      "look": "une armure de glace et des serres de cristal"
+      "look": "une armure de glace et des serres de cristal",
+      "file": "07.webp"
     },
     {
       "name": "Polarok",
-      "look": "une grande taille, des cornes de cristal et des épaulières de glace bleue"
+      "look": "une grande taille, des cornes de cristal et des épaulières de glace bleue",
+      "file": "08.webp"
     },
     {
       "name": "Aurorian",
-      "look": "des ailes immenses aux reflets d'aurore boréale et un heaume de glace"
+      "look": "des ailes immenses aux reflets d'aurore boréale et un heaume de glace",
+      "file": "09.webp"
     },
     {
       "name": "Cryostral",
-      "look": "une couronne de cristaux, une armure de glace ciselée et un sceptre de givre"
+      "look": "une couronne de cristaux, une armure de glace ciselée et un sceptre de givre",
+      "file": "10.webp"
     },
     {
       "name": "Glaciathan",
-      "look": "une taille de titan, des ailes de cristal colossales, des serres de diamant et une armure de glacier"
+      "look": "une taille de titan, des ailes de cristal colossales, des serres de diamant et une armure de glacier",
+      "file": "11.webp"
     },
     {
       "name": "Boréalis",
-      "look": "un esprit de l'aurore boréale : plumes de cristal irisé, six ailes d'aurore, armure de diamant et couronne de givre, le « × » devenu un diamant lumineux"
+      "look": "un esprit de l'aurore boréale : plumes de cristal irisé, six ailes d'aurore, armure de diamant et couronne de givre, le « × » devenu un diamant lumineux",
+      "file": "12.webp"
     }
   ]
 }
