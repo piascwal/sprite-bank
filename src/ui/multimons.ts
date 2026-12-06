@@ -16,12 +16,11 @@ export const MULTIMONS_HTML = `
     <div class="bar"><h2>MULTIMON</h2></div>
     <div class="scroll">
       <details class="help"><summary>Comment générer les évolutions</summary>
-        <p>Chaque multimon a 12 évolutions, du bébé tout mignon à la forme ultime. Les prompts sont
-        <b>complets</b> (identité + niveau de puissance + apparence) plutôt que relatifs (« encore plus
-        puissant ») : un prompt relatif dérive vite et ne marche que si l'IA se souvient de l'image d'avant.</p>
-        <p>Pour garder la même créature d'une évolution à l'autre : génère l'évolution 1, puis pour chaque
-        suivante <b>joins l'image de l'évolution précédente</b> avec son prompt. Fond magenta : il est retiré à
-        l'import.</p>
+        <p>Chaque multimon a 12 évolutions, du bébé tout mignon à la forme ultime. Le prompt de
+        l'évolution 1 donne la définition complète (style, identité, fond, format).</p>
+        <p>Les suivants sont courts : <b>joins l'image de l'évolution précédente</b> et le prompt dit
+        seulement ce qu'elle gagne. Pas d'aura ni de décor : la puissance vient du personnage et de son
+        équipement. Fond magenta : il est retiré à l'import.</p>
         <p>Importe chaque image dans son emplacement, puis <b>Exporter</b> : le .zip se dépose dans
         <code>multimons/</code> de la banque. Les images importées ne sont gardées que tant que la page est
         ouverte.</p>

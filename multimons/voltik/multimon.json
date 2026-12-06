@@ -9,58 +9,58 @@
   "stages": [
     {
       "name": "Voltik",
-      "look": "scarabée tout rond et minuscule, antennes courtes, une petite étincelle au-dessus de la tête",
+      "look": "scarabée tout rond et minuscule, antennes courtes, petites pattes",
       "file": "01.webp"
     },
     {
       "name": "Zippik",
-      "look": "minuscules ailes translucides, son corps crépite",
+      "look": "de minuscules ailes translucides",
       "file": "02.webp"
     },
     {
       "name": "Étincelor",
-      "look": "carapace parcourue de lignes lumineuses comme un circuit",
+      "look": "une carapace parcourue de lignes lumineuses comme un circuit",
       "file": "03.webp"
     },
     {
       "name": "Ampéroc",
-      "look": "petite corne en fourche sur la tête, solide sur ses six pattes",
+      "look": "une petite corne en fourche sur la tête et des pattes plus solides",
       "file": "04.webp"
     },
     {
       "name": "Jouléon",
-      "look": "ailes plus grandes qui bourdonnent, petits arcs électriques entre les antennes",
+      "look": "des ailes plus grandes et des antennes plus longues qui crépitent",
       "file": "05.webp"
     },
     {
       "name": "Volthorn",
-      "look": "grande corne en forme d'éclair, carapace segmentée et brillante",
+      "look": "une grande corne en forme d'éclair et une carapace segmentée et brillante",
       "file": "06.webp"
     },
     {
       "name": "Fulgurix",
-      "look": "se dresse sur ses pattes arrière, bras-pinces chargés d'électricité, armure de chitine",
+      "look": "il se dresse sur ses pattes arrière, avec des bras-pinces chargés d'électricité et une armure de chitine",
       "file": "07.webp"
     },
     {
       "name": "Orageon",
-      "look": "carapace en armure lourde, un nuage d'orage miniature gronde au-dessus de lui"
+      "look": "une armure lourde à plaques violettes, des épaulières en bobines électriques et des pinces géantes"
     },
     {
       "name": "Tonnerax",
-      "look": "scarabée-titan ailé, ailes d'énergie bleue, éclairs tout autour"
+      "look": "une taille de scarabée-titan, des ailes d'énergie bleue et une corne double crépitante"
     },
     {
       "name": "Électrarque",
-      "look": "majestueux, couronne de cornes, sphères de plasma en orbite"
+      "look": "une couronne de cornes, une armure dorée gravée de circuits et une lance-éclair"
     },
     {
       "name": "Tempestor",
-      "look": "colosse à l'armure étincelante, ailes d'éclairs immenses, tempête autour de lui"
+      "look": "une carrure colossale, quatre ailes d'éclairs, des gantelets-condensateurs et une armure étincelante"
     },
     {
       "name": "Fulminex",
-      "look": "divinité de l'orage, carapace dorée et violette, le « × » devenu un éclair éclatant, halo d'éclairs"
+      "look": "une divinité de l'orage : carapace dorée et violette en armure sacrée, corps veiné d'éclairs, six ailes de foudre, couronne de cornes et le « × » devenu un éclair éclatant"
     }
   ]
 }

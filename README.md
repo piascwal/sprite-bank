@@ -132,10 +132,12 @@ fiche (`multimons/<id>/multimon.json`) donne l'**identité** gardée à toutes l
 « × », yeux…) et, pour chaque évolution, son nom et ce qui la distingue (`look`), plus son image (`file`)
 une fois générée. Les règles de jeu (points pour évoluer…) restent dans le jeu.
 
-L'onglet **Multimon** de l'atelier donne le prompt de chaque évolution (`src/catalog/multimons.ts`) : un
-prompt **complet** (style, identité, palier de puissance commun à tous les multimon, apparence, cadrage qui
-grandit de 45 % à 95 % de l'image) plutôt que relatif (« encore plus puissant »), qui dérive vite. À partir de
-la 2e évolution, on joint l'image de l'évolution précédente pour que la créature reste reconnaissable. Les
+L'onglet **Multimon** de l'atelier donne le prompt de chaque évolution (`src/catalog/multimons.ts`). Celui
+de l'évolution 1 est **complet** (style, identité, apparence, cadrage, fond, format). Les suivants, à
+envoyer avec l'image de l'évolution précédente, sont **courts** : « fais évoluer X en Y, plus puissant : »
+suivi des seuls ajouts (`look`), du cadrage (de 45 % à 95 % de l'image) et du rappel du fond. Un `look` ne
+décrit donc que ce que l'évolution gagne, sur le corps et l'équipement : pas d'aura, de particules ni
+d'objets en orbite, pour que les images servent aussi de personnages animés sans retouche. Les
 images s'importent dans l'atelier (le fond magenta est retiré) puis s'exportent en `.zip` à déposer dans
 `multimons/`.
 
