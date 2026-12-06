@@ -9,31 +9,38 @@
   "stages": [
     {
       "name": "Voltik",
-      "look": "scarabée tout rond et minuscule, antennes courtes, une petite étincelle au-dessus de la tête"
+      "look": "scarabée tout rond et minuscule, antennes courtes, une petite étincelle au-dessus de la tête",
+      "file": "01.webp"
     },
     {
       "name": "Zippik",
-      "look": "minuscules ailes translucides, son corps crépite"
+      "look": "minuscules ailes translucides, son corps crépite",
+      "file": "02.webp"
     },
     {
       "name": "Étincelor",
-      "look": "carapace parcourue de lignes lumineuses comme un circuit"
+      "look": "carapace parcourue de lignes lumineuses comme un circuit",
+      "file": "03.webp"
     },
     {
       "name": "Ampéroc",
-      "look": "petite corne en fourche sur la tête, solide sur ses six pattes"
+      "look": "petite corne en fourche sur la tête, solide sur ses six pattes",
+      "file": "04.webp"
     },
     {
       "name": "Jouléon",
-      "look": "ailes plus grandes qui bourdonnent, petits arcs électriques entre les antennes"
+      "look": "ailes plus grandes qui bourdonnent, petits arcs électriques entre les antennes",
+      "file": "05.webp"
     },
     {
       "name": "Volthorn",
-      "look": "grande corne en forme d'éclair, carapace segmentée et brillante"
+      "look": "grande corne en forme d'éclair, carapace segmentée et brillante",
+      "file": "06.webp"
     },
     {
       "name": "Fulgurix",
-      "look": "se dresse sur ses pattes arrière, bras-pinces chargés d'électricité, armure de chitine"
+      "look": "se dresse sur ses pattes arrière, bras-pinces chargés d'électricité, armure de chitine",
+      "file": "07.webp"
     },
     {
       "name": "Orageon",
