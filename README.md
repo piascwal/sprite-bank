@@ -112,6 +112,15 @@ jeu : chaque jeu les met à sa taille. La **largeur** de chaque fiche est relati
 personnage y mesure environ 21 unités de haut, une vache 19 de large, une voiture 59. Elle garde les objets
 à la bonne échelle les uns par rapport aux autres. L'onglet **Objets de décor** de l'atelier les montre.
 
+### Objets à créer
+
+Un jeu peut attendre un objet qui n'existe pas encore (une arme de Boum Friends, par exemple). Sa demande
+s'ajoute à `src/catalog/prop-requests.ts` : identifiant, nom, catégorie, largeur prévue et description de
+l'image. L'onglet **Décor** de l'atelier les montre en tête (« À créer »), chacune avec son prompt à copier
+et une image de référence de style (des objets existants sur fond magenta). L'image générée est détourée,
+puis rangée dans `props/<id>/` avec sa fiche ; la demande disparaît alors de l'atelier. Le jeu peut déjà
+lister l'objet dans ses besoins : il le recevra à sa prochaine construction.
+
 ## Ennemis, PNJ et boss
 
 Les ennemis de DKK sont rangés par famille (`npcs/<id>/`), une variante par apparence (fêtard 1 à 16, pigeon
