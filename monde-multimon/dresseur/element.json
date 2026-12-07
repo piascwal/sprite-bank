@@ -1,0 +1,22 @@
+{
+  "id": "dresseur",
+  "name": "Le dresseur",
+  "category": "personnage",
+  "use": "Le joueur dans l'Aventure de Multi Fusion : sur la carte avant la première rencontre, en présentation de niveau, en fin de niveau.",
+  "subject": "Crée « le dresseur », un enfant de 8 ans aventurier qui part à la rencontre des multimon (créatures compagnons des tables de multiplication).",
+  "look": "ni garçon ni fille marqué : cheveux mi-longs ébouriffés, visage rond, grand sourire ; veste courte cyan #00F0FF à col montant, short violet #B967FF, baskets blanches et vertes, petit sac à dos jaune avec un « × » doré cousu, une boussole autour du cou",
+  "framing": "personnage entier, de trois quarts face, centré ; il occupe environ 80 % de la hauteur de l'image, debout et confiant",
+  "variants": [
+    {
+      "name": "Debout"
+    },
+    {
+      "name": "Saut de joie",
+      "change": "il saute de joie, bras levés, poings serrés, grand sourire, les deux pieds décollés du sol"
+    },
+    {
+      "name": "Déçu",
+      "change": "il est un peu déçu mais garde le moral : épaules basses, une main derrière la tête, petit sourire gêné"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "gardien-volcan",
+  "name": "Ardent, gardien du Volcan",
+  "category": "personnage",
+  "use": "Boss de la zone Feu dans l'Aventure de Multi Fusion : face au compagnon dans la présentation du niveau.",
+  "subject": "Crée « Ardent, gardien du Volcan », adulte champion des multimon de type Feu, qui garde la sortie de sa zone et met les jeunes dresseurs au défi.",
+  "look": "bienveillant et fier ; manteau de cuir rouge braise, gantelets de roche volcanique, bandeau aux pointes en forme de flammes, épaulières en forme de petits cratères ; couleurs dominantes #FF6A2B et #FFD23F ; un « × » doré en broche",
+  "framing": "personnage entier, de trois quarts face, posture de défi amical (une main tendue vers le joueur), centré ; il occupe environ 85 % de la hauteur de l'image",
+  "variants": [
+    {
+      "name": "Défi"
+    },
+    {
+      "name": "Vaincu",
+      "change": "il sourit, beau joueur, et applaudit le joueur, la posture détendue"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "coffre",
+  "name": "Le coffre du niveau bonus",
+  "category": "objet",
+  "use": "Niveau bonus du bilan de Multi Fusion : sur la carte « Niveau bonus », puis ouvert à la fin du niveau.",
+  "subject": "Crée un coffre au trésor de jeu vidéo pour enfants.",
+  "look": "bois clair cerclé d'or, serrure en forme de « × » dorée, petites gemmes cyan et violettes incrustées",
+  "framing": "coffre seul, fermé, de trois quarts face, centré ; il occupe environ 65 % de l'image",
+  "variants": [
+    {
+      "name": "Fermé"
+    },
+    {
+      "name": "Ouvert",
+      "change": "le couvercle est grand ouvert, l'intérieur doré et lumineux, sans objet qui en sort"
+    }
+  ]
+}

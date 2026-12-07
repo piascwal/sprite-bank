@@ -16,6 +16,7 @@ const CHARACTERS = join(ROOT, 'characters');
 const PROPS = join(ROOT, 'props');
 const NPCS = join(ROOT, 'npcs');
 const MULTIMONS = join(ROOT, 'multimons');
+const MONDE = join(ROOT, 'monde-multimon');
 /** Images acceptées dans un dossier de personnage. */
 const IMAGE = /\.(webp|png|jpe?g)$/i;
 /** Au-delà, une image est probablement restée en grand format par erreur (octets). */
@@ -162,6 +163,46 @@ if (existsSync(MULTIMONS)) {
     const ready = multimons.flatMap((id) => readJson(join(MULTIMONS, id, 'multimon.json'))?.stages ?? []);
     console.log(
       `multimons : ${multimons.length} multimon, ${ready.filter((s) => s.file).length} / ${ready.length} évolutions dessinées`,
+    );
+  }
+}
+
+function checkElement(id) {
+  const dir = join(MONDE, id);
+  if (!existsSync(dir))
+    return errors.push(`monde ${id} : listé dans monde-multimon/index.json mais dossier absent`);
+  const e = readJson(join(dir, 'element.json'));
+  if (!e) return;
+  if (e.id !== id) errors.push(`monde ${id} : element.json annonce l'id « ${e.id} »`);
+  if (!e.name || !e.subject || !e.look || !e.framing || !e.use)
+    errors.push(`monde ${id} : nom, sujet, apparence, cadrage ou usage manquant`);
+  if (!['personnage', 'insigne', 'objet'].includes(e.category))
+    errors.push(`monde ${id} : catégorie inconnue`);
+  if (!Array.isArray(e.variants) || !e.variants.length) return errors.push(`monde ${id} : aucune variante`);
+  const cited = new Set();
+  e.variants.forEach((v, i) => {
+    if (!v.name) errors.push(`monde ${id} : variante ${i + 1} sans nom`);
+    if (i > 0 && !v.change) errors.push(`monde ${id} : variante ${i + 1} sans « change »`);
+    if (!v.file) return;
+    cited.add(v.file);
+    if (!existsSync(join(dir, v.file))) errors.push(`monde ${id} : image citée absente : ${v.file}`);
+  });
+  for (const name of readdirSync(dir)) {
+    if (IMAGE.test(name) && !cited.has(name))
+      warnings.push(`monde ${id} : image non citée dans element.json : ${name}`);
+  }
+}
+
+if (existsSync(MONDE)) {
+  const elements = readJson(join(MONDE, 'index.json'));
+  if (!Array.isArray(elements)) errors.push('monde-multimon/index.json doit être une liste d’identifiants');
+  else {
+    if (new Set(elements).size !== elements.length)
+      errors.push('identifiant en double dans monde-multimon/index.json');
+    for (const id of elements) checkElement(id);
+    const variants = elements.flatMap((id) => readJson(join(MONDE, id, 'element.json'))?.variants ?? []);
+    console.log(
+      `monde-multimon : ${elements.length} éléments, ${variants.filter((v) => v.file).length} / ${variants.length} images dessinées`,
     );
   }
 }

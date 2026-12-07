@@ -3,7 +3,8 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { copyMultimonsForNeeds } from '../scripts/copy-for-game.mjs';
+import { copyMondeForNeeds, copyMultimonsForNeeds } from '../scripts/copy-for-game.mjs';
+import { buildElementPrompt, type MondeElement } from '../src/catalog/monde';
 import {
   TIERS,
   buildMultimonPrompt,
@@ -77,5 +78,36 @@ describe('multimon', () => {
     expect(multimons).toBe(1);
     expect(read<string[]>(join(dest, 'index.json'))).toEqual(['braizou']);
     expect(read<Multimon>(join(dest, 'braizou', 'multimon.json')).stages).toHaveLength(12);
+  });
+});
+
+describe('monde des multimon', () => {
+  const mondeIds = read<string[]>('monde-multimon/index.json');
+  const elements = mondeIds.map((id) => read<MondeElement>(join('monde-multimon', id, 'element.json')));
+
+  it('a un dresseur, six gardiens, six badges, un œuf et un coffre', () => {
+    expect(mondeIds).toContain('dresseur');
+    expect(mondeIds.filter((id) => id.startsWith('gardien-'))).toHaveLength(6);
+    expect(elements.find((e) => e.id === 'badges')?.variants).toHaveLength(6);
+    expect(mondeIds).toEqual(expect.arrayContaining(['oeuf', 'coffre']));
+  });
+
+  it('donne un prompt complet pour la 1re variante, court ensuite', () => {
+    const dresseur = elements.find((e) => e.id === 'dresseur')!;
+    const first = buildElementPrompt(dresseur, 0);
+    expect(first).toContain('#FF00FF');
+    expect(first).toContain('1024×1024');
+    expect(first).toContain('Uniquement le sujet');
+    const next = buildElementPrompt(dresseur, 1);
+    expect(next).toContain('image jointe');
+    expect(next.length).toBeLessThan(first.length / 2);
+    expect(() => buildElementPrompt(dresseur, 9)).toThrow();
+  });
+
+  it('se copie pour un jeu qui le demande', () => {
+    const dest = mkdtempSync(join(tmpdir(), 'monde-'));
+    const { elements: count } = copyMondeForNeeds({ monde: ['personnage'] }, dest);
+    expect(count).toBe(7);
+    expect(read<string[]>(join(dest, 'index.json'))).toContain('gardien-cosmos');
   });
 });
