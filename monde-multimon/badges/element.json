@@ -8,27 +8,33 @@
   "framing": "badge seul, vu de face, centré ; il occupe environ 70 % de l'image",
   "variants": [
     {
-      "name": "Prairie"
+      "name": "Prairie",
+      "file": "1.webp"
     },
     {
       "name": "Lagon",
-      "change": "même badge doré, mais gravé d'une goutte d'eau bleu lagon #2EA8FF à la place de la feuille"
+      "change": "même badge doré, mais gravé d'une goutte d'eau bleu lagon #2EA8FF à la place de la feuille",
+      "file": "2.webp"
     },
     {
       "name": "Volcan",
-      "change": "même badge doré, mais gravé d'une flamme orange #FF6A2B à la place de la feuille"
+      "change": "même badge doré, mais gravé d'une flamme orange #FF6A2B à la place de la feuille",
+      "file": "3.webp"
     },
     {
       "name": "Pics Orageux",
-      "change": "même badge doré, mais gravé d'un éclair jaune #FFE14D à la place de la feuille"
+      "change": "même badge doré, mais gravé d'un éclair jaune #FFE14D à la place de la feuille",
+      "file": "4.webp"
     },
     {
       "name": "Glacier",
-      "change": "même badge doré, mais gravé d'un flocon bleu glacier #9FE8FF à la place de la feuille"
+      "change": "même badge doré, mais gravé d'un flocon bleu glacier #9FE8FF à la place de la feuille",
+      "file": "5.webp"
     },
     {
       "name": "Nébuleuse",
-      "change": "même badge doré, mais gravé d'une étoile violette #8B5CF6 à la place de la feuille"
+      "change": "même badge doré, mais gravé d'une étoile violette #8B5CF6 à la place de la feuille",
+      "file": "6.webp"
     }
   ]
 }
