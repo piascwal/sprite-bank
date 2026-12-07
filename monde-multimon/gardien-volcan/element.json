@@ -8,11 +8,13 @@
   "framing": "personnage entier, de trois quarts face, posture de défi amical (une main tendue vers le joueur), centré ; il occupe environ 85 % de la hauteur de l'image",
   "variants": [
     {
-      "name": "Défi"
+      "name": "Défi",
+      "file": "1.webp"
     },
     {
       "name": "Vaincu",
-      "change": "il sourit, beau joueur, et applaudit le joueur, la posture détendue"
+      "change": "il sourit, beau joueur, et applaudit le joueur, la posture détendue",
+      "file": "2.webp"
     }
   ]
 }

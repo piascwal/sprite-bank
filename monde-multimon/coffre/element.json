@@ -8,11 +8,13 @@
   "framing": "coffre seul, fermé, de trois quarts face, centré ; il occupe environ 65 % de l'image",
   "variants": [
     {
-      "name": "Fermé"
+      "name": "Fermé",
+      "file": "1.webp"
     },
     {
       "name": "Ouvert",
-      "change": "le couvercle est grand ouvert, l'intérieur doré et lumineux, sans objet qui en sort"
+      "change": "le couvercle est grand ouvert, l'intérieur doré et lumineux, sans objet qui en sort",
+      "file": "2.webp"
     }
   ]
 }
