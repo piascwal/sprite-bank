@@ -41,6 +41,10 @@ multimons/                   multimon : créatures compagnons qui évoluent (12 
   index.json                 liste des identifiants
   <id>/multimon.json         fiche : nom, type, couleurs, identité, et chaque évolution (nom, apparence, image)
   <id>/<nn>.webp             image d'une évolution (01.webp à 12.webp), fond transparent
+monde-multimon/              monde des multimon : dresseur, gardiens de zone, badges, œuf, coffre
+  index.json                 liste des identifiants
+  <id>/element.json          fiche : nom, catégorie, usage, apparence, cadrage, variantes (poses, états, image)
+  <id>/<n>.webp              image d'une variante (1.webp, 2.webp…), fond transparent
 games/<jeu>.json             besoins d'un jeu : poses communes, poses et accessoire de chaque style
                              (publié par le jeu lui-même, ex. `npm run needs` dans Fighting Friends)
 format.json                  version du format des fichiers (numéro majeur des versions)
@@ -143,6 +147,16 @@ images s'importent dans l'atelier (le fond magenta est retiré) puis s'exportent
 
 Un jeu les demande dans ses besoins (`"multimons": ["*"]`, des identifiants ou des types), et
 `copy-for-game.mjs` les copie dans un 5e dossier.
+
+### Monde des multimon
+
+Tout ce qui entoure les créatures dans l'Aventure de Multi Fusion (`monde-multimon/`) : le dresseur (le
+joueur), les six gardiens de zone (boss), les badges de zone, l'œuf de rencontre et le coffre du niveau
+bonus. Chaque élément a une ou plusieurs variantes (poses, états). Même style que les multimon ; l'onglet
+**Monde** de l'atelier donne le prompt complet de la 1re variante (`src/catalog/monde.ts`), puis un prompt
+court pour les suivantes, avec l'image de la 1re jointe. Un jeu les demande dans ses besoins
+(`"monde": ["*"]`, des identifiants ou des catégories : personnage, insigne, objet), et `copy-for-game.mjs`
+les copie dans un 6e dossier.
 
 ## Les looks d'un personnage
 

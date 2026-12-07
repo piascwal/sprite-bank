@@ -1,0 +1,18 @@
+{
+  "id": "gardien-glacier",
+  "name": "Boris, gardien du Glacier",
+  "category": "personnage",
+  "use": "Boss de la zone Glace dans l'Aventure de Multi Fusion : face au compagnon dans la présentation du niveau.",
+  "subject": "Crée « Boris, gardien du Glacier », adulte champion des multimon de type Glace, qui garde la sortie de sa zone et met les jeunes dresseurs au défi.",
+  "look": "bienveillant et fier ; gros anorak blanc et bleu glacier, bonnet à pompon de cristal, crampons, piolet aux bords arrondis ; couleurs dominantes #9FE8FF et #E8F7FF ; un « × » doré en broche",
+  "framing": "personnage entier, de trois quarts face, posture de défi amical (une main tendue vers le joueur), centré ; il occupe environ 85 % de la hauteur de l'image",
+  "variants": [
+    {
+      "name": "Défi"
+    },
+    {
+      "name": "Vaincu",
+      "change": "il sourit, beau joueur, et applaudit le joueur, la posture détendue"
+    }
+  ]
+}

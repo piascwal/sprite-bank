@@ -1,0 +1,22 @@
+{
+  "id": "oeuf",
+  "name": "L'œuf de rencontre",
+  "category": "objet",
+  "use": "Rencontre d'un multimon dans l'Aventure : l'œuf tremble, se fissure, puis s'ouvre sur la forme bébé. Le jeu le teinte aux couleurs du type.",
+  "subject": "Crée un œuf de multimon (créature compagnon) prêt à éclore.",
+  "look": "coquille ovale blanc nacré, grandes taches gris clair (le jeu les colorera), un « × » doré en relief au milieu",
+  "framing": "œuf seul, posé bien droit, centré ; il occupe environ 60 % de la hauteur de l'image",
+  "variants": [
+    {
+      "name": "Entier"
+    },
+    {
+      "name": "Fissuré",
+      "change": "une grande fissure en zigzag traverse le haut de la coquille"
+    },
+    {
+      "name": "Ouvert",
+      "change": "l'œuf est ouvert en deux, les deux moitiés de coquille écartées et vides, la moitié du haut légèrement soulevée"
+    }
+  ]
+}

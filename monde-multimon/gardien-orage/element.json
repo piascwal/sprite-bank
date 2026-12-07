@@ -1,0 +1,18 @@
+{
+  "id": "gardien-orage",
+  "name": "Volta, gardienne des Pics Orageux",
+  "category": "personnage",
+  "use": "Boss de la zone Foudre dans l'Aventure de Multi Fusion : face au compagnon dans la présentation du niveau.",
+  "subject": "Crée « Volta, gardienne des Pics Orageux », adulte champion des multimon de type Foudre, qui garde la sortie de sa zone et met les jeunes dresseurs au défi.",
+  "look": "bienveillant et fier ; tenue jaune et violette à motifs en zigzag, lunettes d'aviateur, cheveux hérissés, un paratonnerre tenu comme une lance ; couleurs dominantes #FFE14D et #B967FF ; un « × » doré en broche",
+  "framing": "personnage entier, de trois quarts face, posture de défi amical (une main tendue vers le joueur), centré ; il occupe environ 85 % de la hauteur de l'image",
+  "variants": [
+    {
+      "name": "Défi"
+    },
+    {
+      "name": "Vaincu",
+      "change": "il sourit, beau joueur, et applaudit le joueur, la posture détendue"
+    }
+  ]
+}
