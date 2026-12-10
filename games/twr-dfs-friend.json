@@ -3,11 +3,36 @@
   "label": "Tower Defense Friends",
   "common": ["idle", "portrait", "walk1", "walk2", "punch_light", "punch_heavy", "hit", "down", "win"],
   "styles": {
-    "boxer": { "label": "Boxeur", "poses": ["sp_dash_punch", "sp_hook_lunge"] },
-    "beam": { "label": "Énergiste", "poses": ["sp_energy_cast", "sp_burst", "pj_beam"] },
-    "ice": { "label": "Givre", "poses": ["sp_energy_cast", "pj_ice_shard", "pj_ice_spike"] },
-    "heavy": { "label": "Lourd", "poses": ["sp_ground_slam", "sp_shoulder_charge", "pj_shockwave"] }
+    "boxer": {
+      "label": "Boxeur",
+      "poses": ["sp_dash_punch", "sp_hook_lunge"]
+    },
+    "beam": {
+      "label": "Énergiste",
+      "poses": ["sp_energy_cast", "sp_burst", "pj_beam"]
+    },
+    "ice": {
+      "label": "Givre",
+      "poses": ["sp_energy_cast", "pj_ice_shard", "pj_ice_spike"]
+    },
+    "heavy": {
+      "label": "Lourd",
+      "poses": ["sp_ground_slam", "sp_shoulder_charge", "pj_shockwave"]
+    }
   },
-  "props": ["arbre", "sapin", "rocher", "buisson"],
-  "npcs": ["videur", "lanceur", "yeti", "caribou"]
+  "props": [
+    "arbre",
+    "sapin",
+    "rocher",
+    "buisson",
+    "van",
+    "food-duke",
+    "stand-skate",
+    "buvette",
+    "enceinte-34",
+    "enceinte-rose",
+    "halfpipe",
+    "barriere"
+  ],
+  "npcs": ["fetard", "videur", "supporter", "etudiant", "influenceur", "yeti", "caribou"]
 }
