@@ -11,4 +11,7 @@
 - Un nouveau personnage s'ajoute à `characters/index.json` ; un nouvel objet de décor à `props/index.json`, avec
   sa fiche `prop.json` (nom, catégorie, largeur relative, images) ; un nouvel ennemi ou PNJ à `npcs/index.json`,
   avec sa fiche `npc.json` (nom, catégorie, hauteur ou largeur, variantes avec image et/ou animation).
+- Une nouvelle planche d'animation s'ajoute au catalogue (`src/catalog/anim-*.ts`) : au plus 3 lignes, au plus 2
+  mouvements par ligne (vérifié par `tests/animations.test.ts`) ; les planches importées vont dans
+  `animations/<perso>/` avec leur fiche `animations.json`.
 - Textes et commentaires en français.

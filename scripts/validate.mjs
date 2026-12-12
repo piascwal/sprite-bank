@@ -7,6 +7,8 @@
      image source ou une planche d'animation (dont la description tient dans la planche) ;
    - multimon (multimons/) : de même, chaque fiche multimon.json a un nom, un type, une identité et des
      évolutions nommées et décrites ; les images des évolutions sont facultatives (à générer).
+   - planches d'animation (animations/<perso>/animations.json) : le personnage existe, chaque planche cite
+     une image présente et décrit sa grille (taille d'une case, animations avec ligne et nombre d'images).
    Sans dépendance : node scripts/validate.mjs */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,6 +19,7 @@ const PROPS = join(ROOT, 'props');
 const NPCS = join(ROOT, 'npcs');
 const MULTIMONS = join(ROOT, 'multimons');
 const MONDE = join(ROOT, 'monde-multimon');
+const ANIMATIONS = join(ROOT, 'animations');
 /** Images acceptées dans un dossier de personnage. */
 const IMAGE = /\.(webp|png|jpe?g)$/i;
 /** Au-delà, une image est probablement restée en grand format par erreur (octets). */
@@ -205,6 +208,40 @@ if (existsSync(MONDE)) {
       `monde-multimon : ${elements.length} éléments, ${variants.filter((v) => v.file).length} / ${variants.length} images dessinées`,
     );
   }
+}
+
+function checkAnimations(id, characters) {
+  const dir = join(ANIMATIONS, id);
+  if (!characters.includes(id))
+    return warnings.push(`animations ${id} : personnage absent de characters/index.json`);
+  const file = readJson(join(dir, 'animations.json'));
+  if (!file) return;
+  if (file.id !== id) errors.push(`animations ${id} : animations.json annonce l'id « ${file.id} »`);
+  const cited = new Set();
+  for (const [key, s] of Object.entries(file.sheets ?? {})) {
+    cited.add(s.file);
+    if (!s.file || !existsSync(join(dir, s.file)))
+      errors.push(`animations ${id} : image de « ${key} » absente`);
+    const good =
+      s.frameWidth > 0 &&
+      s.frameHeight > 0 &&
+      Array.isArray(s.animations) &&
+      s.animations.length &&
+      s.animations.every((a) => a.name && a.frames > 0 && a.fps > 0 && a.row >= 0);
+    if (!good) errors.push(`animations ${id} : planche « ${key} » mal décrite`);
+  }
+  for (const name of readdirSync(dir)) {
+    if (IMAGE.test(name) && !cited.has(name))
+      warnings.push(`animations ${id} : image non citée dans animations.json : ${name}`);
+  }
+  return Object.keys(file.sheets ?? {}).length;
+}
+
+if (existsSync(ANIMATIONS) && Array.isArray(index)) {
+  let sheets = 0;
+  const folders = readdirSync(ANIMATIONS).filter((f) => statSync(join(ANIMATIONS, f)).isDirectory());
+  for (const id of folders) sheets += checkAnimations(id, index) || 0;
+  console.log(`animations : ${folders.length} personnages, ${sheets} planches`);
 }
 
 for (const w of warnings) console.warn(`⚠ ${w}`);

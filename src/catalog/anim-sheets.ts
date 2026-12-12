@@ -1,0 +1,109 @@
+/* Catalogue des planches d'animation d'un personnage et leurs prompts. Une planche = une image générée
+   d'un coup par l'IA (au plus 3 lignes), avec l'image de référence du personnage (sa garde) jointe. */
+import { COMBAT_SHEETS } from './anim-combat';
+import { COMBO_SHEETS } from './anim-combos';
+import { LIFE_SHEETS } from './anim-life';
+import { LIFE_SHEETS_2 } from './anim-life-2';
+import { styleSheets } from './anim-style';
+import type { SheetFamily, SheetSegment, SheetSpec } from './anim-types';
+import { VIEW_SHEETS, VIEW_TEXT } from './anim-views';
+import { ART_DIRECTION } from './prompts';
+import type { Character } from './types';
+
+/**
+ * Fond : PNG transparent (l'IA le sait faire, et on évite le liseré rose du détourage). Le magenta reste
+ * en secours : l'import accepte les deux.
+ */
+export const SHEET_BACKGROUND =
+  'Fond : TRANSPARENT, image PNG avec canal alpha. Ne dessine PAS de damier gris et blanc pour simuler la transparence, aucun sol, aucun décor, aucune ombre portée. Si tu ne peux vraiment pas produire de transparence, utilise à la place un aplat uni magenta pur #FF00FF, sans aucune teinte magenta sur le sujet.';
+
+/** Au plus 3 lignes par planche, au plus 2 mouvements par ligne (limite de l'IA d'images). */
+export const MAX_ROWS = 3;
+export const MAX_PER_ROW = 2;
+
+export const FAMILY_LABELS: Record<SheetFamily, string> = {
+  combat: 'Combat',
+  combo: 'Combos',
+  style: 'Coups du style',
+  vue: 'Autres vues (RPG, aventure, isométrique, dessus)',
+  vie: 'Hors combat',
+};
+
+export const PRIORITY_LABELS = {
+  1: 'Priorité 1 · essentiel',
+  2: 'Priorité 2 · utile',
+  3: 'Priorité 3 · bonus',
+};
+
+/** Toutes les planches d'un personnage, rangées par priorité puis dans l'ordre du catalogue. */
+export function sheetsFor(char: Character): SheetSpec[] {
+  const all = [
+    ...COMBAT_SHEETS,
+    ...COMBO_SHEETS,
+    ...styleSheets(char.style),
+    ...VIEW_SHEETS,
+    ...LIFE_SHEETS,
+    ...LIFE_SHEETS_2,
+  ];
+  return all
+    .map((sheet, i) => [sheet, i] as const)
+    .sort(([a, i], [b, j]) => a.priority - b.priority || i - j)
+    .map(([sheet]) => sheet);
+}
+
+export const sheetById = (char: Character, id: string): SheetSpec | undefined =>
+  sheetsFor(char).find((s) => s.id === id);
+
+const frames = (n: number) => `${n} image${n > 1 ? 's' : ''}`;
+
+/** Une ligne de la planche, pour le prompt. */
+function rowText(row: SheetSegment[], index: number, previous?: SheetSegment[]): string {
+  const total = row.reduce((sum, s) => sum + s.frames, 0);
+  const parts = row.map((s) => {
+    const continued = previous?.some((p) => p.anim === s.anim)
+      ? ' (suite du mouvement de la ligne précédente)'
+      : '';
+    const loop = s.loop ? ', en boucle' : '';
+    return `« ${s.label} »${continued}, ${frames(s.frames)}${loop} : ${s.desc}`;
+  });
+  const split = row.length > 1 ? ' Laisse un espace un peu plus large entre les deux mouvements.' : '';
+  return `Ligne ${index + 1} — ${frames(total)} au total : ${parts.join(' ; puis ')}.${split}`;
+}
+
+function subjectIntro(char: Character, sheet: SheetSpec): string {
+  if (sheet.subject === 'effet')
+    return `Génère UNE planche d'animation (sprite sheet) d'effets de jeu de combat, SANS aucun personnage, dans l'esprit et la palette de couleurs du personnage « ${char.name} » de l'image de référence jointe : « ${sheet.label} ». Chaque effet va vers la DROITE.`;
+  if (sheet.subject === 'animal')
+    return `Je te joins l'image « Animal au repos » de l'animal de compagnie du personnage « ${char.name} » (ou une photo de l'animal) : génère UNE planche d'animation (sprite sheet) de cet animal, exactement le même (race, taille, pelage, couleurs, collier), vu de profil et tourné vers la DROITE : « ${sheet.label} ». Aucun personnage, aucun humain.`;
+  return (
+    `À partir de l'image de référence jointe du personnage « ${char.name} » (garde exactement le même visage, la même coiffure, la même corpulence, les mêmes vêtements, les mêmes accessoires et les mêmes couleurs), ` +
+    `génère UNE planche d'animation (sprite sheet) de ce personnage : « ${sheet.label} ». ` +
+    `Point de vue : ${VIEW_TEXT[sheet.view]}.` +
+    (char.style.gear ? ` Accessoire : ${char.style.gear.hold}.` : '')
+  );
+}
+
+const LAYOUT = (rows: number) =>
+  `Disposition : exactement ${rows} ligne${rows > 1 ? 's' : ''} horizontale${rows > 1 ? 's' : ''} d'images, séparées par une large bande de fond vide. ` +
+  "Dans chaque ligne, les images se suivent de gauche à droite dans l'ordre du mouvement, régulièrement espacées, sans jamais se toucher ni se chevaucher : toujours un espace de fond vide entre deux images.";
+
+const RULES =
+  "Règles : le sujet est identique sur toutes les images (même taille, même échelle, mêmes couleurs, mêmes détails) ; dans une même ligne, les pieds au repos sont sur une même ligne de sol invisible, et il monte ou descend vraiment quand il saute. Chaque image est complète, rien n'est coupé. " +
+  'Les mouvements sont fluides : chaque image est une étape intermédiaire entre la précédente et la suivante ; une animation en boucle revient naturellement à sa première image.';
+
+export function buildSheetPrompt(char: Character, sheet: SheetSpec): string {
+  const rows = sheet.rows.map((row, i) => rowText(row, i, sheet.rows[i - 1]));
+  const effects = sheet.effects
+    ? ''
+    : ' Aucun effet spécial (ni flammes, ni éclairs, ni énergie, ni traînées de mouvement, ni ombre au sol, ni onomatopées).';
+  return [
+    subjectIntro(char, sheet),
+    LAYOUT(sheet.rows.length),
+    ...rows,
+    RULES,
+    `AUCUN texte, titre, étiquette, numéro, cadre ni quadrillage.${effects}`,
+    `Style : sprites de jeu vidéo en ${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence.`,
+    SHEET_BACKGROUND,
+    'Fichier PNG, format paysage 16:9 (par exemple 1792×1024), assez grand pour que chaque image soit détaillée.',
+  ].join('\n');
+}

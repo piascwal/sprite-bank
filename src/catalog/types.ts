@@ -39,6 +39,8 @@ export interface GameNeeds {
   npcs?: string[];
   /** Multimon demandés (multimons/) : identifiants, types, ou « * » pour tous. */
   multimons?: string[];
+  /** Planches d'animation des personnages (animations/) : identifiants de planche, familles, ou « * ». */
+  animations?: string[];
 }
 
 /** Apparence du pantin (mannequin guide, et vignette d'un personnage sans image). */

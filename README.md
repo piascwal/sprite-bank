@@ -45,6 +45,9 @@ monde-multimon/              monde des multimon : dresseur, gardiens de zone, ba
   index.json                 liste des identifiants
   <id>/element.json          fiche : nom, catégorie, usage, apparence, cadrage, variantes (poses, états, image)
   <id>/<n>.webp              image d'une variante (1.webp, 2.webp…), fond transparent
+animations/                  planches d'animation des personnages (un dossier par personnage qui en a)
+  <perso>/animations.json    fiche : chaque planche, sa grille (taille d'une case) et ses animations
+  <perso>/<planche>.webp     la planche rangée : une ligne par animation, fond transparent
 games/<jeu>.json             besoins d'un jeu : poses communes, poses et accessoire de chaque style
                              (publié par le jeu lui-même, ex. `npm run needs` dans Fighting Friends)
 format.json                  version du format des fichiers (numéro majeur des versions)
@@ -157,6 +160,35 @@ bonus. Chaque élément a une ou plusieurs variantes (poses, états). Même styl
 court pour les suivantes, avec l'image de la 1re jointe. Un jeu les demande dans ses besoins
 (`"monde": ["*"]`, des identifiants ou des catégories : personnage, insigne, objet), et `copy-for-game.mjs`
 les copie dans un 6e dossier.
+
+## Planches d'animation des personnages
+
+Les IA d'images savent maintenant générer une **planche d'animation** entière d'un coup (au plus 3 lignes,
+deux mouvements pouvant partager une ligne). L'onglet **Animations** de l'atelier propose, pour chaque
+personnage, un catalogue de planches rangé par **priorité** (1 essentiel, 2 utile, 3 bonus) :
+
+- **Combat** (vue de côté) : garde et marche, coups de poing, coups de pied, accroupi, sauts et ruées,
+  parades et coups reçus, relevé et KO, entrée/victoire/défaite (`src/catalog/anim-combat.ts`) ;
+- **Combos** montrés d'un seul tenant, transitions comprises : Rafale, Lanceur, Balayage
+  (`anim-combos.ts`) ;
+- **Coups du style** : les coups spéciaux (d'après les gestes que le jeu demande au style), le combo qui
+  finit par un spécial, le super, les projectiles et l'animal de compagnie (`anim-style.ts`) ;
+- **Autres vues** : RPG, aventure façon zelda-like, isométrique et vue du dessus, une ligne par direction
+  (la gauche s'obtient en miroir) (`anim-views.ts`) ;
+- **Hors combat** : repos/marche/course, émotions, postures (s'asseoir, s'allonger, se relever), sauts,
+  célébrations, effort, dépassement de soi, objets, relations, acrobaties… (`anim-life.ts`, `anim-life-2.ts`).
+
+Pour chaque planche : **copier le prompt**, le coller dans l'IA avec l'image de garde du personnage, puis
+**importer** l'image obtenue. Le prompt demande un PNG à fond transparent (magenta `#FF00FF` en secours, retiré à l'import). L'atelier retrouve chaque image grâce aux bandes de
+fond vide (les étiquettes de texte éventuelles sont ignorées) et range la planche en **grille régulière** :
+une ligne par animation, chaque image centrée sur le personnage et posée sur la ligne de sol de sa ligne
+d'origine (un saut garde sa hauteur). Un aperçu animé permet de vérifier ; un avertissement signale une
+image manquante ou en trop. **Exporter** donne un `.zip` à déposer dans `animations/`.
+
+La fiche `animations/<perso>/animations.json` décrit chaque planche comme les planches des ennemis :
+`frameWidth`, `frameHeight` et, pour chaque animation, sa ligne (`row`), son nombre d'images, sa vitesse
+(`fps`) et si elle boucle. Un jeu demande les planches dans ses besoins (`"animations": ["combat", "vie_base"]` :
+familles, identifiants de planche, ou `"*"`), et `copy-for-game.mjs` les copie dans un 7e dossier.
 
 ## Les looks d'un personnage
 
