@@ -549,6 +549,143 @@
         }
       ],
       "updated": 1797082782849
+    },
+    "vie_acrobaties": {
+      "file": "vie_acrobaties.webp",
+      "label": "Roulade, glissade, échelle",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 253,
+      "frameHeight": 239,
+      "animations": [
+        {
+          "name": "roulade",
+          "label": "Roulade avant",
+          "row": 0,
+          "frames": 6,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "glissade",
+          "label": "Glissade",
+          "row": 1,
+          "frames": 6,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "echelle",
+          "label": "Échelle",
+          "row": 2,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        }
+      ],
+      "updated": 1797095409912
+    },
+    "style_combo": {
+      "file": "style_combo.webp",
+      "label": "Combo qui finit par un spécial",
+      "family": "style",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 255,
+      "frameHeight": 252,
+      "animations": [
+        {
+          "name": "combo_special",
+          "label": "Combo spécial",
+          "row": 0,
+          "frames": 15,
+          "fps": 15,
+          "loop": false
+        },
+        {
+          "name": "combo_special_2",
+          "label": "Combo spécial 2",
+          "row": 1,
+          "frames": 9,
+          "fps": 15,
+          "loop": false
+        }
+      ],
+      "style": "heavy",
+      "updated": 1797095477234
+    },
+    "vie_base": {
+      "file": "vie_base.webp",
+      "label": "Repos, marche, course",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 173,
+      "frameHeight": 232,
+      "animations": [
+        {
+          "name": "repos",
+          "label": "Repos",
+          "row": 0,
+          "frames": 6,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "marche",
+          "label": "Marche",
+          "row": 1,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "course",
+          "label": "Course",
+          "row": 2,
+          "frames": 8,
+          "fps": 14,
+          "loop": true
+        }
+      ],
+      "updated": 1797095563487
+    },
+    "combat_entree": {
+      "file": "combat_entree.webp",
+      "label": "Entrée, victoire et défaite",
+      "family": "combat",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 155,
+      "frameHeight": 256,
+      "animations": [
+        {
+          "name": "entree",
+          "label": "Entrée en scène",
+          "row": 0,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "victoire",
+          "label": "Victoire",
+          "row": 1,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "defaite",
+          "label": "Défaite",
+          "row": 2,
+          "frames": 6,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797095639101
     }
   }
 }
