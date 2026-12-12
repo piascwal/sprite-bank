@@ -85,7 +85,7 @@ function subjectIntro(char: Character, sheet: SheetSpec): string {
 
 const LAYOUT = (rows: number) =>
   `Disposition : exactement ${rows} ligne${rows > 1 ? 's' : ''} horizontale${rows > 1 ? 's' : ''} d'images, séparées par une large bande de fond vide. ` +
-  "Dans chaque ligne, les images se suivent de gauche à droite dans l'ordre du mouvement, régulièrement espacées, sans jamais se toucher ni se chevaucher : toujours un espace de fond vide entre deux images.";
+  "Dans chaque ligne, les images se suivent de gauche à droite dans l'ordre du mouvement, régulièrement espacées, sans jamais se toucher ni se chevaucher : entre deux images, toujours un espace de fond vide d'au moins un quart de la largeur du personnage, même quand un bras ou une jambe est tendu.";
 
 const RULES =
   "Règles : le sujet est identique sur toutes les images (même taille, même échelle, mêmes couleurs, mêmes détails) ; dans une même ligne, les pieds au repos sont sur une même ligne de sol invisible, et il monte ou descend vraiment quand il saute. Chaque image est complète, rien n'est coupé. " +

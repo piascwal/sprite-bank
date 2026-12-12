@@ -11,7 +11,7 @@ export const VIEW_TEXT: Record<SheetView, string> = {
     "vue d'action-aventure de dessus légèrement inclinée (caméra haute, à environ 45°), comme dans un jeu d'aventure 16 bits : corps entier visible, tête bien lisible",
   iso: 'vue isométrique (caméra en plongée à environ 30°, axes du sol en diagonale), comme dans un jeu de stratégie ou de gestion isométrique',
   dessus:
-    "vue strictement de dessus (caméra à la verticale au-dessus de lui) : on voit le sommet de la tête, les épaules, les bras et le bout des pieds ; il est orienté vers la DROITE de l'image (le jeu le fait pivoter pour les autres directions)",
+    "vue strictement de dessus, comme filmé par un drone à la verticale au-dessus de sa tête : on voit surtout le SOMMET DE LA TÊTE et les épaules, les bras et le bout des pieds dépassent ; on ne voit PAS son visage ni son corps de profil ; il est orienté vers la DROITE de l'image (le jeu le fait pivoter pour les autres directions)",
 };
 
 /** Directions, dans l'ordre des lignes. */
