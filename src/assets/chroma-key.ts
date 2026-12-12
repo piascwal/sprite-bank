@@ -7,10 +7,14 @@ const KEY_FULL = 0.55;
 /** En dessous, le pixel est conservé tel quel ; entre les deux, il devient semi-transparent (bords). */
 const KEY_SOFT = 0.3;
 
-export function removeMagentaBackground(image: HTMLImageElement | HTMLCanvasElement): HTMLCanvasElement {
+/** @param maxSide plus grand côté conservé (une planche d'animation garde plus de détails qu'une pose). */
+export function removeMagentaBackground(
+  image: HTMLImageElement | HTMLCanvasElement,
+  maxSide = MAX_SIDE,
+): HTMLCanvasElement {
   const srcW = 'naturalWidth' in image ? image.naturalWidth : image.width;
   const srcH = 'naturalHeight' in image ? image.naturalHeight : image.height;
-  const k = Math.min(1, MAX_SIDE / Math.max(srcW, srcH));
+  const k = Math.min(1, maxSide / Math.max(srcW, srcH));
   const w = Math.max(1, Math.round(srcW * k));
   const h = Math.max(1, Math.round(srcH * k));
 

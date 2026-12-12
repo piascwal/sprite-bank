@@ -13,12 +13,14 @@ import { PROPS_HTML, initProps, openProps } from './ui/props';
 import { MULTIMONS_HTML, initMultimons, openMultimons } from './ui/multimons';
 import './ui/multimons.css';
 import { MONDE_HTML, initMonde, openMonde } from './ui/monde';
+import { ANIMATIONS_HTML, initAnimations, openAnimations } from './ui/animations';
 import { $ } from './ui/dom';
 
-/** Onglets de l'atelier : les personnages, les objets de décor, les ennemis et PNJ, les multimon et leur monde. */
+/** Onglets de l'atelier : les personnages, leurs planches d'animation, les objets de décor, les ennemis et PNJ, les multimon et leur monde. */
 const TABS_HTML = `
   <nav id="tabs">
     <button class="nav sm on" data-tab="chars">PERSONNAGES</button>
+    <button class="nav sm alt" data-tab="anims">ANIMATIONS</button>
     <button class="nav sm alt" data-tab="props">DÉCOR</button>
     <button class="nav sm alt" data-tab="npcs">ENNEMIS &amp; PNJ</button>
     <button class="nav sm alt" data-tab="multimons">MULTIMON</button>
@@ -34,10 +36,12 @@ function initTabs(): void {
         other.classList.toggle('alt', other !== tab);
       }
       $('#s-chars').classList.toggle('on', name === 'chars');
+      $('#s-anims').classList.toggle('on', name === 'anims');
       $('#s-props').classList.toggle('on', name === 'props');
       $('#s-npcs').classList.toggle('on', name === 'npcs');
       $('#s-multimons').classList.toggle('on', name === 'multimons');
       $('#s-monde').classList.toggle('on', name === 'monde');
+      if (name === 'anims') void openAnimations();
       if (name === 'props') void openProps();
       if (name === 'npcs') void openNpcs();
       if (name === 'multimons') void openMultimons();
@@ -54,13 +58,15 @@ async function boot(): Promise<void> {
   // banque injoignable (hors ligne) : un personnage vide pour que l'atelier reste utilisable
   if (!roster.length)
     addCharacter({ id: 'recrue', name: 'RECRUE', style: STYLE_IDS[0] ?? '', color: '#ff6a2b', custom: true });
-  $('#ui').innerHTML = TABS_HTML + CHARACTERS_HTML + PROPS_HTML + NPCS_HTML + MULTIMONS_HTML + MONDE_HTML;
+  $('#ui').innerHTML =
+    TABS_HTML + CHARACTERS_HTML + ANIMATIONS_HTML + PROPS_HTML + NPCS_HTML + MULTIMONS_HTML + MONDE_HTML;
   $('#s-chars').classList.add('on');
   initTabs();
   initProps();
   initNpcs();
   initMultimons();
   initMonde();
+  initAnimations();
   // l'atelier n'a qu'un écran : le bouton Retour ne sert pas
   $('#chBack').classList.add('hidden');
   initCharacters(() => {});

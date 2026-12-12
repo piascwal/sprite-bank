@@ -44,3 +44,30 @@
 .mmNew {
   color: var(--y);
 }
+
+/* Onglet « Animations » : planches d'animation des personnages. */
+.anCard img {
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+#anDetail {
+  background: var(--pn);
+  border-left: 4px solid var(--y);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+#anPreview {
+  display: block;
+  max-width: 100%;
+  margin-top: 8px;
+  background: #0006;
+  image-rendering: pixelated;
+}
+.anRows {
+  margin: 4px 0 8px 18px;
+}
+.anWarn {
+  color: var(--y);
+}

@@ -1,0 +1,143 @@
+/* Planches d'animation : le catalogue respecte la limite de l'IA (3 lignes, 2 mouvements par ligne), chaque
+   personnage a ses planches de style, les prompts sont complets, et la découpe retrouve les images. */
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { copyAnimationsForNeeds } from '../scripts/copy-for-game.mjs';
+import { findFrames, layoutFrames } from '../src/assets/sheet-slicer';
+import { MAX_PER_ROW, MAX_ROWS, buildSheetPrompt, sheetsFor } from '../src/catalog/anim-sheets';
+import { sheetAnimations } from '../src/catalog/anim-types';
+import { STYLE_IDS } from '../src/catalog/needs';
+import { makeCharacter } from '../src/catalog/roster';
+
+const read = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
+const ids = read<string[]>('characters/index.json');
+const characters = ids.map((id) => {
+  const file = read<{ name: string; style: string; color: string }>(join('characters', id, 'character.json'));
+  return makeCharacter({ id, name: file.name, style: file.style, color: file.color });
+});
+
+describe('catalogue des planches', () => {
+  it.each(STYLE_IDS.map((s) => [s]))('style %s : planches dans la limite de l’IA', (style) => {
+    const char = makeCharacter({ id: 't', name: 'TEST', style, color: '#fff' });
+    const sheets = sheetsFor(char);
+    expect(new Set(sheets.map((s) => s.id)).size).toBe(sheets.length);
+    for (const sheet of sheets) {
+      expect(sheet.rows.length, sheet.id).toBeGreaterThan(0);
+      expect(sheet.rows.length, sheet.id).toBeLessThanOrEqual(MAX_ROWS);
+      for (const row of sheet.rows) {
+        expect(row.length, sheet.id).toBeLessThanOrEqual(MAX_PER_ROW);
+        expect(
+          row.reduce((n, s) => n + s.frames, 0),
+          sheet.id,
+        ).toBeLessThanOrEqual(10);
+      }
+      const names = sheetAnimations(sheet).map((a) => a.name);
+      expect(new Set(names).size, sheet.id).toBe(names.length);
+    }
+  });
+
+  it.each(characters.map((c) => [c.id, c] as const))('%s : planches de ses coups spéciaux', (_id, char) => {
+    const sheets = sheetsFor(char);
+    expect(sheets.some((s) => s.family === 'style')).toBe(true);
+    // rangées par priorité : l'essentiel d'abord
+    expect(sheets.map((s) => s.priority)).toEqual([...sheets.map((s) => s.priority)].sort());
+    for (const family of ['combat', 'combo', 'vue', 'vie'])
+      expect(
+        sheets.some((s) => s.family === family),
+        family,
+      ).toBe(true);
+  });
+
+  it('prompt complet : personnage, lignes, fond, aucun texte', () => {
+    for (const char of characters)
+      for (const sheet of sheetsFor(char)) {
+        const prompt = buildSheetPrompt(char, sheet);
+        expect(prompt).toContain(char.name);
+        expect(prompt).toContain('#FF00FF');
+        expect(prompt).toContain(`Ligne ${sheet.rows.length} `);
+        expect(prompt).not.toContain(`Ligne ${sheet.rows.length + 1} `);
+        expect(prompt).toContain('AUCUN texte');
+      }
+  });
+});
+
+/** Planche factice : des rectangles pleins (les « images ») sur fond transparent. */
+function fakeSheet(w: number, h: number, boxes: [number, number, number, number][]): Uint8ClampedArray {
+  const data = new Uint8ClampedArray(w * h * 4);
+  for (const [x0, y0, x1, y1] of boxes)
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) data[(y * w + x) * 4 + 3] = 255;
+  return data;
+}
+
+describe('découpe d’une planche', () => {
+  const W = 400;
+  const H = 300;
+  // ligne 1 : 3 images (une en l'air) et une étiquette de texte au-dessus ; ligne 2 : 2 + 2 images
+  const boxes: [number, number, number, number][] = [
+    [10, 2, 40, 8], // texte « RUN » : ignoré
+    [10, 20, 50, 120],
+    [80, 10, 120, 100], // saut : plus haut que les autres
+    [150, 20, 200, 120],
+    [10, 170, 50, 270],
+    [70, 170, 110, 270],
+    [200, 190, 260, 270],
+    [280, 170, 320, 270],
+  ];
+  const rows = [
+    [{ anim: 'course', label: 'Course', frames: 3, fps: 12, loop: true }],
+    [
+      { anim: 'parade', label: 'Parade', frames: 2, fps: 12 },
+      { anim: 'touche', label: 'Touché', frames: 2, fps: 12 },
+    ],
+  ];
+
+  it('retrouve chaque image, sans le texte', () => {
+    const found = findFrames(fakeSheet(W, H, boxes), W, H, [3, 4]);
+    expect(found.map((r) => r.length)).toEqual([3, 4]);
+    expect(found[0]![0]).toMatchObject({ x0: 10, y0: 20, x1: 50, y1: 120 });
+  });
+
+  it('range une animation par ligne, et le saut garde sa hauteur', () => {
+    const layout = layoutFrames(findFrames(fakeSheet(W, H, boxes), W, H, [3, 4]), rows);
+    expect(layout.warnings).toEqual([]);
+    expect(layout.animations.map((a) => [a.name, a.row, a.frames])).toEqual([
+      ['course', 0, 3],
+      ['parade', 1, 2],
+      ['touche', 2, 2],
+    ]);
+    expect(layout.columns).toBe(3);
+    const [first, jump] = layout.placements;
+    // les pieds du 1er sont au sol (bas de case), ceux du saut 20 pixels plus haut
+    expect(jump!.dy + 90).toBe(first!.dy + 100 - 20);
+    // chaque image est centrée dans sa case
+    expect(Math.abs(first!.dx + 20 - layout.frameWidth / 2)).toBeLessThanOrEqual(1);
+  });
+
+  it('signale une image manquante', () => {
+    const layout = layoutFrames(findFrames(fakeSheet(W, H, boxes.slice(0, 7)), W, H, [3, 4]), rows);
+    expect(layout.warnings[0]).toContain('3 image(s) trouvée(s) au lieu de 4');
+    expect(layout.animations.find((a) => a.name === 'touche')!.frames).toBe(1);
+  });
+
+  it('refuse des lignes collées', () => {
+    expect(() => findFrames(fakeSheet(W, H, [[10, 10, 50, 290]]), W, H, [3, 4])).toThrow(/ligne/);
+  });
+});
+
+describe('copie vers un jeu', () => {
+  it('ne copie que les planches demandées', () => {
+    const none = copyAnimationsForNeeds({ common: [] }, mkdtempSync(join(tmpdir(), 'anim-')));
+    expect(none.copied).toBe(0);
+    const all = copyAnimationsForNeeds(
+      { common: [], animations: ['*'] },
+      mkdtempSync(join(tmpdir(), 'anim-')),
+    );
+    const life = copyAnimationsForNeeds(
+      { common: [], animations: ['vie'] },
+      mkdtempSync(join(tmpdir(), 'anim-')),
+    );
+    expect(life.copied).toBeLessThanOrEqual(all.copied);
+  });
+});

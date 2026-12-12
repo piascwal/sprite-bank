@@ -1,0 +1,41 @@
+{
+  "id": "tom",
+  "sheets": {
+    "vie_course_saut_salto": {
+      "file": "vie_course_saut_salto.webp",
+      "label": "Course, saut et salto arrière",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 164,
+      "frameHeight": 256,
+      "animations": [
+        {
+          "name": "course",
+          "label": "Course",
+          "row": 0,
+          "frames": 8,
+          "fps": 14,
+          "loop": true
+        },
+        {
+          "name": "saut",
+          "label": "Saut",
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "salto_arriere",
+          "label": "Salto arrière",
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "updated": 1797060841294
+    }
+  }
+}
