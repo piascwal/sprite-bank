@@ -71,3 +71,30 @@
 .anWarn {
   color: var(--y);
 }
+#anParade {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 21 / 9;
+  border-radius: 6px;
+  image-rendering: pixelated;
+}
+.anBenchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+.anCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+}
+.anCell canvas {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background: #0006;
+  border-radius: 4px;
+  image-rendering: pixelated;
+}

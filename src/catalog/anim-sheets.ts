@@ -85,10 +85,11 @@ function subjectIntro(char: Character, sheet: SheetSpec): string {
 
 const LAYOUT = (rows: number) =>
   `Disposition : exactement ${rows} ligne${rows > 1 ? 's' : ''} horizontale${rows > 1 ? 's' : ''} d'images, séparées par une large bande de fond vide. ` +
-  "Dans chaque ligne, les images se suivent de gauche à droite dans l'ordre du mouvement, régulièrement espacées, sans jamais se toucher ni se chevaucher : toujours un espace de fond vide entre deux images.";
+  "Dans chaque ligne, les images se suivent de gauche à droite dans l'ordre du mouvement, régulièrement espacées, sans jamais se toucher ni se chevaucher : entre deux images, toujours un espace de fond vide d'au moins un quart de la largeur du personnage, même quand un bras ou une jambe est tendu. Si un mouvement prend beaucoup de place (coup tendu, ruée, charge), réduis un peu toutes les images plutôt que de les rapprocher. Exactement le nombre d'images demandé sur chaque ligne, ni plus ni moins.";
 
 const RULES =
   "Règles : le sujet est identique sur toutes les images (même taille, même échelle, mêmes couleurs, mêmes détails) ; dans une même ligne, les pieds au repos sont sur une même ligne de sol invisible, et il monte ou descend vraiment quand il saute. Chaque image est complète, rien n'est coupé. " +
+  "Orientation : dans une même ligne, le sujet regarde TOUJOURS du côté indiqué, sur chaque image sans exception (aucune image retournée en miroir, même la dernière) ; un déplacement vers l'arrière se fait à reculons, toujours tourné du côté indiqué. " +
   'Les mouvements sont fluides : chaque image est une étape intermédiaire entre la précédente et la suivante ; une animation en boucle revient naturellement à sa première image.';
 
 export function buildSheetPrompt(char: Character, sheet: SheetSpec): string {

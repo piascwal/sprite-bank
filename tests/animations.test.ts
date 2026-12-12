@@ -83,7 +83,7 @@ describe('découpe d’une planche', () => {
     [150, 20, 200, 120],
     [10, 170, 50, 270],
     [70, 170, 110, 270],
-    [200, 190, 260, 270],
+    [200, 190, 250, 270],
     [280, 170, 320, 270],
   ];
   const rows = [
@@ -120,6 +120,36 @@ describe('découpe d’une planche', () => {
     const layout = layoutFrames(findFrames(fakeSheet(W, H, boxes.slice(0, 7)), W, H, [3, 4]), rows);
     expect(layout.warnings[0]).toContain('3 image(s) trouvée(s) au lieu de 4');
     expect(layout.animations.find((a) => a.name === 'touche')!.frames).toBe(1);
+  });
+
+  it('recoupe deux images collées au creux entre elles', () => {
+    // les deux dernières images de la ligne 2 se touchent par un mince pont de pixels
+    const joined = [
+      ...boxes.slice(0, 6),
+      [200, 190, 250, 270],
+      [250, 250, 260, 254],
+      [260, 170, 300, 270],
+    ] as typeof boxes;
+    const layout = layoutFrames(findFrames(fakeSheet(W, H, joined), W, H, [3, 4]), rows);
+    expect(layout.animations.map((a) => a.frames)).toEqual([3, 2, 2]);
+    expect(layout.warnings.join()).toContain('recoupée');
+  });
+
+  it('remet à l’endroit une image retournée', () => {
+    // une silhouette en « L » (bras tendu vers la droite) ; la 3e est tournée vers la gauche
+    const L = (x: number, mirror = false): [number, number, number, number][] =>
+      mirror
+        ? [
+            [x + 20, 20, x + 40, 120],
+            [x, 30, x + 20, 45],
+          ]
+        : [
+            [x, 20, x + 20, 120],
+            [x + 20, 30, x + 40, 45],
+          ];
+    const sheet = [...L(10), ...L(80), ...L(150, true), ...L(220)];
+    const found = findFrames(fakeSheet(W, H, sheet), W, H, [4]);
+    expect(found[0]!.map((f) => !!f.flip)).toEqual([false, false, true, false]);
   });
 
   it('refuse des lignes collées', () => {

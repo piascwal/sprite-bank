@@ -32,7 +32,7 @@ export async function importSheet(file: Blob, sheet: SheetSpec, style: string): 
     out.height = frameHeight * layout.animations.length;
     const ctx = out.getContext('2d')!;
     ctx.imageSmoothingQuality = 'high';
-    for (const { src, dx, dy } of layout.placements) {
+    for (const { src, dx, dy, flip, own } of layout.placements) {
       const w = src.x1 - src.x0;
       const h = src.y1 - src.y0;
       // une image ne déborde jamais sur sa voisine, même arrondie
@@ -42,7 +42,13 @@ export async function importSheet(file: Blob, sheet: SheetSpec, style: string): 
       ctx.beginPath();
       ctx.rect(col * frameWidth, row * frameHeight, frameWidth, frameHeight);
       ctx.clip();
-      ctx.drawImage(keyed, src.x0, src.y0, w, h, dx * k, dy * k, w * k, h * k);
+      if (flip) {
+        // miroir autour de l'emplacement de l'image
+        ctx.translate((dx + w / 2) * k * 2, 0);
+        ctx.scale(-1, 1);
+      }
+      if (own) ctx.drawImage(ownCanvas(own), 0, 0, w, h, dx * k, dy * k, w * k, h * k);
+      else ctx.drawImage(keyed, src.x0, src.y0, w, h, dx * k, dy * k, w * k, h * k);
       ctx.restore();
     }
     const blob = await encodeImage(out, 'sprite');
@@ -62,6 +68,15 @@ export async function importSheet(file: Blob, sheet: SheetSpec, style: string): 
   } finally {
     URL.revokeObjectURL(url);
   }
+}
+
+/** Les pixels propres d'une image recoupée, dans un canvas. */
+function ownCanvas(own: { data: Uint8ClampedArray; w: number; h: number }): HTMLCanvasElement {
+  const canvas = document.createElement('canvas');
+  canvas.width = own.w;
+  canvas.height = own.h;
+  canvas.getContext('2d')!.putImageData(new ImageData(new Uint8ClampedArray(own.data), own.w, own.h), 0, 0);
+  return canvas;
 }
 
 /** Dessine l'image `frame` de l'animation `row` d'une planche rangée, centrée dans un canvas. */

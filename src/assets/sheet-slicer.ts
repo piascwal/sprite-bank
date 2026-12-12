@@ -4,6 +4,7 @@
    centrée sur la masse du personnage et posée sur la ligne de sol de sa ligne d'origine (un saut garde
    sa hauteur). Sans DOM : testable tel quel. */
 import type { SheetAnimation } from '../catalog/anim-types';
+import { markFlipped, separateComponents, splitJoined } from './sheet-repair';
 
 export interface Rect {
   x0: number;
@@ -17,6 +18,12 @@ export interface Rect {
 /** Une image trouvée sur la planche, avec le centre horizontal de sa masse. */
 export interface Frame extends Rect {
   cx: number;
+  /** Retournée par l'IA : à redessiner en miroir. */
+  flip?: boolean;
+  /** Recoupée dans un bloc de plusieurs images collées. */
+  split?: boolean;
+  /** Ses seuls pixels (RGBA, taille de la boîte), quand une voisine déborde dans sa boîte. */
+  own?: { data: Uint8ClampedArray; w: number; h: number };
 }
 
 /** Ce qu'on attend d'une ligne : chaque mouvement, son identifiant et son nombre d'images. */
@@ -30,6 +37,10 @@ export interface ExpectedSegment {
 
 export interface Placement {
   src: Rect;
+  /** À dessiner en miroir (image retournée par l'IA). */
+  flip?: boolean;
+  /** Pixels propres à l'image (sinon : la zone `src` de la planche). */
+  own?: Frame['own'];
   /** Coin haut gauche de l'image dans la grille rangée. */
   dx: number;
   dy: number;
@@ -135,9 +146,18 @@ export function findFrames(rgba: ArrayLike<number>, w: number, h: number, expect
     for (let y = band.start; y < band.end; y++)
       for (let x = 0; x < w; x++) if (opaque(rgba, w, x, y)) profileX[x]!++;
     const columns = settle(runsOf(profileX), expected[row]!);
-    return columns
+    const found = columns
       .map((c) => frameIn(rgba, w, { x0: c.start, x1: c.end, y0: band.start, y1: band.end }))
       .filter((f): f is Frame => !!f);
+    const { frames } = splitJoined(
+      found,
+      expected[row]!,
+      (zone) => profileX.slice(zone.x0, zone.x1),
+      (zone) => frameIn(rgba, w, { ...zone, y0: band.start, y1: band.end }),
+      (zone) => separateComponents(rgba, w, zone),
+    );
+    markFlipped(rgba, w, frames);
+    return frames;
   });
 }
 
@@ -150,6 +170,11 @@ export function layoutFrames(found: Frame[][], rows: ExpectedSegment[][]): Sheet
     const want = segments.reduce((sum, s) => sum + s.frames, 0);
     if (frames.length !== want)
       warnings.push(`Ligne ${r + 1} : ${frames.length} image(s) trouvée(s) au lieu de ${want}`);
+    const split = frames.filter((f) => f.split).length;
+    if (split) warnings.push(`Ligne ${r + 1} : ${split} image(s) recoupée(s) (images collées), à vérifier`);
+    frames.forEach((f, i) => {
+      if (f.flip) warnings.push(`Ligne ${r + 1} : image ${i + 1} retournée, remise à l'endroit`);
+    });
     const baseline = Math.max(...frames.map((f) => f.y1));
     let next = 0;
     segments.forEach((s, k) => {
@@ -186,7 +211,10 @@ export function layoutFrames(found: Frame[][], rows: ExpectedSegment[][]): Sheet
     frames.forEach(({ f, baseline }, i) =>
       placements.push({
         src: { x0: f.x0, y0: f.y0, x1: f.x1, y1: f.y1 },
-        dx: Math.round(i * frameWidth + PAD + half - (f.cx - f.x0)),
+        ...(f.flip ? { flip: true } : {}),
+        ...(f.own ? { own: f.own } : {}),
+        // retournée, l'image a son côté droit à gauche
+        dx: Math.round(i * frameWidth + PAD + half - (f.flip ? f.x1 - f.cx : f.cx - f.x0)),
         dy: Math.round(row * frameHeight + PAD + up - (baseline - f.y0)),
       }),
     );

@@ -17,6 +17,7 @@ import type { AnimationsFile, SheetEntry, SheetSpec } from '../catalog/anim-type
 import { characterById, roster } from '../catalog/roster';
 import type { Character } from '../catalog/types';
 import { $, copyText, on, toast } from './dom';
+import { BENCH_HTML, initBench, showBench } from './anim-bench';
 
 const DIR = 'animations/';
 
@@ -40,6 +41,9 @@ export const ANIMATIONS_HTML = `
         </ol>
       </details>
       <div id="anDetail" class="hidden"></div>
+      <h3>Banc d'essai</h3>
+      <p class="note">Toutes les planches du personnage qui jouent : le défilé, puis chaque animation seule.</p>
+      ${BENCH_HTML}
       <div id="anList"></div>
     </div>
   </div>`;
@@ -107,6 +111,7 @@ function renderList(): void {
   $('#anList').innerHTML =
     `<p class="note">${escapeHtml(char.name)} : ${done} / ${sheets.length} planches</p>${groups.join('')}`;
   $('#anExport').textContent = `EXPORTER CE PERSONNAGE (${localOf(char.id).size})`;
+  showBench(sheets.map((s) => sheetSource(char.id, s.id)).filter((s) => s !== null));
 }
 
 function rowsHtml(sheet: SheetSpec): string {
@@ -203,6 +208,7 @@ async function exportCharacters(ids: string[], name: string): Promise<void> {
 }
 
 export function initAnimations(): void {
+  initBench();
   on(
     '#anSel',
     () => {
