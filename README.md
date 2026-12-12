@@ -183,7 +183,9 @@ Pour chaque planche : **copier le prompt**, le coller dans l'IA avec l'image de 
 fond vide (les étiquettes de texte éventuelles sont ignorées) et range la planche en **grille régulière** :
 une ligne par animation, chaque image centrée sur le personnage et posée sur la ligne de sol de sa ligne
 d'origine (un saut garde sa hauteur). Un aperçu animé permet de vérifier ; un avertissement signale une
-image manquante ou en trop. **Exporter** donne un `.zip` à déposer dans `animations/`.
+image manquante ou en trop, des images collées (séparées automatiquement) ou une image retournée (remise
+à l'endroit). Le **banc d'essai** de l'onglet fait jouer toutes les planches du personnage (un défilé, puis
+chaque animation seule, avec ralenti, cases et ligne de sol, pelure d'oignon) pour repérer ce qui accroche. **Exporter** donne un `.zip` à déposer dans `animations/`.
 
 La fiche `animations/<perso>/animations.json` décrit chaque planche comme les planches des ennemis :
 `frameWidth`, `frameHeight` et, pour chaque animation, sa ligne (`row`), son nombre d'images, sa vitesse
