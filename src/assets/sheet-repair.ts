@@ -7,12 +7,13 @@
 import type { Frame, Rect } from './sheet-slicer';
 
 /** Un bloc plus large que cette part de la largeur habituelle contient probablement plusieurs images. */
-const WIDE = 1.45;
+const WIDE = 1.7;
 /** Taille de la silhouette réduite qui sert à comparer les images entre elles. */
 const GRID_W = 12;
 const GRID_H = 16;
-/** Une image est retournée si son miroir ressemble nettement plus aux autres qu'elle-même. */
-const FLIP_RATIO = 0.75;
+/** Une image est retournée si son miroir ressemble beaucoup plus aux autres qu'elle-même (mesuré : 0,24 pour une
+    vraie image retournée, 0,58 à 0,72 pour un coup de poing de face qui change de bras). */
+const FLIP_RATIO = 0.45;
 /** En dessous de cette asymétrie moyenne, la ligne est vue de face ou de dos : rien à retourner. */
 const ASYMMETRIC = 0.45;
 
@@ -158,7 +159,9 @@ export function splitJoined(
   let split = 0;
   while (out.length < expected) {
     const widths = out.map((f) => f.x1 - f.x0);
-    const typical = median(widths);
+    // largeur habituelle d'une image : la place occupée partagée entre les images attendues (la médiane
+    // se trompe quand la moitié des blocs sont des images collées)
+    const typical = Math.min(median(widths), widths.reduce((a, b) => a + b, 0) / expected);
     const index = widths.indexOf(Math.max(...widths));
     const wide = out[index]!;
     const width = widths[index]!;

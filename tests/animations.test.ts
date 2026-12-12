@@ -135,6 +135,20 @@ describe('découpe d’une planche', () => {
     expect(layout.warnings.join()).toContain('recoupée');
   });
 
+  it('recoupe même quand la moitié des blocs sont des images collées', () => {
+    // 2 images seules, puis deux blocs de 3 images allongées qui se touchent (personnage couché)
+    const lying = (x: number): [number, number, number, number][] => [
+      [x, 60, x + 60, 80],
+      [x + 60, 70, x + 62, 72],
+      [x + 62, 60, x + 122, 80],
+      [x + 122, 70, x + 124, 72],
+      [x + 124, 60, x + 184, 80],
+    ];
+    const sheet = [[0, 20, 40, 80], [50, 20, 90, 80], ...lying(100), ...lying(300)] as typeof boxes;
+    const found = findFrames(fakeSheet(500, 100, sheet), 500, 100, [8]);
+    expect(found[0]).toHaveLength(8);
+  });
+
   it('remet à l’endroit une image retournée', () => {
     // une silhouette en « L » (bras tendu vers la droite) ; la 3e est tournée vers la gauche
     const L = (x: number, mirror = false): [number, number, number, number][] =>
