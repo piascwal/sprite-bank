@@ -31,7 +31,7 @@ export const ANIMATIONS_HTML = `
         <ol>
           <li>Choisis une planche (commence par la priorité 1), <b>COPIER LE PROMPT</b>, et colle-le dans ton IA
           d'images avec <b>l'image de garde</b> du personnage en pièce jointe (lien sous le prompt).</li>
-          <li>Au plus 3 lignes par planche ; deux mouvements peuvent partager une ligne. Fond magenta <code>#FF00FF</code>
+          <li>Au plus 3 lignes par planche ; deux mouvements peuvent partager une ligne. Le prompt demande un PNG à fond <b>transparent</b> (magenta <code>#FF00FF</code> en secours, retiré à l’import)
           (ou transparent).</li>
           <li><b>IMPORTER</b> : le fond est retiré, chaque image est retrouvée et la planche est rangée en grille
           régulière, une ligne par animation. Vérifie l'aperçu animé et les avertissements.</li>

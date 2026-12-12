@@ -179,7 +179,7 @@ personnage, un catalogue de planches rangé par **priorité** (1 essentiel, 2 ut
   célébrations, effort, dépassement de soi, objets, relations, acrobaties… (`anim-life.ts`, `anim-life-2.ts`).
 
 Pour chaque planche : **copier le prompt**, le coller dans l'IA avec l'image de garde du personnage, puis
-**importer** l'image obtenue. L'atelier retire le fond magenta, retrouve chaque image grâce aux bandes de
+**importer** l'image obtenue. Le prompt demande un PNG à fond transparent (magenta `#FF00FF` en secours, retiré à l'import). L'atelier retrouve chaque image grâce aux bandes de
 fond vide (les étiquettes de texte éventuelles sont ignorées) et range la planche en **grille régulière** :
 une ligne par animation, chaque image centrée sur le personnage et posée sur la ligne de sol de sa ligne
 d'origine (un saut garde sa hauteur). Un aperçu animé permet de vérifier ; un avertissement signale une

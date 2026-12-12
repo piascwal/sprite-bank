@@ -7,8 +7,15 @@ import { LIFE_SHEETS_2 } from './anim-life-2';
 import { styleSheets } from './anim-style';
 import type { SheetFamily, SheetSegment, SheetSpec } from './anim-types';
 import { VIEW_SHEETS, VIEW_TEXT } from './anim-views';
-import { ART_DIRECTION, BACKGROUND } from './prompts';
+import { ART_DIRECTION } from './prompts';
 import type { Character } from './types';
+
+/**
+ * Fond : PNG transparent (l'IA le sait faire, et on évite le liseré rose du détourage). Le magenta reste
+ * en secours : l'import accepte les deux.
+ */
+export const SHEET_BACKGROUND =
+  'Fond : TRANSPARENT, image PNG avec canal alpha. Ne dessine PAS de damier gris et blanc pour simuler la transparence, aucun sol, aucun décor, aucune ombre portée. Si tu ne peux vraiment pas produire de transparence, utilise à la place un aplat uni magenta pur #FF00FF, sans aucune teinte magenta sur le sujet.';
 
 /** Au plus 3 lignes par planche, au plus 2 mouvements par ligne (limite de l'IA d'images). */
 export const MAX_ROWS = 3;
@@ -96,7 +103,7 @@ export function buildSheetPrompt(char: Character, sheet: SheetSpec): string {
     RULES,
     `AUCUN texte, titre, étiquette, numéro, cadre ni quadrillage.${effects}`,
     `Style : sprites de jeu vidéo en ${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence.`,
-    BACKGROUND,
-    'Format paysage 16:9 (par exemple 1792×1024), assez grand pour que chaque image soit détaillée.',
+    SHEET_BACKGROUND,
+    'Fichier PNG, format paysage 16:9 (par exemple 1792×1024), assez grand pour que chaque image soit détaillée.',
   ].join('\n');
 }

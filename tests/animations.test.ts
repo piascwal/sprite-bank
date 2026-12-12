@@ -59,6 +59,7 @@ describe('catalogue des planches', () => {
         expect(prompt).toContain(`Ligne ${sheet.rows.length} `);
         expect(prompt).not.toContain(`Ligne ${sheet.rows.length + 1} `);
         expect(prompt).toContain('AUCUN texte');
+        expect(prompt).toContain('TRANSPARENT');
       }
   });
 });
