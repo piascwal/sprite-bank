@@ -45,7 +45,7 @@ export const COMBAT_SHEETS: readonly SheetSpec[] = [
           'Marche arrière',
           8,
           10,
-          'recule en garde, toujours tourné vers la droite, poings levés : un cycle de pas complet vers l’arrière, prudent, le poids sur la jambe arrière',
+          'recule à reculons en garde, toujours tourné vers la DROITE, poings levés : c’est le pied ARRIÈRE (le gauche dans l’image) qui part en premier vers la gauche, puis le pied avant le rejoint ; un cycle de pas complet, prudent, le poids sur la jambe arrière (ce n’est PAS une marche avant)',
           true,
         ),
       ],

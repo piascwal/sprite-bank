@@ -9,7 +9,7 @@ export const VIEW_TEXT: Record<SheetView, string> = {
   rpg: 'vue de RPG en plongée légère (caméra au-dessus et devant lui, à environ 30°), comme dans les RPG 16 bits : on voit le dessus de la tête et tout le corps',
   zelda:
     "vue d'action-aventure de dessus légèrement inclinée (caméra haute, à environ 45°), comme dans un jeu d'aventure 16 bits : corps entier visible, tête bien lisible",
-  iso: 'vue isométrique (caméra en plongée à environ 30°, axes du sol en diagonale), comme dans un jeu de stratégie ou de gestion isométrique',
+  iso: 'vue isométrique (caméra en plongée à environ 30°, axes du sol en diagonale), comme dans un jeu de stratégie ou de gestion isométrique : le personnage est TOUJOURS orienté en diagonale, jamais de profil strict ni de face ou de dos stricts, même au repos',
   dessus:
     "vue strictement de dessus, comme filmé par un drone à la verticale au-dessus de sa tête : on voit surtout le SOMMET DE LA TÊTE et les épaules, les bras et le bout des pieds dépassent ; on ne voit PAS son visage ni son corps de profil ; il est orienté vers la DROITE de l'image (le jeu le fait pivoter pour les autres directions)",
 };
@@ -18,8 +18,10 @@ export const VIEW_TEXT: Record<SheetView, string> = {
 const DOWN = 'vers le BAS (de face, il vient vers la caméra)';
 const UP = 'vers le HAUT (de dos, il s’éloigne)';
 const RIGHT = 'vers la DROITE (de profil ; la gauche sera obtenue en miroir)';
-const SE = 'vers le BAS-DROITE (de trois quarts face)';
-const NE = 'vers le HAUT-DROITE (de trois quarts dos)';
+const SE =
+  'en DIAGONALE vers le BAS-DROITE (trois quarts face : on voit son visage et son flanc, il regarde vers le coin bas-droit de l’image ; PAS de profil, PAS de face)';
+const NE =
+  'en DIAGONALE vers le HAUT-DROITE (trois quarts dos : on voit son dos et un peu sa joue, il regarde vers le coin haut-droit de l’image ; PAS de dos strict, PAS de profil)';
 
 /** Le même mouvement dans plusieurs directions : une ligne chacune. */
 function directions(
