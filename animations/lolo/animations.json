@@ -269,6 +269,286 @@
         }
       ],
       "updated": 1797064140129
+    },
+    "vie_emotions": {
+      "file": "vie_emotions.webp",
+      "label": "Émotions : joie, tristesse, colère",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 165,
+      "frameHeight": 249,
+      "animations": [
+        {
+          "name": "joie",
+          "label": "Joie",
+          "row": 0,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "tristesse",
+          "label": "Tristesse",
+          "row": 1,
+          "frames": 6,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "colere",
+          "label": "Colère",
+          "row": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797082781425
+    },
+    "iso_actions": {
+      "file": "iso_actions.webp",
+      "label": "Isométrique : attaque, touché, KO",
+      "family": "vue",
+      "view": "iso",
+      "regard": "une ligne par direction",
+      "frameWidth": 219,
+      "frameHeight": 235,
+      "animations": [
+        {
+          "name": "attaque_se",
+          "label": "Attaque bas-droite",
+          "row": 0,
+          "frames": 6,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "attaque_ne",
+          "label": "Attaque haut-droite",
+          "row": 1,
+          "frames": 6,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "touche_se",
+          "label": "Touché",
+          "row": 2,
+          "frames": 3,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "ko_se",
+          "label": "KO",
+          "row": 3,
+          "frames": 5,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797082781702
+    },
+    "combat_accroupi": {
+      "file": "combat_accroupi.webp",
+      "label": "Accroupi et poings sautés",
+      "family": "combat",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 195,
+      "frameHeight": 251,
+      "animations": [
+        {
+          "name": "accroupir",
+          "label": "S'accroupir",
+          "row": 0,
+          "frames": 3,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "garde_basse",
+          "label": "Garde accroupie",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "poing_accroupi",
+          "label": "Poing accroupi",
+          "row": 2,
+          "frames": 4,
+          "fps": 16,
+          "loop": false
+        },
+        {
+          "name": "pied_bas",
+          "label": "Pied bas",
+          "row": 3,
+          "frames": 4,
+          "fps": 16,
+          "loop": false
+        },
+        {
+          "name": "poing_saute",
+          "label": "Poing sauté",
+          "row": 4,
+          "frames": 4,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "poing_saute_fort",
+          "label": "Poing sauté fort",
+          "row": 5,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "updated": 1797082781980
+    },
+    "zelda_attaque": {
+      "file": "zelda_attaque.webp",
+      "label": "Aventure : attaque 4 directions",
+      "family": "vue",
+      "view": "zelda",
+      "regard": "une ligne par direction",
+      "frameWidth": 224,
+      "frameHeight": 244,
+      "animations": [
+        {
+          "name": "attaque_bas",
+          "label": "Attaque vers le BAS",
+          "row": 0,
+          "frames": 6,
+          "fps": 15,
+          "loop": false
+        },
+        {
+          "name": "attaque_haut",
+          "label": "Attaque vers le HAUT",
+          "row": 1,
+          "frames": 6,
+          "fps": 15,
+          "loop": false
+        },
+        {
+          "name": "attaque_droite",
+          "label": "Attaque vers la DROITE",
+          "row": 2,
+          "frames": 6,
+          "fps": 15,
+          "loop": false
+        }
+      ],
+      "updated": 1797082782218
+    },
+    "combat_defense": {
+      "file": "combat_defense.webp",
+      "label": "Parades et coups reçus",
+      "family": "combat",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 197,
+      "frameHeight": 237,
+      "animations": [
+        {
+          "name": "parade",
+          "label": "Parade debout",
+          "row": 0,
+          "frames": 3,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "parade_basse",
+          "label": "Parade accroupie",
+          "row": 1,
+          "frames": 3,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "touche_haut",
+          "label": "Touché en haut",
+          "row": 2,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "touche_bas",
+          "label": "Touché au ventre",
+          "row": 3,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "projete",
+          "label": "Projeté au sol",
+          "row": 4,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "updated": 1797082782561
+    },
+    "vie_postures": {
+      "file": "vie_postures.webp",
+      "label": "S'asseoir, se relever, s'allonger",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 187,
+      "frameHeight": 223,
+      "animations": [
+        {
+          "name": "s_asseoir",
+          "label": "S'asseoir",
+          "row": 0,
+          "frames": 5,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "assis",
+          "label": "Assis",
+          "row": 1,
+          "frames": 3,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "se_lever",
+          "label": "Se lever",
+          "row": 2,
+          "frames": 5,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "s_allonger",
+          "label": "S'allonger",
+          "row": 3,
+          "frames": 5,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "dormir",
+          "label": "Dormir",
+          "row": 4,
+          "frames": 3,
+          "fps": 3,
+          "loop": true
+        }
+      ],
+      "updated": 1797082782849
     }
   }
 }
