@@ -686,6 +686,266 @@
         }
       ],
       "updated": 1797095639101
+    },
+    "combat_pieds": {
+      "file": "combat_pieds.webp",
+      "label": "Coups de pied",
+      "family": "combat",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 265,
+      "frameHeight": 239,
+      "animations": [
+        {
+          "name": "pied_leger",
+          "label": "Pied léger",
+          "row": 0,
+          "frames": 4,
+          "fps": 16,
+          "loop": false
+        },
+        {
+          "name": "pied_fort",
+          "label": "Pied fort",
+          "row": 1,
+          "frames": 5,
+          "fps": 13,
+          "loop": false
+        },
+        {
+          "name": "balayette",
+          "label": "Balayette",
+          "row": 2,
+          "frames": 7,
+          "fps": 13,
+          "loop": false
+        },
+        {
+          "name": "pied_saute",
+          "label": "Pied sauté",
+          "row": 3,
+          "frames": 4,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "pied_saute_fort",
+          "label": "Pied sauté fort",
+          "row": 4,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "updated": 1797149075803
+    },
+    "rpg_actions": {
+      "file": "rpg_actions.webp",
+      "label": "RPG : repos, dialogue et objets",
+      "family": "vue",
+      "view": "rpg",
+      "regard": "une ligne par direction",
+      "frameWidth": 177,
+      "frameHeight": 250,
+      "animations": [
+        {
+          "name": "repos_bas",
+          "label": "Repos",
+          "row": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "parler_bas",
+          "label": "Parler",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "ramasser_bas",
+          "label": "Ramasser",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "brandir_bas",
+          "label": "Brandir",
+          "row": 3,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "victoire_bas",
+          "label": "Victoire",
+          "row": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "ko_bas",
+          "label": "KO",
+          "row": 5,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797149161604
+    },
+    "combat_ko": {
+      "file": "combat_ko.webp",
+      "label": "Relevé, étourdi et KO",
+      "family": "combat",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 247,
+      "frameHeight": 239,
+      "animations": [
+        {
+          "name": "relever",
+          "label": "Se relever",
+          "row": 0,
+          "frames": 7,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "etourdi",
+          "label": "Étourdi",
+          "row": 1,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "ko",
+          "label": "KO",
+          "row": 2,
+          "frames": 8,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797149237201
+    },
+    "zelda_actions": {
+      "file": "zelda_actions.webp",
+      "label": "Aventure : roulade, porter, lancer, touché",
+      "family": "vue",
+      "view": "zelda",
+      "regard": "une ligne par direction",
+      "frameWidth": 218,
+      "frameHeight": 211,
+      "animations": [
+        {
+          "name": "roulade_bas",
+          "label": "Roulade",
+          "row": 0,
+          "frames": 5,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "roulade_droite",
+          "label": "Roulade de profil",
+          "row": 1,
+          "frames": 5,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "porter_bas",
+          "label": "Porter",
+          "row": 2,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "lancer_bas",
+          "label": "Lancer",
+          "row": 3,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "touche_bas",
+          "label": "Touché",
+          "row": 4,
+          "frames": 3,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "ko_bas",
+          "label": "KO",
+          "row": 5,
+          "frames": 5,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797149368835
+    },
+    "vie_emotions_2": {
+      "file": "vie_emotions_2.webp",
+      "label": "Émotions : peur, surprise, gêne, réflexion, ennui",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 168,
+      "frameHeight": 236,
+      "animations": [
+        {
+          "name": "peur",
+          "label": "Peur",
+          "row": 0,
+          "frames": 6,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "surprise",
+          "label": "Surprise",
+          "row": 1,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "gene",
+          "label": "Gêne",
+          "row": 2,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "reflexion",
+          "label": "Réflexion",
+          "row": 3,
+          "frames": 4,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "ennui",
+          "label": "Ennui",
+          "row": 4,
+          "frames": 4,
+          "fps": 5,
+          "loop": false
+        }
+      ],
+      "updated": 1797149445932
     }
   }
 }
