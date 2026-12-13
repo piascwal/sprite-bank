@@ -16,6 +16,7 @@ import { drawSprite } from '../render/sprite-draw';
 import { arcadeText } from '../render/text';
 import { renderPoseGuide } from '../render/pose-guide';
 import { $, copyImage, copyText, on, shareOrDownloadImage, toast } from './dom';
+import { rememberCopied } from './resume';
 
 export const POSE_MODAL_HTML = `
   <div class="modal hidden" id="chModal"><div class="box">
@@ -286,7 +287,11 @@ export function initPoseModal(): void {
     // un appui en dehors de la fenêtre la ferme
     if ((event.target as HTMLElement).id === 'chModal') closePoseModal();
   });
-  on('#mCopy', () => void copyText($<HTMLTextAreaElement>('#mPrompt').value, 'Prompt copié !'));
+  on('#mCopy', () => {
+    if (open)
+      rememberCopied(open.char.id, { kind: 'pose', id: open.key, label: SPRITE_BY_KEY[open.key].label });
+    void copyText($<HTMLTextAreaElement>('#mPrompt').value, 'Prompt copié !');
+  });
   on(
     '#mStageDesc',
     (event) => {

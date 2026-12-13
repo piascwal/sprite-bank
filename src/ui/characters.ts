@@ -34,6 +34,8 @@ import {
 } from './pose-modal';
 import { BULK_HTML, initBulkExport, openBulkExport } from './bulk-export';
 import { CREATION_HTML, initCreation, refreshCreation } from './creation-prompt';
+import { ANIMS_HTML, initAnimations } from './animations';
+import { PANES_HTML, initPanes, showPane, updatePanes } from './char-panes';
 
 const SIZE_OPTIONS = SIZES.map(
   (s) => `<option value="${s.value}"${s.value === 1 ? ' selected' : ''}>${s.label}</option>`,
@@ -57,6 +59,8 @@ export const CHARACTERS_HTML = `
           <button class="nav sm alt" id="newCancel">ANNULER</button>
         </div>
       </div>
+      ${PANES_HTML}
+      <div id="paneSprites">
       <div class="row" id="chEdit">
         <label>Style de combat <select id="edStyle"></select></label>
         <label>Taille <select id="edSize">${SIZE_OPTIONS}</select></label>
@@ -86,6 +90,8 @@ export const CHARACTERS_HTML = `
         <p>Les images importées ici sont enregistrées uniquement sur cet appareil.</p>
       </details>
       <div id="chGrid"></div>
+      </div>
+      ${ANIMS_HTML}
     </div>
     ${POSE_MODAL_HTML}
   </div>`;
@@ -118,7 +124,16 @@ function selectCharacter(id: string | null): void {
 /** Où ramène le bouton Retour : les options par défaut, ou l'écran d'où l'on vient (raccourcis). */
 let goBack: () => void = () => {};
 let defaultBack: () => void = () => {};
-let missingOnly = false;
+const MISSING_KEY = 'sb-sprites-missing';
+let missingOnly = readMissing();
+
+function readMissing(): boolean {
+  try {
+    return localStorage.getItem(MISSING_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
 
 const selected = (): Character => characterById(selectedId ?? '') ?? roster[0]!;
 
@@ -154,6 +169,7 @@ function refresh(): void {
     .map((c) => `<option value="${c.id}">${escapeHtml(c.name)} (${count(c)})</option>`)
     .join('');
   select.value = char.id;
+  showPane(char);
 
   // style et couleur se changent pour tous ; seul un personnage créé sur cet appareil se supprime
   fillStyleSelect($<HTMLSelectElement>('#edStyle'), char.styleId, char);
@@ -202,6 +218,7 @@ function refresh(): void {
   );
   if (!grid.querySelector('.card'))
     grid.innerHTML = '<p class="done">Toutes les images sont là. Beau travail !</p>';
+  updatePanes(char);
 }
 
 /** Une section de la grille : un titre, puis une vignette par image. Rien si la section est vide. */
@@ -402,7 +419,20 @@ export function initCharacters(onBack: () => void): void {
     'change',
   );
   on('#edDel', () => void deleteCharacter());
-  on('#chMiss', (e) => ((missingOnly = (e.target as HTMLInputElement).checked), refresh()), 'change');
+  $<HTMLInputElement>('#chMiss').checked = missingOnly;
+  on(
+    '#chMiss',
+    (e) => {
+      missingOnly = (e.target as HTMLInputElement).checked;
+      try {
+        localStorage.setItem(MISSING_KEY, missingOnly ? '1' : '0');
+      } catch {
+        // stockage indisponible : le réglage vaut pour cette visite
+      }
+      refresh();
+    },
+    'change',
+  );
   on('#chZip', async () => {
     const char = selected();
     if (!spriteCount(char.id)) return toast('Aucune image à exporter pour ce personnage');
@@ -421,4 +451,6 @@ export function initCharacters(onBack: () => void): void {
   on('#chCopyAll', copyMissingPrompts);
   on('#chBulkBtn', () => openBulkExport(true));
   initBulkExport(refresh);
+  initPanes(refresh);
+  initAnimations(() => updatePanes(selected()));
 }

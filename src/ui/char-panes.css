@@ -1,0 +1,189 @@
+/* Fiche d'un personnage : onglets SPRITES / ANIMATIONS, bandeau « Prompt copié », liste des planches. */
+.chSticky {
+  position: sticky;
+  top: -10px;
+  z-index: 2;
+  margin: 0 -2px;
+  padding: 8px 2px 6px;
+  background: rgba(8, 4, 22, 0.97);
+  border-bottom: 2px solid var(--ln);
+}
+.paneTabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.paneTabs .nav {
+  width: 100%;
+  min-height: 44px;
+}
+.paneTabs small {
+  font: 700 12px system-ui;
+  opacity: 0.85;
+}
+#chResume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #3a2a0a;
+  border: 2px solid var(--y);
+  font-size: 13px;
+}
+#chResume.hidden {
+  display: none;
+}
+.resumeText {
+  flex: 1 1 100%;
+  line-height: 1.3;
+}
+#chResume .nav {
+  min-height: 40px;
+}
+
+/* Liste des planches : une ligne par planche, actions à portée de pouce. */
+.anTools .chk {
+  flex: 1 1 100%;
+  font-size: 14px;
+}
+.anTools .chk input {
+  width: 20px;
+  height: 20px;
+}
+.anGroup {
+  margin: 10px 0;
+  border: 2px solid var(--ln);
+  border-radius: 10px;
+  background: #120a24;
+}
+.anGroup > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--y);
+}
+.anGroup > summary b {
+  flex: 1;
+}
+.anGroup.complete > summary {
+  color: #6fe39a;
+}
+.anGroup > .note {
+  margin: 0 12px 6px;
+  font-size: 12.5px;
+  opacity: 0.8;
+}
+.anCount {
+  font: 800 13px system-ui;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--pn);
+  color: #fff;
+}
+.anItem {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px 10px;
+  border-top: 1px solid #ffffff14;
+}
+.anItem.last {
+  background: #3a2a0a66;
+  box-shadow: inset 4px 0 0 var(--y);
+}
+.anItem.open {
+  background: var(--pn);
+}
+.anName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-align: left;
+  font: 700 14px system-ui;
+  cursor: pointer;
+}
+.anLabel small {
+  display: block;
+  font-weight: 500;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.anMark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  font-size: 14px;
+  border: 2px dashed #8a5a12;
+  color: #ffb547;
+}
+.anItem.ok .anMark {
+  border: 0;
+  background: #1f7a41;
+  color: #fff;
+}
+.anItem.local .anMark {
+  border: 0;
+  background: var(--y);
+  color: #1a0c00;
+}
+.anActs {
+  display: flex;
+  gap: 6px;
+}
+.anActs .nav {
+  min-height: 44px;
+  padding-inline: 10px;
+}
+.anBody {
+  grid-column: 1 / -1;
+  font-size: 13px;
+}
+.anBody .nav {
+  margin-top: 6px;
+}
+/* téléphone : en-tête et barre d'outils resserrés, pour voir la liste au plus vite */
+@media (max-width: 600px) {
+  #chTop select {
+    flex: 1 1 100%;
+  }
+  #chTop .nav,
+  .anTools .nav {
+    flex: 1 1 40%;
+    font-size: 12px;
+    padding: 8px 6px;
+  }
+  .anActs .nav,
+  #chResume .nav {
+    font-size: 12px;
+    padding: 0 9px;
+    min-height: 40px;
+  }
+  .anName {
+    font-size: 13.5px;
+    gap: 8px;
+  }
+  .anItem {
+    padding: 6px 8px;
+  }
+}
+.anActs .nav,
+#chResume .nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
