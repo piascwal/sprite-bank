@@ -8,7 +8,9 @@
    - multimon (multimons/) : de même, chaque fiche multimon.json a un nom, un type, une identité et des
      évolutions nommées et décrites ; les images des évolutions sont facultatives (à générer).
    - planches d'animation (animations/<perso>/animations.json) : le personnage existe, chaque planche cite
-     une image présente et décrit sa grille (taille d'une case, animations avec ligne et nombre d'images).
+     une image présente et décrit sa grille (taille d'une case, animations avec ligne et nombre d'images) ;
+     toutes suivent le gabarit commun (animations/norme.json : case, taille du personnage debout, ligne de
+     sol), et l'image a exactement la taille de sa grille.
    Sans dépendance : node scripts/validate.mjs */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -210,6 +212,41 @@ if (existsSync(MONDE)) {
   }
 }
 
+/** Largeur et hauteur d'une image WebP ou PNG, lues dans son en-tête (null si format inconnu). */
+function imageSize(path) {
+  const b = readFileSync(path);
+  if (b.toString('ascii', 1, 4) === 'PNG') return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+  if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return null;
+  const chunk = b.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') return { width: b.readUIntLE(24, 3) + 1, height: b.readUIntLE(27, 3) + 1 };
+  if (chunk === 'VP8 ') return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+  if (chunk === 'VP8L') {
+    const bits = b.readUInt32LE(21);
+    return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+  }
+  return null;
+}
+
+const NORME = existsSync(join(ANIMATIONS, 'norme.json')) ? readJson(join(ANIMATIONS, 'norme.json')) : null;
+
+/** Une planche suit le gabarit commun, et son image a la taille de sa grille. */
+function checkSheetGrid(id, key, s, path) {
+  if (!NORME) return errors.push('animations/norme.json absent');
+  for (const field of ['frameWidth', 'frameHeight', 'sol', 'hauteurDebout'])
+    if (s[field] !== NORME[field])
+      errors.push(
+        `animations ${id} : planche « ${key} » hors gabarit (${field} = ${s[field]} au lieu de ${NORME[field]}) : la réimporter avec l'atelier`,
+      );
+  const size = existsSync(path) ? imageSize(path) : null;
+  if (!size) return;
+  const columns = Math.max(...s.animations.map((a) => a.frames));
+  const rows = Math.max(...s.animations.map((a) => a.row)) + 1;
+  if (size.width !== columns * s.frameWidth || size.height !== rows * s.frameHeight)
+    errors.push(
+      `animations ${id} : image de « ${key} » de ${size.width}×${size.height} au lieu de ${columns * s.frameWidth}×${rows * s.frameHeight}`,
+    );
+}
+
 function checkAnimations(id, characters) {
   const dir = join(ANIMATIONS, id);
   if (!characters.includes(id))
@@ -229,6 +266,7 @@ function checkAnimations(id, characters) {
       s.animations.length &&
       s.animations.every((a) => a.name && a.frames > 0 && a.fps > 0 && a.row >= 0);
     if (!good) errors.push(`animations ${id} : planche « ${key} » mal décrite`);
+    else checkSheetGrid(id, key, s, join(dir, s.file ?? ''));
   }
   for (const name of readdirSync(dir)) {
     if (IMAGE.test(name) && !cited.has(name))

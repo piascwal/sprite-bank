@@ -1,0 +1,7 @@
+{
+  "description": "Gabarit commun de toutes les planches d'animation des personnages : même case, même échelle, même ligne de sol. Appliqué à l'import par l'atelier, vérifié par scripts/validate.mjs.",
+  "frameWidth": 256,
+  "frameHeight": 256,
+  "hauteurDebout": 192,
+  "sol": 248
+}

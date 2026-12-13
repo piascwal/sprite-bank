@@ -90,8 +90,10 @@ function drawCell(clip: Clip, t: number): void {
     ctx.lineWidth = 1;
     ctx.strokeRect(W / 2 - w / 2, bottom - h, w, h);
     ctx.beginPath();
-    ctx.moveTo(0, bottom - (h * 4) / fh);
-    ctx.lineTo(W, bottom - (h * 4) / fh);
+    // ligne de sol du gabarit (sous laquelle restent quelques pixels de marge)
+    const ground = bottom - (h * (fh - clip.entry.sol)) / fh;
+    ctx.moveTo(0, ground);
+    ctx.lineTo(W, ground);
     ctx.moveTo(W / 2, 0);
     ctx.lineTo(W / 2, H);
     ctx.stroke();

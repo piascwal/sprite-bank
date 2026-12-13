@@ -66,8 +66,13 @@ export interface SheetEntry {
   view: SheetView;
   /** Côté vers lequel regarde le personnage (de côté : droite ; autres vues : une ligne par direction). */
   regard: string;
+  /** Taille d'une case : la même pour toutes les planches (animations/norme.json). */
   frameWidth: number;
   frameHeight: number;
+  /** Ligne de sol, en pixels depuis le haut de la case : les pieds du personnage au sol s'y posent. */
+  sol: number;
+  /** Hauteur du personnage debout, en pixels : la même sur toutes les planches. */
+  hauteurDebout: number;
   animations: SheetAnimation[];
   /** Style de combat du personnage au moment de la génération (planches de ses coups spéciaux). */
   style?: string;

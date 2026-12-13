@@ -46,6 +46,7 @@ monde-multimon/              monde des multimon : dresseur, gardiens de zone, ba
   <id>/element.json          fiche : nom, catégorie, usage, apparence, cadrage, variantes (poses, états, image)
   <id>/<n>.webp              image d'une variante (1.webp, 2.webp…), fond transparent
 animations/                  planches d'animation des personnages (un dossier par personnage qui en a)
+  norme.json                 gabarit commun à toutes les planches : case, taille debout, ligne de sol
   <perso>/animations.json    fiche : chaque planche, sa grille (taille d'une case) et ses animations
   <perso>/<planche>.webp     la planche rangée : une ligne par animation, fond transparent
 games/<jeu>.json             besoins d'un jeu : poses communes, poses et accessoire de chaque style
@@ -194,8 +195,29 @@ image manquante ou en trop, des images collées (séparées automatiquement) ou 
 à l'endroit). Le **banc d'essai** (bouton VOIR LES ANIMATIONS) fait jouer toutes les planches du personnage (un défilé, puis
 chaque animation seule, avec ralenti, cases et ligne de sol, pelure d'oignon) pour repérer ce qui accroche. **Exporter** donne un `.zip` à déposer dans `animations/`.
 
+### Gabarit commun
+
+Toutes les planches, de tous les personnages et de toutes les vues, suivent le même gabarit
+(`animations/norme.json`) : **case de 256 × 256**, personnage **debout de 192 px**, **ligne de sol à 248 px**
+du haut de la case (pieds posés dessus, centrés horizontalement sur la masse du personnage). Un jeu peut
+donc enchaîner n'importe quelles planches sans retouche : même taille, même échelle, mêmes pieds.
+
+L'import de l'atelier y ramène chaque planche d'elle-même. L'IA dessine le personnage à une taille qui
+change d'une planche à l'autre (et parfois d'une ligne à l'autre) : l'atelier mesure sa taille debout sur
+chaque ligne, d'après la hauteur des images corrigée par la posture du mouvement (accroupi ≈ 0,77, assis
+≈ 0,65, bras levés > 1, couché : ignoré ; voir `src/catalog/anim-heights.ts`), puis met la planche à
+l'échelle. Une ligne dessinée nettement plus petite ou plus grande que le reste (plus de 10 %) est remise à
+la taille commune à part, avec un avertissement. Une image trop haute pour la case (grand saut) est
+abaissée, une image trop large est coupée, avec un avertissement dans les deux cas. Les effets et l'animal
+de compagnie n'ont pas de taille debout : ils sont seulement réduits s'ils dépassent de la case. Une
+planche importée sur l'appareil avant ce gabarit y est remise au rechargement de l'atelier.
+
+`npm run validate` refuse toute planche hors gabarit (case, `sol`, `hauteurDebout`, taille de l'image).
+Un nouveau mouvement qui n'est pas debout s'ajoute à `src/catalog/anim-heights.ts`.
+
 La fiche `animations/<perso>/animations.json` décrit chaque planche comme les planches des ennemis :
-`frameWidth`, `frameHeight` et, pour chaque animation, sa ligne (`row`), son nombre d'images, sa vitesse
+`frameWidth`, `frameHeight`, la ligne de sol (`sol`) et la taille debout (`hauteurDebout`) du gabarit et,
+pour chaque animation, sa ligne (`row`), son nombre d'images, sa vitesse
 (`fps`) et si elle boucle. Un jeu demande les planches dans ses besoins (`"animations": ["combat", "vie_base"]` :
 familles, identifiants de planche, ou `"*"`), et `copy-for-game.mjs` les copie dans un 7e dossier.
 

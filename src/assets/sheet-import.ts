@@ -1,14 +1,13 @@
 /* Import d'une planche d'animation générée : fond magenta retiré, images retrouvées et rangées en grille
-   régulière (sheet-slicer.ts), puis encodée. Le résultat est prêt pour animations/<perso>/. */
+   régulière au gabarit commun (sheet-slicer.ts, sheet-norm.ts), puis encodée. Le résultat est prêt pour animations/<perso>/. */
 import { rowFrames, type SheetEntry, type SheetSpec } from '../catalog/anim-types';
 import { loadImage, removeMagentaBackground } from './chroma-key';
 import { encodeImage, extensionOf } from './image-codec';
-import { findFrames, layoutFrames } from './sheet-slicer';
+import { ANIM_NORM } from './sheet-norm';
+import { findFrames, layoutFrames, type SheetLayout } from './sheet-slicer';
 
 /** Plus grand côté gardé de l'image générée avant découpe. */
 const SOURCE_MAX_SIDE = 2400;
-/** Hauteur maximale d'une case de la grille rangée : au-delà, la planche est réduite. */
-const MAX_FRAME_HEIGHT = 256;
 
 export interface ImportedSheet {
   blob: Blob;
@@ -23,43 +22,15 @@ export async function importSheet(file: Blob, sheet: SheetSpec, style: string): 
     const pixels = keyed.getContext('2d')!.getImageData(0, 0, keyed.width, keyed.height).data;
     const expected = rowFrames(sheet).map((row) => row.reduce((a, b) => a + b, 0));
     const found = findFrames(pixels, keyed.width, keyed.height, expected);
-    const layout = layoutFrames(found, sheet.rows);
-    const k = Math.min(1, MAX_FRAME_HEIGHT / layout.frameHeight);
-    const frameWidth = Math.ceil(layout.frameWidth * k);
-    const frameHeight = Math.ceil(layout.frameHeight * k);
-    const out = document.createElement('canvas');
-    out.width = frameWidth * layout.columns;
-    out.height = frameHeight * layout.animations.length;
-    const ctx = out.getContext('2d')!;
-    ctx.imageSmoothingQuality = 'high';
-    for (const { src, dx, dy, flip, own } of layout.placements) {
-      const w = src.x1 - src.x0;
-      const h = src.y1 - src.y0;
-      // une image ne déborde jamais sur sa voisine, même arrondie
-      const col = Math.floor(dx / layout.frameWidth);
-      const row = Math.floor(dy / layout.frameHeight);
-      ctx.save();
-      ctx.beginPath();
-      ctx.rect(col * frameWidth, row * frameHeight, frameWidth, frameHeight);
-      ctx.clip();
-      if (flip) {
-        // miroir autour de l'emplacement de l'image
-        ctx.translate((dx + w / 2) * k * 2, 0);
-        ctx.scale(-1, 1);
-      }
-      if (own) ctx.drawImage(ownCanvas(own), 0, 0, w, h, dx * k, dy * k, w * k, h * k);
-      else ctx.drawImage(keyed, src.x0, src.y0, w, h, dx * k, dy * k, w * k, h * k);
-      ctx.restore();
-    }
-    const blob = await encodeImage(out, 'sprite');
+    const layout = layoutFrames(found, sheet.rows, { subject: sheet.subject });
+    const blob = await encodeImage(renderLayout(keyed, layout), 'sprite');
     const entry: SheetEntry = {
       file: `${sheet.id}.${extensionOf(blob)}`,
       label: sheet.label,
       family: sheet.family,
       view: sheet.view,
       regard: sheet.view === 'cote' || sheet.view === 'dessus' ? 'droite' : 'une ligne par direction',
-      frameWidth,
-      frameHeight,
+      ...gridOf(layout),
       animations: layout.animations,
       ...(sheet.family === 'style' ? { style } : {}),
       updated: Date.now(),
@@ -68,6 +39,41 @@ export async function importSheet(file: Blob, sheet: SheetSpec, style: string): 
   } finally {
     URL.revokeObjectURL(url);
   }
+}
+
+/** Ce que la fiche dit du gabarit de la planche. */
+export const gridOf = (layout: SheetLayout) => ({
+  frameWidth: layout.frameWidth,
+  frameHeight: layout.frameHeight,
+  sol: layout.ground,
+  hauteurDebout: ANIM_NORM.standing,
+});
+
+/** Dessine la planche rangée : chaque image à son échelle, sans jamais déborder sur sa voisine. */
+export function renderLayout(source: CanvasImageSource, layout: SheetLayout): HTMLCanvasElement {
+  const { frameWidth, frameHeight } = layout;
+  const out = document.createElement('canvas');
+  out.width = frameWidth * layout.columns;
+  out.height = frameHeight * layout.animations.length;
+  const ctx = out.getContext('2d')!;
+  ctx.imageSmoothingQuality = 'high';
+  for (const { src, dx, dy, col, row, scale, flip, own } of layout.placements) {
+    const w = src.x1 - src.x0;
+    const h = src.y1 - src.y0;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(col * frameWidth, row * frameHeight, frameWidth, frameHeight);
+    ctx.clip();
+    if (flip) {
+      // miroir autour de l'emplacement de l'image
+      ctx.translate(dx * 2 + w * scale, 0);
+      ctx.scale(-1, 1);
+    }
+    if (own) ctx.drawImage(ownCanvas(own), 0, 0, w, h, dx, dy, w * scale, h * scale);
+    else ctx.drawImage(source, src.x0, src.y0, w, h, dx, dy, w * scale, h * scale);
+    ctx.restore();
+  }
+  return out;
 }
 
 /** Les pixels propres d'une image recoupée, dans un canvas. */

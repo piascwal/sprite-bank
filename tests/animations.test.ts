@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { copyAnimationsForNeeds } from '../scripts/copy-for-game.mjs';
+import { ANIM_NORM } from '../src/assets/sheet-norm';
 import { findFrames, layoutFrames } from '../src/assets/sheet-slicer';
 import { MAX_PER_ROW, MAX_ROWS, buildSheetPrompt, sheetsFor } from '../src/catalog/anim-sheets';
 import { sheetAnimations } from '../src/catalog/anim-types';
@@ -87,7 +88,7 @@ describe('découpe d’une planche', () => {
     [280, 170, 320, 270],
   ];
   const rows = [
-    [{ anim: 'course', label: 'Course', frames: 3, fps: 12, loop: true }],
+    [{ anim: 'garde', label: 'Garde', frames: 3, fps: 12, loop: true }],
     [
       { anim: 'parade', label: 'Parade', frames: 2, fps: 12 },
       { anim: 'touche', label: 'Touché', frames: 2, fps: 12 },
@@ -104,16 +105,18 @@ describe('découpe d’une planche', () => {
     const layout = layoutFrames(findFrames(fakeSheet(W, H, boxes), W, H, [3, 4]), rows);
     expect(layout.warnings).toEqual([]);
     expect(layout.animations.map((a) => [a.name, a.row, a.frames])).toEqual([
-      ['course', 0, 3],
+      ['garde', 0, 3],
       ['parade', 1, 2],
       ['touche', 2, 2],
     ]);
     expect(layout.columns).toBe(3);
     const [first, jump] = layout.placements;
-    // les pieds du 1er sont au sol (bas de case), ceux du saut 20 pixels plus haut
-    expect(jump!.dy + 90).toBe(first!.dy + 100 - 20);
+    const k = first!.scale;
+    // les pieds du 1er sont sur la ligne de sol, ceux du saut 20 pixels (à l'échelle) plus haut
+    expect(Math.abs(first!.dy + 100 * k - ANIM_NORM.ground)).toBeLessThanOrEqual(1);
+    expect(Math.abs(jump!.dy + 90 * k - (first!.dy + 100 * k - 20 * k))).toBeLessThanOrEqual(1);
     // chaque image est centrée dans sa case
-    expect(Math.abs(first!.dx + 20 - layout.frameWidth / 2)).toBeLessThanOrEqual(1);
+    expect(Math.abs(first!.dx + 20 * k - layout.frameWidth / 2)).toBeLessThanOrEqual(2);
   });
 
   it('signale une image manquante', () => {

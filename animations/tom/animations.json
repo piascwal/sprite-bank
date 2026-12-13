@@ -7,7 +7,7 @@
       "family": "vie",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 164,
+      "frameWidth": 256,
       "frameHeight": 256,
       "animations": [
         {
@@ -35,7 +35,9 @@
           "loop": false
         }
       ],
-      "updated": 1797060841294
+      "updated": 1797060841294,
+      "sol": 248,
+      "hauteurDebout": 192
     }
   }
 }
