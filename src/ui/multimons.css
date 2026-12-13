@@ -45,19 +45,7 @@
   color: var(--y);
 }
 
-/* Onglet « Animations » : planches d'animation des personnages. */
-.anCard img {
-  width: 90px;
-  height: 90px;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-#anDetail {
-  background: var(--pn);
-  border-left: 4px solid var(--y);
-  padding: 8px 12px;
-  margin-bottom: 12px;
-}
+/* Volet « Animations » de la fiche d'un personnage : aperçu et banc d'essai (le reste : char-panes.css). */
 #anPreview {
   display: block;
   max-width: 100%;

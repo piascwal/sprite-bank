@@ -164,8 +164,12 @@ les copie dans un 6e dossier.
 ## Planches d'animation des personnages
 
 Les IA d'images savent maintenant générer une **planche d'animation** entière d'un coup (au plus 3 lignes,
-deux mouvements pouvant partager une ligne). L'onglet **Animations** de l'atelier propose, pour chaque
-personnage, un catalogue de planches rangé par **priorité** (1 essentiel, 2 utile, 3 bonus) :
+deux mouvements pouvant partager une ligne). Le volet **Animations** de la fiche d'un personnage (à côté de
+ses **Sprites**, sous le même choix de personnage) propose un catalogue de planches rangé par **type de jeu**,
+c'est-à-dire par point de vue (`src/catalog/anim-groups.ts`) : vu de côté (combat ; plateforme et
+déplacements ; hors combat), dessus incliné (aventure façon zelda-like ; RPG), vue du dessus verticale,
+isométrique. Un jeu de combat et un jeu de plateforme partagent leurs planches ; un jeu vu de dessus non.
+Les planches du catalogue sont :
 
 - **Combat** (vue de côté) : garde et marche, coups de poing, coups de pied, accroupi, sauts et ruées,
   parades et coups reçus, relevé et KO, entrée/victoire/défaite (`src/catalog/anim-combat.ts`) ;
@@ -178,13 +182,16 @@ personnage, un catalogue de planches rangé par **priorité** (1 essentiel, 2 ut
 - **Hors combat** : repos/marche/course, émotions, postures (s'asseoir, s'allonger, se relever), sauts,
   célébrations, effort, dépassement de soi, objets, relations, acrobaties… (`anim-life.ts`, `anim-life-2.ts`).
 
-Pour chaque planche : **copier le prompt**, le coller dans l'IA avec l'image de garde du personnage, puis
-**importer** l'image obtenue. Le prompt demande un PNG à fond transparent (magenta `#FF00FF` en secours, retiré à l'import). L'atelier retrouve chaque image grâce aux bandes de
+La liste montre par défaut les planches **manquantes seulement**, une ligne par planche avec ses boutons
+**PROMPT** et **IMPORTER** : copier le prompt, le coller dans l'IA avec l'image de garde du personnage, puis
+importer l'image obtenue sur la même ligne, ou depuis le bandeau **Prompt copié** en haut de la fiche, qui
+garde la dernière pose ou planche copiée (pratique sur téléphone, en revenant de l'appli d'IA). Les planches
+importées sont gardées sur l'appareil jusqu'à l'export, et oubliées d'elles-mêmes une fois dans la banque. Le prompt demande un PNG à fond transparent (magenta `#FF00FF` en secours, retiré à l'import). L'atelier retrouve chaque image grâce aux bandes de
 fond vide (les étiquettes de texte éventuelles sont ignorées) et range la planche en **grille régulière** :
 une ligne par animation, chaque image centrée sur le personnage et posée sur la ligne de sol de sa ligne
 d'origine (un saut garde sa hauteur). Un aperçu animé permet de vérifier ; un avertissement signale une
 image manquante ou en trop, des images collées (séparées automatiquement) ou une image retournée (remise
-à l'endroit). Le **banc d'essai** de l'onglet fait jouer toutes les planches du personnage (un défilé, puis
+à l'endroit). Le **banc d'essai** (bouton VOIR LES ANIMATIONS) fait jouer toutes les planches du personnage (un défilé, puis
 chaque animation seule, avec ralenti, cases et ligne de sol, pelure d'oignon) pour repérer ce qui accroche. **Exporter** donne un `.zip` à déposer dans `animations/`.
 
 La fiche `animations/<perso>/animations.json` décrit chaque planche comme les planches des ennemis :
