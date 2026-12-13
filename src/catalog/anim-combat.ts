@@ -121,7 +121,7 @@ export const COMBAT_SHEETS: readonly SheetSpec[] = [
           'Balayette',
           7,
           13,
-          "balayette : il s'accroupit, pivote au ras du sol jambe tendue qui fauche devant lui (une main posée au sol), puis se remet accroupi en garde",
+          "balayette : il s'accroupit, pivote au ras du sol jambe tendue qui fauche devant lui (une main posée au sol), puis se remet accroupi en garde ; il reste accroupi jusqu'à la dernière image, sans se relever",
         ),
       ],
       [

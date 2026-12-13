@@ -716,7 +716,7 @@
           "name": "balayette",
           "label": "Balayette",
           "row": 2,
-          "frames": 7,
+          "frames": 6,
           "fps": 13,
           "loop": false
         },
@@ -1242,6 +1242,26 @@
         }
       ],
       "updated": 1797182764665
+    },
+    "combo_balayage": {
+      "file": "combo_balayage.webp",
+      "label": "Combo Balayage (↓+A ↓+C ↓+D)",
+      "family": "combo",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 241,
+      "frameHeight": 200,
+      "animations": [
+        {
+          "name": "balayage",
+          "label": "Balayage",
+          "row": 0,
+          "frames": 12,
+          "fps": 15,
+          "loop": false
+        }
+      ],
+      "updated": 1797185585069
     }
   }
 }

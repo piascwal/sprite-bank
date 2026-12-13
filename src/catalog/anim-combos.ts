@@ -94,7 +94,7 @@ export const COMBO_SHEETS: readonly SheetSpec[] = [
             'Balayage',
             6,
             15,
-            'accroupi en garde : direct rapide à hauteur de hanche, puis petit coup de pied au ras du sol',
+            'accroupi en garde du début à la fin : direct rapide à hauteur de hanche, puis petit coup de pied au ras du sol',
           ),
         ],
         [
@@ -103,7 +103,7 @@ export const COMBO_SHEETS: readonly SheetSpec[] = [
             'Balayage',
             7,
             13,
-            'suite et fin : il pivote au ras du sol, jambe tendue qui fauche (une main au sol), puis revient accroupi en garde',
+            'suite et fin : il pivote au ras du sol, jambe tendue qui fauche vers l’avant (une main au sol), puis revient accroupi en garde ; il reste accroupi jusqu’à la dernière image, sans jamais se relever',
           ),
         ],
       ],
