@@ -196,7 +196,16 @@ export const VIEW_SHEETS: readonly SheetSpec[] = [
     priority: 3,
     use: 'Courir, ramasser, fêter une réussite sur une carte isométrique.',
     rows: [
-      [seg('course_se', 'Course bas-droite', 8, 12, `course dynamique, cycle complet, orienté ${SE}`, true)],
+      [
+        seg(
+          'course_se',
+          'Course bas-droite',
+          8,
+          12,
+          `course dynamique, cycle complet, en diagonale vers la caméra (on voit son visage et son torse de trois quarts, pas un profil de course), orienté ${SE}`,
+          true,
+        ),
+      ],
       [seg('course_ne', 'Course haut-droite', 8, 12, `course dynamique, cycle complet, orienté ${NE}`, true)],
       [
         seg(

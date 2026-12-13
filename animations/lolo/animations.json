@@ -946,6 +946,302 @@
         }
       ],
       "updated": 1797149445932
+    },
+    "dessus_actions": {
+      "file": "dessus_actions.webp",
+      "label": "Vue du dessus : esquive, touché, KO",
+      "family": "vue",
+      "view": "dessus",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 241,
+      "animations": [
+        {
+          "name": "esquive",
+          "label": "Esquive",
+          "row": 0,
+          "frames": 6,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "touche",
+          "label": "Touché",
+          "row": 1,
+          "frames": 3,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "ko",
+          "label": "KO",
+          "row": 2,
+          "frames": 5,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797181931069
+    },
+    "combo_rafale": {
+      "file": "combo_rafale.webp",
+      "label": "Combo Rafale (A A A C B D)",
+      "family": "combo",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 231,
+      "frameHeight": 246,
+      "animations": [
+        {
+          "name": "rafale",
+          "label": "Rafale",
+          "row": 0,
+          "frames": 20,
+          "fps": 16,
+          "loop": false
+        }
+      ],
+      "updated": 1797182014104
+    },
+    "combo_lanceur": {
+      "file": "combo_lanceur.webp",
+      "label": "Combo Lanceur (↓+B ▸ saut ▸ A C B D)",
+      "family": "combo",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 265,
+      "frameHeight": 249,
+      "animations": [
+        {
+          "name": "lanceur",
+          "label": "Lanceur",
+          "row": 0,
+          "frames": 20,
+          "fps": 14,
+          "loop": false
+        }
+      ],
+      "updated": 1797182096998
+    },
+    "combat_sauts": {
+      "file": "combat_sauts.webp",
+      "label": "Sauts et ruées",
+      "family": "combat",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 185,
+      "frameHeight": 251,
+      "animations": [
+        {
+          "name": "saut",
+          "label": "Saut vertical",
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "saut_avant",
+          "label": "Saut en avant",
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "ruee_avant",
+          "label": "Ruée avant",
+          "row": 2,
+          "frames": 4,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "ruee_arriere",
+          "label": "Ruée arrière",
+          "row": 3,
+          "frames": 4,
+          "fps": 14,
+          "loop": false
+        }
+      ],
+      "updated": 1797182174527
+    },
+    "iso_course": {
+      "file": "iso_course.webp",
+      "label": "Isométrique : course et gestes",
+      "family": "vue",
+      "view": "iso",
+      "regard": "une ligne par direction",
+      "frameWidth": 159,
+      "frameHeight": 247,
+      "animations": [
+        {
+          "name": "course_se",
+          "label": "Course bas-droite",
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "course_ne",
+          "label": "Course haut-droite",
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "ramasser_se",
+          "label": "Ramasser",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "victoire_se",
+          "label": "Victoire",
+          "row": 3,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797182256846
+    },
+    "vie_escalade": {
+      "file": "vie_escalade.webp",
+      "label": "Rebord, ramper, nager",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 187,
+      "frameHeight": 256,
+      "animations": [
+        {
+          "name": "suspendu",
+          "label": "Suspendu",
+          "row": 0,
+          "frames": 3,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "se_hisser",
+          "label": "Se hisser",
+          "row": 1,
+          "frames": 5,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "ramper",
+          "label": "Ramper",
+          "row": 2,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "nager",
+          "label": "Nager",
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "updated": 1797182592869
+    },
+    "vie_social": {
+      "file": "vie_social.webp",
+      "label": "Saluer, applaudir, parler, acquiescer",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 167,
+      "frameHeight": 231,
+      "animations": [
+        {
+          "name": "saluer",
+          "label": "Saluer",
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "applaudir",
+          "label": "Applaudir",
+          "row": 1,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "parler",
+          "label": "Parler",
+          "row": 2,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "oui",
+          "label": "Oui",
+          "row": 3,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "non",
+          "label": "Non",
+          "row": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797182679480
+    },
+    "vie_repos_variantes": {
+      "file": "vie_repos_variantes.webp",
+      "label": "Repos : regarder, s’étirer, s’impatienter",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 156,
+      "frameHeight": 250,
+      "animations": [
+        {
+          "name": "regarder",
+          "label": "Regarder autour",
+          "row": 0,
+          "frames": 8,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "etirer",
+          "label": "S’étirer",
+          "row": 1,
+          "frames": 8,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "impatient",
+          "label": "Impatient",
+          "row": 2,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        }
+      ],
+      "updated": 1797182764665
     }
   }
 }
