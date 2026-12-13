@@ -89,7 +89,8 @@ const LAYOUT = (rows: number) =>
 
 const RULES =
   "Règles : le sujet est identique sur toutes les images (même taille, même échelle, mêmes couleurs, mêmes détails) ; dans une même ligne, les pieds au repos sont sur une même ligne de sol invisible, et il monte ou descend vraiment quand il saute. Chaque image est complète, rien n'est coupé. " +
-  "Orientation : dans une même ligne, le sujet regarde TOUJOURS du côté indiqué, sur chaque image sans exception (aucune image retournée en miroir, même la dernière) ; un déplacement vers l'arrière se fait à reculons, toujours tourné du côté indiqué. " +
+  "Même échelle partout : allongé, accroupi, à l'horizontale (ramper, nager, KO) ou en l'air, sa tête et son corps gardent exactement la taille qu'ils ont debout sur les autres lignes ; seule la place occupée change. " +
+  "Orientation : dans une même ligne, le sujet regarde TOUJOURS du côté indiqué, sur chaque image sans exception (aucune image retournée en miroir, même la dernière) ; un déplacement vers l'arrière se fait à reculons, toujours tourné du côté indiqué. Chaque coup de poing ou de pied part VERS L'AVANT, du côté où il regarde, jamais vers l'arrière, même quand le buste s'incline en arrière pour l'équilibre. " +
   'Les mouvements sont fluides : chaque image est une étape intermédiaire entre la précédente et la suivante ; une animation en boucle revient naturellement à sa première image.';
 
 export function buildSheetPrompt(char: Character, sheet: SheetSpec): string {

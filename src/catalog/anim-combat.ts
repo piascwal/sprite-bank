@@ -137,7 +137,7 @@ export const COMBAT_SHEETS: readonly SheetSpec[] = [
           'Pied sauté fort',
           4,
           12,
-          "en l'air (aucun sol) : grand coup de pied tendu à l'horizontale, corps penché en arrière, puis jambes repliées",
+          "en l'air (aucun sol) : grand coup de pied tendu à l'horizontale VERS L'AVANT (vers la droite, du côté où il regarde ; le buste s'incline un peu en arrière pour l'équilibre), puis jambes repliées",
         ),
       ],
     ],
