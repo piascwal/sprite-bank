@@ -45,7 +45,7 @@ export const CHARACTERS_HTML = `
   <div class="screen panel" id="s-chars">
     <div class="bar"><button class="nav sm alt" id="chBack">◀ RETOUR</button><h2>BANQUE DE SPRITES</h2></div>
     <div class="scroll">
-      <div class="row" id="chTop"><select id="chSel"></select><button class="nav sm" id="chNewBtn">＋ NOUVEAU PERSONNAGE</button><button class="nav sm alt" id="chBulkBtn">EXPORT EN MASSE</button></div>
+      <div class="row" id="chTop"><button class="nav sm" id="chNewBtn">＋ NOUVEAU PERSONNAGE</button><button class="nav sm alt" id="chBulkBtn">EXPORT EN MASSE</button><select id="chSel"></select></div>
       ${BULK_HTML}
       <div class="hidden" id="chNew">
         <h3>NOUVEAU PERSONNAGE</h3>

@@ -11,6 +11,8 @@ export interface BenchSheet {
   src: string;
   entry: SheetEntry;
   local: boolean;
+  /** Groupe (type de jeu) : le banc range les animations sous ce titre, dans l'ordre reçu. */
+  group?: string;
 }
 
 export const BENCH_HTML = `
@@ -27,6 +29,7 @@ export const BENCH_HTML = `
 
 interface Clip {
   entry: SheetEntry;
+  group?: string;
   anim: SheetAnimation;
   image: HTMLImageElement;
   canvas?: HTMLCanvasElement;
@@ -144,14 +147,17 @@ export function showBench(sheets: BenchSheet[]): void {
   const bench = $('#anBench');
   bench.classList.toggle('hidden', !sheets.length);
   if (!sheets.length) return;
-  clips = sheets.flatMap(({ src, entry }) => {
+  clips = sheets.flatMap(({ src, entry, group }) => {
     const image = new Image();
     image.src = src;
-    return entry.animations.map((anim) => ({ entry, anim, image }));
+    return entry.animations.map((anim) => ({ entry, anim, image, group }));
   });
   $('#anBenchGrid').innerHTML = clips
     .map(
       (c, i) =>
+        (c.group && c.group !== clips[i - 1]?.group
+          ? `<h4 class="anBenchGroup">${escapeHtml(c.group)}</h4>`
+          : '') +
         `<div class="anCell"><canvas data-clip="${i}"></canvas><b>${escapeHtml(c.anim.label)}</b><small>${escapeHtml(c.entry.label)} · ${c.anim.frames} images · ${c.anim.fps} i/s${c.anim.loop ? ' · boucle' : ''}</small></div>`,
     )
     .join('');

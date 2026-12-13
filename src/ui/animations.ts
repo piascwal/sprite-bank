@@ -192,9 +192,13 @@ function render(): void {
 function renderBench(): void {
   if (!char) return;
   const c = char;
-  const sources = sheetsFor(c)
-    .map((s) => sheetSource(c.id, s.id))
-    .filter((s) => s !== null);
+  // rangées comme la liste : par type de jeu (point de vue)
+  const sources = sheetsByGenre(sheetsFor(c)).flatMap(([genre, sheets]) =>
+    sheets
+      .map((s) => sheetSource(c.id, s.id))
+      .filter((s) => s !== null)
+      .map((s) => ({ ...s, group: GENRES[genre].label })),
+  );
   $('#anBenchBtn').textContent = benchOn
     ? '■ MASQUER LES ANIMATIONS'
     : `▶ VOIR LES ANIMATIONS (${sources.length})`;
