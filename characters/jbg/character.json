@@ -36,7 +36,10 @@
     "punch_light": "punch_light.webp",
     "head_hit": "head_hit.webp",
     "head_ready": "head_ready.webp",
-    "head_fly": "head_fly.webp"
+    "head_fly": "head_fly.webp",
+    "head_power": "head_power.webp",
+    "head_sad": "head_sad.webp",
+    "head_win": "head_win.webp"
   },
   "adjust": {
     "crouch_kick": {
@@ -188,9 +191,24 @@
       "s": 1,
       "dx": 0,
       "dy": 0
+    },
+    "head_power": {
+      "s": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    "head_sad": {
+      "s": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    "head_win": {
+      "s": 1,
+      "dx": 0,
+      "dy": 0
     }
   },
-  "updated": 1795778989400,
+  "updated": 1797175224000,
   "changes": {
     "images": [
       "head_hit",

@@ -34,7 +34,12 @@
     "crouch_punch": "crouch_punch.webp",
     "jump_punch": "jump_punch.webp",
     "pj_palm_wave": "pj_palm_wave.webp",
-    "head_ready": "head_ready.webp"
+    "head_ready": "head_ready.webp",
+    "head_fly": "head_fly.webp",
+    "head_hit": "head_hit.webp",
+    "head_power": "head_power.webp",
+    "head_sad": "head_sad.webp",
+    "head_win": "head_win.webp"
   },
   "adjust": {
     "hit": {
@@ -176,9 +181,34 @@
       "s": 1,
       "dx": 0,
       "dy": 0
+    },
+    "head_fly": {
+      "s": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    "head_hit": {
+      "s": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    "head_power": {
+      "s": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    "head_sad": {
+      "s": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    "head_win": {
+      "s": 1,
+      "dx": 0,
+      "dy": 0
     }
   },
-  "updated": 1795778988415,
+  "updated": 1797175222818,
   "changes": {
     "images": [
       "head_ready"
