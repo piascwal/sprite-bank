@@ -1324,6 +1324,196 @@
       "updated": 1797185585069,
       "sol": 248,
       "hauteurDebout": 192
+    },
+    "vie_celebration": {
+      "file": "vie_celebration.webp",
+      "label": "Célébrations",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "animations": [
+        {
+          "name": "yes",
+          "label": "Yes !",
+          "row": 0,
+          "frames": 6,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "danse",
+          "label": "Danse de la victoire",
+          "row": 1,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "triomphe",
+          "label": "Triomphe",
+          "row": 2,
+          "frames": 6,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797229442651,
+      "sol": 248,
+      "hauteurDebout": 192
+    },
+    "vie_depassement": {
+      "file": "vie_depassement.webp",
+      "label": "Dépassement de soi",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "animations": [
+        {
+          "name": "epuise",
+          "label": "Épuisé",
+          "row": 0,
+          "frames": 6,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "se_ressaisir",
+          "label": "Se ressaisir",
+          "row": 1,
+          "frames": 8,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "sprint_final",
+          "label": "Sprint final",
+          "row": 2,
+          "frames": 8,
+          "fps": 14,
+          "loop": false
+        }
+      ],
+      "updated": 1797229503075,
+      "sol": 248,
+      "hauteurDebout": 192
+    },
+    "vie_sauts": {
+      "file": "vie_sauts.webp",
+      "label": "Sauts et réception",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "animations": [
+        {
+          "name": "saut",
+          "label": "Saut",
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "saut_long",
+          "label": "Saut en longueur",
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "reception",
+          "label": "Réception lourde",
+          "row": 2,
+          "frames": 6,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "updated": 1797230064100,
+      "sol": 248,
+      "hauteurDebout": 192
+    },
+    "vie_effort": {
+      "file": "vie_effort.webp",
+      "label": "Effort : pousser, tirer, soulever",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "animations": [
+        {
+          "name": "pousser",
+          "label": "Pousser",
+          "row": 0,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "tirer",
+          "label": "Tirer",
+          "row": 1,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "soulever",
+          "label": "Soulever",
+          "row": 2,
+          "frames": 8,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797230148696,
+      "sol": 248,
+      "hauteurDebout": 192
+    },
+    "vie_course_saut_salto": {
+      "file": "vie_course_saut_salto.webp",
+      "label": "Course, saut et salto arrière",
+      "family": "vie",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "animations": [
+        {
+          "name": "course",
+          "label": "Course",
+          "row": 0,
+          "frames": 8,
+          "fps": 14,
+          "loop": true
+        },
+        {
+          "name": "saut",
+          "label": "Saut",
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "salto_arriere",
+          "label": "Salto arrière",
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "updated": 1797230252841,
+      "sol": 248,
+      "hauteurDebout": 192
     }
   }
 }
