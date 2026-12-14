@@ -13,6 +13,8 @@
      une image présente et décrit sa grille (taille d'une case, animations avec ligne et nombre d'images) ;
      toutes suivent le gabarit commun (animations/norme.json : case, taille du personnage debout, ligne de
      sol), et l'image a exactement la taille de sa grille.
+   - icônes d'interface (icones/) : index.json liste les clés de icones.json, chaque icône a un nom, une
+     catégorie connue, une origine, et son image PNG carrée de 64 px est présente (et inversement).
    Sans dépendance : node scripts/validate.mjs */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -25,6 +27,7 @@ const MULTIMONS = join(ROOT, 'multimons');
 const MONDE = join(ROOT, 'monde-multimon');
 const QUARTIERS = join(ROOT, 'quartiers');
 const ANIMATIONS = join(ROOT, 'animations');
+const ICONES = join(ROOT, 'icones');
 /** Images acceptées dans un dossier de personnage. */
 const IMAGE = /\.(webp|png|jpe?g)$/i;
 /** Au-delà, une image est probablement restée en grand format par erreur (octets). */
@@ -293,6 +296,45 @@ if (existsSync(ANIMATIONS) && Array.isArray(index)) {
   for (const id of folders) sheets += checkAnimations(id, index) || 0;
   console.log(`animations : ${folders.length} personnages, ${sheets} planches`);
 }
+
+/** Catégories des icônes d'interface. */
+const ICONE_CATEGORIES = ['ressource', 'batiment', 'interface', 'stat', 'capacite', 'objet', 'carte'];
+/** Côté d'une icône (px). */
+const ICONE_SIZE = 64;
+
+function checkIcones() {
+  const keys = readJson(join(ICONES, 'index.json'));
+  const sheet = readJson(join(ICONES, 'icones.json'));
+  if (!Array.isArray(keys) || !sheet?.icones)
+    return errors.push('icones : index.json ou icones.json mal formé');
+  if (!sheet.license) errors.push('icones : licence manquante dans icones.json');
+  if (keys.join() !== Object.keys(sheet.icones).join())
+    errors.push('icones : index.json doit lister les clés de icones.json, dans le même ordre');
+  const cited = new Set();
+  for (const [key, i] of Object.entries(sheet.icones)) {
+    if (!i.name || !i.source) errors.push(`icones ${key} : nom ou origine manquant`);
+    if (!ICONE_CATEGORIES.includes(i.category)) errors.push(`icones ${key} : catégorie inconnue`);
+    if (i.file !== `${key}.png`) errors.push(`icones ${key} : l'image doit s'appeler ${key}.png`);
+    cited.add(i.file);
+    const path = join(ICONES, i.file ?? '');
+    if (!existsSync(path)) {
+      errors.push(`icones ${key} : image absente`);
+      continue;
+    }
+    const size = imageSize(path);
+    if (size?.width !== ICONE_SIZE || size?.height !== ICONE_SIZE)
+      errors.push(
+        `icones ${key} : image de ${size?.width}×${size?.height} au lieu de ${ICONE_SIZE}×${ICONE_SIZE}`,
+      );
+  }
+  for (const name of readdirSync(ICONES)) {
+    if (IMAGE.test(name) && !cited.has(name))
+      warnings.push(`icones : image non citée dans icones.json : ${name}`);
+  }
+  console.log(`icones : ${keys.length} icônes`);
+}
+
+if (existsSync(ICONES)) checkIcones();
 
 for (const w of warnings) console.warn(`⚠ ${w}`);
 if (errors.length) {

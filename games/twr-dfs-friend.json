@@ -3,5 +3,6 @@
   "label": "Tower Defense Friends",
   "common": ["idle", "portrait"],
   "animations": ["iso_marche", "iso_actions", "iso_course", "iso_capacites"],
-  "quartiers": ["*"]
+  "quartiers": ["*"],
+  "icones": ["*"]
 }
