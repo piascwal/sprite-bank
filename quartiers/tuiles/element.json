@@ -54,6 +54,18 @@
     {
       "name": "Sous-bois",
       "change": "sol de sous-bois : mousse vert sombre, feuilles mortes rousses, aiguilles de pin, petites fougères plates vues de dessus, ombre douce et uniforme"
+    },
+    {
+      "name": "Marécage",
+      "change": "marécage vu de dessus : boue brun-vert humide, flaques d'eau sombre qui brillent, petites touffes de joncs et lentilles d'eau, mélangés en taches irrégulières"
+    },
+    {
+      "name": "Eau de mare",
+      "change": "eau de mare calme vert sombre vue de dessus, lentilles d'eau et petits nénuphars épars, reflets doux, sans fond visible"
+    },
+    {
+      "name": "Berge boueuse",
+      "change": "berge de mare en boue brune lisse et humide, petits cailloux, traces de pattes d'oiseaux, quelques brins de jonc"
     }
   ]
 }
