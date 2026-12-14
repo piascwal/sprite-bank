@@ -3,6 +3,7 @@
 import {
   buildQuartierPrompt,
   buildQuartierSheetPrompt,
+  quartierCell,
   quartierFileName,
   sheetLayout,
   type QuartierElement,
@@ -32,6 +33,6 @@ export const QUARTIERS = new CollectionTab<QuartierElement>({
         dans <code>quartiers/</code> de la banque.</p>`,
   prompt: buildQuartierPrompt,
   fileName: quartierFileName,
-  sheet: { prompt: buildQuartierSheetPrompt, layout: sheetLayout },
+  sheet: { prompt: buildQuartierSheetPrompt, layout: sheetLayout, cell: quartierCell },
   group: (e) => (e.hero ? `Quartier de ${e.hero.toUpperCase()}` : (GROUPS[e.category] ?? 'Commun')),
 });

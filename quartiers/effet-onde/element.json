@@ -1,10 +1,10 @@
 {
   "id": "effet-onde",
-  "name": "Onde de fête",
+  "name": "Onde de choc",
   "category": "effet",
-  "use": "Effets de zone au sol (danse, musique).",
+  "use": "Coups de zone au sol.",
   "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
-  "look": "anneau de lumière disco au sol vu en isométrique (ellipse 2 fois plus large que haute), fin, avec quelques notes de musique",
+  "look": "anneau de choc au sol vu en isométrique (ellipse 2 fois plus large que haute), fin et blanc-bleu",
   "framing": "effet seul, centré, il occupe environ 60 % de l'image",
   "variants": [
     {

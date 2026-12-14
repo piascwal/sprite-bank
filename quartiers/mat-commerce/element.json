@@ -1,11 +1,11 @@
 {
   "id": "mat-commerce",
-  "name": "Commerce (la salle de sport)",
+  "name": "Commerce (le club de boxe)",
   "category": "batiment",
   "hero": "mat",
   "use": "Quartier de MAT. Produit l'Argent.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le commerce du quartier de MAT, la salle de sport.",
-  "look": "boutique de sport : vitrine de baskets, survêtements et gourdes, enseigne en forme de basket — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : boutique ÉTROITE et HAUTE sur deux niveaux, grande vitrine éclairée au rez-de-chaussée, auvent rayé de couleur vive, grosse enseigne en drapeau sur la façade ; dominante rouge et jaune",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le commerce du quartier de MAT, le club de boxe.",
+  "look": "boutique de sport : vitrine de gants, shorts et ceintures, enseigne gant rouge — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : boutique ÉTROITE et HAUTE sur deux niveaux, grande vitrine éclairée au rez-de-chaussée, auvent rayé de couleur vive, grosse enseigne en drapeau sur la façade ; dominante rouge et jaune",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

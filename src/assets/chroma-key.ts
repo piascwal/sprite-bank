@@ -7,10 +7,14 @@ const KEY_FULL = 0.55;
 /** En dessous, le pixel est conservé tel quel ; entre les deux, il devient semi-transparent (bords). */
 const KEY_SOFT = 0.3;
 
-/** @param maxSide plus grand côté conservé (une planche d'animation garde plus de détails qu'une pose). */
+/**
+ * @param maxSide plus grand côté conservé (une planche d'animation garde plus de détails qu'une pose).
+ * @param crop recadrer sur le sujet (non pour les images d'une animation, qui gardent la taille de leur case).
+ */
 export function removeMagentaBackground(
   image: HTMLImageElement | HTMLCanvasElement,
   maxSide = MAX_SIDE,
+  crop = true,
 ): HTMLCanvasElement {
   const srcW = 'naturalWidth' in image ? image.naturalWidth : image.width;
   const srcH = 'naturalHeight' in image ? image.naturalHeight : image.height;
@@ -60,7 +64,7 @@ export function removeMagentaBackground(
       if (py > y1) y1 = py;
     }
   }
-  if (x1 < 0) {
+  if (x1 < 0 || !crop) {
     x0 = 0;
     y0 = 0;
     x1 = w - 1;

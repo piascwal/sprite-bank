@@ -1,0 +1,99 @@
+{
+  "id": "mar-1-recrue-anim",
+  "name": "Recrue (la patinoire) : animation",
+  "category": "recrue",
+  "hero": "mar-1",
+  "use": "Planche d'animation de « Recrue (la patinoire) » : le jeu la joue image par image (la gauche s'obtient en miroir).",
+  "subject": "Crée une planche d'animation d'un petit personnage de jeu de stratégie isométrique : une recrue du quartier de MAR-1.",
+  "look": "hockeyeur casqué et trapu, maillot bleu nuit, crosse à la main",
+  "framing": "dans chaque case, le personnage entier en pied, orienté en DIAGONALE vers le bas-droite (trois quarts face, PAS de profil), proportions trapues (tête un peu grosse), il occupe environ 70 % de la hauteur de la case, centré, les pieds à environ 90 % de la hauteur de la case",
+  "variants": [
+    {
+      "name": "Marche 1"
+    },
+    {
+      "name": "Marche 2",
+      "change": "image 2 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 3",
+      "change": "image 3 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 4",
+      "change": "image 4 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 5",
+      "change": "image 5 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 6",
+      "change": "image 6 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Attaque 1",
+      "change": "image 1 sur 6 du mouvement « attaque » : il frappe vers le bas-droite dans le style de son quartier (coup de poing, coup de pied ou coup avec son accessoire) : élan, coup bien lisible, retour en garde"
+    },
+    {
+      "name": "Attaque 2",
+      "change": "image 2 sur 6 du mouvement « attaque » : il frappe vers le bas-droite dans le style de son quartier (coup de poing, coup de pied ou coup avec son accessoire) : élan, coup bien lisible, retour en garde"
+    },
+    {
+      "name": "Attaque 3",
+      "change": "image 3 sur 6 du mouvement « attaque » : il frappe vers le bas-droite dans le style de son quartier (coup de poing, coup de pied ou coup avec son accessoire) : élan, coup bien lisible, retour en garde"
+    },
+    {
+      "name": "Attaque 4",
+      "change": "image 4 sur 6 du mouvement « attaque » : il frappe vers le bas-droite dans le style de son quartier (coup de poing, coup de pied ou coup avec son accessoire) : élan, coup bien lisible, retour en garde"
+    },
+    {
+      "name": "Attaque 5",
+      "change": "image 5 sur 6 du mouvement « attaque » : il frappe vers le bas-droite dans le style de son quartier (coup de poing, coup de pied ou coup avec son accessoire) : élan, coup bien lisible, retour en garde"
+    },
+    {
+      "name": "Attaque 6",
+      "change": "image 6 sur 6 du mouvement « attaque » : il frappe vers le bas-droite dans le style de son quartier (coup de poing, coup de pied ou coup avec son accessoire) : élan, coup bien lisible, retour en garde"
+    },
+    {
+      "name": "KO 1",
+      "change": "image 1 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+    },
+    {
+      "name": "KO 2",
+      "change": "image 2 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+    },
+    {
+      "name": "KO 3",
+      "change": "image 3 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+    },
+    {
+      "name": "KO 4",
+      "change": "image 4 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+    },
+    {
+      "name": "KO 5",
+      "change": "image 5 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Marche",
+      "frames": 6,
+      "fps": 10,
+      "action": "cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Attaque",
+      "frames": 6,
+      "fps": 12,
+      "action": "il frappe vers le bas-droite dans le style de son quartier (coup de poing, coup de pied ou coup avec son accessoire) : élan, coup bien lisible, retour en garde"
+    },
+    {
+      "name": "KO",
+      "frames": 5,
+      "fps": 10,
+      "action": "il encaisse un coup, recule, puis s'effondre au sol"
+    }
+  ]
+}

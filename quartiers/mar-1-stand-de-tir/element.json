@@ -1,11 +1,11 @@
 {
   "id": "mar-1-stand-de-tir",
-  "name": "Stand de lancer (la patinoire)",
+  "name": "Stand de tir (la patinoire)",
   "category": "batiment",
   "hero": "mar-1",
-  "use": "Quartier de MAR-1. Âge 2 : forme les recrues lanceuses (confettis, bulles, flocons…).",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le stand de lancer du quartier de MAR-1, la patinoire.",
-  "look": "lanceur de t-shirts du club, comme dans les tribunes — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : kiosque OUVERT sans murs : un toit léger sur quatre poteaux, la machine de lancer au centre, des cibles en carton rigolotes au bord ; dominante violette",
+  "use": "Quartier de MAR-1. Âge 2 : forme les recrues à distance.",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le stand de tir du quartier de MAR-1, la patinoire.",
+  "look": "lanceur automatique de palets sur un socle en glace — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : kiosque OUVERT sans murs : un toit léger sur quatre poteaux, la machine de lancer au centre, des cibles en carton rigolotes au bord ; dominante violette",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 50 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

@@ -1,10 +1,10 @@
 {
   "id": "mat-caserne",
-  "name": "Vestiaire (la salle de sport)",
+  "name": "Vestiaire (le club de boxe)",
   "category": "batiment",
   "hero": "mat",
   "use": "Quartier de MAT. Forme les recrues qui partent sur les avenues.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le vestiaire du quartier de MAT, la salle de sport.",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le vestiaire du quartier de MAT, le club de boxe.",
   "look": "vestiaire du club : bâtiment bas avec bancs, casiers et serviettes qui sèchent sur un fil — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : long bâtiment bas d'un seul niveau en forme de L, devant un petit terrain d'entraînement peint au sol (lignes, plots, cerceaux) ; dominante verte",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [

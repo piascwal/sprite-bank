@@ -1,10 +1,10 @@
 {
   "id": "effet-explosion",
-  "name": "Feu d'artifice",
+  "name": "Explosion",
   "category": "effet",
-  "use": "Quand une tour ou un bâtiment s'éteint.",
+  "use": "Quand une tour ou un bâtiment tombe.",
   "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
-  "look": "feu d'artifice cartoon : gerbe de confettis, serpentins et étincelles colorées",
+  "look": "début d'explosion cartoon : boule de fumée colorée et confettis",
   "framing": "effet seul, centré, il occupe environ 60 % de l'image",
   "variants": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "name": "Fin",
-      "change": "le même feu d'artifice qui retombe en confettis épars"
+      "change": "la même explosion qui retombe en petits nuages et confettis épars"
     }
   ]
 }

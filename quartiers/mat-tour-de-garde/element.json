@@ -1,11 +1,11 @@
 {
   "id": "mat-tour-de-garde",
-  "name": "Tour de garde (la salle de sport)",
+  "name": "Tour de garde (le club de boxe)",
   "category": "batiment",
   "hero": "mat",
-  "use": "Quartier de MAT. Défend le quartier : arrose de confettis les visiteurs proches.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le tour de garde du quartier de MAT, la salle de sport.",
-  "look": "tour d'arbitre avec un grand sifflet et un chronomètre géant au sommet — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : tour FINE et TRÈS HAUTE (trois fois plus haute que large) sur une petite emprise, plateforme panoramique au sommet ; dominante bleue",
+  "use": "Quartier de MAT. Défend le quartier : tire sur les ennemis proches.",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le tour de garde du quartier de MAT, le club de boxe.",
+  "look": "tour de guet avec un gong géant et une cloche de ring au sommet — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : tour FINE et TRÈS HAUTE (trois fois plus haute que large) sur une petite emprise, plateforme panoramique au sommet ; dominante bleue",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 50 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {
