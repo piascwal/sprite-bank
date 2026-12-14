@@ -41,6 +41,8 @@ export interface GameNeeds {
   multimons?: string[];
   /** Planches d'animation des personnages (animations/) : identifiants de planche, familles, ou « * ». */
   animations?: string[];
+  /** Éléments des quartiers isométriques (quartiers/) : identifiants, catégories, personnages, ou « * ». */
+  quartiers?: string[];
 }
 
 /** Apparence du pantin (mannequin guide, et vignette d'un personnage sans image). */

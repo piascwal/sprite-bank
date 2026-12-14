@@ -1,0 +1,22 @@
+{
+  "id": "effet-onde",
+  "name": "Onde de choc",
+  "category": "effet",
+  "use": "Coups de zone au sol.",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "anneau de choc au sol vu en isométrique (ellipse 2 fois plus large que haute), fin et blanc-bleu",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "le même effet à son maximum : plus grand et plus éclatant"
+    },
+    {
+      "name": "Fin",
+      "change": "le même anneau très large et très fin, presque effacé"
+    }
+  ]
+}

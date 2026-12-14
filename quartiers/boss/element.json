@@ -1,0 +1,22 @@
+{
+  "id": "boss",
+  "name": "Boss du centre",
+  "category": "neutre",
+  "use": "Le boss qui apparaît au centre de la carte à 10 minutes.",
+  "subject": "Crée un boss géant de jeu de stratégie isométrique, drôle et pas effrayant.",
+  "look": "pigeon géant de ville en survêtement doré, chaîne en or, baskets montantes, l'air très sûr de lui",
+  "framing": "créature entière, orientée en DIAGONALE vers le bas-droite, elle occupe environ 85 % de la hauteur de l'image, pieds à 92 % de la hauteur",
+  "variants": [
+    {
+      "name": "Debout"
+    },
+    {
+      "name": "Attaque",
+      "change": "le même pigeon qui frappe le sol de ses ailes, une onde de choc à ses pieds"
+    },
+    {
+      "name": "KO",
+      "change": "le même pigeon assommé, sur le dos, des plumes qui volent"
+    }
+  ]
+}

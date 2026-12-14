@@ -1,11 +1,11 @@
 /* Copie dans un jeu les seules images dont il a besoin, d'après ses besoins (games/<jeu>.json) :
    pour chaque personnage, les poses communes du jeu, plus celles du style du personnage (et son animal).
    Les fiches copiées ne citent que ces images. Appelé par les jeux depuis la version qu'ils ont téléchargée :
-     node scripts/copy-for-game.mjs <jeu> <personnages> [<objets de décor>] [<ennemis et PNJ>] [<multimon>] [<monde>] [<animations>]
-   Objets de décor (`props`), ennemis/PNJ (`npcs`), multimon (`multimons`), monde des multimon (`monde`) et
-   planches d'animation des personnages (`animations`) : un jeu qui en veut les liste dans ses besoins
+     node scripts/copy-for-game.mjs <jeu> <personnages> [<objets de décor>] [<ennemis et PNJ>] [<multimon>] [<monde>] [<animations>] [<quartiers>]
+   Objets de décor (`props`), ennemis/PNJ (`npcs`), multimon (`multimons`), monde des multimon (`monde`),
+   planches d'animation des personnages (`animations`) et quartiers isométriques (`quartiers`) : un jeu qui en veut les liste dans ses besoins
    (identifiants, catégories, types ou familles, ou « * » pour tous) ; ils sont copiés dans le 3e, le 4e,
-   le 5e, le 6e et le 7e dossier.
+   le 5e, le 6e, le 7e et le 8e dossier.
    Sans dépendance, pour qu'un jeu n'ait rien à installer. */
 import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -16,6 +16,7 @@ const PROPS = join(ROOT, 'props');
 const NPCS = join(ROOT, 'npcs');
 const MULTIMONS = join(ROOT, 'multimons');
 const MONDE = join(ROOT, 'monde-multimon');
+const QUARTIERS = join(ROOT, 'quartiers');
 const ANIMATIONS = join(ROOT, 'animations');
 
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -54,13 +55,15 @@ export function copyForNeeds(needs, dest) {
 }
 
 /**
- * Copie, d'une collection rangée par famille (props/, npcs/), les familles demandées : identifiants,
- * catégories, ou « * » pour toutes. `filesOf` donne les images d'une fiche.
+ * Copie, d'une collection rangée par famille (props/, npcs/…), les familles demandées : identifiants,
+ * catégories, personnage du quartier, ou « * » pour toutes. `filesOf` donne les images d'une fiche.
  */
 function copyFamilies(dir, fiche, wanted, dest, filesOf) {
   const ids = readJson(join(dir, 'index.json')).filter((id) => {
     const card = readJson(join(dir, id, fiche));
-    return wanted.has('*') || wanted.has(id) || wanted.has(card.category ?? card.type);
+    return (
+      wanted.has('*') || wanted.has(id) || wanted.has(card.category ?? card.type) || wanted.has(card.hero)
+    );
   });
   rmSync(dest, { recursive: true, force: true });
   mkdirSync(dest, { recursive: true });
@@ -121,6 +124,18 @@ export function copyMondeForNeeds(needs, dest) {
     MONDE,
     'element.json',
     new Set(needs.monde ?? []),
+    dest,
+    elementFiles,
+  );
+  return { elements: families, copied };
+}
+
+/** Copie les éléments des quartiers isométriques demandés (`needs.quartiers` : identifiants, catégories, ou « * »). */
+export function copyQuartiersForNeeds(needs, dest) {
+  const { families, copied } = copyFamilies(
+    QUARTIERS,
+    'element.json',
+    new Set(needs.quartiers ?? []),
     dest,
     elementFiles,
   );
@@ -188,12 +203,17 @@ export function copyAnimationsForGame(game, dest) {
   return copyAnimationsForNeeds(readNeeds(game), dest);
 }
 
+export function copyQuartiersForGame(game, dest) {
+  return copyQuartiersForNeeds(readNeeds(game), dest);
+}
+
 // lancé en ligne de commande (et non importé)
 if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
-  const [game, dest, propsDest, npcsDest, multimonsDest, mondeDest, animationsDest] = process.argv.slice(2);
+  const [game, dest, propsDest, npcsDest, multimonsDest, mondeDest, animationsDest, quartiersDest] =
+    process.argv.slice(2);
   if (!game || !dest)
     throw new Error(
-      'Usage : node scripts/copy-for-game.mjs <jeu> <personnages> [<objets de décor>] [<ennemis et PNJ>] [<multimon>] [<monde>] [<animations>]',
+      'Usage : node scripts/copy-for-game.mjs <jeu> <personnages> [<objets de décor>] [<ennemis et PNJ>] [<multimon>] [<monde>] [<animations>] [<quartiers>]',
     );
   const { characters, copied, skipped } = copyForGame(game, dest);
   console.log(
@@ -218,5 +238,9 @@ if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
   if (animationsDest) {
     const anims = copyAnimationsForGame(game, animationsDest);
     console.log(`${game} : ${anims.characters} personnages animés, ${anims.copied} planches copiées`);
+  }
+  if (quartiersDest) {
+    const quartiers = copyQuartiersForGame(game, quartiersDest);
+    console.log(`${game} : ${quartiers.elements} éléments de quartier, ${quartiers.copied} images copiées`);
   }
 }

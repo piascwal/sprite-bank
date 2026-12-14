@@ -219,6 +219,41 @@ export const VIEW_SHEETS: readonly SheetSpec[] = [
       ],
     ],
   }),
+  view('iso', {
+    id: 'iso_capacites',
+    label: 'Isométrique : capacités et ultime',
+    priority: 2,
+    use: 'Les deux capacités et le coup ultime du héros sur une carte isométrique (les effets sont dessinés à part).',
+    rows: [
+      [
+        seg(
+          'capacite_1_se',
+          'Capacité 1',
+          6,
+          14,
+          `sa technique signature, celle de son style de combat (coup chargé, tir d’énergie, ruée…) : élan marqué, déclenchement bien lisible, retour au repos, orienté ${SE}`,
+        ),
+      ],
+      [
+        seg(
+          'capacite_2_se',
+          'Capacité 2',
+          6,
+          14,
+          `un coup de zone : il frappe le sol ou tourne sur lui-même pour toucher tout autour, puis revient au repos, orienté ${SE}`,
+        ),
+      ],
+      [
+        seg(
+          'ultime_se',
+          'Ultime',
+          8,
+          12,
+          `son coup ultime : il se concentre, bondit haut, retombe en frappant le sol des deux poings, puis prend une pose fière, orienté ${SE}`,
+        ),
+      ],
+    ],
+  }),
   view('dessus', {
     id: 'dessus_base',
     label: 'Vue du dessus : repos, marche, course',

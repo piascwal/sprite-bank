@@ -1,0 +1,22 @@
+{
+  "id": "relief",
+  "name": "Relief",
+  "category": "terrain",
+  "use": "Montagnes et falaises qui bloquent le passage.",
+  "subject": "Crée un élément de relief pour un jeu de stratégie isométrique.",
+  "look": "gros rocher gris avec mousse et quelques herbes",
+  "framing": "bloc seul sur une base en losange isométrique, il occupe environ 70 % de la largeur de l'image, centré, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Rocher"
+    },
+    {
+      "name": "Montagne",
+      "change": "à la place, une petite montagne rocheuse au sommet enneigé, sur la même base"
+    },
+    {
+      "name": "Falaise",
+      "change": "à la place, un bloc de falaise haute aux parois verticales, sur la même base"
+    }
+  ]
+}

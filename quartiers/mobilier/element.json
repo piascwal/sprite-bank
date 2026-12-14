@@ -1,0 +1,26 @@
+{
+  "id": "mobilier",
+  "name": "Mobilier urbain",
+  "category": "terrain",
+  "use": "Petits détails qui habillent les avenues et les quartiers.",
+  "subject": "Crée un élément de mobilier urbain pour un jeu de stratégie isométrique.",
+  "look": "lampadaire moderne",
+  "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Lampadaire"
+    },
+    {
+      "name": "Banc",
+      "change": "à la place, un banc public en bois, plus bas"
+    },
+    {
+      "name": "Poubelle",
+      "change": "à la place, une poubelle de rue verte"
+    },
+    {
+      "name": "Barrière",
+      "change": "à la place, une barrière de chantier rouge et blanche"
+    }
+  ]
+}

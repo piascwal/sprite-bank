@@ -1,0 +1,22 @@
+{
+  "id": "effet-tir",
+  "name": "Tir de tour",
+  "category": "effet",
+  "use": "Projectile des tours : en vol puis à l'impact.",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "boule de confettis compacte et lumineuse avec une petite traînée",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "le même effet à son maximum : plus grand et plus éclatant"
+    },
+    {
+      "name": "Fin",
+      "change": "la même boule qui éclate en confettis"
+    }
+  ]
+}

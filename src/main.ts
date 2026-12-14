@@ -13,10 +13,11 @@ import { PROPS_HTML, initProps, openProps } from './ui/props';
 import { MULTIMONS_HTML, initMultimons, openMultimons } from './ui/multimons';
 import './ui/multimons.css';
 import './ui/char-panes.css';
-import { MONDE_HTML, initMonde, openMonde } from './ui/monde';
+import { MONDE } from './ui/monde';
+import { QUARTIERS } from './ui/quartiers';
 import { $ } from './ui/dom';
 
-/** Onglets de l'atelier : les personnages (sprites et planches d'animation), les objets de décor, les ennemis et PNJ, les multimon et leur monde. */
+/** Onglets de l'atelier : les personnages (sprites et planches d'animation), les objets de décor, les ennemis et PNJ, les multimon et leur monde, les quartiers isométriques. */
 const TABS_HTML = `
   <nav id="tabs">
     <button class="nav sm on" data-tab="chars">PERSONNAGES</button>
@@ -24,6 +25,7 @@ const TABS_HTML = `
     <button class="nav sm alt" data-tab="npcs">ENNEMIS &amp; PNJ</button>
     <button class="nav sm alt" data-tab="multimons">MULTIMON</button>
     <button class="nav sm alt" data-tab="monde">MONDE</button>
+    <button class="nav sm alt" data-tab="quartiers">QUARTIERS</button>
   </nav>`;
 
 function initTabs(): void {
@@ -39,10 +41,12 @@ function initTabs(): void {
       $('#s-npcs').classList.toggle('on', name === 'npcs');
       $('#s-multimons').classList.toggle('on', name === 'multimons');
       $('#s-monde').classList.toggle('on', name === 'monde');
+      $('#s-quartiers').classList.toggle('on', name === 'quartiers');
       if (name === 'props') void openProps();
       if (name === 'npcs') void openNpcs();
       if (name === 'multimons') void openMultimons();
-      if (name === 'monde') void openMonde();
+      if (name === 'monde') void MONDE.open();
+      if (name === 'quartiers') void QUARTIERS.open();
     });
   }
 }
@@ -55,13 +59,15 @@ async function boot(): Promise<void> {
   // banque injoignable (hors ligne) : un personnage vide pour que l'atelier reste utilisable
   if (!roster.length)
     addCharacter({ id: 'recrue', name: 'RECRUE', style: STYLE_IDS[0] ?? '', color: '#ff6a2b', custom: true });
-  $('#ui').innerHTML = TABS_HTML + CHARACTERS_HTML + PROPS_HTML + NPCS_HTML + MULTIMONS_HTML + MONDE_HTML;
+  $('#ui').innerHTML =
+    TABS_HTML + CHARACTERS_HTML + PROPS_HTML + NPCS_HTML + MULTIMONS_HTML + MONDE.html + QUARTIERS.html;
   $('#s-chars').classList.add('on');
   initTabs();
   initProps();
   initNpcs();
   initMultimons();
-  initMonde();
+  MONDE.init();
+  QUARTIERS.init();
   // l'atelier n'a qu'un écran : le bouton Retour ne sert pas
   $('#chBack').classList.add('hidden');
   initCharacters(() => {});

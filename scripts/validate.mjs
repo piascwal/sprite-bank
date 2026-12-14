@@ -7,6 +7,8 @@
      image source ou une planche d'animation (dont la description tient dans la planche) ;
    - multimon (multimons/) : de même, chaque fiche multimon.json a un nom, un type, une identité et des
      évolutions nommées et décrites ; les images des évolutions sont facultatives (à générer).
+   - monde des multimon (monde-multimon/) et quartiers isométriques (quartiers/) : de même, chaque fiche
+     element.json a un nom, une catégorie, un prompt et des variantes ; leurs images sont facultatives.
    - planches d'animation (animations/<perso>/animations.json) : le personnage existe, chaque planche cite
      une image présente et décrit sa grille (taille d'une case, animations avec ligne et nombre d'images) ;
      toutes suivent le gabarit commun (animations/norme.json : case, taille du personnage debout, ligne de
@@ -21,6 +23,7 @@ const PROPS = join(ROOT, 'props');
 const NPCS = join(ROOT, 'npcs');
 const MULTIMONS = join(ROOT, 'multimons');
 const MONDE = join(ROOT, 'monde-multimon');
+const QUARTIERS = join(ROOT, 'quartiers');
 const ANIMATIONS = join(ROOT, 'animations');
 /** Images acceptées dans un dossier de personnage. */
 const IMAGE = /\.(webp|png|jpe?g)$/i;
@@ -172,45 +175,54 @@ if (existsSync(MULTIMONS)) {
   }
 }
 
-function checkElement(id) {
-  const dir = join(MONDE, id);
-  if (!existsSync(dir))
-    return errors.push(`monde ${id} : listé dans monde-multimon/index.json mais dossier absent`);
+/**
+ * Une collection d'éléments à variantes (monde-multimon/, quartiers/) : index.json liste des éléments qui
+ * existent, chaque fiche element.json a un nom, un sujet, une apparence, un cadrage, un usage, une catégorie
+ * connue et des variantes nommées ; les images sont facultatives (à générer) mais celles citées existent.
+ */
+function checkElement(root, label, categories, id, characters) {
+  const dir = join(root, id);
+  if (!existsSync(dir)) return errors.push(`${label} ${id} : listé dans index.json mais dossier absent`);
   const e = readJson(join(dir, 'element.json'));
   if (!e) return;
-  if (e.id !== id) errors.push(`monde ${id} : element.json annonce l'id « ${e.id} »`);
+  if (e.id !== id) errors.push(`${label} ${id} : element.json annonce l'id « ${e.id} »`);
   if (!e.name || !e.subject || !e.look || !e.framing || !e.use)
-    errors.push(`monde ${id} : nom, sujet, apparence, cadrage ou usage manquant`);
-  if (!['personnage', 'insigne', 'objet'].includes(e.category))
-    errors.push(`monde ${id} : catégorie inconnue`);
-  if (!Array.isArray(e.variants) || !e.variants.length) return errors.push(`monde ${id} : aucune variante`);
+    errors.push(`${label} ${id} : nom, sujet, apparence, cadrage ou usage manquant`);
+  if (!categories.includes(e.category)) errors.push(`${label} ${id} : catégorie inconnue`);
+  if (e.hero !== undefined && !characters.includes(e.hero))
+    errors.push(`${label} ${id} : personnage inconnu « ${e.hero} »`);
+  if (!Array.isArray(e.variants) || !e.variants.length)
+    return errors.push(`${label} ${id} : aucune variante`);
   const cited = new Set();
   e.variants.forEach((v, i) => {
-    if (!v.name) errors.push(`monde ${id} : variante ${i + 1} sans nom`);
-    if (i > 0 && !v.change) errors.push(`monde ${id} : variante ${i + 1} sans « change »`);
+    if (!v.name) errors.push(`${label} ${id} : variante ${i + 1} sans nom`);
+    if (i > 0 && !v.change) errors.push(`${label} ${id} : variante ${i + 1} sans « change »`);
     if (!v.file) return;
     cited.add(v.file);
-    if (!existsSync(join(dir, v.file))) errors.push(`monde ${id} : image citée absente : ${v.file}`);
+    if (!existsSync(join(dir, v.file))) errors.push(`${label} ${id} : image citée absente : ${v.file}`);
   });
   for (const name of readdirSync(dir)) {
     if (IMAGE.test(name) && !cited.has(name))
-      warnings.push(`monde ${id} : image non citée dans element.json : ${name}`);
+      warnings.push(`${label} ${id} : image non citée dans element.json : ${name}`);
   }
 }
 
-if (existsSync(MONDE)) {
-  const elements = readJson(join(MONDE, 'index.json'));
-  if (!Array.isArray(elements)) errors.push('monde-multimon/index.json doit être une liste d’identifiants');
-  else {
-    if (new Set(elements).size !== elements.length)
-      errors.push('identifiant en double dans monde-multimon/index.json');
-    for (const id of elements) checkElement(id);
-    const variants = elements.flatMap((id) => readJson(join(MONDE, id, 'element.json'))?.variants ?? []);
-    console.log(
-      `monde-multimon : ${elements.length} éléments, ${variants.filter((v) => v.file).length} / ${variants.length} images dessinées`,
-    );
-  }
+function checkCollection(root, label, categories) {
+  if (!existsSync(root)) return;
+  const elements = readJson(join(root, 'index.json'));
+  if (!Array.isArray(elements)) return errors.push(`${label}/index.json doit être une liste d’identifiants`);
+  if (new Set(elements).size !== elements.length)
+    errors.push(`identifiant en double dans ${label}/index.json`);
+  const characters = readJson(join(CHARACTERS, 'index.json')) ?? [];
+  for (const id of elements) checkElement(root, label, categories, id, characters);
+  const variants = elements.flatMap((id) => readJson(join(root, id, 'element.json'))?.variants ?? []);
+  console.log(
+    `${label} : ${elements.length} éléments, ${variants.filter((v) => v.file).length} / ${variants.length} images dessinées`,
+  );
 }
+
+checkCollection(MONDE, 'monde-multimon', ['personnage', 'insigne', 'objet']);
+checkCollection(QUARTIERS, 'quartiers', ['batiment', 'tour', 'recrue', 'neutre', 'terrain', 'effet']);
 
 /** Largeur et hauteur d'une image WebP ou PNG, lues dans son en-tête (null si format inconnu). */
 function imageSize(path) {

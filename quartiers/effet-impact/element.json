@@ -1,0 +1,22 @@
+{
+  "id": "effet-impact",
+  "name": "Impact",
+  "category": "effet",
+  "use": "Quand un coup touche.",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "petite étoile de choc jaune et blanche aux pointes nettes",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "le même effet à son maximum : plus grand et plus éclatant"
+    },
+    {
+      "name": "Fin",
+      "change": "le même effet qui se disperse en petits éclats"
+    }
+  ]
+}

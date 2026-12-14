@@ -1,0 +1,18 @@
+{
+  "id": "coffre",
+  "name": "Colis surprise",
+  "category": "neutre",
+  "use": "Coffres qui apparaissent sur la carte toutes les 3 minutes.",
+  "subject": "Crée un colis surprise de jeu de stratégie isométrique.",
+  "look": "gros carton de livraison scotché avec un nœud doré et un point d'interrogation dessiné, posé au sol",
+  "framing": "objet seul, de trois quarts, il occupe environ 45 % de la largeur de l'image, centré, sa base à 85 % de la hauteur",
+  "variants": [
+    {
+      "name": "Fermé"
+    },
+    {
+      "name": "Ouvert",
+      "change": "le même colis ouvert, rabats écartés, lumière dorée qui en sort, sans objet visible"
+    }
+  ]
+}
