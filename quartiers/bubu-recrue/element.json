@@ -5,7 +5,7 @@
   "hero": "bubu",
   "use": "Les recrues du quartier de BUBU, qui partent seules sur les avenues (la gauche s'obtient en miroir).",
   "subject": "Crée un petit personnage de jeu de stratégie isométrique : une recrue du quartier de BUBU, la centrale.",
-  "look": "technicien rigolo en combinaison bleue, lunettes de protection, gant électrique lumineux",
+  "look": "technicien rigolo en combinaison bleue, lunettes de protection, lampe torche qui projette des paillettes",
   "framing": "personnage entier en pied, orienté en DIAGONALE vers le bas-droite (trois quarts face : on voit son visage et son flanc, PAS de profil, PAS de face), proportions trapues (tête un peu grosse), il occupe environ 60 % de la hauteur de l'image, centré, les pieds à environ 90 % de la hauteur",
   "variants": [
     {
@@ -16,8 +16,8 @@
       "change": "le même personnage en pleine marche, une jambe en avant, même orientation"
     },
     {
-      "name": "Attaque bas-droite",
-      "change": "le même personnage qui frappe vers le bas-droite, bras tendu, même orientation"
+      "name": "Lancer bas-droite",
+      "change": "le même personnage qui lance une poignée de confettis colorés vers le bas-droite, bras levé, l'air joyeux ; aucun coup, aucune arme, même orientation"
     },
     {
       "name": "Debout haut-droite",

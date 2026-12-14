@@ -1,11 +1,11 @@
 {
   "id": "roulie-stand-de-tir",
-  "name": "Stand de tir (la station de ski)",
+  "name": "Stand de lancer (la station de ski)",
   "category": "batiment",
   "hero": "roulie",
-  "use": "Quartier de ROULIE. Âge 2 : forme les recrues à distance.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le stand de tir du quartier de ROULIE, la station de ski.",
-  "look": "lance-boules de neige automatique sur un petit socle enneigé",
+  "use": "Quartier de ROULIE. Âge 2 : forme les recrues lanceuses (confettis, bulles, flocons…).",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le stand de lancer du quartier de ROULIE, la station de ski.",
+  "look": "souffleuse à flocons scintillants sur un petit socle enneigé — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : kiosque OUVERT sans murs : un toit léger sur quatre poteaux, la machine de lancer au centre, des cibles en carton rigolotes au bord ; dominante violette",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 50 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

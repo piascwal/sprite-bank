@@ -39,7 +39,7 @@ const ISO =
   'vue isométrique classique 2:1 (caméra en plongée à environ 30°, axes du sol en diagonale, le sujet vu depuis son angle avant, comme dans un jeu de stratégie ou de gestion isométrique)';
 
 const THEME =
-  "Univers d'aujourd'hui, coloré, décalé et plein d'humour (jamais médiéval, jamais militaire, aucune arme à feu), lisible de loin sur un petit écran.";
+  "Univers d'aujourd'hui, coloré, décalé et plein d'humour (jamais médiéval, jamais militaire, aucune arme à feu), lisible de loin sur un petit écran. Jeu familial sans AUCUNE violence : personne ne se bat, ne frappe ni ne donne de coups de pied ; on lance des confettis, des bulles, de la musique.";
 
 /** Ce qui doit rester hors de l'image, selon la catégorie. */
 const ONLY: Record<QuartierCategory, string> = {

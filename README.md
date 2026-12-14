@@ -171,8 +171,11 @@ les copie dans un 6e dossier.
 
 Pour les jeux de stratégie en vue isométrique (`quartiers/`), même direction artistique que les
 personnages : chaque personnage a son **quartier**, dont les bâtiments ont la même fonction d'un quartier à
-l'autre (QG avec une image par âge, les autres une image par niveau de 1 à 5 : atelier, commerce, vestiaire, tour de garde, stand de tir, laboratoire,
-monument) mais un look à lui (le chantier de LOLO, le club de boxe de MAT…), plus sa **recrue**. S'y
+l'autre (QG avec une image par âge, les autres une image par niveau de 1 à 5 : atelier, commerce, vestiaire, tour de garde, stand de lancer, laboratoire,
+monument) mais un look à lui (le chantier de LOLO, la salle de sport de MAT…), plus sa **recrue**. Chaque type
+de bâtiment a sa propre silhouette, décrite dans sa fiche, pour qu'on les distingue d'un coup d'œil. Ces jeux
+sont **sans aucune violence** : on lance des confettis, des bulles ou de la musique, personne ne frappe
+(planches `iso_fete` et `iso_capacites` pour les héros). S'y
 ajoutent les éléments communs aux cartes : tours d'avenue, camps neutres, boss, colis, antenne relais,
 tuiles de sol, relief, végétation, mobilier, ruines et effets (une variante par image de l'effet). Les
 fiches `element.json` ont le même format que celles du monde des multimon, avec en plus `hero` (le

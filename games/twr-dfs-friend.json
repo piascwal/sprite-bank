@@ -2,7 +2,7 @@
   "game": "twr-dfs-friend",
   "label": "Tower Defense Friends",
   "common": ["idle", "portrait"],
-  "animations": ["iso_marche", "iso_actions", "iso_course", "iso_capacites"],
+  "animations": ["iso_marche", "iso_fete", "iso_course", "iso_capacites"],
   "quartiers": ["*"],
   "icones": ["*"]
 }

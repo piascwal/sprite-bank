@@ -11,12 +11,12 @@
       "name": "Debout"
     },
     {
-      "name": "Attaque",
-      "change": "le même raton laveur qui donne un coup de patte vers le bas-droite"
+      "name": "Grimace",
+      "change": "le même raton laveur qui tire la langue et lance des miettes de pizza vers le bas-droite, l'air taquin ; aucun coup"
     },
     {
-      "name": "KO",
-      "change": "le même raton laveur assommé, allongé, des étoiles au-dessus de la tête"
+      "name": "Endormi",
+      "change": "le même raton laveur endormi, roulé en boule, des Z au-dessus de la tête"
     }
   ]
 }

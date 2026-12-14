@@ -8,19 +8,23 @@
   "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
   "variants": [
     {
-      "name": "Feuillu"
+      "name": "Feuillu",
+      "file": "1.webp"
     },
     {
       "name": "Sapin",
-      "change": "à la place, un sapin"
+      "change": "à la place, un sapin",
+      "file": "2.webp"
     },
     {
       "name": "Buisson",
-      "change": "à la place, un buisson rond, deux fois plus petit"
+      "change": "à la place, un buisson rond, deux fois plus petit",
+      "file": "3.webp"
     },
     {
       "name": "Palmier",
-      "change": "à la place, un palmier dans un grand pot"
+      "change": "à la place, un palmier dans un grand pot",
+      "file": "4.webp"
     }
   ]
 }

@@ -5,7 +5,7 @@
   "hero": "lolo",
   "use": "Quartier de LOLO. Âge 3 : produit la Réputation et donne un bonus à tout le quartier.",
   "subject": "Crée un bâtiment de jeu de stratégie isométrique : le monument du quartier de LOLO, le chantier.",
-  "look": "casque de chantier géant doré posé sur un socle en béton brut",
+  "look": "casque de chantier géant doré posé sur un socle en béton brut — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : PAS un bâtiment : une grande sculpture sur un socle en escalier, au milieu d'une petite place pavée avec bancs et fontaine ; dominante dorée",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {
