@@ -20,7 +20,7 @@ export const MULTIMONS_HTML = `
         l'évolution 1 donne la définition complète (style, identité, fond, format).</p>
         <p>Les suivants sont courts : <b>joins l'image de l'évolution précédente</b> et le prompt dit
         seulement ce qu'elle gagne. Pas d'aura ni de décor : la puissance vient du personnage et de son
-        équipement. Fond magenta : il est retiré à l'import.</p>
+        équipement. Fond transparent (ou magenta, retiré à l'import).</p>
         <p>Importe chaque image dans son emplacement, puis <b>Exporter</b> : le .zip se dépose dans
         <code>multimons/</code> de la banque. Les images importées ne sont gardées que tant que la page est
         ouverte.</p>

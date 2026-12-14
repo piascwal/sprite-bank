@@ -101,7 +101,7 @@ async function importResumed(file: File): Promise<void> {
   } else if (isSpriteKey(copied.id)) {
     try {
       await importSpriteFile(c.id, copied.id, file);
-      toast('Image importée, fond magenta retiré');
+      toast('Image importée, fond retiré');
     } catch {
       toast('Impossible de lire cette image');
     }

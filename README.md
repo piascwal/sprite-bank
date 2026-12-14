@@ -151,7 +151,7 @@ envoyer avec l'image de l'évolution précédente, sont **courts** : « fais év
 suivi des seuls ajouts (`look`), du cadrage (de 45 % à 95 % de l'image) et du rappel du fond. Un `look` ne
 décrit donc que ce que l'évolution gagne, sur le corps et l'équipement : pas d'aura, de particules ni
 d'objets en orbite, pour que les images servent aussi de personnages animés sans retouche. Les
-images s'importent dans l'atelier (le fond magenta est retiré) puis s'exportent en `.zip` à déposer dans
+images s'importent dans l'atelier (PNG à fond transparent demandé ; un fond magenta est retiré) puis s'exportent en `.zip` à déposer dans
 `multimons/`.
 
 Un jeu les demande dans ses besoins (`"multimons": ["*"]`, des identifiants ou des types), et

@@ -53,6 +53,6 @@ export function buildElementPrompt(element: MondeElement, index: number): string
     ].join('\n');
   return [
     `Reprends exactement le sujet de l'image jointe (« ${element.name} », ${element.variants[0]!.name.toLowerCase()}) : ${variant.change}.`,
-    'Même sujet, mêmes couleurs, même style, même fond magenta uni #FF00FF, même format carré, même cadrage. Pas d’aura, de particules ni de décor.',
+    'Même sujet, mêmes couleurs, même style, même fond transparent (PNG), même format carré, même cadrage. Pas d’aura, de particules ni de décor.',
   ].join('\n');
 }

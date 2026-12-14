@@ -92,6 +92,6 @@ export function buildMultimonPrompt(m: Multimon, index: number): string {
     ].join('\n');
   return [
     `Fais évoluer « ${previous.name} » (image jointe) en « ${stage.name} », évolution ${index + 1}/${total} (${stageTier(index, total)}), nettement plus puissante : ${stage.look}.`,
-    `Même créature, même style, même fond magenta uni #FF00FF, même format carré. Elle occupe environ ${framing} % de la hauteur de l'image. Pas d'aura, de particules ni de décor : la puissance vient du personnage et de son équipement.`,
+    `Même créature, même style, même fond transparent (PNG), même format carré. Elle occupe environ ${framing} % de la hauteur de l'image. Pas d'aura, de particules ni de décor : la puissance vient du personnage et de son équipement.`,
   ].join('\n');
 }

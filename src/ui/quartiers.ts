@@ -29,7 +29,7 @@ export const QUARTIERS = new CollectionTab<QuartierElement>({
         découpe et range chaque case dans son emplacement.</p>
         <p>Pour refaire une seule version, chaque emplacement garde son propre prompt (joins alors l'image
         de la 1re pour garder le même bâtiment, le même angle et la même échelle).</p>
-        <p>Une fois les images importées (le fond magenta est retiré), <b>Exporter</b> : le .zip se dépose
+        <p>Une fois les images importées (fond transparent gardé, fond magenta retiré), <b>Exporter</b> : le .zip se dépose
         dans <code>quartiers/</code> de la banque.</p>`,
   prompt: buildQuartierPrompt,
   fileName: quartierFileName,

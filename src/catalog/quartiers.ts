@@ -87,7 +87,7 @@ export function buildQuartierPrompt(element: QuartierElement, index: number): st
     ].join('\n');
   return [
     `Reprends exactement le sujet de l'image jointe (« ${element.name} », ${element.variants[0]!.name.toLowerCase()}) : ${variant.change}.`,
-    'Même style pixel art, même angle isométrique, mêmes couleurs, même fond magenta uni #FF00FF, même format carré, même échelle et même position de la dalle au sol. Aucun texte.',
+    'Même style pixel art, même angle isométrique, mêmes couleurs, même fond transparent (PNG), même format carré, même échelle et même position de la dalle au sol. Aucun texte.',
   ].join('\n');
 }
 

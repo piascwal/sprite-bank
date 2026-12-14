@@ -7,15 +7,14 @@ import { LIFE_SHEETS_2 } from './anim-life-2';
 import { styleSheets } from './anim-style';
 import type { SheetFamily, SheetSegment, SheetSpec } from './anim-types';
 import { VIEW_SHEETS, VIEW_TEXT } from './anim-views';
-import { ART_DIRECTION } from './prompts';
+import { ART_DIRECTION, BACKGROUND } from './prompts';
 import type { Character } from './types';
 
 /**
- * Fond : PNG transparent (l'IA le sait faire, et on évite le liseré rose du détourage). Le magenta reste
+ * Fond : PNG transparent, le même que toutes les autres images (BACKGROUND). Le magenta reste
  * en secours : l'import accepte les deux.
  */
-export const SHEET_BACKGROUND =
-  'Fond : TRANSPARENT, image PNG avec canal alpha. Ne dessine PAS de damier gris et blanc pour simuler la transparence, aucun sol, aucun décor, aucune ombre portée. Si tu ne peux vraiment pas produire de transparence, utilise à la place un aplat uni magenta pur #FF00FF, sans aucune teinte magenta sur le sujet.';
+export const SHEET_BACKGROUND = BACKGROUND;
 
 /** Au plus 3 lignes par planche, au plus 2 mouvements par ligne (limite de l'IA d'images). */
 export const MAX_ROWS = 3;

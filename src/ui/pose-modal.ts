@@ -274,7 +274,7 @@ async function importFile(event: Event): Promise<void> {
   if (!file || !open) return;
   try {
     await importSpriteFile(open.char.id, open.key, file);
-    toast('Image importée, fond magenta retiré');
+    toast('Image importée, fond retiré');
     refresh();
   } catch {
     toast('Impossible de lire cette image');
