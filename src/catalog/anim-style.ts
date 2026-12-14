@@ -3,7 +3,7 @@
    ses projectiles et son animal de compagnie. Les gestes reprennent la description de leur image fixe
    (special-poses.ts) : l'animation montre la préparation, ce geste, puis le retour en garde. */
 import { SPECIAL_POSES, type SpecialSpriteKey } from './special-poses';
-import { seg, type SheetSegment, type SheetSpec } from './anim-types';
+import { seg, type SheetSegment, type SheetSpec, type SheetSubject } from './anim-types';
 import type { GameStyle } from './types';
 
 type GestureKey = Exclude<SpecialSpriteKey, `pj_${string}`>;
@@ -192,6 +192,10 @@ function superSheet(game: GameStyle, gestures: GestureKey[]): SheetSpec {
   });
 }
 
+/** Sujet d'une planche d'après son identifiant (le personnage, sauf les effets et l'animal du style). */
+export const sheetSubject = (id: string): SheetSubject =>
+  id.startsWith('style_effets') ? 'effet' : id === PET_SHEET_ID ? 'animal' : 'personnage';
+
 function effectSheets(label: string, projectiles: SpecialSpriteKey[]): SheetSpec[] {
   return chunks(projectiles, 3).map((keys, i) => ({
     id: i ? `style_effets_${i + 1}` : 'style_effets',
@@ -226,8 +230,10 @@ function effectSheets(label: string, projectiles: SpecialSpriteKey[]): SheetSpec
   }));
 }
 
+const PET_SHEET_ID = 'style_animal';
+
 const PET_SHEET: SheetSpec = {
-  id: 'style_animal',
+  id: PET_SHEET_ID,
   label: 'Animal de compagnie',
   family: 'style',
   view: 'cote',

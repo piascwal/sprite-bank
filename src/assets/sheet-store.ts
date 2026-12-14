@@ -1,9 +1,12 @@
 /* Planches d'animation importées sur cet appareil, enregistrées dans IndexedDB : sur téléphone, passer à
    l'appli d'IA puis revenir peut recharger la page, et rien ne doit se perdre avant l'export.
+   Une planche importée avant le gabarit commun des planches y est remise au rechargement.
    Une planche importée disparaît d'elle-même quand la banque a reçu la même (ou une plus récente). */
 import { kvStore } from '../core/storage';
 import type { AnimationsFile } from '../catalog/anim-types';
+import { encodeImage, extensionOf, toCanvas } from './image-codec';
 import type { ImportedSheet } from './sheet-import';
+import { isNormalized, renormalizeSheet } from './sheet-renorm';
 
 const PREFIX = 'anim:';
 const keyOf = (charId: string, sheetId: string) => `${PREFIX}${charId}:${sheetId}`;
@@ -22,15 +25,29 @@ export const charactersWithImports = (): string[] =>
 export function loadImportedSheets(): Promise<void> {
   loading ??= kvStore
     .entries<ImportedSheet>()
-    .then((all) => {
+    .then(async (all) => {
       for (const { key, value } of all) {
         if (!key.startsWith(PREFIX)) continue;
         const [charId, sheetId] = key.slice(PREFIX.length).split(':');
-        if (charId && sheetId) remember(charId, sheetId, value);
+        if (!charId || !sheetId) continue;
+        // importée avant le gabarit commun : remise au gabarit avant d'être montrée ou exportée
+        if (isNormalized(value.entry)) remember(charId, sheetId, value);
+        else await saveImportedSheet(charId, sheetId, await toNorm(value, sheetId)).catch(() => {});
       }
     })
     .catch(() => {});
   return loading;
+}
+
+async function toNorm(sheet: ImportedSheet, sheetId: string): Promise<ImportedSheet> {
+  const image = toCanvas(await createImageBitmap(sheet.blob));
+  const { canvas, entry, warnings } = renormalizeSheet(image, sheet.entry, sheetId);
+  const blob = await encodeImage(canvas, 'sprite');
+  return {
+    blob,
+    entry: { ...entry, file: `${sheetId}.${extensionOf(blob)}` },
+    warnings: [...sheet.warnings, ...warnings],
+  };
 }
 
 function remember(charId: string, sheetId: string, sheet: ImportedSheet): void {

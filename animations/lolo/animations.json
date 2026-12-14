@@ -7,8 +7,8 @@
       "family": "combat",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 161,
-      "frameHeight": 243,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "garde",
@@ -35,7 +35,9 @@
           "loop": true
         }
       ],
-      "updated": 1797064138195
+      "updated": 1797064138195,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "combat_poings": {
       "file": "combat_poings.webp",
@@ -43,7 +45,7 @@
       "family": "combat",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 217,
+      "frameWidth": 256,
       "frameHeight": 256,
       "animations": [
         {
@@ -79,7 +81,9 @@
           "loop": false
         }
       ],
-      "updated": 1797064138678
+      "updated": 1797064138678,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "style_speciaux": {
       "file": "style_speciaux.webp",
@@ -87,8 +91,8 @@
       "family": "style",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 152,
-      "frameHeight": 216,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "ground_slam",
@@ -108,7 +112,9 @@
         }
       ],
       "style": "heavy",
-      "updated": 1797064138927
+      "updated": 1797064138927,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "rpg_marche": {
       "file": "rpg_marche.webp",
@@ -116,8 +122,8 @@
       "family": "vue",
       "view": "rpg",
       "regard": "une ligne par direction",
-      "frameWidth": 126,
-      "frameHeight": 231,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "marche_bas",
@@ -144,7 +150,9 @@
           "loop": true
         }
       ],
-      "updated": 1797064139168
+      "updated": 1797064139168,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "zelda_marche": {
       "file": "zelda_marche.webp",
@@ -152,8 +160,8 @@
       "family": "vue",
       "view": "zelda",
       "regard": "une ligne par direction",
-      "frameWidth": 163,
-      "frameHeight": 224,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "course_bas",
@@ -180,7 +188,9 @@
           "loop": true
         }
       ],
-      "updated": 1797064139515
+      "updated": 1797064139515,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "dessus_base": {
       "file": "dessus_base.webp",
@@ -188,8 +198,8 @@
       "family": "vue",
       "view": "dessus",
       "regard": "droite",
-      "frameWidth": 189,
-      "frameHeight": 173,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "repos",
@@ -224,7 +234,9 @@
           "loop": true
         }
       ],
-      "updated": 1797064139806
+      "updated": 1797064139806,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "iso_marche": {
       "file": "iso_marche.webp",
@@ -232,8 +244,8 @@
       "family": "vue",
       "view": "iso",
       "regard": "une ligne par direction",
-      "frameWidth": 131,
-      "frameHeight": 233,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "repos_se",
@@ -268,7 +280,9 @@
           "loop": true
         }
       ],
-      "updated": 1797064140129
+      "updated": 1797064140129,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "vie_emotions": {
       "file": "vie_emotions.webp",
@@ -276,8 +290,8 @@
       "family": "vie",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 165,
-      "frameHeight": 249,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "joie",
@@ -304,7 +318,9 @@
           "loop": false
         }
       ],
-      "updated": 1797082781425
+      "updated": 1797082781425,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "iso_actions": {
       "file": "iso_actions.webp",
@@ -312,8 +328,8 @@
       "family": "vue",
       "view": "iso",
       "regard": "une ligne par direction",
-      "frameWidth": 219,
-      "frameHeight": 235,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "attaque_se",
@@ -348,7 +364,9 @@
           "loop": false
         }
       ],
-      "updated": 1797082781702
+      "updated": 1797082781702,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "combat_accroupi": {
       "file": "combat_accroupi.webp",
@@ -356,8 +374,8 @@
       "family": "combat",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 195,
-      "frameHeight": 251,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "accroupir",
@@ -408,7 +426,9 @@
           "loop": false
         }
       ],
-      "updated": 1797082781980
+      "updated": 1797082781980,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "zelda_attaque": {
       "file": "zelda_attaque.webp",
@@ -416,8 +436,8 @@
       "family": "vue",
       "view": "zelda",
       "regard": "une ligne par direction",
-      "frameWidth": 224,
-      "frameHeight": 244,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "attaque_bas",
@@ -444,7 +464,9 @@
           "loop": false
         }
       ],
-      "updated": 1797082782218
+      "updated": 1797082782218,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "combat_defense": {
       "file": "combat_defense.webp",
@@ -452,8 +474,8 @@
       "family": "combat",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 197,
-      "frameHeight": 237,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "parade",
@@ -496,7 +518,9 @@
           "loop": false
         }
       ],
-      "updated": 1797082782561
+      "updated": 1797082782561,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "vie_postures": {
       "file": "vie_postures.webp",
@@ -504,8 +528,8 @@
       "family": "vie",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 187,
-      "frameHeight": 223,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "s_asseoir",
@@ -548,7 +572,9 @@
           "loop": true
         }
       ],
-      "updated": 1797082782849
+      "updated": 1797082782849,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "vie_acrobaties": {
       "file": "vie_acrobaties.webp",
@@ -556,8 +582,8 @@
       "family": "vie",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 253,
-      "frameHeight": 239,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "roulade",
@@ -584,7 +610,9 @@
           "loop": true
         }
       ],
-      "updated": 1797095409912
+      "updated": 1797095409912,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "style_combo": {
       "file": "style_combo.webp",
@@ -592,8 +620,8 @@
       "family": "style",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 255,
-      "frameHeight": 252,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "combo_special",
@@ -613,7 +641,9 @@
         }
       ],
       "style": "heavy",
-      "updated": 1797095477234
+      "updated": 1797095477234,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "vie_base": {
       "file": "vie_base.webp",
@@ -621,8 +651,8 @@
       "family": "vie",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 173,
-      "frameHeight": 232,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "repos",
@@ -649,7 +679,9 @@
           "loop": true
         }
       ],
-      "updated": 1797095563487
+      "updated": 1797095563487,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "combat_entree": {
       "file": "combat_entree.webp",
@@ -657,7 +689,7 @@
       "family": "combat",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 155,
+      "frameWidth": 256,
       "frameHeight": 256,
       "animations": [
         {
@@ -685,7 +717,9 @@
           "loop": false
         }
       ],
-      "updated": 1797095639101
+      "updated": 1797095639101,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "combat_pieds": {
       "file": "combat_pieds.webp",
@@ -693,8 +727,8 @@
       "family": "combat",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 265,
-      "frameHeight": 239,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "pied_leger",
@@ -737,7 +771,9 @@
           "loop": false
         }
       ],
-      "updated": 1797149075803
+      "updated": 1797149075803,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "rpg_actions": {
       "file": "rpg_actions.webp",
@@ -745,8 +781,8 @@
       "family": "vue",
       "view": "rpg",
       "regard": "une ligne par direction",
-      "frameWidth": 177,
-      "frameHeight": 250,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "repos_bas",
@@ -797,7 +833,9 @@
           "loop": false
         }
       ],
-      "updated": 1797149161604
+      "updated": 1797149161604,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "combat_ko": {
       "file": "combat_ko.webp",
@@ -805,8 +843,8 @@
       "family": "combat",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 247,
-      "frameHeight": 239,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "relever",
@@ -833,7 +871,9 @@
           "loop": false
         }
       ],
-      "updated": 1797149237201
+      "updated": 1797149237201,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "zelda_actions": {
       "file": "zelda_actions.webp",
@@ -841,8 +881,8 @@
       "family": "vue",
       "view": "zelda",
       "regard": "une ligne par direction",
-      "frameWidth": 218,
-      "frameHeight": 211,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "roulade_bas",
@@ -893,7 +933,9 @@
           "loop": false
         }
       ],
-      "updated": 1797149368835
+      "updated": 1797149368835,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "vie_emotions_2": {
       "file": "vie_emotions_2.webp",
@@ -901,8 +943,8 @@
       "family": "vie",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 168,
-      "frameHeight": 236,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "peur",
@@ -945,7 +987,9 @@
           "loop": false
         }
       ],
-      "updated": 1797149445932
+      "updated": 1797149445932,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "dessus_actions": {
       "file": "dessus_actions.webp",
@@ -954,7 +998,7 @@
       "view": "dessus",
       "regard": "droite",
       "frameWidth": 256,
-      "frameHeight": 241,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "esquive",
@@ -981,7 +1025,9 @@
           "loop": false
         }
       ],
-      "updated": 1797181931069
+      "updated": 1797181931069,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "combo_rafale": {
       "file": "combo_rafale.webp",
@@ -989,8 +1035,8 @@
       "family": "combo",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 231,
-      "frameHeight": 246,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "rafale",
@@ -1001,7 +1047,9 @@
           "loop": false
         }
       ],
-      "updated": 1797182014104
+      "updated": 1797182014104,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "combo_lanceur": {
       "file": "combo_lanceur.webp",
@@ -1009,8 +1057,8 @@
       "family": "combo",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 265,
-      "frameHeight": 249,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "lanceur",
@@ -1021,7 +1069,9 @@
           "loop": false
         }
       ],
-      "updated": 1797182096998
+      "updated": 1797182096998,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "combat_sauts": {
       "file": "combat_sauts.webp",
@@ -1029,8 +1079,8 @@
       "family": "combat",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 185,
-      "frameHeight": 251,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "saut",
@@ -1065,7 +1115,9 @@
           "loop": false
         }
       ],
-      "updated": 1797182174527
+      "updated": 1797182174527,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "iso_course": {
       "file": "iso_course.webp",
@@ -1073,8 +1125,8 @@
       "family": "vue",
       "view": "iso",
       "regard": "une ligne par direction",
-      "frameWidth": 159,
-      "frameHeight": 247,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "course_se",
@@ -1109,7 +1161,9 @@
           "loop": false
         }
       ],
-      "updated": 1797182256846
+      "updated": 1797182256846,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "vie_escalade": {
       "file": "vie_escalade.webp",
@@ -1117,7 +1171,7 @@
       "family": "vie",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 187,
+      "frameWidth": 256,
       "frameHeight": 256,
       "animations": [
         {
@@ -1153,7 +1207,9 @@
           "loop": true
         }
       ],
-      "updated": 1797182592869
+      "updated": 1797182592869,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "vie_social": {
       "file": "vie_social.webp",
@@ -1161,8 +1217,8 @@
       "family": "vie",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 167,
-      "frameHeight": 231,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "saluer",
@@ -1205,7 +1261,9 @@
           "loop": false
         }
       ],
-      "updated": 1797182679480
+      "updated": 1797182679480,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "vie_repos_variantes": {
       "file": "vie_repos_variantes.webp",
@@ -1213,8 +1271,8 @@
       "family": "vie",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 156,
-      "frameHeight": 250,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "regarder",
@@ -1241,7 +1299,9 @@
           "loop": true
         }
       ],
-      "updated": 1797182764665
+      "updated": 1797182764665,
+      "sol": 248,
+      "hauteurDebout": 192
     },
     "combo_balayage": {
       "file": "combo_balayage.webp",
@@ -1249,8 +1309,8 @@
       "family": "combo",
       "view": "cote",
       "regard": "droite",
-      "frameWidth": 241,
-      "frameHeight": 200,
+      "frameWidth": 256,
+      "frameHeight": 256,
       "animations": [
         {
           "name": "balayage",
@@ -1261,7 +1321,9 @@
           "loop": false
         }
       ],
-      "updated": 1797185585069
+      "updated": 1797185585069,
+      "sol": 248,
+      "hauteurDebout": 192
     }
   }
 }

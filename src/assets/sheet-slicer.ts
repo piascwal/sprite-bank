@@ -2,8 +2,9 @@
    grille exacte. On retrouve les lignes, puis les images de chaque ligne, grâce aux bandes de fond vide
    qui les séparent, et on les range dans une grille régulière : une ligne par animation, chaque image
    centrée sur la masse du personnage et posée sur la ligne de sol de sa ligne d'origine (un saut garde
-   sa hauteur). Sans DOM : testable tel quel. */
-import type { SheetAnimation } from '../catalog/anim-types';
+   sa hauteur), le tout ramené au gabarit commun des planches (sheet-norm.ts). Sans DOM : testable tel quel. */
+import type { SheetAnimation, SheetSubject } from '../catalog/anim-types';
+import { ANIM_NORM, type AnimNorm, type MeasuredFrame, rowScales } from './sheet-norm';
 import { markFlipped, separateComponents, splitJoined } from './sheet-repair';
 
 export interface Rect {
@@ -41,7 +42,12 @@ export interface Placement {
   flip?: boolean;
   /** Pixels propres à l'image (sinon : la zone `src` de la planche). */
   own?: Frame['own'];
-  /** Coin haut gauche de l'image dans la grille rangée. */
+  /** Case de la grille rangée (colonne, ligne). */
+  col: number;
+  row: number;
+  /** Échelle de l'image (celle de sa ligne d'origine), pour la ramener au gabarit. */
+  scale: number;
+  /** Coin haut gauche de l'image, mise à l'échelle, dans la grille rangée. */
   dx: number;
   dy: number;
 }
@@ -49,6 +55,8 @@ export interface Placement {
 export interface SheetLayout {
   frameWidth: number;
   frameHeight: number;
+  /** Ligne de sol, depuis le haut de la case. */
+  ground: number;
   columns: number;
   placements: Placement[];
   animations: SheetAnimation[];
@@ -61,8 +69,6 @@ const ALPHA_MIN = 40;
 const NOISE = 2;
 /** Un bloc moins massif que cette part du plus gros est ignoré (texte, poussières). */
 const SMALL = 0.04;
-/** Marge autour de chaque image dans la grille rangée. */
-const PAD = 4;
 
 type Run = { start: number; end: number; mass: number };
 
@@ -103,7 +109,7 @@ const opaque = (alpha: ArrayLike<number>, w: number, x: number, y: number) =>
   alpha[(y * w + x) * 4 + 3]! > ALPHA_MIN;
 
 /** Resserre une zone sur ses pixels, en ne gardant que le bloc vertical principal (sans le texte au-dessus). */
-function frameIn(alpha: ArrayLike<number>, w: number, zone: Rect): Frame | null {
+export function frameIn(alpha: ArrayLike<number>, w: number, zone: Rect): Frame | null {
   const rows = new Array<number>(zone.y1 - zone.y0).fill(0);
   for (let y = zone.y0; y < zone.y1; y++)
     for (let x = zone.x0; x < zone.x1; x++) if (opaque(alpha, w, x, y)) rows[y - zone.y0]!++;
@@ -161,10 +167,13 @@ export function findFrames(rgba: ArrayLike<number>, w: number, h: number, expect
   });
 }
 
-/** Range les images trouvées en grille régulière : une ligne par animation. */
-export function layoutFrames(found: Frame[][], rows: ExpectedSegment[][]): SheetLayout {
+type Item = { f: Frame; baseline: number; source: number };
+
+/** Répartit les images de chaque ligne d'origine entre ses animations, et les mesure. */
+function groupFrames(found: Frame[][], rows: ExpectedSegment[][], baselines: number[] | undefined) {
   const warnings: string[] = [];
-  const sequences = new Map<string, { seg: ExpectedSegment; frames: { f: Frame; baseline: number }[] }>();
+  const sequences = new Map<string, { seg: ExpectedSegment; frames: Item[] }>();
+  const measured: MeasuredFrame[][] = [];
   found.forEach((frames, r) => {
     const segments = rows[r] ?? [];
     const want = segments.reduce((sum, s) => sum + s.frames, 0);
@@ -175,23 +184,48 @@ export function layoutFrames(found: Frame[][], rows: ExpectedSegment[][]): Sheet
     frames.forEach((f, i) => {
       if (f.flip) warnings.push(`Ligne ${r + 1} : image ${i + 1} retournée, remise à l'endroit`);
     });
-    const baseline = Math.max(...frames.map((f) => f.y1));
+    const baseline = baselines?.[r] ?? Math.max(...frames.map((f) => f.y1));
+    measured[r] = [];
     let next = 0;
     segments.forEach((s, k) => {
       // la dernière animation de la ligne prend ce qui reste (si l'IA a ajouté ou oublié une image)
       const take =
         k === segments.length - 1 ? frames.length - next : Math.min(s.frames, frames.length - next);
       const entry = sequences.get(s.anim) ?? { seg: s, frames: [] };
-      entry.frames.push(...frames.slice(next, next + take).map((f) => ({ f, baseline })));
+      for (const f of frames.slice(next, next + take)) {
+        entry.frames.push({ f, baseline, source: r });
+        measured[r]!.push({
+          anim: s.anim,
+          height: f.y1 - f.y0,
+          up: baseline - f.y0,
+          left: f.cx - f.x0,
+          right: f.x1 - f.cx,
+        });
+      }
       sequences.set(s.anim, entry);
       next += take;
     });
   });
-  const all = [...sequences.values()].flatMap((s) => s.frames);
-  const up = Math.max(1, ...all.map(({ f, baseline }) => baseline - f.y0));
-  const half = Math.max(1, ...all.map(({ f }) => Math.max(f.cx - f.x0, f.x1 - f.cx)));
-  const frameWidth = Math.ceil(half * 2) + PAD * 2;
-  const frameHeight = up + PAD * 2;
+  return { sequences, measured, warnings };
+}
+
+/** Range les images trouvées dans le gabarit commun (sheet-norm.ts) : une ligne par animation, chaque
+    image à l'échelle de sa ligne d'origine, centrée sur la masse du personnage, pieds sur la ligne de sol. */
+export function layoutFrames(
+  found: Frame[][],
+  rows: ExpectedSegment[][],
+  options: {
+    subject?: SheetSubject;
+    norm?: AnimNorm;
+    /** Ligne de sol de chaque ligne d'origine (sinon : le bas de ses images les plus basses). */
+    baselines?: number[];
+  } = {},
+): SheetLayout {
+  const { subject = 'personnage', norm = ANIM_NORM, baselines } = options;
+  const { sequences, measured, warnings } = groupFrames(found, rows, baselines);
+  const { scales, warnings: sizes } = rowScales(measured, subject, norm);
+  warnings.push(...sizes);
+  const { frameWidth, frameHeight, ground } = norm;
   const placements: Placement[] = [];
   const animations: SheetAnimation[] = [];
   for (const { seg, frames } of sequences.values()) {
@@ -208,17 +242,34 @@ export function layoutFrames(found: Frame[][], rows: ExpectedSegment[][]): Sheet
       fps: seg.fps,
       loop: seg.loop ?? false,
     });
-    frames.forEach(({ f, baseline }, i) =>
+    frames.forEach(({ f, baseline, source }, col) => {
+      const scale = scales[source]!;
+      const left = col * frameWidth;
+      const top = row * frameHeight;
+      // retournée, l'image a son côté droit à gauche
+      const dx = left + frameWidth / 2 - (f.flip ? f.x1 - f.cx : f.cx - f.x0) * scale;
+      let dy = top + ground - (baseline - f.y0) * scale;
+      const w = (f.x1 - f.x0) * scale;
+      const name = `« ${seg.label} » image ${col + 1}`;
+      if (dy < top) {
+        // un saut trop haut pour la case est abaissé plutôt que coupé
+        warnings.push(`${name} : trop haute pour la case, abaissée de ${Math.ceil(top - dy)} px`);
+        dy = top;
+      }
+      const over = Math.max(left - dx, dx + w - (left + frameWidth));
+      if (over > 1) warnings.push(`${name} : dépasse de la case de ${Math.ceil(over)} px, coupée`);
       placements.push({
         src: { x0: f.x0, y0: f.y0, x1: f.x1, y1: f.y1 },
         ...(f.flip ? { flip: true } : {}),
         ...(f.own ? { own: f.own } : {}),
-        // retournée, l'image a son côté droit à gauche
-        dx: Math.round(i * frameWidth + PAD + half - (f.flip ? f.x1 - f.cx : f.cx - f.x0)),
-        dy: Math.round(row * frameHeight + PAD + up - (baseline - f.y0)),
-      }),
-    );
+        col,
+        row,
+        scale,
+        dx: Math.round(dx),
+        dy: Math.round(dy),
+      });
+    });
   }
   const columns = Math.max(1, ...animations.map((a) => a.frames));
-  return { frameWidth, frameHeight, columns, placements, animations, warnings };
+  return { frameWidth, frameHeight, ground, columns, placements, animations, warnings };
 }
