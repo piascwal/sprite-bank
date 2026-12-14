@@ -43,9 +43,11 @@ export interface CollectionConfig<E extends CollectionElement> {
     /** Case de la planche où se trouve une variante (par défaut : la n-ième), et si on la recadre. */
     cell?: (element: E, index: number) => { cell: number; crop: boolean };
   };
-  /** Tout un groupe sur une seule planche (un quartier) : une ligne par élément, une colonne par variante. */
+  /** Tout un groupe sur une ou plusieurs planches : une ligne par élément, une colonne par variante. */
   groupSheet?: {
-    members: (elements: readonly E[]) => E[];
+    /** Les planches du groupe : les éléments de chacune. */
+    sheets: (elements: readonly E[]) => E[][];
+    label: (members: readonly E[]) => string;
     prompt: (members: readonly E[]) => string;
     layout: (members: readonly E[]) => { cols: number; rows: number };
   };
@@ -123,21 +125,26 @@ export class CollectionTab<E extends CollectionElement> {
     this.renderBulk();
   }
 
-  /** Le bloc « planche du groupe » : tous ses éléments et leurs variantes sur une seule image. */
+  /** Les blocs « planche du groupe » : tous ses éléments et leurs variantes sur une ou plusieurs images. */
   private groupSheetRow(name: string, list: E[]): string {
-    const members = this.cfg.groupSheet?.members(list) ?? [];
-    if (members.length < 2) return '';
-    this.groupMembers.set(name, members);
-    const n = members.reduce((sum, e) => sum + e.variants.length, 0);
-    const g = escapeHtml(name);
-    return `<div class="mmStage"><div class="mmInfo">
-        <b>Planche du quartier : les ${members.length} bâtiments et leurs ${n} versions sur une seule image</b>
-        <small>Une ligne par bâtiment, une colonne par niveau ; l'atelier la découpe et range chaque case.</small>
+    const sheets = (this.cfg.groupSheet?.sheets(list) ?? []).filter((m) => m.length >= 2);
+    return sheets
+      .map((members, k) => {
+        const key = escapeHtml(`${name}|${k}`);
+        this.groupMembers.set(`${name}|${k}`, members);
+        const n = members.reduce((sum, e) => sum + e.variants.length, 0);
+        const part = sheets.length > 1 ? ` (${k + 1}/${sheets.length})` : '';
+        const label = escapeHtml(this.cfg.groupSheet?.label(members) ?? '');
+        return `<div class="mmStage"><div class="mmInfo">
+        <b>${label} et leurs ${n} versions sur une seule image${part}</b>
+        <small>${escapeHtml(members.map((e) => e.name).join(', '))} : une ligne par élément ; l'atelier découpe la planche et range chaque case.</small>
         <div class="row">
-          <button class="nav sm" data-group-copy="${g}">COPIER LE PROMPT DU QUARTIER</button>
-          <label class="nav sm alt">IMPORTER LA PLANCHE DU QUARTIER<input type="file" accept="image/*" data-group-import="${g}" hidden /></label>
+          <button class="nav sm" data-group-copy="${key}">COPIER LE PROMPT DE LA PLANCHE</button>
+          <label class="nav sm alt">IMPORTER LA PLANCHE<input type="file" accept="image/*" data-group-import="${key}" hidden /></label>
         </div>
       </div></div>`;
+      })
+      .join('');
   }
 
   /** Le bouton d'export groupé, avec le nombre d'images pas encore exportées. */
@@ -251,7 +258,7 @@ export class CollectionTab<E extends CollectionElement> {
           this.store(e, i, await encodeImage(removeMagentaBackground(cell), 'sprite'));
           n++;
         }
-      toast(`Planche du quartier découpée : ${n} images`);
+      toast(`Planche découpée : ${n} images`);
     } catch {
       toast('Planche illisible');
     } finally {
@@ -327,7 +334,7 @@ export class CollectionTab<E extends CollectionElement> {
       if (members && this.cfg.groupSheet)
         return void copyText(
           this.cfg.groupSheet.prompt(members),
-          'Prompt du quartier copié : colle-le dans ton IA d’images',
+          'Prompt de la planche copié : colle-le dans ton IA d’images',
         );
       const button = (event.target as HTMLElement).closest<HTMLElement>('[data-el]');
       const e = this.elements.find((x) => x.id === button?.dataset.el);

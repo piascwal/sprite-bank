@@ -1,0 +1,26 @@
+{
+  "id": "fleurs",
+  "name": "Fleurs et herbes",
+  "category": "decor",
+  "use": "Petits détails semés partout sur l'herbe pour densifier la carte.",
+  "subject": "Crée un objet de décor pour un jeu de stratégie isométrique.",
+  "look": "massif rond de fleurs très colorées (rouge, jaune, violet)",
+  "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Massif de fleurs"
+    },
+    {
+      "name": "Hautes herbes",
+      "change": "à la place, une touffe de hautes herbes sauvages qui ondulent"
+    },
+    {
+      "name": "Haie",
+      "change": "à la place, une haie taillée bien droite, deux fois plus longue que haute"
+    },
+    {
+      "name": "Champignons",
+      "change": "à la place, une petite touffe de champignons à chapeau rouge à pois blancs"
+    }
+  ]
+}

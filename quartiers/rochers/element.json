@@ -1,0 +1,26 @@
+{
+  "id": "rochers",
+  "name": "Rochers et souches",
+  "category": "decor",
+  "use": "Habille les bords de la carte, les camps et le pied des collines.",
+  "subject": "Crée un objet de décor pour un jeu de stratégie isométrique.",
+  "look": "gros rocher gris arrondi, un peu de mousse verte sur le dessus",
+  "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Gros rocher"
+    },
+    {
+      "name": "Cailloux",
+      "change": "à la place, un groupe de trois petits cailloux, deux fois plus bas"
+    },
+    {
+      "name": "Souche",
+      "change": "à la place, une souche d'arbre coupée net, avec ses cernes visibles"
+    },
+    {
+      "name": "Rocher plat",
+      "change": "à la place, un rocher plat et large avec des touffes d'herbe autour"
+    }
+  ]
+}

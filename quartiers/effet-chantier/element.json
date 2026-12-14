@@ -1,0 +1,22 @@
+{
+  "id": "effet-chantier",
+  "name": "Chantier",
+  "category": "effet",
+  "use": "Quand un bâtiment se construit ou monte de niveau.",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "nuage de chantier blanc avec une planche et un marteau qui volent",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "le même nuage plus gros, avec des clous et une clé à molette qui volent"
+    },
+    {
+      "name": "Fin",
+      "change": "le même nuage qui retombe, quelques étincelles jaunes"
+    }
+  ]
+}

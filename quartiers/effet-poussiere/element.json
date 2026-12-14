@@ -1,0 +1,22 @@
+{
+  "id": "effet-poussiere",
+  "name": "Poussière",
+  "category": "effet",
+  "use": "Pas qui frappent le sol, atterrissage, arrivée d'une recrue.",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "petit nuage de poussière beige qui sort du sol, bords nets",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "le même nuage plus large et plus haut"
+    },
+    {
+      "name": "Fin",
+      "change": "le même nuage qui s'effiloche en petites boules"
+    }
+  ]
+}

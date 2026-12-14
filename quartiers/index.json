@@ -69,5 +69,19 @@
   "effet-soin",
   "effet-niveau",
   "effet-onde",
-  "effet-tir"
+  "effet-tir",
+  "rochers",
+  "fleurs",
+  "bord-de-l-eau",
+  "place",
+  "fete",
+  "vehicules",
+  "panneaux",
+  "effet-poussiere",
+  "effet-chantier",
+  "effet-effondrement",
+  "effet-ko",
+  "effet-thunes",
+  "effet-apparition",
+  "effet-capture"
 ]

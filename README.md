@@ -174,7 +174,7 @@ personnages : chaque personnage a son **quartier**, dont les bâtiments ont la m
 l'autre (QG avec une image par âge, les autres une image par niveau de 1 à 5 : atelier, commerce, vestiaire, tour de garde, stand de tir, laboratoire,
 monument) mais un look à lui (le bar du Lez de LOLO, le festival de glisse de MAT…), plus sa **recrue**. S'y
 ajoutent les éléments communs aux cartes : tours d'avenue, camps neutres, boss, colis, antenne relais,
-tuiles de sol, relief, végétation, mobilier, ruines et effets (une variante par image de l'effet). Les
+tuiles de sol, relief, ruines, objets de décor (catégorie `decor` : végétation, mobilier, rochers, fleurs, bord de l'eau, place, fête, véhicules, panneaux) et effets (une variante par image de l'effet). Les
 fiches `element.json` ont le même format que celles du monde des multimon, avec en plus `hero` (le
 personnage du quartier). L'onglet **Quartiers** de l'atelier donne les prompts (`src/catalog/quartiers.ts`)
 et importe les images. Pour économiser les générations, chaque élément a un prompt de **planche** : toutes
@@ -186,6 +186,12 @@ distingue d'un coup d'œil. Les recrues, la bestiole et le boss ont aussi une **
 (`<id>-anim` : marche, attaque, KO) : la fiche ajoute `rows` (nom, nombre d'images, cadence et action de chaque
 ligne) et ses variantes sont les images, dans l'ordre de lecture, non recadrées. Un jeu les demande dans ses besoins (`"quartiers": ["*"]`, des identifiants, des
 catégories ou des personnages), et `copy-for-game.mjs` les copie dans un 8e dossier.
+
+Trois tailles de génération, au choix : **une image** (une variante), **la planche d'un élément** (toutes ses
+variantes) ou **la planche du groupe** : tout le quartier d'un personnage (`src/catalog/quartier-planche.ts`,
+une ligne par bâtiment) ou toute une catégorie commune (`src/catalog/categorie-planche.ts`, une ligne par
+élément, répartie sur plusieurs images au-delà de 6 éléments). Tous ces prompts demandent un PNG à fond
+transparent.
 
 ## Planches d'animation des personnages
 

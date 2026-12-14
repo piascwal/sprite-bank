@@ -8,13 +8,19 @@ import {
   sheetLayout,
   type QuartierElement,
 } from '../catalog/quartiers';
-import { buildQuarterSheetPrompt, quarterLayout, quarterMembers } from '../catalog/quartier-planche';
+import {
+  buildGroupSheetPrompt,
+  groupLayout,
+  groupSheetLabel,
+  groupSheets,
+} from '../catalog/categorie-planche';
 import { CollectionTab } from './collection-tab';
 
 const GROUPS: Record<string, string> = {
   tour: 'Tours d’avenue',
   neutre: 'Camps, coffres et objectifs',
   terrain: 'Terrain',
+  decor: 'Décor',
   effet: 'Effets',
 };
 
@@ -31,6 +37,8 @@ export const QUARTIERS = new CollectionTab<QuartierElement>({
         <p>Encore plus économe : <b>la planche du quartier</b>, en tête de chaque quartier, met tous ses
         bâtiments et tous leurs niveaux sur une seule image (une ligne par bâtiment). Les images sont plus
         petites : refais à part celles qui manquent de détails.</p>
+        <p>Pareil pour les catégories communes (terrain, décor, effets, tours, camps) : <b>la planche de la
+        catégorie</b> met tous ses éléments sur une image (sur plusieurs images si elle est longue).</p>
         <p>Pour refaire une seule version, chaque emplacement garde son propre prompt (joins alors l'image
         de la 1re pour garder le même bâtiment, le même angle et la même échelle).</p>
         <p>Les images importées (PNG à fond transparent) restent sur cet appareil.
@@ -39,6 +47,11 @@ export const QUARTIERS = new CollectionTab<QuartierElement>({
   prompt: buildQuartierPrompt,
   fileName: quartierFileName,
   sheet: { prompt: buildQuartierSheetPrompt, layout: sheetLayout, cell: quartierCell },
-  groupSheet: { members: quarterMembers, prompt: buildQuarterSheetPrompt, layout: quarterLayout },
+  groupSheet: {
+    sheets: groupSheets,
+    label: groupSheetLabel,
+    prompt: buildGroupSheetPrompt,
+    layout: groupLayout,
+  },
   group: (e) => (e.hero ? `Quartier de ${e.hero.toUpperCase()}` : (GROUPS[e.category] ?? 'Commun')),
 });

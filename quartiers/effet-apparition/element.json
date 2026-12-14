@@ -1,0 +1,22 @@
+{
+  "id": "effet-apparition",
+  "name": "Apparition",
+  "category": "effet",
+  "use": "Quand un héros réapparaît au QG.",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "colonne de lumière blanche et dorée qui descend du ciel sur un cercle au sol",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "la même colonne plus large et éclatante, anneau au sol bien visible"
+    },
+    {
+      "name": "Fin",
+      "change": "la colonne qui s'éteint en étincelles, l'anneau qui s'efface"
+    }
+  ]
+}

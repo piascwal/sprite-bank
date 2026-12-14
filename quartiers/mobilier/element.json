@@ -1,7 +1,7 @@
 {
   "id": "mobilier",
   "name": "Mobilier urbain",
-  "category": "terrain",
+  "category": "decor",
   "use": "Petits détails qui habillent les avenues et les quartiers.",
   "subject": "Crée un élément de mobilier urbain pour un jeu de stratégie isométrique.",
   "look": "lampadaire moderne",

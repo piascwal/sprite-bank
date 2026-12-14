@@ -1,0 +1,26 @@
+{
+  "id": "vehicules",
+  "name": "Véhicules garés",
+  "category": "decor",
+  "use": "Garés le long des avenues et près des commerces.",
+  "subject": "Crée un objet de décor pour un jeu de stratégie isométrique.",
+  "look": "scooter moderne rouge garé sur sa béquille",
+  "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Scooter"
+    },
+    {
+      "name": "Vélo",
+      "change": "à la place, un vélo de ville vert posé sur sa béquille"
+    },
+    {
+      "name": "Voiture",
+      "change": "à la place, une petite voiture citadine bleu clair, deux fois plus longue"
+    },
+    {
+      "name": "Trottinette",
+      "change": "à la place, une trottinette électrique noire et jaune"
+    }
+  ]
+}

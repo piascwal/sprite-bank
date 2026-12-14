@@ -1,0 +1,22 @@
+{
+  "id": "effet-ko",
+  "name": "Sonné",
+  "category": "effet",
+  "use": "Au-dessus de la tête d'un héros ou d'une recrue mis KO.",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "cercle de trois étoiles jaunes qui tournent, vu un peu de dessus",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Image 1"
+    },
+    {
+      "name": "Image 2",
+      "change": "les mêmes étoiles qui ont tourné d'un tiers de tour, avec un petit oiseau bleu"
+    },
+    {
+      "name": "Image 3",
+      "change": "les mêmes étoiles qui ont encore tourné d'un tiers de tour"
+    }
+  ]
+}

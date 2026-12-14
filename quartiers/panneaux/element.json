@@ -1,0 +1,26 @@
+{
+  "id": "panneaux",
+  "name": "Panneaux et rue",
+  "category": "decor",
+  "use": "Signalisation et petits objets de rue le long des avenues.",
+  "subject": "Crée un objet de décor pour un jeu de stratégie isométrique.",
+  "look": "poteau de panneaux directionnels en forme de flèches colorées, sans texte lisible",
+  "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Panneaux"
+    },
+    {
+      "name": "Cônes",
+      "change": "à la place, trois cônes de chantier orange et blancs groupés"
+    },
+    {
+      "name": "Borne",
+      "change": "à la place, une borne d'incendie rouge"
+    },
+    {
+      "name": "Panneau d'affichage",
+      "change": "à la place, un grand panneau d'affichage sur pied avec une affiche colorée sans texte"
+    }
+  ]
+}

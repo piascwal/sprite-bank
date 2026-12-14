@@ -1,7 +1,7 @@
 {
   "id": "vegetation",
   "name": "Végétation",
-  "category": "terrain",
+  "category": "decor",
   "use": "Arbres et buissons qui habillent la carte.",
   "subject": "Crée un arbre pour un jeu de stratégie isométrique.",
   "look": "arbre feuillu bien rond, tronc court",
