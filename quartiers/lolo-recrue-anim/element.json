@@ -1,11 +1,11 @@
 {
   "id": "lolo-recrue-anim",
-  "name": "Recrue (le chantier) : animation",
+  "name": "Recrue (le bar du Lez) : animation",
   "category": "recrue",
   "hero": "lolo",
-  "use": "Planche d'animation de « Recrue (le chantier) » : le jeu la joue image par image (la gauche s'obtient en miroir).",
-  "subject": "Crée une planche d'animation d'un petit personnage de jeu de stratégie isométrique : une recrue du quartier de LOLO.",
-  "look": "ouvrier de chantier rigolo et costaud, casque jaune, gilet orange fluo, grosse clé à molette en mousse",
+  "use": "Planche d'animation de « Recrue (le bar du Lez) » : le jeu la joue image par image (la gauche s'obtient en miroir).",
+  "subject": "Crée une planche d'animation d'un petit personnage de jeu de stratégie isométrique : une recrue du quartier de LOLO, le bar du Lez (ambiance d'un bar festif et d'un parcours de running au bord du Lez à Montpellier : terrasses, guinguette, vin, bière pression, soirées salsa, coureurs le long du fleuve ; couleurs chaudes, guirlandes lumineuses, sans logo ni nom réel).",
+  "look": "fêtard sportif : tenue de running fluo, bandeau, médaille de finisher autour du cou, un verre en plastique à la main",
   "framing": "dans chaque case, le personnage entier en pied, orienté en DIAGONALE vers le bas-droite (trois quarts face, PAS de profil), proportions trapues (tête un peu grosse), il occupe environ 70 % de la hauteur de la case, centré, les pieds à environ 90 % de la hauteur de la case",
   "variants": [
     {
