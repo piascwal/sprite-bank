@@ -8,19 +8,23 @@
   "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
   "variants": [
     {
-      "name": "Gros rocher"
+      "name": "Gros rocher",
+      "file": "1.webp"
     },
     {
       "name": "Cailloux",
-      "change": "à la place, un groupe de trois petits cailloux, deux fois plus bas"
+      "change": "à la place, un groupe de trois petits cailloux, deux fois plus bas",
+      "file": "2.webp"
     },
     {
       "name": "Souche",
-      "change": "à la place, une souche d'arbre coupée net, avec ses cernes visibles"
+      "change": "à la place, une souche d'arbre coupée net, avec ses cernes visibles",
+      "file": "3.webp"
     },
     {
       "name": "Rocher plat",
-      "change": "à la place, un rocher plat et large avec des touffes d'herbe autour"
+      "change": "à la place, un rocher plat et large avec des touffes d'herbe autour",
+      "file": "4.webp"
     }
   ]
 }
