@@ -1,0 +1,412 @@
+{
+  "license": "CC0 1.0 (domaine public) : https://creativecommons.org/publicdomain/zero/1.0/",
+  "author": "Kenney (www.kenney.nl)",
+  "style": "blanc sur fond transparent, 64 × 64 px, à teinter dans le jeu",
+  "icones": {
+    "materiaux": {
+      "name": "Matériaux",
+      "category": "ressource",
+      "file": "materiaux.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "resource_planks.png"
+      }
+    },
+    "argent": {
+      "name": "Argent",
+      "category": "ressource",
+      "file": "argent.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "dollar.png"
+      }
+    },
+    "reputation": {
+      "name": "Réputation",
+      "category": "ressource",
+      "file": "reputation.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "award.png"
+      }
+    },
+    "qg": {
+      "name": "QG",
+      "category": "batiment",
+      "file": "qg.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "structure_house.png"
+      }
+    },
+    "atelier": {
+      "name": "Atelier",
+      "category": "batiment",
+      "file": "atelier.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "wrench.png"
+      }
+    },
+    "commerce": {
+      "name": "Commerce",
+      "category": "batiment",
+      "file": "commerce.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "shoppingCart.png"
+      }
+    },
+    "caserne": {
+      "name": "Vestiaire",
+      "category": "batiment",
+      "file": "caserne.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "pawns.png"
+      }
+    },
+    "stand-de-tir": {
+      "name": "Stand de tir",
+      "category": "batiment",
+      "file": "stand-de-tir.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "target.png"
+      }
+    },
+    "laboratoire": {
+      "name": "Laboratoire",
+      "category": "batiment",
+      "file": "laboratoire.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "flask_full.png"
+      }
+    },
+    "monument": {
+      "name": "Monument",
+      "category": "batiment",
+      "file": "monument.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "leaderboardsSimple.png"
+      }
+    },
+    "pause": {
+      "name": "Pause",
+      "category": "interface",
+      "file": "pause.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "pause.png"
+      }
+    },
+    "construire": {
+      "name": "Construire",
+      "category": "interface",
+      "file": "construire.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "hand_cube.png"
+      }
+    },
+    "ameliorer": {
+      "name": "Améliorer",
+      "category": "interface",
+      "file": "ameliorer.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "arrowUp.png"
+      }
+    },
+    "age": {
+      "name": "Âge suivant",
+      "category": "interface",
+      "file": "age.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "hourglass.png"
+      }
+    },
+    "recherche": {
+      "name": "Recherche",
+      "category": "interface",
+      "file": "recherche.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "book_open.png"
+      }
+    },
+    "fermer": {
+      "name": "Fermer",
+      "category": "interface",
+      "file": "fermer.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "cross.png"
+      }
+    },
+    "retour": {
+      "name": "Retour",
+      "category": "interface",
+      "file": "retour.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "return.png"
+      }
+    },
+    "valider": {
+      "name": "Valider",
+      "category": "interface",
+      "file": "valider.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "checkmark.png"
+      }
+    },
+    "son": {
+      "name": "Son",
+      "category": "interface",
+      "file": "son.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "musicOn.png"
+      }
+    },
+    "son-coupe": {
+      "name": "Son coupé",
+      "category": "interface",
+      "file": "son-coupe.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "musicOff.png"
+      }
+    },
+    "plein-ecran": {
+      "name": "Plein écran",
+      "category": "interface",
+      "file": "plein-ecran.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "larger.png"
+      }
+    },
+    "reglages": {
+      "name": "Réglages",
+      "category": "interface",
+      "file": "reglages.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "gear.png"
+      }
+    },
+    "joueurs": {
+      "name": "Joueurs",
+      "category": "interface",
+      "file": "joueurs.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "multiplayer.png"
+      }
+    },
+    "wifi": {
+      "name": "Réseau",
+      "category": "interface",
+      "file": "wifi.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "signal3.png"
+      }
+    },
+    "horloge": {
+      "name": "Horloge",
+      "category": "interface",
+      "file": "horloge.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "timer_CW_75.png"
+      }
+    },
+    "carte": {
+      "name": "Carte",
+      "category": "interface",
+      "file": "carte.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "direction_n.png"
+      }
+    },
+    "trophee": {
+      "name": "Trophée",
+      "category": "interface",
+      "file": "trophee.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "trophy.png"
+      }
+    },
+    "pv": {
+      "name": "Points de vie",
+      "category": "stat",
+      "file": "pv.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "suit_hearts.png"
+      }
+    },
+    "degats": {
+      "name": "Dégâts",
+      "category": "stat",
+      "file": "degats.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "suit_hearts_broken.png"
+      }
+    },
+    "vitesse": {
+      "name": "Vitesse",
+      "category": "stat",
+      "file": "vitesse.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "fastForward.png"
+      }
+    },
+    "portee": {
+      "name": "Portée",
+      "category": "stat",
+      "file": "portee.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "arrow_horizontal.png"
+      }
+    },
+    "recharge": {
+      "name": "Recharge",
+      "category": "stat",
+      "file": "recharge.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "arrow_rotate.png"
+      }
+    },
+    "poing": {
+      "name": "Poing",
+      "category": "capacite",
+      "file": "poing.png",
+      "source": {
+        "pack": "Game Icons Expansion",
+        "image": "fightFist.png"
+      }
+    },
+    "impact": {
+      "name": "Impact",
+      "category": "capacite",
+      "file": "impact.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "exploding.png"
+      }
+    },
+    "ruee": {
+      "name": "Ruée",
+      "category": "capacite",
+      "file": "ruee.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "arrow_right.png"
+      }
+    },
+    "flamme": {
+      "name": "Flamme",
+      "category": "capacite",
+      "file": "flamme.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "fire.png"
+      }
+    },
+    "bouclier": {
+      "name": "Bouclier",
+      "category": "capacite",
+      "file": "bouclier.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "shield.png"
+      }
+    },
+    "palet": {
+      "name": "Palet",
+      "category": "capacite",
+      "file": "palet.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "token.png"
+      }
+    },
+    "balle": {
+      "name": "Balle",
+      "category": "capacite",
+      "file": "balle.png",
+      "source": {
+        "pack": "Game Icons Expansion",
+        "image": "fightJ.png"
+      }
+    },
+    "soin": {
+      "name": "Soin",
+      "category": "capacite",
+      "file": "soin.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "plus.png"
+      }
+    },
+    "tourbillon": {
+      "name": "Tourbillon",
+      "category": "capacite",
+      "file": "tourbillon.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "arrow_clockwise.png"
+      }
+    },
+    "etoile": {
+      "name": "Étoile",
+      "category": "capacite",
+      "file": "etoile.png",
+      "source": {
+        "pack": "Game Icons",
+        "image": "star.png"
+      }
+    },
+    "coffre": {
+      "name": "Coffre",
+      "category": "carte",
+      "file": "coffre.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "pouch.png"
+      }
+    },
+    "camp": {
+      "name": "Camp",
+      "category": "carte",
+      "file": "camp.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "campfire.png"
+      }
+    },
+    "boss": {
+      "name": "Boss",
+      "category": "carte",
+      "file": "boss.png",
+      "source": {
+        "pack": "Board Game Icons",
+        "image": "skull.png"
+      }
+    }
+  }
+}

@@ -50,6 +50,10 @@ animations/                  planches d'animation des personnages (un dossier pa
   norme.json                 gabarit commun à toutes les planches : case, taille debout, ligne de sol
   <perso>/animations.json    fiche : chaque planche, sa grille (taille d'une case) et ses animations
   <perso>/<planche>.webp     la planche rangée : une ligne par animation, fond transparent
+icones/                      icônes d'interface (HUD) : Kenney, CC0, blanc sur transparent, 64 × 64 px
+  index.json                 liste des clés (une clé = un fichier <clé>.png)
+  icones.json                licence, et fiche de chaque icône : nom, catégorie, image, origine (pack Kenney)
+  <clé>.png                  l'icône, à teinter dans le jeu
 games/<jeu>.json             besoins d'un jeu : poses communes, poses et accessoire de chaque style
                              (publié par le jeu lui-même, ex. `npm run needs` dans Fighting Friends)
 format.json                  version du format des fichiers (numéro majeur des versions)
@@ -263,3 +267,13 @@ npm install
 npm run dev        # atelier sur http://localhost:5173 (lit characters/ et games/ directement)
 npm run check      # images et fiches + types + lint + tests
 ```
+
+## Icônes d'interface
+
+Les icônes du HUD (`icones/`) viennent des packs **Kenney** (Game Icons, Game Icons Expansion, Board Game
+Icons), sous licence **CC0** (domaine public, `icones/LICENSE-kenney.txt`). Chacune est recadrée en blanc sur
+fond transparent, 64 × 64 px, pour être teintée par le jeu. Catégories : `ressource`, `batiment`,
+`interface`, `stat`, `capacite`, `objet`, `carte` ; `icones.json` garde, pour chaque clé, l'image Kenney
+d'origine. Un jeu les demande dans ses besoins (`"icones": ["*"]`, des clés ou des catégories), et
+`copy-for-game.mjs` les copie à plat dans un 9e dossier. Une clé absente de la banque reste à la charge du
+jeu (icône de secours).

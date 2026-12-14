@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import {
   copyForGame,
   copyForNeeds,
+  copyIconesForNeeds,
   copyNpcsForNeeds,
   copyPropsForNeeds,
   npcFiles,
@@ -83,5 +84,27 @@ describe('copie pour un jeu', () => {
         expect(existsSync(join(dest, id, name)), `${id}/${name}`).toBe(true);
       }
     }
+  });
+
+  it('un jeu qui demande une catégorie d’icônes ne reçoit que celles-là, à plat', () => {
+    const dest = tmp();
+    const { icones } = copyIconesForNeeds({ game: 'g', label: 'G', common: [], icones: ['ressource'] }, dest);
+    const keys = read(join(dest, 'index.json')) as string[];
+    const sheet = read(join(dest, 'icones.json'));
+    expect(icones).toBe(keys.length);
+    expect(keys.length).toBeGreaterThan(0);
+    expect(Object.keys(sheet.icones)).toEqual(keys);
+    expect(sheet.license).toBeTruthy();
+    for (const key of keys) {
+      expect(sheet.icones[key].category).toBe('ressource');
+      expect(existsSync(join(dest, `${key}.png`)), key).toBe(true);
+    }
+    expect(readdirSync(dest)).toHaveLength(keys.length + 2);
+  });
+
+  it('sans icônes demandées, aucune icône', () => {
+    const dest = tmp();
+    expect(copyIconesForNeeds({ game: 'g', label: 'G', common: [] }, dest).icones).toBe(0);
+    expect(read(join(dest, 'index.json'))).toEqual([]);
   });
 });

@@ -14,4 +14,6 @@
 - Une nouvelle planche d'animation s'ajoute au catalogue (`src/catalog/anim-*.ts`) : au plus 3 lignes, au plus 2
   mouvements par ligne (vérifié par `tests/animations.test.ts`) ; les planches importées vont dans
   `animations/<perso>/` avec leur fiche `animations.json`.
+- Une nouvelle icône d'interface s'ajoute à `icones/` (PNG 64 px blanc sur transparent, fiche dans `icones.json`
+  avec son origine, clé ajoutée à `index.json`) ; uniquement des sources CC0 (Kenney).
 - Textes et commentaires en français.

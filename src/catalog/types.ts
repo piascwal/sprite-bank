@@ -43,6 +43,8 @@ export interface GameNeeds {
   animations?: string[];
   /** Éléments des quartiers isométriques (quartiers/) : identifiants, catégories, personnages, ou « * ». */
   quartiers?: string[];
+  /** Icônes d'interface (icones/) : clés, catégories, ou « * ». */
+  icones?: string[];
 }
 
 /** Apparence du pantin (mannequin guide, et vignette d'un personnage sans image). */
