@@ -1,11 +1,11 @@
 {
   "id": "roulie-commerce",
-  "name": "Commerce (la station de ski)",
+  "name": "Commerce (le temple des oracles)",
   "category": "batiment",
   "hero": "roulie",
   "use": "Quartier de ROULIE. Produit l'Argent.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le commerce du quartier de ROULIE, la station de ski.",
-  "look": "boutique de location : skis, snowboards et luges en vitrine, enseigne flocon — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : boutique ÉTROITE et HAUTE sur deux niveaux, grande vitrine éclairée au rez-de-chaussée, auvent rayé de couleur vive, grosse enseigne en drapeau sur la façade ; dominante rouge et jaune",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le commerce du quartier de ROULIE, le temple des oracles (ambiance mystique et festive : tirage de cartes, oracles, voyance, boules de cristal, croyances, mais aussi salles de concert et scènes en plein air ; violets profonds, dorés, étoiles et lunes, néons de concert, sans logo ni nom réel).",
+  "look": "boutique de voyance : tente à rideaux violets, boule de cristal en vitrine, cartes de tarot suspendues — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : boutique ÉTROITE et HAUTE sur deux niveaux, grande vitrine éclairée au rez-de-chaussée, auvent rayé de couleur vive, grosse enseigne en drapeau sur la façade ; dominante rouge et jaune",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

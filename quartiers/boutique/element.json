@@ -1,0 +1,14 @@
+{
+  "id": "boutique",
+  "name": "Stand de la boutique",
+  "category": "neutre",
+  "use": "Le stand posé à côté de chaque QG : le héros y achète ses objets.",
+  "subject": "Crée un stand de vente pour un jeu de stratégie isométrique.",
+  "look": "food-truck transformé en boutique d'équipement : auvent rayé, étagères de baskets, gants et casques, néon en forme d'étoile, enseigne sans texte",
+  "framing": "stand seul, posée sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image",
+  "variants": [
+    {
+      "name": "Ouverte"
+    }
+  ]
+}

@@ -23,6 +23,7 @@ export const QUARTIER_CATEGORIES = [
   'terrain',
   'decor',
   'effet',
+  'objet',
 ] as const;
 export type QuartierCategory = (typeof QUARTIER_CATEGORIES)[number];
 
@@ -78,6 +79,8 @@ const ONLY: Record<QuartierCategory, string> = {
     "Uniquement l'élément de terrain demandé, à bords nets : pas d'autre élément de décor, pas de personnage, aucun texte.",
   decor:
     "Uniquement l'objet de décor demandé, à bords nets : pas de sol autour (sauf son socle s'il en a un), pas de personnage, aucun texte ni logo de marque réelle.",
+  objet:
+    "Uniquement l'objet, seul, sans personnage, sans socle ni sol, aucun texte ni logo de marque réelle, à bords nets.",
   effet:
     "Uniquement l'effet, sans personnage ni objet qui le lance, à bords nets (pas de halo flou ni de dégradé qui se fond dans le fond).",
 };

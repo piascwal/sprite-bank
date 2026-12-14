@@ -1,0 +1,22 @@
+{
+  "id": "effet-mascotte",
+  "name": "Bonus de mascotte",
+  "category": "effet",
+  "use": "Quand une équipe bat une mascotte : l'aura du bonus apparaît autour de ses héros.",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "anneau d'énergie rose et doré au sol, en losange isométrique, quelques étincelles qui montent",
+  "framing": "effet seul, centré, il occupe environ 70 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "l'anneau à son maximum, colonne de lumière rose et dorée, étoiles qui montent"
+    },
+    {
+      "name": "Fin",
+      "change": "l'anneau qui se dissipe en petites étincelles"
+    }
+  ]
+}

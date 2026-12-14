@@ -1,0 +1,98 @@
+{
+  "id": "mascotte-flamant-anim",
+  "name": "Flamant rose : animation",
+  "category": "neutre",
+  "use": "Planche d'animation de « Flamant rose » : le jeu la joue image par image (la gauche s'obtient en miroir).",
+  "subject": "Crée une planche d'animation d'une mascotte géante de festival pour un jeu de stratégie isométrique, drôle et pas effrayante.",
+  "look": "flamant rose géant en costume de mascotte en peluche, lunettes de soleil en cœur, collier de fleurs, l'air fier",
+  "framing": "dans chaque case, la créature entière, orientée en DIAGONALE vers le bas-droite, elle occupe environ 80 % de la hauteur de la case, centrée, les pieds à environ 92 % de la hauteur de la case",
+  "variants": [
+    {
+      "name": "Marche 1"
+    },
+    {
+      "name": "Marche 2",
+      "change": "image 2 sur 6 du mouvement « marche » : elle avance à grands pas lourds et rigolos, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 3",
+      "change": "image 3 sur 6 du mouvement « marche » : elle avance à grands pas lourds et rigolos, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 4",
+      "change": "image 4 sur 6 du mouvement « marche » : elle avance à grands pas lourds et rigolos, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 5",
+      "change": "image 5 sur 6 du mouvement « marche » : elle avance à grands pas lourds et rigolos, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 6",
+      "change": "image 6 sur 6 du mouvement « marche » : elle avance à grands pas lourds et rigolos, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Attaque 1",
+      "change": "image 1 sur 6 du mouvement « attaque » : elle se jette en avant et bouscule d'un grand coup de ventre, une onde de choc au sol, puis se redresse"
+    },
+    {
+      "name": "Attaque 2",
+      "change": "image 2 sur 6 du mouvement « attaque » : elle se jette en avant et bouscule d'un grand coup de ventre, une onde de choc au sol, puis se redresse"
+    },
+    {
+      "name": "Attaque 3",
+      "change": "image 3 sur 6 du mouvement « attaque » : elle se jette en avant et bouscule d'un grand coup de ventre, une onde de choc au sol, puis se redresse"
+    },
+    {
+      "name": "Attaque 4",
+      "change": "image 4 sur 6 du mouvement « attaque » : elle se jette en avant et bouscule d'un grand coup de ventre, une onde de choc au sol, puis se redresse"
+    },
+    {
+      "name": "Attaque 5",
+      "change": "image 5 sur 6 du mouvement « attaque » : elle se jette en avant et bouscule d'un grand coup de ventre, une onde de choc au sol, puis se redresse"
+    },
+    {
+      "name": "Attaque 6",
+      "change": "image 6 sur 6 du mouvement « attaque » : elle se jette en avant et bouscule d'un grand coup de ventre, une onde de choc au sol, puis se redresse"
+    },
+    {
+      "name": "KO 1",
+      "change": "image 1 sur 5 du mouvement « ko » : elle encaisse un dernier coup, tourne sur elle-même et s'écroule à plat comme un costume qui se dégonfle"
+    },
+    {
+      "name": "KO 2",
+      "change": "image 2 sur 5 du mouvement « ko » : elle encaisse un dernier coup, tourne sur elle-même et s'écroule à plat comme un costume qui se dégonfle"
+    },
+    {
+      "name": "KO 3",
+      "change": "image 3 sur 5 du mouvement « ko » : elle encaisse un dernier coup, tourne sur elle-même et s'écroule à plat comme un costume qui se dégonfle"
+    },
+    {
+      "name": "KO 4",
+      "change": "image 4 sur 5 du mouvement « ko » : elle encaisse un dernier coup, tourne sur elle-même et s'écroule à plat comme un costume qui se dégonfle"
+    },
+    {
+      "name": "KO 5",
+      "change": "image 5 sur 5 du mouvement « ko » : elle encaisse un dernier coup, tourne sur elle-même et s'écroule à plat comme un costume qui se dégonfle"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Marche",
+      "frames": 6,
+      "fps": 8,
+      "action": "elle avance à grands pas lourds et rigolos, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Attaque",
+      "frames": 6,
+      "fps": 10,
+      "action": "elle se jette en avant et bouscule d'un grand coup de ventre, une onde de choc au sol, puis se redresse"
+    },
+    {
+      "name": "KO",
+      "frames": 5,
+      "fps": 8,
+      "action": "elle encaisse un dernier coup, tourne sur elle-même et s'écroule à plat comme un costume qui se dégonfle"
+    }
+  ]
+}

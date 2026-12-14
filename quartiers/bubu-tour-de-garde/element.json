@@ -1,11 +1,11 @@
 {
   "id": "bubu-tour-de-garde",
-  "name": "Tour de garde (la centrale)",
+  "name": "Tour de garde (la Tarasque)",
   "category": "batiment",
   "hero": "bubu",
   "use": "Quartier de BUBU. Défend le quartier : tire sur les ennemis proches.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le tour de garde du quartier de BUBU, la centrale.",
-  "look": "pylône métallique avec une bobine électrique au sommet qui crépite d'éclairs bleus — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : tour FINE et TRÈS HAUTE (trois fois plus haute que large) sur une petite emprise, plateforme panoramique au sommet ; dominante bleue",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le tour de garde du quartier de BUBU, la Tarasque (ambiance de la fête de la Tarasque à Tarascon en Provence : la Tarasque, dragon de carnaval rigolo en carton-pâte vert, bodegas animées, taureaux de Camargue, arènes, toits de tuiles ocre, platanes, guirlandes et fanions rouges et jaunes ; couleurs chaudes, sans logo ni nom réel).",
+  "look": "tour en pierre de rempart provençal coiffée d'une tête de Tarasque qui crache de la fumée — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : tour FINE et TRÈS HAUTE (trois fois plus haute que large) sur une petite emprise, plateforme panoramique au sommet ; dominante bleue",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 50 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

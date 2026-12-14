@@ -1,0 +1,22 @@
+{
+  "id": "mascotte",
+  "name": "Mascottes géantes",
+  "category": "neutre",
+  "use": "Mascottes géantes qui apparaissent tour à tour près du centre : l'équipe qui la bat gagne un bonus durable.",
+  "subject": "Crée une mascotte géante de festival pour un jeu de stratégie isométrique : un costume de mascotte immense, drôle et pas effrayant.",
+  "look": "flamant rose géant en costume de mascotte en peluche, lunettes de soleil en cœur, collier de fleurs, l'air fier",
+  "framing": "créature entière, orientée en DIAGONALE vers le bas-droite, elle occupe environ 85 % de la hauteur de l'image, pieds à 92 % de la hauteur",
+  "variants": [
+    {
+      "name": "Flamant rose"
+    },
+    {
+      "name": "Taureau en peluche",
+      "change": "à la place, un taureau de Camargue noir en costume de mascotte en peluche, cornes molles, foulard de féria rouge, sabots en baskets"
+    },
+    {
+      "name": "Cigale géante",
+      "change": "à la place, une cigale géante en costume de mascotte, ailes transparentes irisées, petit chapeau de paille, maracas"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "id": "bubu-recrue-anim",
-  "name": "Recrue (la centrale) : animation",
+  "name": "Recrue (la Tarasque) : animation",
   "category": "recrue",
   "hero": "bubu",
-  "use": "Planche d'animation de « Recrue (la centrale) » : le jeu la joue image par image (la gauche s'obtient en miroir).",
-  "subject": "Crée une planche d'animation d'un petit personnage de jeu de stratégie isométrique : une recrue du quartier de BUBU.",
-  "look": "technicien rigolo en combinaison bleue, lunettes de protection, gant électrique lumineux",
+  "use": "Planche d'animation de « Recrue (la Tarasque) » : le jeu la joue image par image (la gauche s'obtient en miroir).",
+  "subject": "Crée une planche d'animation d'un petit personnage de jeu de stratégie isométrique : une recrue du quartier de BUBU, la Tarasque (ambiance de la fête de la Tarasque à Tarascon en Provence : la Tarasque, dragon de carnaval rigolo en carton-pâte vert, bodegas animées, taureaux de Camargue, arènes, toits de tuiles ocre, platanes, guirlandes et fanions rouges et jaunes ; couleurs chaudes, sans logo ni nom réel).",
+  "look": "jeune gardian rigolo, chapeau noir, chemise provençale à fleurs, foulard rouge, petit trident de gardian en bois",
   "framing": "dans chaque case, le personnage entier en pied, orienté en DIAGONALE vers le bas-droite (trois quarts face, PAS de profil), proportions trapues (tête un peu grosse), il occupe environ 70 % de la hauteur de la case, centré, les pieds à environ 90 % de la hauteur de la case",
   "variants": [
     {

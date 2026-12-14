@@ -22,6 +22,7 @@ const GROUPS: Record<string, string> = {
   terrain: 'Terrain',
   decor: 'Décor',
   effet: 'Effets',
+  objet: 'Objets',
 };
 
 export const QUARTIERS = new CollectionTab<QuartierElement>({

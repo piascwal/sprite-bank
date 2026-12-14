@@ -1,11 +1,11 @@
 {
   "id": "bubu-monument",
-  "name": "Monument (la centrale)",
+  "name": "Monument (la Tarasque)",
   "category": "batiment",
   "hero": "bubu",
   "use": "Quartier de BUBU. Âge 3 : produit la Réputation et donne un bonus à tout le quartier.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le monument du quartier de BUBU, la centrale.",
-  "look": "pile électrique géante dorée qui brille, éclairs stylisés autour — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : PAS un bâtiment : une grande sculpture sur un socle en escalier, au milieu d'une petite place pavée avec bancs et fontaine ; dominante dorée",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le monument du quartier de BUBU, la Tarasque (ambiance de la fête de la Tarasque à Tarascon en Provence : la Tarasque, dragon de carnaval rigolo en carton-pâte vert, bodegas animées, taureaux de Camargue, arènes, toits de tuiles ocre, platanes, guirlandes et fanions rouges et jaunes ; couleurs chaudes, sans logo ni nom réel).",
+  "look": "statue dorée géante de la Tarasque dressée sur un socle de pierre, fanions autour — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : PAS un bâtiment : une grande sculpture sur un socle en escalier, au milieu d'une petite place pavée avec bancs et fontaine ; dominante dorée",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

@@ -1,0 +1,34 @@
+{
+  "id": "plantes",
+  "name": "Plantes à cueillir",
+  "category": "neutre",
+  "use": "Plantes posées entre les avenues : un héros qui les touche les utilise, elles repoussent ensuite.",
+  "subject": "Crée une plante magique et drôle pour un jeu de stratégie isométrique.",
+  "look": "buisson à smoothie : gros buisson rond chargé de fruits colorés brillants (mangues, fraises, myrtilles), une paille qui dépasse",
+  "framing": "plante seule, elle occupe environ 55 % de la hauteur de l'image, centrée, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Smoothie mûr"
+    },
+    {
+      "name": "Smoothie cueilli",
+      "change": "le même buisson sans fruits, quelques feuilles et un petit bourgeon"
+    },
+    {
+      "name": "Tournesol phare",
+      "change": "à la place, un tournesol géant dont le cœur est un projecteur qui brille"
+    },
+    {
+      "name": "Tournesol fané",
+      "change": "le même tournesol replié et fané, projecteur éteint"
+    },
+    {
+      "name": "Cactus pétard",
+      "change": "à la place, un cactus rond orné de mèches de feu d'artifice, prêt à exploser joyeusement"
+    },
+    {
+      "name": "Cactus repousse",
+      "change": "le même cactus tout petit, une seule mèche, en train de repousser"
+    }
+  ]
+}
