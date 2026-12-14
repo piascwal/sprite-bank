@@ -33,7 +33,7 @@ export const QUARTIERS = new CollectionTab<QuartierElement>({
         petites : refais à part celles qui manquent de détails.</p>
         <p>Pour refaire une seule version, chaque emplacement garde son propre prompt (joins alors l'image
         de la 1re pour garder le même bâtiment, le même angle et la même échelle).</p>
-        <p>Les images importées (fond transparent gardé, fond magenta retiré) restent sur cet appareil.
+        <p>Les images importées (PNG à fond transparent) restent sur cet appareil.
         <b>Exporter</b> sur un élément, ou <b>Export groupé</b> en haut pour tout ce qui n'a pas encore été
         exporté, tous quartiers confondus : le .zip se dépose dans <code>quartiers/</code> de la banque.</p>`,
   prompt: buildQuartierPrompt,

@@ -7,7 +7,11 @@ import {
   quarterLayout,
   quarterMembers,
 } from '../src/catalog/quartier-planche';
-import type { QuartierElement } from '../src/catalog/quartiers';
+import {
+  buildQuartierPrompt,
+  buildQuartierSheetPrompt,
+  type QuartierElement,
+} from '../src/catalog/quartiers';
 
 const ids = JSON.parse(readFileSync('quartiers/index.json', 'utf8')) as string[];
 const all = ids.map(
@@ -25,8 +29,17 @@ describe('planche du quartier', () => {
     expect(prompt).toContain('5 colonnes sur 8 lignes');
     expect(prompt).toContain('Format portrait 1024×1536');
     expect(prompt).toMatch(/fond transparent/i);
+    expect(prompt).not.toMatch(/magenta|#FF00FF/i);
     for (const e of members) expect(prompt).toContain(e.name);
     expect(prompt.length).toBeLessThan(8000);
+  });
+
+  it('aucun prompt de quartier ne parle de fond magenta : PNG transparent seulement', () => {
+    for (const e of all) {
+      const prompts = [buildQuartierSheetPrompt(e), ...e.variants.map((_, i) => buildQuartierPrompt(e, i))];
+      for (const prompt of prompts) expect(prompt, e.id).not.toMatch(/magenta|#FF00FF/i);
+      expect(buildQuartierPrompt(e, 0)).toContain('FOND TRANSPARENT');
+    }
   });
 
   it('ignore les éléments communs', () => {

@@ -151,7 +151,7 @@ envoyer avec l'image de l'évolution précédente, sont **courts** : « fais év
 suivi des seuls ajouts (`look`), du cadrage (de 45 % à 95 % de l'image) et du rappel du fond. Un `look` ne
 décrit donc que ce que l'évolution gagne, sur le corps et l'équipement : pas d'aura, de particules ni
 d'objets en orbite, pour que les images servent aussi de personnages animés sans retouche. Les
-images s'importent dans l'atelier (PNG à fond transparent demandé ; un fond magenta est retiré) puis s'exportent en `.zip` à déposer dans
+images s'importent dans l'atelier (PNG à fond transparent) puis s'exportent en `.zip` à déposer dans
 `multimons/`.
 
 Un jeu les demande dans ses besoins (`"multimons": ["*"]`, des identifiants ou des types), et
@@ -212,7 +212,7 @@ La liste montre par défaut les planches **manquantes seulement**, une ligne par
 **PROMPT** et **IMPORTER** : copier le prompt, le coller dans l'IA avec l'image de garde du personnage, puis
 importer l'image obtenue sur la même ligne, ou depuis le bandeau **Prompt copié** en haut de la fiche, qui
 garde la dernière pose ou planche copiée (pratique sur téléphone, en revenant de l'appli d'IA). Les planches
-importées sont gardées sur l'appareil jusqu'à l'export, et oubliées d'elles-mêmes une fois dans la banque. Le prompt demande un PNG à fond transparent (magenta `#FF00FF` en secours, retiré à l'import). L'atelier retrouve chaque image grâce aux bandes de
+importées sont gardées sur l'appareil jusqu'à l'export, et oubliées d'elles-mêmes une fois dans la banque. Le prompt demande un PNG à fond transparent, jamais de fond magenta. L'atelier retrouve chaque image grâce aux bandes de
 fond vide (les étiquettes de texte éventuelles sont ignorées) et range la planche en **grille régulière** :
 une ligne par animation, chaque image centrée sur le personnage et posée sur la ligne de sol de sa ligne
 d'origine (un saut garde sa hauteur). Un aperçu animé permet de vérifier ; un avertissement signale une

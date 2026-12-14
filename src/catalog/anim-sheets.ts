@@ -11,8 +11,8 @@ import { ART_DIRECTION, BACKGROUND } from './prompts';
 import type { Character } from './types';
 
 /**
- * Fond : PNG transparent, le même que toutes les autres images (BACKGROUND). Le magenta reste
- * en secours : l'import accepte les deux.
+ * Fond : PNG transparent, le même que toutes les autres images (BACKGROUND). Jamais de magenta dans
+ * les prompts : l'IA de Mathieu sait produire la transparence (l'import retire encore un fond magenta).
  */
 export const SHEET_BACKGROUND = BACKGROUND;
 

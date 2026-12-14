@@ -10,7 +10,7 @@ export const ART_DIRECTION =
   "pixel art 32 bits détaillé, façon jeux de combat d'arcade des années 90 : pixels nets et bien visibles, contours sombres, ombrages en aplats et en tramages, sans flou ni dégradé lisse";
 const STYLE = `Style : sprite de jeu de combat 2D en ${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence.`;
 export const BACKGROUND =
-  'Format : image PNG avec FOND TRANSPARENT (canal alpha), sans détourage à faire. Ne dessine PAS de damier gris et blanc pour simuler la transparence ; aucun sol, aucun décor, aucune ombre portée, aucun texte, aucun cadre. Si tu ne peux vraiment pas produire de transparence, utilise à la place un aplat uni magenta pur #FF00FF, sans aucune teinte magenta ou rose vif sur le sujet.';
+  'Format : image PNG avec FOND TRANSPARENT (canal alpha), sans détourage à faire. Ne dessine PAS de damier gris et blanc pour simuler la transparence ; aucun sol, aucun décor, aucune ombre portée, aucun texte, aucun cadre.';
 export const FORMAT = 'Format carré 1024×1024.';
 
 /** Hauteur d'un personnage debout dans l'image générée (en % de l'image). */
@@ -165,7 +165,7 @@ export function buildCreationPrompt(char: Character, description: string, refere
     ? `Tenue, corpulence et style : ${description.trim()}.`
     : "Tenue et corpulence : celles de la photo, transformées en tenue de combattant de jeu d'arcade (garde ses vêtements reconnaissables).";
   return (
-    `Je te joins deux images : 1) une PHOTO d'une vraie personne ; 2) le sprite « ${reference} » de mon jeu de combat, en pied sur fond magenta. ` +
+    `Je te joins deux images : 1) une PHOTO d'une vraie personne ; 2) le sprite « ${reference} » de mon jeu de combat, en pied sur fond transparent. ` +
     `Crée un NOUVEAU personnage de ce jeu, nommé « ${char.name} », d'après la personne de la photo : reprends fidèlement son visage (forme du visage, yeux, nez, sourcils, coupe et couleur de cheveux, barbe, lunettes, couleur de peau) pour qu'on la reconnaisse au premier coup d'œil. ` +
     `${look}${sizeHint(char.size)} ` +
     `Le sprite « ${reference} » sert UNIQUEMENT de modèle de direction artistique : ne reprends ni son visage, ni ses vêtements, ni ses couleurs, mais copie exactement son rendu : ${ART_DIRECTION} ; même taille de pixels, mêmes contours sombres, même niveau de détail, même éclairage et mêmes proportions tête/corps. ` +
