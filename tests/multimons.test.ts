@@ -34,7 +34,8 @@ describe('multimon', () => {
       const prompt = buildMultimonPrompt(m, i);
       expect(prompt).toContain(stage.name);
       expect(prompt).toContain(stage.look);
-      expect(prompt).toContain('#FF00FF');
+      // PNG à fond transparent demandé à chaque évolution
+      expect(prompt).toMatch(/fond transparent/i);
       // seule la 1re évolution redonne l'identité ; les suivantes partent de l'image précédente
       expect(prompt.includes(m.identity), stage.name).toBe(i === 0);
       if (i > 0) {
