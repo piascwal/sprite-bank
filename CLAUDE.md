@@ -17,3 +17,4 @@
 - Une nouvelle icône d'interface s'ajoute à `icones/` (PNG 64 px blanc sur transparent, fiche dans `icones.json`
   avec son origine, clé ajoutée à `index.json`) ; uniquement des sources CC0 (Kenney).
 - Textes et commentaires en français.
+- Prompts d'images : toujours un PNG à fond transparent (`BACKGROUND` de `src/catalog/prompts.ts`), jamais de fond magenta, même en secours (vérifié par les tests).

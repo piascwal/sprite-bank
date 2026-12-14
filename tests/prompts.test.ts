@@ -64,7 +64,15 @@ describe('prompts de génération des sprites', () => {
   it('prompt de création : photo + modèle de style, nom, taille et accessoire du style', () => {
     const small = makeCharacter({ id: 'p', name: 'PUCK', style: 'hockey', color: '#fff', size: 0.8 });
     const prompt = buildCreationPrompt(small, 'maillot rouge', 'LOLO');
-    for (const part of ['PHOTO', '« PUCK »', '« LOLO »', 'maillot rouge', 'PETITE', 'crosse', '#FF00FF']) {
+    for (const part of [
+      'PHOTO',
+      '« PUCK »',
+      '« LOLO »',
+      'maillot rouge',
+      'PETITE',
+      'crosse',
+      'FOND TRANSPARENT',
+    ]) {
       expect(prompt).toContain(part);
     }
     expect(buildCreationPrompt(ardan, '', 'LOLO')).not.toContain('PETITE');

@@ -1,6 +1,6 @@
 /* Panneau « Créer son apparence à partir d'une photo » de l'écran des sprites : un prompt à copier pour
    générer l'image de garde d'un nouveau personnage, avec une photo de la personne et l'image de garde
-   d'un personnage existant comme modèle de direction artistique (sur fond magenta, comme les autres). */
+   d'un personnage existant comme modèle de direction artistique (sur fond transparent, comme les autres). */
 import { ensureSprites, isLoaded, knowsSprite } from '../assets/repo-characters';
 import { spriteEntry } from '../assets/sprite-store';
 import { escapeHtml } from '../core/text';
@@ -51,15 +51,13 @@ function saveDesc(id: string, text: string): void {
 /** Personnages dont l'image de garde peut servir de modèle (les autres que celui qu'on crée). */
 const references = (char: Character) => roster.filter((c) => c !== char && knowsSprite(c.id, 'idle'));
 
-/** Image de garde d'un personnage, posée sur fond magenta au format des images générées. */
+/** Image de garde d'un personnage, posée sur fond transparent au format des images générées. */
 function referenceImage(char: Character): HTMLCanvasElement | null {
   const entry = spriteEntry(char.id, 'idle');
   if (!entry) return null;
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = REF_SIZE;
   const ctx = canvas.getContext('2d')!;
-  ctx.fillStyle = '#ff00ff';
-  ctx.fillRect(0, 0, REF_SIZE, REF_SIZE);
   const k = (REF_SIZE * 0.8) / entry.h;
   ctx.imageSmoothingEnabled = k < 1;
   ctx.drawImage(entry.img, (REF_SIZE - entry.w * k) / 2, REF_SIZE * 0.1, entry.w * k, entry.h * k);

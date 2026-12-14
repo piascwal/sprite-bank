@@ -56,7 +56,8 @@ describe('catalogue des planches', () => {
       for (const sheet of sheetsFor(char)) {
         const prompt = buildSheetPrompt(char, sheet);
         expect(prompt).toContain(char.name);
-        expect(prompt).toContain('#FF00FF');
+        expect(prompt).toContain('FOND TRANSPARENT');
+        expect(prompt).not.toMatch(/magenta|#FF00FF/i);
         expect(prompt).toContain(`Ligne ${sheet.rows.length} `);
         expect(prompt).not.toContain(`Ligne ${sheet.rows.length + 1} `);
         expect(prompt).toContain('AUCUN texte');

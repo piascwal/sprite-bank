@@ -36,6 +36,7 @@ describe('multimon', () => {
       expect(prompt).toContain(stage.look);
       // PNG à fond transparent demandé à chaque évolution
       expect(prompt).toMatch(/fond transparent/i);
+      expect(prompt).not.toMatch(/magenta|#FF00FF/i);
       // seule la 1re évolution redonne l'identité ; les suivantes partent de l'image précédente
       expect(prompt.includes(m.identity), stage.name).toBe(i === 0);
       if (i > 0) {
@@ -96,7 +97,8 @@ describe('monde des multimon', () => {
   it('donne un prompt complet pour la 1re variante, court ensuite', () => {
     const dresseur = elements.find((e) => e.id === 'dresseur')!;
     const first = buildElementPrompt(dresseur, 0);
-    expect(first).toContain('#FF00FF');
+    expect(first).toContain('FOND TRANSPARENT');
+    expect(first).not.toMatch(/magenta|#FF00FF/i);
     expect(first).toContain('1024×1024');
     expect(first).toContain('Uniquement le sujet');
     const next = buildElementPrompt(dresseur, 1);
