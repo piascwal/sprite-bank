@@ -4,8 +4,8 @@
   "category": "batiment",
   "hero": "roulie",
   "use": "Quartier de ROULIE. Âge 3 : produit la Réputation et donne un bonus à tout le quartier.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le monument du quartier de ROULIE, le temple des oracles (ambiance mystique et festive : tirage de cartes, oracles, voyance, boules de cristal, superstitions et destin (trèfles à quatre feuilles, fers à cheval, chats noirs, étoiles filantes, roue de la fortune), rien de religieux, mais aussi salles de concert et scènes en plein air ; violets profonds, dorés, étoiles et lunes, néons de concert, sans logo ni nom réel).",
-  "look": "trèfle à quatre feuilles géant doré dressé sur un socle, une carte de tarot et un fer à cheval à ses pieds, étoiles autour — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : PAS un bâtiment : une grande sculpture sur un socle en escalier, au milieu d'une petite place pavée avec bancs et fontaine ; dominante dorée",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le monument du quartier de ROULIE, le temple des oracles (ambiance mystique et festive : tirage de cartes, oracles, voyance, boules de cristal, spiritualité et destin (cartes oracle, pierres, encens, attrape-rêves, étoiles et lunes), rien de religieux, mais aussi salles de concert et scènes en plein air ; violets profonds, dorés, étoiles et lunes, néons de concert, sans logo ni nom réel).",
+  "look": "carte oracle géante dorée dressée sur un socle, un grand œil et une lune dessinés dessus, étoiles et cristaux autour — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : PAS un bâtiment : une grande sculpture sur un socle en escalier, au milieu d'une petite place pavée avec bancs et fontaine ; dominante dorée",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {
