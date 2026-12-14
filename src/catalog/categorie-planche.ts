@@ -41,7 +41,8 @@ const isQuarter = (members: readonly QuartierElement[]) => Boolean(members[0]?.h
 /** Les planches d'un groupe : le quartier d'un personnage tient sur une planche, une catégorie sur plusieurs. */
 export function groupSheets(elements: readonly QuartierElement[]): QuartierElement[][] {
   if (elements.some((e) => e.hero)) return [quarterMembers(elements)];
-  const members = elements.filter((e) => !e.rows?.length);
+  // les animations et les textures de sol ont leur propre planche
+  const members = elements.filter((e) => !e.rows?.length && !e.texture);
   const count = Math.ceil(members.length / MAX_LIGNES);
   const size = Math.ceil(members.length / Math.max(1, count));
   return Array.from({ length: count }, (_, k) => members.slice(k * size, (k + 1) * size));

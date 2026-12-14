@@ -5,6 +5,7 @@
    sinon une par une : la 1re reçoit le prompt complet, les suivantes un prompt court, avec la 1re jointe.
    Même direction artistique que les personnages, vue isométrique comme leurs planches « iso_* ». */
 import { ART_DIRECTION, BACKGROUND, FORMAT } from './prompts';
+import { buildTexturePrompt, buildTextureSheetPrompt } from './textures-sol';
 
 /** Une variante : son nom, ce qui change par rapport à la 1re, et son image une fois générée. */
 export interface QuartierVariant {
@@ -46,6 +47,8 @@ export interface QuartierElement {
    * dans l'ordre de lecture (toutes celles de la 1re ligne, puis de la 2e…).
    */
   rows?: QuartierRow[];
+  /** Texture de sol vue de dessus, raccordable, en style peint (pas de pixel art) : voir textures-sol.ts. */
+  texture?: boolean;
 }
 
 /** Un mouvement d'une planche d'animation : son nom, son nombre d'images, sa cadence et ce qu'on y voit. */
@@ -85,6 +88,7 @@ export const quartierFileName = (index: number, ext = 'webp') => `${index + 1}.$
 export function buildQuartierPrompt(element: QuartierElement, index: number): string {
   const variant = element.variants[index];
   if (!variant) throw new Error(`${element.id} : pas de variante n° ${index + 1}`);
+  if (element.texture) return buildTexturePrompt(element, index);
   if (index === 0)
     return [
       element.subject,
@@ -140,6 +144,7 @@ export function buildQuartierSheetPrompt(element: QuartierElement): string {
   if (element.rows?.length) return animationPrompt(element, element.rows);
   const n = element.variants.length;
   const { cols, rows, format } = sheetLayout(element);
+  if (element.texture) return buildTextureSheetPrompt(element, cols, rows);
   const empty = cols * rows - n;
   return [
     `${element.subject} Génère UNE SEULE image : une planche qui montre ${n} versions de ce même sujet, rangées en grille invisible de ${cols} colonnes sur ${rows} ligne${rows > 1 ? 's' : ''}, de gauche à droite puis de haut en bas.`,

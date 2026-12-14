@@ -1,45 +1,43 @@
 {
   "id": "tuiles",
-  "name": "Tuiles de sol",
+  "name": "Textures de sol",
   "category": "terrain",
-  "use": "Le sol de la carte, tuile par tuile.",
-  "subject": "Crée une tuile de sol pour un jeu de stratégie isométrique.",
-  "look": "herbe verte drue avec quelques touffes",
-  "framing": "une seule tuile isométrique en losange (2 fois plus large que haute), vue en plongée à 30°, avec son épaisseur de terre visible sur les deux bords avant ; elle occupe environ 90 % de la largeur de l'image, centrée",
+  "texture": true,
+  "use": "Le sol de la carte : le jeu répète chaque texture et la projette en isométrique sous les routes, la rivière et les places, qu'il trace lui-même.",
+  "subject": "Crée une texture de sol pour un jeu de stratégie vu de dessus.",
+  "look": "gazon vert dru et vivant, brins fins peints, légères variations de vert (plus clair, plus jaune, plus foncé) en taches douces, quelques petites touffes plus sombres",
+  "framing": "texture carrée vue de dessus, raccordable sur ses 4 bords, qui remplit toute l'image",
   "variants": [
     {
-      "name": "Herbe",
-      "file": "1.webp"
+      "name": "Herbe"
     },
     {
       "name": "Herbe fleurie",
-      "change": "même tuile, herbe parsemée de petites fleurs",
-      "file": "2.webp"
+      "change": "le même gazon parsemé de toutes petites fleurs blanches, jaunes et violettes, bien réparties"
     },
     {
       "name": "Terre",
-      "change": "même tuile en terre battue avec cailloux",
-      "file": "3.webp"
+      "change": "terre battue brun clair, petits cailloux et quelques brins d'herbe sèche"
     },
     {
       "name": "Bitume",
-      "change": "même tuile en bitume gris avec marquage blanc en pointillés",
-      "file": "4.webp"
+      "change": "asphalte gris anthracite à grain fin, légères taches plus sombres et petites fissures, sans aucun marquage"
     },
     {
       "name": "Pavés",
-      "change": "même tuile en pavés de place",
-      "file": "5.webp"
+      "change": "pavés de place beige clair et gris rosé, joints fins, posés en arcs réguliers"
     },
     {
       "name": "Eau",
-      "change": "même tuile remplie d'eau de rivière bleue avec reflets",
-      "file": "6.webp"
+      "change": "eau de rivière bleu turquoise vue de dessus, petites vaguelettes et reflets clairs peints, sans fond visible"
+    },
+    {
+      "name": "Roche",
+      "change": "sol rocheux gris de montagne, dalles de pierre fissurées, un peu de mousse dans les creux"
     },
     {
       "name": "Neige",
-      "change": "même tuile couverte de neige",
-      "file": "7.webp"
+      "change": "neige tassée blanc bleuté, légères ondulations et traces de vent"
     }
   ]
 }
