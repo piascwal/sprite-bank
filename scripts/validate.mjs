@@ -229,7 +229,15 @@ function checkCollection(root, label, categories) {
 }
 
 checkCollection(MONDE, 'monde-multimon', ['personnage', 'insigne', 'objet']);
-checkCollection(QUARTIERS, 'quartiers', ['batiment', 'tour', 'recrue', 'neutre', 'terrain', 'effet']);
+checkCollection(QUARTIERS, 'quartiers', [
+  'batiment',
+  'tour',
+  'recrue',
+  'neutre',
+  'terrain',
+  'decor',
+  'effet',
+]);
 
 /** Largeur et hauteur d'une image WebP ou PNG, lues dans son en-tête (null si format inconnu). */
 function imageSize(path) {

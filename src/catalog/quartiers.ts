@@ -14,7 +14,15 @@ export interface QuartierVariant {
   file?: string;
 }
 
-export const QUARTIER_CATEGORIES = ['batiment', 'tour', 'recrue', 'neutre', 'terrain', 'effet'] as const;
+export const QUARTIER_CATEGORIES = [
+  'batiment',
+  'tour',
+  'recrue',
+  'neutre',
+  'terrain',
+  'decor',
+  'effet',
+] as const;
 export type QuartierCategory = (typeof QUARTIER_CATEGORIES)[number];
 
 /** Fiche d'un élément (quartiers/<id>/element.json). */
@@ -65,6 +73,8 @@ const ONLY: Record<QuartierCategory, string> = {
     'Uniquement le sujet : aucun décor ni terrain autour (sauf la dalle demandée), aucun texte ni logo de marque réelle.',
   terrain:
     "Uniquement l'élément de terrain demandé, à bords nets : pas d'autre élément de décor, pas de personnage, aucun texte.",
+  decor:
+    "Uniquement l'objet de décor demandé, à bords nets : pas de sol autour (sauf son socle s'il en a un), pas de personnage, aucun texte ni logo de marque réelle.",
   effet:
     "Uniquement l'effet, sans personnage ni objet qui le lance, à bords nets (pas de halo flou ni de dégradé qui se fond dans le fond).",
 };

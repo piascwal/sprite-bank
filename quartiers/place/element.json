@@ -1,0 +1,26 @@
+{
+  "id": "place",
+  "name": "Place publique",
+  "category": "decor",
+  "use": "Autour de la place centrale et des places des QG.",
+  "subject": "Crée un objet de décor pour un jeu de stratégie isométrique.",
+  "look": "fontaine ronde en pierre claire avec un jet d'eau bleu",
+  "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Fontaine"
+    },
+    {
+      "name": "Kiosque",
+      "change": "à la place, un kiosque à musique rond avec un toit pointu rayé, plus grand"
+    },
+    {
+      "name": "Statue",
+      "change": "à la place, une statue drôle : un pigeon géant en bronze sur un socle"
+    },
+    {
+      "name": "Abribus",
+      "change": "à la place, un abribus moderne en verre avec un banc, affiche colorée sans texte"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "effet-effondrement",
+  "name": "Effondrement",
+  "category": "effet",
+  "use": "Quand un bâtiment ou une tour tombe.",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "gros nuage de fumée grise qui monte, avec des briques qui tombent",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "le même nuage énorme, débris et poussière partout"
+    },
+    {
+      "name": "Fin",
+      "change": "le même nuage qui se dissipe en traînées grises"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "effet-thunes",
+  "name": "Thunes",
+  "category": "effet",
+  "use": "Quand on gagne des thunes (sbire battu, coffre ouvert, commerce).",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "trois pièces dorées qui jaillissent vers le haut",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "une gerbe de pièces dorées et de billets verts à son maximum"
+    },
+    {
+      "name": "Fin",
+      "change": "quelques pièces qui retombent en scintillant"
+    }
+  ]
+}

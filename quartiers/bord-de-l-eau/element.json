@@ -1,0 +1,26 @@
+{
+  "id": "bord-de-l-eau",
+  "name": "Bord de l'eau",
+  "category": "decor",
+  "use": "Le long de la rivière et autour du pont.",
+  "subject": "Crée un objet de décor pour un jeu de stratégie isométrique.",
+  "look": "touffe de roseaux verts avec des massettes brunes",
+  "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Roseaux"
+    },
+    {
+      "name": "Nénuphars",
+      "change": "à la place, une grappe de nénuphars avec une fleur rose, posés à plat sur l'eau (sans l'eau)"
+    },
+    {
+      "name": "Ponton",
+      "change": "à la place, un petit ponton en planches de bois sur pilotis"
+    },
+    {
+      "name": "Pédalo",
+      "change": "à la place, un pédalo en forme de canard jaune, amarré"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "fete",
+  "name": "Décor de fête",
+  "category": "decor",
+  "use": "Près des QG et des bâtiments : l'ambiance festival du jeu.",
+  "subject": "Crée un objet de décor pour un jeu de stratégie isométrique.",
+  "look": "guirlande d'ampoules colorées tendue entre deux poteaux en bois",
+  "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Guirlande"
+    },
+    {
+      "name": "Enceinte",
+      "change": "à la place, une grosse enceinte noire sur roulettes avec des haut-parleurs ronds"
+    },
+    {
+      "name": "Caisses de matos",
+      "change": "à la place, une pile de flight cases noirs aux coins métalliques"
+    },
+    {
+      "name": "Transat",
+      "change": "à la place, un transat rayé sous un parasol de plage ouvert"
+    }
+  ]
+}

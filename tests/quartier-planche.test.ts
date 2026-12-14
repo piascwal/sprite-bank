@@ -12,6 +12,12 @@ import {
   buildQuartierSheetPrompt,
   type QuartierElement,
 } from '../src/catalog/quartiers';
+import {
+  buildGroupSheetPrompt,
+  groupLayout,
+  groupSheets,
+  MAX_LIGNES,
+} from '../src/catalog/categorie-planche';
 
 const ids = JSON.parse(readFileSync('quartiers/index.json', 'utf8')) as string[];
 const all = ids.map(
@@ -44,5 +50,31 @@ describe('planche du quartier', () => {
 
   it('ignore les éléments communs', () => {
     expect(quarterMembers(all.filter((e) => !e.hero))).toHaveLength(0);
+  });
+});
+
+describe('planche de toute une catégorie', () => {
+  it.each(['terrain', 'decor', 'effet', 'neutre', 'tour'])(
+    '%s : planches lisibles, PNG transparent',
+    (category) => {
+      const list = all.filter((e) => !e.hero && e.category === category);
+      const sheets = groupSheets(list);
+      expect(sheets.flat().map((e) => e.id)).toEqual(list.filter((e) => !e.rows?.length).map((e) => e.id));
+      for (const members of sheets) {
+        expect(members.length).toBeLessThanOrEqual(MAX_LIGNES);
+        const prompt = buildGroupSheetPrompt(members);
+        const { cols, rows } = groupLayout(members);
+        expect(prompt).toContain(`${cols} colonnes sur ${rows} lignes`);
+        expect(prompt).toContain('FOND TRANSPARENT');
+        expect(prompt).not.toMatch(/magenta|#FF00FF/i);
+        for (const e of members) expect(prompt).toContain(e.name);
+      }
+    },
+  );
+
+  it('un quartier reste sur une seule planche, avec son prompt de quartier', () => {
+    const sheets = groupSheets(all.filter((e) => e.hero === 'lolo'));
+    expect(sheets).toHaveLength(1);
+    expect(buildGroupSheetPrompt(sheets[0]!)).toContain('quartier de LOLO');
   });
 });

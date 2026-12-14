@@ -1,0 +1,22 @@
+{
+  "id": "effet-capture",
+  "name": "Capture",
+  "category": "effet",
+  "use": "Autour d'un camp ou d'un objectif en cours de capture (le jeu le teinte à la couleur de l'équipe).",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "anneau lumineux blanc posé à plat au sol, en losange isométrique, avec un quart rempli",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Un quart"
+    },
+    {
+      "name": "Moitié",
+      "change": "le même anneau à moitié rempli"
+    },
+    {
+      "name": "Plein",
+      "change": "le même anneau entièrement rempli, qui brille"
+    }
+  ]
+}
