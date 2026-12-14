@@ -37,7 +37,9 @@ export interface CollectionConfig<E extends CollectionElement> {
   /** Toutes les variantes sur une seule planche : son prompt et sa grille. */
   sheet?: {
     prompt: (element: E) => string;
-    layout: (variants: number) => { cols: number; rows: number };
+    layout: (element: E) => { cols: number; rows: number };
+    /** Case de la planche où se trouve une variante (par défaut : la n-ième), et si on la recadre. */
+    cell?: (element: E, index: number) => { cell: number; crop: boolean };
   };
 }
 
@@ -172,7 +174,7 @@ export class CollectionTab<E extends CollectionElement> {
 
   /** Découpe une planche en cases : chacune, détourée, devient l'image de sa variante. */
   private async importSheet(e: E, file: File): Promise<void> {
-    const layout = this.cfg.sheet?.layout(e.variants.length);
+    const layout = this.cfg.sheet?.layout(e);
     const url = URL.createObjectURL(file);
     try {
       if (!layout) return;
@@ -181,14 +183,16 @@ export class CollectionTab<E extends CollectionElement> {
       const { data } = ctx.getImageData(0, 0, whole.width, whole.height);
       const cells = gridCells(data, whole.width, whole.height, layout.cols, layout.rows);
       for (let i = 0; i < e.variants.length; i++) {
-        const c = cells[i]!;
+        const place = this.cfg.sheet?.cell?.(e, i) ?? { cell: i, crop: true };
+        const c = cells[place.cell];
+        if (!c) continue;
         const cell = document.createElement('canvas');
         cell.width = c.x1 - c.x0;
         cell.height = c.y1 - c.y0;
         cell
           .getContext('2d')!
           .drawImage(whole, c.x0, c.y0, cell.width, cell.height, 0, 0, cell.width, cell.height);
-        this.store(e, i, await encodeImage(removeMagentaBackground(cell), 'sprite'));
+        this.store(e, i, await encodeImage(removeMagentaBackground(cell, undefined, place.crop), 'sprite'));
       }
       toast(`Planche découpée : ${e.variants.length} images`);
     } catch {

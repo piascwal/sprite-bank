@@ -2,21 +2,21 @@
   "id": "tour-avenue",
   "name": "Tour d'avenue",
   "category": "tour",
-  "use": "Tours sur les avenues entre les quartiers (une par avenue et par joueur). Le jeu ajoute la couleur de l'équipe.",
+  "use": "Tours sur les avenues entre les quartiers (2 par avenue et par joueur). Le jeu ajoute la couleur de l'équipe.",
   "subject": "Crée une tour de défense de jeu de stratégie isométrique, moderne et décalée.",
-  "look": "borne-tour high-tech : socle en béton, fût métallique gris clair, au sommet un gros lanceur de confettis et un projecteur, bandes de couleur grises neutres",
+  "look": "borne-tour high-tech : socle en béton, fût métallique gris clair, au sommet un gros canon à confettis et un projecteur, bandes de couleur grises neutres",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 50 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {
       "name": "Intacte"
     },
     {
-      "name": "Fatiguée",
-      "change": "la même tour à court d'énergie : lumières éteintes, enceinte de travers, quelques confettis tombés au sol"
+      "name": "Endommagée",
+      "change": "la même tour abîmée : fissures, panneaux tordus, petite fumée grise stylisée à bords nets"
     },
     {
-      "name": "Éteinte",
-      "change": "la même tour hors service : une grande bâche colorée posée dessus, plots de chantier autour, sur la même dalle"
+      "name": "Détruite",
+      "change": "la même tour effondrée : tas de gravats et de pièces sur la même dalle, plus de sommet"
     }
   ]
 }

@@ -1,7 +1,12 @@
 /* Découpe des planches de quartiers en grille, et grille demandée dans leur prompt. */
 import { describe, expect, it } from 'vitest';
 import { findCuts, gridCells } from '../src/assets/grid-cut';
-import { buildQuartierSheetPrompt, sheetLayout, type QuartierElement } from '../src/catalog/quartiers';
+import {
+  buildQuartierSheetPrompt,
+  quartierCell,
+  sheetLayout,
+  type QuartierElement,
+} from '../src/catalog/quartiers';
 
 /** Une planche magenta de w × h avec des rectangles de sujet (gris). */
 function sheet(w: number, h: number, boxes: [number, number, number, number][]): Uint8ClampedArray {
@@ -51,7 +56,7 @@ describe('prompt de planche', () => {
     [4, 2, 2],
     [7, 4, 2],
   ])('%i variantes : %i × %i cases', (n, cols, rows) => {
-    const layout = sheetLayout(n);
+    const layout = sheetLayout({ variants: Array.from({ length: n }, (_, i) => ({ name: `${i}` })) });
     expect([layout.cols, layout.rows]).toEqual([cols, rows]);
     expect(cols * rows).toBeGreaterThanOrEqual(n);
   });
@@ -75,5 +80,35 @@ describe('prompt de planche', () => {
     expect(prompt).toContain('Case 3 (Âge 3) : énorme');
     expect(prompt).toContain('largeur de sa case');
     expect(prompt).toContain('dernière case reste vide');
+  });
+});
+
+describe('planche d’animation', () => {
+  const rows = [
+    { name: 'Marche', frames: 6, fps: 10, action: 'il marche' },
+    { name: 'KO', frames: 4, fps: 10, action: 'il tombe' },
+  ];
+  const element: QuartierElement = {
+    id: 'x-recrue-anim',
+    name: 'Recrue',
+    category: 'recrue',
+    use: '',
+    subject: 'Crée une planche.',
+    look: 'un ouvrier',
+    framing: 'en pied',
+    variants: Array.from({ length: 10 }, (_, i) => ({ name: `${i}`, change: 'x' })),
+    rows,
+  };
+  it('une ligne par mouvement, autant de colonnes que le plus long', () => {
+    expect(sheetLayout(element)).toMatchObject({ cols: 6, rows: 2 });
+    expect(buildQuartierSheetPrompt(element)).toContain(
+      'Ligne 2 (KO, 4 images, les cases de droite restent vides)',
+    );
+  });
+  it('chaque image va dans la case de sa ligne, sans recadrage', () => {
+    expect(quartierCell(element, 5)).toEqual({ cell: 5, crop: false });
+    expect(quartierCell(element, 6)).toEqual({ cell: 6, crop: false });
+    expect(quartierCell(element, 9)).toEqual({ cell: 9, crop: false });
+    expect(quartierCell({ ...element, rows: [rows[1]!, rows[0]!] }, 4)).toEqual({ cell: 6, crop: false });
   });
 });

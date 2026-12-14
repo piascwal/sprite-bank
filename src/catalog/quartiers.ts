@@ -33,13 +33,26 @@ export interface QuartierElement {
   /** Cadrage de la 1re variante. */
   framing: string;
   variants: QuartierVariant[];
+  /**
+   * Planche d'animation : une ligne par mouvement, une case par image. Les variantes sont alors les images,
+   * dans l'ordre de lecture (toutes celles de la 1re ligne, puis de la 2e…).
+   */
+  rows?: QuartierRow[];
+}
+
+/** Un mouvement d'une planche d'animation : son nom, son nombre d'images, sa cadence et ce qu'on y voit. */
+export interface QuartierRow {
+  name: string;
+  frames: number;
+  fps: number;
+  action: string;
 }
 
 const ISO =
   'vue isométrique classique 2:1 (caméra en plongée à environ 30°, axes du sol en diagonale, le sujet vu depuis son angle avant, comme dans un jeu de stratégie ou de gestion isométrique)';
 
 const THEME =
-  "Univers d'aujourd'hui, coloré, décalé et plein d'humour (jamais médiéval, jamais militaire, aucune arme à feu), lisible de loin sur un petit écran. Jeu familial sans AUCUNE violence : personne ne se bat, ne frappe ni ne donne de coups de pied ; on lance des confettis, des bulles, de la musique.";
+  "Univers d'aujourd'hui, coloré, décalé et plein d'humour (jamais médiéval, jamais militaire, aucune arme à feu), lisible de loin sur un petit écran.";
 
 /** Ce qui doit rester hors de l'image, selon la catégorie. */
 const ONLY: Record<QuartierCategory, string> = {
@@ -88,8 +101,18 @@ export interface SheetLayout {
 const PAYSAGE = 'Format paysage 1536×1024.';
 const CARRE = 'Format carré 1024×1024.';
 
-/** La grille d'une planche de n variantes : des cases à peu près carrées, au plus 2 lignes. */
-export function sheetLayout(n: number): SheetLayout {
+/** La grille d'une planche : une ligne par mouvement pour une animation, sinon des cases à peu près carrées. */
+export function sheetLayout(element: Pick<QuartierElement, 'variants' | 'rows'>): SheetLayout {
+  if (element.rows?.length)
+    return {
+      cols: Math.max(...element.rows.map((r) => r.frames)),
+      rows: element.rows.length,
+      format: PAYSAGE,
+    };
+  return layoutPour(element.variants.length);
+}
+
+function layoutPour(n: number): SheetLayout {
   if (n <= 2) return { cols: Math.max(1, n), rows: 1, format: n === 1 ? CARRE : PAYSAGE };
   if (n <= 4) return { cols: 2, rows: 2, format: CARRE };
   return { cols: Math.ceil(n / 2), rows: 2, format: PAYSAGE };
@@ -104,8 +127,9 @@ function sheetCell(element: QuartierElement, index: number): string {
 
 /** Le prompt d'une planche : toutes les variantes de l'élément sur une seule image, en grille. */
 export function buildQuartierSheetPrompt(element: QuartierElement): string {
+  if (element.rows?.length) return animationPrompt(element, element.rows);
   const n = element.variants.length;
-  const { cols, rows, format } = sheetLayout(n);
+  const { cols, rows, format } = sheetLayout(element);
   const empty = cols * rows - n;
   return [
     `${element.subject} Génère UNE SEULE image : une planche qui montre ${n} versions de ce même sujet, rangées en grille invisible de ${cols} colonnes sur ${rows} ligne${rows > 1 ? 's' : ''}, de gauche à droite puis de haut en bas.`,
@@ -120,4 +144,35 @@ export function buildQuartierSheetPrompt(element: QuartierElement): string {
   ]
     .filter(Boolean)
     .join('\n');
+}
+
+/** Le prompt d'une planche d'animation : une ligne par mouvement, images régulières, de gauche à droite. */
+function animationPrompt(element: QuartierElement, rows: QuartierRow[]): string {
+  const { cols, format } = sheetLayout(element);
+  return [
+    `${element.subject} Génère UNE SEULE image : une planche d'animation en grille invisible de ${cols} colonnes sur ${rows.length} lignes, une ligne par mouvement, les images d'un mouvement de gauche à droite.`,
+    `Style : ${ART_DIRECTION}, en ${ISO}. ${THEME}`,
+    `Apparence : ${element.look}.`,
+    ...rows.map(
+      (r, i) =>
+        `- Ligne ${i + 1} (${r.name}, ${r.frames} images${r.frames < cols ? ', les cases de droite restent vides' : ''}) : ${r.action}.`,
+    ),
+    `Cadrage : ${element.framing}.`,
+    "Le même personnage dans toutes les cases, à la même taille, les pieds sur la même ligne de sol dans toutes les cases d'une ligne, avec une marge de fond autour : rien ne déborde d'une case à l'autre. Aucun cadre, aucun trait de séparation, aucun numéro, aucun texte.",
+    ONLY[element.category],
+    BACKGROUND,
+    format,
+  ].join('\n');
+}
+
+/** Case de la planche d'une variante : pour une animation, la ligne de son mouvement ; recadrée sinon. */
+export function quartierCell(element: QuartierElement, index: number): { cell: number; crop: boolean } {
+  if (!element.rows?.length) return { cell: index, crop: true };
+  const { cols } = sheetLayout(element);
+  let reste = index;
+  for (const [ligne, r] of element.rows.entries()) {
+    if (reste < r.frames) return { cell: ligne * cols + reste, crop: false };
+    reste -= r.frames;
+  }
+  return { cell: index, crop: false };
 }

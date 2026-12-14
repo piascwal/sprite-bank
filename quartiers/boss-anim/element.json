@@ -1,0 +1,98 @@
+{
+  "id": "boss-anim",
+  "name": "Boss du centre : animation",
+  "category": "neutre",
+  "use": "Planche d'animation de « Boss du centre » : le jeu la joue image par image (la gauche s'obtient en miroir).",
+  "subject": "Crée une planche d'animation d'un boss géant de jeu de stratégie isométrique, drôle et pas effrayant.",
+  "look": "pigeon géant de ville en survêtement doré, chaîne en or, baskets montantes, l'air très sûr de lui",
+  "framing": "dans chaque case, la créature entière, orientée en DIAGONALE vers le bas-droite, elle occupe environ 80 % de la hauteur de la case, centrée, les pieds à environ 92 % de la hauteur de la case",
+  "variants": [
+    {
+      "name": "Marche 1"
+    },
+    {
+      "name": "Marche 2",
+      "change": "image 2 sur 6 du mouvement « marche » : il avance en se dandinant, l'air très sûr de lui, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 3",
+      "change": "image 3 sur 6 du mouvement « marche » : il avance en se dandinant, l'air très sûr de lui, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 4",
+      "change": "image 4 sur 6 du mouvement « marche » : il avance en se dandinant, l'air très sûr de lui, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 5",
+      "change": "image 5 sur 6 du mouvement « marche » : il avance en se dandinant, l'air très sûr de lui, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 6",
+      "change": "image 6 sur 6 du mouvement « marche » : il avance en se dandinant, l'air très sûr de lui, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Attaque 1",
+      "change": "image 1 sur 6 du mouvement « attaque » : il saute et frappe le sol de ses ailes, une onde de choc à ses pieds, puis se redresse"
+    },
+    {
+      "name": "Attaque 2",
+      "change": "image 2 sur 6 du mouvement « attaque » : il saute et frappe le sol de ses ailes, une onde de choc à ses pieds, puis se redresse"
+    },
+    {
+      "name": "Attaque 3",
+      "change": "image 3 sur 6 du mouvement « attaque » : il saute et frappe le sol de ses ailes, une onde de choc à ses pieds, puis se redresse"
+    },
+    {
+      "name": "Attaque 4",
+      "change": "image 4 sur 6 du mouvement « attaque » : il saute et frappe le sol de ses ailes, une onde de choc à ses pieds, puis se redresse"
+    },
+    {
+      "name": "Attaque 5",
+      "change": "image 5 sur 6 du mouvement « attaque » : il saute et frappe le sol de ses ailes, une onde de choc à ses pieds, puis se redresse"
+    },
+    {
+      "name": "Attaque 6",
+      "change": "image 6 sur 6 du mouvement « attaque » : il saute et frappe le sol de ses ailes, une onde de choc à ses pieds, puis se redresse"
+    },
+    {
+      "name": "KO 1",
+      "change": "image 1 sur 5 du mouvement « ko » : il encaisse un dernier coup, chancelle, puis tombe sur le dos, des plumes qui volent"
+    },
+    {
+      "name": "KO 2",
+      "change": "image 2 sur 5 du mouvement « ko » : il encaisse un dernier coup, chancelle, puis tombe sur le dos, des plumes qui volent"
+    },
+    {
+      "name": "KO 3",
+      "change": "image 3 sur 5 du mouvement « ko » : il encaisse un dernier coup, chancelle, puis tombe sur le dos, des plumes qui volent"
+    },
+    {
+      "name": "KO 4",
+      "change": "image 4 sur 5 du mouvement « ko » : il encaisse un dernier coup, chancelle, puis tombe sur le dos, des plumes qui volent"
+    },
+    {
+      "name": "KO 5",
+      "change": "image 5 sur 5 du mouvement « ko » : il encaisse un dernier coup, chancelle, puis tombe sur le dos, des plumes qui volent"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Marche",
+      "frames": 6,
+      "fps": 8,
+      "action": "il avance en se dandinant, l'air très sûr de lui, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Attaque",
+      "frames": 6,
+      "fps": 10,
+      "action": "il saute et frappe le sol de ses ailes, une onde de choc à ses pieds, puis se redresse"
+    },
+    {
+      "name": "KO",
+      "frames": 5,
+      "fps": 8,
+      "action": "il encaisse un dernier coup, chancelle, puis tombe sur le dos, des plumes qui volent"
+    }
+  ]
+}

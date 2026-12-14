@@ -1,11 +1,11 @@
 {
   "id": "bubu-stand-de-tir",
-  "name": "Stand de lancer (la centrale)",
+  "name": "Stand de tir (la centrale)",
   "category": "batiment",
   "hero": "bubu",
-  "use": "Quartier de BUBU. Âge 2 : forme les recrues lanceuses (confettis, bulles, flocons…).",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le stand de lancer du quartier de BUBU, la centrale.",
-  "look": "projecteur de lumières disco sur un socle, qui envoie des faisceaux colorés — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : kiosque OUVERT sans murs : un toit léger sur quatre poteaux, la machine de lancer au centre, des cibles en carton rigolotes au bord ; dominante violette",
+  "use": "Quartier de BUBU. Âge 2 : forme les recrues à distance.",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le stand de tir du quartier de BUBU, la centrale.",
+  "look": "grosse parabole lumineuse sur un socle, qui concentre un rayon d'énergie — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : kiosque OUVERT sans murs : un toit léger sur quatre poteaux, la machine de lancer au centre, des cibles en carton rigolotes au bord ; dominante violette",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 50 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

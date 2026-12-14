@@ -171,11 +171,8 @@ les copie dans un 6e dossier.
 
 Pour les jeux de stratégie en vue isométrique (`quartiers/`), même direction artistique que les
 personnages : chaque personnage a son **quartier**, dont les bâtiments ont la même fonction d'un quartier à
-l'autre (QG avec une image par âge, les autres une image par niveau de 1 à 5 : atelier, commerce, vestiaire, tour de garde, stand de lancer, laboratoire,
-monument) mais un look à lui (le chantier de LOLO, la salle de sport de MAT…), plus sa **recrue**. Chaque type
-de bâtiment a sa propre silhouette, décrite dans sa fiche, pour qu'on les distingue d'un coup d'œil. Ces jeux
-sont **sans aucune violence** : on lance des confettis, des bulles ou de la musique, personne ne frappe
-(planches `iso_fete` et `iso_capacites` pour les héros). S'y
+l'autre (QG avec une image par âge, les autres une image par niveau de 1 à 5 : atelier, commerce, vestiaire, tour de garde, stand de tir, laboratoire,
+monument) mais un look à lui (le chantier de LOLO, le club de boxe de MAT…), plus sa **recrue**. S'y
 ajoutent les éléments communs aux cartes : tours d'avenue, camps neutres, boss, colis, antenne relais,
 tuiles de sol, relief, végétation, mobilier, ruines et effets (une variante par image de l'effet). Les
 fiches `element.json` ont le même format que celles du monde des multimon, avec en plus `hero` (le
@@ -184,7 +181,10 @@ et importe les images. Pour économiser les générations, chaque élément a un
 ses variantes sur une seule image, en grille (2 × 1, 2 × 2 ou 4 × 2, `sheetLayout`). À l'import, l'atelier
 découpe la planche (`src/assets/grid-cut.ts` : coupes régulières décalées vers les bandes de fond vides),
 détoure chaque case et la range dans sa variante : les fiches gardent une image par variante, rien ne
-change pour les jeux. Un jeu les demande dans ses besoins (`"quartiers": ["*"]`, des identifiants, des
+change pour les jeux. Chaque type de bâtiment a sa propre silhouette, décrite dans sa fiche, pour qu'on les
+distingue d'un coup d'œil. Les recrues, la bestiole et le boss ont aussi une **planche d'animation**
+(`<id>-anim` : marche, attaque, KO) : la fiche ajoute `rows` (nom, nombre d'images, cadence et action de chaque
+ligne) et ses variantes sont les images, dans l'ordre de lecture, non recadrées. Un jeu les demande dans ses besoins (`"quartiers": ["*"]`, des identifiants, des
 catégories ou des personnages), et `copy-for-game.mjs` les copie dans un 8e dossier.
 
 ## Planches d'animation des personnages

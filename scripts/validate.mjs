@@ -196,6 +196,10 @@ function checkElement(root, label, categories, id, characters) {
     errors.push(`${label} ${id} : personnage inconnu « ${e.hero} »`);
   if (!Array.isArray(e.variants) || !e.variants.length)
     return errors.push(`${label} ${id} : aucune variante`);
+  if (e.rows && e.rows.reduce((n, r) => n + r.frames, 0) !== e.variants.length)
+    errors.push(
+      `${label} ${id} : les lignes de l'animation ne comptent pas autant d'images que de variantes`,
+    );
   const cited = new Set();
   e.variants.forEach((v, i) => {
     if (!v.name) errors.push(`${label} ${id} : variante ${i + 1} sans nom`);
