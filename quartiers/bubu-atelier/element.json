@@ -1,11 +1,11 @@
 {
   "id": "bubu-atelier",
-  "name": "Atelier (la centrale)",
+  "name": "Atelier (la Tarasque)",
   "category": "batiment",
   "hero": "bubu",
   "use": "Quartier de BUBU. Produit les Matériaux.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le atelier du quartier de BUBU, la centrale.",
-  "look": "atelier de recyclage : bobines de câbles, piles géantes, caisses de pièces — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : hangar industriel large et BAS (un seul niveau), toit en dents de scie avec verrières, grande porte de garage ouverte, cour encombrée de matériaux empilés ; dominante brun et orange",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le atelier du quartier de BUBU, la Tarasque (ambiance de la fête de la Tarasque à Tarascon en Provence : la Tarasque, dragon de carnaval rigolo en carton-pâte vert, bodegas animées, taureaux de Camargue, arènes, toits de tuiles ocre, platanes, guirlandes et fanions rouges et jaunes ; couleurs chaudes, sans logo ni nom réel).",
+  "look": "atelier des chars de carnaval : carcasses de Tarasque en carton-pâte, pots de peinture, bottes de paille — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : hangar industriel large et BAS (un seul niveau), toit en dents de scie avec verrières, grande porte de garage ouverte, cour encombrée de matériaux empilés ; dominante brun et orange",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

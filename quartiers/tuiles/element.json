@@ -46,6 +46,14 @@
       "name": "Neige",
       "change": "neige tassée blanc bleuté, légères ondulations et traces de vent",
       "file": "8.webp"
+    },
+    {
+      "name": "Sentier",
+      "change": "sentier de forêt en terre brune tassée, petites racines qui affleurent, aiguilles de pin et feuilles mortes éparses, quelques cailloux ronds, sans traces de pneus ni marquage"
+    },
+    {
+      "name": "Sous-bois",
+      "change": "sol de sous-bois : mousse vert sombre, feuilles mortes rousses, aiguilles de pin, petites fougères plates vues de dessus, ombre douce et uniforme"
     }
   ]
 }

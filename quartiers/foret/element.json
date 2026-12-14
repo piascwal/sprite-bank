@@ -1,0 +1,34 @@
+{
+  "id": "foret",
+  "name": "Lisière de forêt",
+  "category": "decor",
+  "use": "Arbres et sous-bois serrés le long des avenues, qui deviennent des sentiers de forêt.",
+  "subject": "Crée un élément de forêt pour un jeu de stratégie isométrique.",
+  "look": "grand pin parasol du Sud, tronc roux un peu penché, couronne large et plate",
+  "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Pin parasol"
+    },
+    {
+      "name": "Chêne vert",
+      "change": "à la place, un chêne vert touffu et rond, feuillage sombre"
+    },
+    {
+      "name": "Bosquet",
+      "change": "à la place, un bosquet serré de trois jeunes arbres et de buissons"
+    },
+    {
+      "name": "Souche moussue",
+      "change": "à la place, une grosse souche couverte de mousse avec deux champignons, trois fois plus petite"
+    },
+    {
+      "name": "Fougères",
+      "change": "à la place, une touffe de grandes fougères, trois fois plus petite"
+    },
+    {
+      "name": "Tronc couché",
+      "change": "à la place, un tronc d'arbre couché sur le sol, moussu, aussi long que l'arbre est haut"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "scene-mascotte",
+  "name": "Scène de la mascotte",
+  "category": "neutre",
+  "use": "L'endroit où apparaît la mascotte géante, près du centre de la carte.",
+  "subject": "Crée une petite scène de festival en plein air pour un jeu de stratégie isométrique.",
+  "look": "petite scène en bois avec arche de ballons, projecteurs allumés, enceintes, tapis rouge, vide (sans personnage)",
+  "framing": "scène seule, posée sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image",
+  "variants": [
+    {
+      "name": "Allumée"
+    },
+    {
+      "name": "Éteinte",
+      "change": "la même scène en attente : projecteurs éteints, ballons dégonflés, une housse sur les enceintes"
+    }
+  ]
+}

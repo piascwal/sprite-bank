@@ -1,0 +1,50 @@
+{
+  "id": "objets-boutique",
+  "name": "Objets de la boutique",
+  "category": "objet",
+  "use": "Les objets que le héros achète au stand de son QG (3 emplacements) : icônes de la boutique et de la fiche du héros.",
+  "subject": "Crée une icône d'objet d'équipement pour un jeu de stratégie mobile, au style peint et coloré.",
+  "look": "paire de baskets montantes blanches et fluo, lacets qui volent",
+  "framing": "objet seul, vu de trois quarts, centré, il occupe environ 75 % de l'image, contour sombre net comme une icône d'inventaire de jeu mobile",
+  "variants": [
+    {
+      "name": "Baskets"
+    },
+    {
+      "name": "Gants",
+      "change": "à la place, une paire de gants de boxe rouges usés"
+    },
+    {
+      "name": "Casque",
+      "change": "à la place, un casque de vélo BMX orange avec autocollants"
+    },
+    {
+      "name": "Montre",
+      "change": "à la place, une montre connectée de sport à bracelet fluo"
+    },
+    {
+      "name": "Gourde",
+      "change": "à la place, une gourde de sport bleue avec une paille"
+    },
+    {
+      "name": "Sono portable",
+      "change": "à la place, une petite enceinte portable avec des notes de musique qui en sortent"
+    },
+    {
+      "name": "Mégaphone",
+      "change": "à la place, un mégaphone jaune et noir"
+    },
+    {
+      "name": "Sac banane",
+      "change": "à la place, un sac banane violet d'où dépassent des billets"
+    },
+    {
+      "name": "Lunettes de soleil",
+      "change": "à la place, des lunettes de soleil miroir à monture blanche"
+    },
+    {
+      "name": "Trottinette",
+      "change": "à la place, une trottinette électrique pliée verte"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 {
   "id": "bubu-commerce",
-  "name": "Commerce (la centrale)",
+  "name": "Commerce (la Tarasque)",
   "category": "batiment",
   "hero": "bubu",
   "use": "Quartier de BUBU. Produit l'Argent.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le commerce du quartier de BUBU, la centrale.",
-  "look": "magasin d'électronique aux néons bleus, écrans en vitrine — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : boutique ÉTROITE et HAUTE sur deux niveaux, grande vitrine éclairée au rez-de-chaussée, auvent rayé de couleur vive, grosse enseigne en drapeau sur la façade ; dominante rouge et jaune",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le commerce du quartier de BUBU, la Tarasque (ambiance de la fête de la Tarasque à Tarascon en Provence : la Tarasque, dragon de carnaval rigolo en carton-pâte vert, bodegas animées, taureaux de Camargue, arènes, toits de tuiles ocre, platanes, guirlandes et fanions rouges et jaunes ; couleurs chaudes, sans logo ni nom réel).",
+  "look": "bodega bar à tapas : comptoir ouvert, tonneaux, jambons et guirlandes, tables hautes dehors — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : boutique ÉTROITE et HAUTE sur deux niveaux, grande vitrine éclairée au rez-de-chaussée, auvent rayé de couleur vive, grosse enseigne en drapeau sur la façade ; dominante rouge et jaune",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

@@ -1,11 +1,11 @@
 {
   "id": "roulie-laboratoire",
-  "name": "Laboratoire (la station de ski)",
+  "name": "Laboratoire (le temple des oracles)",
   "category": "batiment",
   "hero": "roulie",
   "use": "Quartier de ROULIE. Âge 2 : débloque les recherches.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le laboratoire du quartier de ROULIE, la station de ski.",
-  "look": "observatoire météo : coupole, girouettes et thermomètre géant — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : bâtiment ROND surmonté d'un dôme vitré ou d'une coupole, antennes et paraboles ; dominante blanc et cyan",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le laboratoire du quartier de ROULIE, le temple des oracles (ambiance mystique et festive : tirage de cartes, oracles, voyance, boules de cristal, croyances, mais aussi salles de concert et scènes en plein air ; violets profonds, dorés, étoiles et lunes, néons de concert, sans logo ni nom réel).",
+  "look": "observatoire d'astrologue : coupole ouverte, télescope doré, cartes du ciel — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : bâtiment ROND surmonté d'un dôme vitré ou d'une coupole, antennes et paraboles ; dominante blanc et cyan",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

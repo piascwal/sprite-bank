@@ -1,11 +1,11 @@
 {
   "id": "bubu-laboratoire",
-  "name": "Laboratoire (la centrale)",
+  "name": "Laboratoire (la Tarasque)",
   "category": "batiment",
   "hero": "bubu",
   "use": "Quartier de BUBU. Âge 2 : débloque les recherches.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le laboratoire du quartier de BUBU, la centrale.",
-  "look": "laboratoire high-tech : dôme vitré, antennes, écrans et tubes lumineux — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : bâtiment ROND surmonté d'un dôme vitré ou d'une coupole, antennes et paraboles ; dominante blanc et cyan",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le laboratoire du quartier de BUBU, la Tarasque (ambiance de la fête de la Tarasque à Tarascon en Provence : la Tarasque, dragon de carnaval rigolo en carton-pâte vert, bodegas animées, taureaux de Camargue, arènes, toits de tuiles ocre, platanes, guirlandes et fanions rouges et jaunes ; couleurs chaudes, sans logo ni nom réel).",
+  "look": "atelier de santons et de grimoires provençaux : coupole, alambics de pastis, cartes du Rhône — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : bâtiment ROND surmonté d'un dôme vitré ou d'une coupole, antennes et paraboles ; dominante blanc et cyan",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

@@ -1,0 +1,22 @@
+{
+  "id": "effet-plante",
+  "name": "Plante utilisée",
+  "category": "effet",
+  "use": "Quand un héros utilise une plante (soin, vision ou saut).",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "éclaboussure de smoothie coloré qui jaillit, gouttes de fruits et feuilles",
+  "framing": "effet seul, centré, il occupe environ 70 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "l'éclaboussure à son maximum, gouttes et feuilles dans tous les sens"
+    },
+    {
+      "name": "Fin",
+      "change": "quelques gouttes et feuilles qui retombent"
+    }
+  ]
+}

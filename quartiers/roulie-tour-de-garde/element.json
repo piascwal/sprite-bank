@@ -1,11 +1,11 @@
 {
   "id": "roulie-tour-de-garde",
-  "name": "Tour de garde (la station de ski)",
+  "name": "Tour de garde (le temple des oracles)",
   "category": "batiment",
   "hero": "roulie",
   "use": "Quartier de ROULIE. Défend le quartier : tire sur les ennemis proches.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le tour de garde du quartier de ROULIE, la station de ski.",
-  "look": "tour d'observation avec un canon à neige au sommet — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : tour FINE et TRÈS HAUTE (trois fois plus haute que large) sur une petite emprise, plateforme panoramique au sommet ; dominante bleue",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le tour de garde du quartier de ROULIE, le temple des oracles (ambiance mystique et festive : tirage de cartes, oracles, voyance, boules de cristal, croyances, mais aussi salles de concert et scènes en plein air ; violets profonds, dorés, étoiles et lunes, néons de concert, sans logo ni nom réel).",
+  "look": "tour de guet d'astrologue : haute tour fine coiffée d'une boule de cristal géante qui luit — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : tour FINE et TRÈS HAUTE (trois fois plus haute que large) sur une petite emprise, plateforme panoramique au sommet ; dominante bleue",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 50 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

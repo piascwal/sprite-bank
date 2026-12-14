@@ -1,0 +1,22 @@
+{
+  "id": "hautes-herbes",
+  "name": "Hautes herbes",
+  "category": "terrain",
+  "use": "Touffes de hautes herbes posées entre les avenues : un héros caché dedans est invisible pour l'adversaire.",
+  "subject": "Crée une touffe de végétation haute pour un jeu de stratégie isométrique.",
+  "look": "grande touffe de hautes herbes vertes et jaunes qui ondulent, assez haute pour cacher une personne jusqu'aux épaules, base en losange isométrique",
+  "framing": "touffe seule, elle couvre une zone en losange isométrique (2 fois plus large que haute) qui occupe environ 80 % de la largeur de l'image, centrée, sa pointe basse à 92 % de la hauteur",
+  "variants": [
+    {
+      "name": "Hautes herbes"
+    },
+    {
+      "name": "Roseaux",
+      "change": "à la place, des roseaux et des massettes de bord d'étang"
+    },
+    {
+      "name": "Lavande",
+      "change": "à la place, un carré de lavande en fleurs, rangs serrés"
+    }
+  ]
+}

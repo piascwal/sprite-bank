@@ -1,11 +1,11 @@
 {
   "id": "bubu-caserne",
-  "name": "Vestiaire (la centrale)",
+  "name": "Vestiaire (la Tarasque)",
   "category": "batiment",
   "hero": "bubu",
   "use": "Quartier de BUBU. Forme les recrues qui partent sur les avenues.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le vestiaire du quartier de BUBU, la centrale.",
-  "look": "station de recharge : bornes lumineuses où se rechargent des combinaisons — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : long bâtiment bas d'un seul niveau en forme de L, devant un petit terrain d'entraînement peint au sol (lignes, plots, cerceaux) ; dominante verte",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le vestiaire du quartier de BUBU, la Tarasque (ambiance de la fête de la Tarasque à Tarascon en Provence : la Tarasque, dragon de carnaval rigolo en carton-pâte vert, bodegas animées, taureaux de Camargue, arènes, toits de tuiles ocre, platanes, guirlandes et fanions rouges et jaunes ; couleurs chaudes, sans logo ni nom réel).",
+  "look": "manade : corral en bois avec des taureaux de Camargue, abri des gardians et chevaux blancs — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : long bâtiment bas d'un seul niveau en forme de L, devant un petit terrain d'entraînement peint au sol (lignes, plots, cerceaux) ; dominante verte",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {
