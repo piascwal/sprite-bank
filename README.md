@@ -171,7 +171,7 @@ les copie dans un 6e dossier.
 
 Pour les jeux de stratégie en vue isométrique (`quartiers/`), même direction artistique que les
 personnages : chaque personnage a son **quartier**, dont les bâtiments ont la même fonction d'un quartier à
-l'autre (QG avec une image par âge, atelier, commerce, vestiaire, tour de garde, stand de tir, laboratoire,
+l'autre (QG avec une image par âge, les autres une image par niveau de 1 à 5 : atelier, commerce, vestiaire, tour de garde, stand de tir, laboratoire,
 monument) mais un look à lui (le chantier de LOLO, le club de boxe de MAT…), plus sa **recrue**. S'y
 ajoutent les éléments communs aux cartes : tours d'avenue, camps neutres, boss, colis, antenne relais,
 tuiles de sol, relief, végétation, mobilier, ruines et effets (une variante par image de l'effet). Les
