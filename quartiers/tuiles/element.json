@@ -8,31 +8,38 @@
   "framing": "une seule tuile isométrique en losange (2 fois plus large que haute), vue en plongée à 30°, avec son épaisseur de terre visible sur les deux bords avant ; elle occupe environ 90 % de la largeur de l'image, centrée",
   "variants": [
     {
-      "name": "Herbe"
+      "name": "Herbe",
+      "file": "1.webp"
     },
     {
       "name": "Herbe fleurie",
-      "change": "même tuile, herbe parsemée de petites fleurs"
+      "change": "même tuile, herbe parsemée de petites fleurs",
+      "file": "2.webp"
     },
     {
       "name": "Terre",
-      "change": "même tuile en terre battue avec cailloux"
+      "change": "même tuile en terre battue avec cailloux",
+      "file": "3.webp"
     },
     {
       "name": "Bitume",
-      "change": "même tuile en bitume gris avec marquage blanc en pointillés"
+      "change": "même tuile en bitume gris avec marquage blanc en pointillés",
+      "file": "4.webp"
     },
     {
       "name": "Pavés",
-      "change": "même tuile en pavés de place"
+      "change": "même tuile en pavés de place",
+      "file": "5.webp"
     },
     {
       "name": "Eau",
-      "change": "même tuile remplie d'eau de rivière bleue avec reflets"
+      "change": "même tuile remplie d'eau de rivière bleue avec reflets",
+      "file": "6.webp"
     },
     {
       "name": "Neige",
-      "change": "même tuile couverte de neige"
+      "change": "même tuile couverte de neige",
+      "file": "7.webp"
     }
   ]
 }

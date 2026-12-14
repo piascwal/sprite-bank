@@ -1,0 +1,35 @@
+/* Planche du quartier entier : une ligne par bâtiment du personnage, une colonne par niveau. */
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import {
+  buildQuarterSheetPrompt,
+  quarterCell,
+  quarterLayout,
+  quarterMembers,
+} from '../src/catalog/quartier-planche';
+import type { QuartierElement } from '../src/catalog/quartiers';
+
+const ids = JSON.parse(readFileSync('quartiers/index.json', 'utf8')) as string[];
+const all = ids.map(
+  (id) => JSON.parse(readFileSync(`quartiers/${id}/element.json`, 'utf8')) as QuartierElement,
+);
+
+describe('planche du quartier', () => {
+  it.each(['lolo', 'mat', 'bubu', 'roulie', 'mar-1'])('%s : 8 bâtiments, 5 colonnes', (hero) => {
+    const members = quarterMembers(all.filter((e) => e.hero === hero));
+    expect(members.map((e) => e.id)).not.toContain(`${hero}-recrue`);
+    expect(members).toHaveLength(8);
+    expect(quarterLayout(members)).toEqual({ cols: 5, rows: 8 });
+    expect(quarterCell(members, 1, 2)).toBe(7);
+    const prompt = buildQuarterSheetPrompt(members);
+    expect(prompt).toContain('5 colonnes sur 8 lignes');
+    expect(prompt).toContain('Format portrait 1024×1536');
+    expect(prompt).toMatch(/fond transparent/i);
+    for (const e of members) expect(prompt).toContain(e.name);
+    expect(prompt.length).toBeLessThan(8000);
+  });
+
+  it('ignore les éléments communs', () => {
+    expect(quarterMembers(all.filter((e) => !e.hero))).toHaveLength(0);
+  });
+});

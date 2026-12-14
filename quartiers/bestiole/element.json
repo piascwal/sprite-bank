@@ -8,15 +8,18 @@
   "framing": "personnage entier en pied, orienté en DIAGONALE vers le bas-droite (trois quarts face : on voit son visage et son flanc, PAS de profil, PAS de face), proportions trapues (tête un peu grosse), il occupe environ 60 % de la hauteur de l'image, centré, les pieds à environ 90 % de la hauteur",
   "variants": [
     {
-      "name": "Debout"
+      "name": "Debout",
+      "file": "1.webp"
     },
     {
       "name": "Attaque",
-      "change": "le même raton laveur qui donne un coup de patte vers le bas-droite"
+      "change": "le même raton laveur qui donne un coup de patte vers le bas-droite",
+      "file": "2.webp"
     },
     {
       "name": "KO",
-      "change": "le même raton laveur assommé, allongé, des étoiles au-dessus de la tête"
+      "change": "le même raton laveur assommé, allongé, des étoiles au-dessus de la tête",
+      "file": "3.webp"
     }
   ]
 }

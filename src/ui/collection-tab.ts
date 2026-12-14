@@ -1,13 +1,15 @@
 /* Onglet d'une collection d'éléments à variantes (monde des multimon, quartiers isométriques) : la liste
    des éléments, et pour chaque variante son image (ou l'emplacement vide), son prompt à copier, l'import
-   d'une image générée, ou d'une planche qui les montre toutes (découpée en cases). Les images importées restent en mémoire jusqu'à l'export (.zip de l'élément, à
-   déposer dans le dossier de la collection). */
+   d'une image générée, ou d'une planche qui les montre toutes (découpée en cases), voire d'une planche de
+   tout un groupe (un quartier entier). Les images importées restent sur l'appareil jusqu'à l'export (.zip
+   d'un élément, ou export groupé de tout ce qui n'est pas encore parti), à déposer dans la collection. */
 import { downloadZip } from '../assets/character-files';
 import { loadImage, removeMagentaBackground } from '../assets/chroma-key';
-import { gridCells } from '../assets/grid-cut';
+import { gridCells, isBackground } from '../assets/grid-cut';
 import { encodeImage, extensionOf, toCanvas } from '../assets/image-codec';
 import type { ZipFile } from '../assets/zip';
 import { escapeHtml } from '../core/text';
+import { CollectionStore } from './collection-store';
 import { $, copyText, on, toast } from './dom';
 
 /** Ce que l'onglet lit d'une fiche (element.json). */
@@ -41,6 +43,12 @@ export interface CollectionConfig<E extends CollectionElement> {
     /** Case de la planche où se trouve une variante (par défaut : la n-ième), et si on la recadre. */
     cell?: (element: E, index: number) => { cell: number; crop: boolean };
   };
+  /** Tout un groupe sur une seule planche (un quartier) : une ligne par élément, une colonne par variante. */
+  groupSheet?: {
+    members: (elements: readonly E[]) => E[];
+    prompt: (members: readonly E[]) => string;
+    layout: (members: readonly E[]) => { cols: number; rows: number };
+  };
 }
 
 async function fetchJson<T>(url: string): Promise<T | null> {
@@ -56,17 +64,21 @@ async function fetchJson<T>(url: string): Promise<T | null> {
 export class CollectionTab<E extends CollectionElement> {
   private elements: E[] = [];
   /** Images importées sur cet appareil, par élément puis par variante. */
-  private readonly imported = new Map<string, Map<number, Blob>>();
+  private readonly imported: CollectionStore;
   private current: E | null = null;
+  /** Les éléments de chaque groupe qui vont sur sa planche commune. */
+  private readonly groupMembers = new Map<string, E[]>();
 
-  constructor(private readonly cfg: CollectionConfig<E>) {}
+  constructor(private readonly cfg: CollectionConfig<E>) {
+    this.imported = new CollectionStore(cfg.screen);
+  }
 
   private id(name: string): string {
     return `${this.cfg.key}${name}`;
   }
 
   private localImages(e: E): Map<number, Blob> {
-    return this.imported.get(e.id) ?? new Map<number, Blob>();
+    return new Map([...this.imported.of(e.id)].map(([i, s]) => [i, s.blob]));
   }
 
   private countReady(e: E): number {
@@ -97,15 +109,44 @@ export class CollectionTab<E extends CollectionElement> {
       const name = this.cfg.group?.(e) ?? '';
       groups.set(name, [...(groups.get(name) ?? []), e]);
     }
+    this.groupMembers.clear();
     $(`#${this.id('List')}`).innerHTML = this.elements.length
       ? [...groups]
           .map(
             ([name, list]) =>
               (name ? `<h3>${escapeHtml(name)}</h3>` : '') +
+              this.groupSheetRow(name, list) +
               `<div class="propGrid">${list.map((e) => this.card(e)).join('')}</div>`,
           )
           .join('')
       : 'Aucun élément dans la banque.';
+    this.renderBulk();
+  }
+
+  /** Le bloc « planche du groupe » : tous ses éléments et leurs variantes sur une seule image. */
+  private groupSheetRow(name: string, list: E[]): string {
+    const members = this.cfg.groupSheet?.members(list) ?? [];
+    if (members.length < 2) return '';
+    this.groupMembers.set(name, members);
+    const n = members.reduce((sum, e) => sum + e.variants.length, 0);
+    const g = escapeHtml(name);
+    return `<div class="mmStage"><div class="mmInfo">
+        <b>Planche du quartier : les ${members.length} bâtiments et leurs ${n} versions sur une seule image</b>
+        <small>Une ligne par bâtiment, une colonne par niveau ; l'atelier la découpe et range chaque case.</small>
+        <div class="row">
+          <button class="nav sm" data-group-copy="${g}">COPIER LE PROMPT DU QUARTIER</button>
+          <label class="nav sm alt">IMPORTER LA PLANCHE DU QUARTIER<input type="file" accept="image/*" data-group-import="${g}" hidden /></label>
+        </div>
+      </div></div>`;
+  }
+
+  /** Le bouton d'export groupé, avec le nombre d'images pas encore exportées. */
+  private renderBulk(): void {
+    let n = 0;
+    for (const indexes of this.imported.pending().values()) n += indexes.length;
+    const button = $(`#${this.id('Bulk')}`);
+    button.textContent = `EXPORT GROUPÉ (${n})`;
+    button.classList.toggle('alt', n === 0);
   }
 
   private variantRow(e: E, index: number): string {
@@ -168,8 +209,7 @@ export class CollectionTab<E extends CollectionElement> {
   }
 
   private store(e: E, index: number, blob: Blob): void {
-    if (!this.imported.has(e.id)) this.imported.set(e.id, new Map());
-    this.imported.get(e.id)!.set(index, blob);
+    this.imported.put(e.id, index, blob);
   }
 
   /** Découpe une planche en cases : chacune, détourée, devient l'image de sa variante. */
@@ -178,21 +218,12 @@ export class CollectionTab<E extends CollectionElement> {
     const url = URL.createObjectURL(file);
     try {
       if (!layout) return;
-      const whole = toCanvas(await loadImage(url));
-      const ctx = whole.getContext('2d', { willReadFrequently: true })!;
-      const { data } = ctx.getImageData(0, 0, whole.width, whole.height);
-      const cells = gridCells(data, whole.width, whole.height, layout.cols, layout.rows);
+      const cells = await cutSheet(url, layout.cols, layout.rows);
       for (let i = 0; i < e.variants.length; i++) {
         const place = this.cfg.sheet?.cell?.(e, i) ?? { cell: i, crop: true };
-        const c = cells[place.cell];
-        if (!c) continue;
-        const cell = document.createElement('canvas');
-        cell.width = c.x1 - c.x0;
-        cell.height = c.y1 - c.y0;
-        cell
-          .getContext('2d')!
-          .drawImage(whole, c.x0, c.y0, cell.width, cell.height, 0, 0, cell.width, cell.height);
-        this.store(e, i, await encodeImage(removeMagentaBackground(cell, undefined, place.crop), 'sprite'));
+        const cell = cells[place.cell];
+        if (cell)
+          this.store(e, i, await encodeImage(removeMagentaBackground(cell, undefined, place.crop), 'sprite'));
       }
       toast(`Planche découpée : ${e.variants.length} images`);
     } catch {
@@ -204,20 +235,69 @@ export class CollectionTab<E extends CollectionElement> {
     this.renderList();
   }
 
-  /** Le .zip d'un élément : ses nouvelles images et sa fiche qui les cite. */
-  private async exportElement(e: E): Promise<void> {
-    const local = this.localImages(e);
-    if (!local.size) return toast('Rien à exporter : importe d’abord une image');
+  /** Découpe la planche d'un groupe : chaque ligne est un élément, chaque colonne une de ses variantes. */
+  private async importGroupSheet(name: string, file: File): Promise<void> {
+    const members = this.groupMembers.get(name);
+    const layout = members && this.cfg.groupSheet?.layout(members);
+    const url = URL.createObjectURL(file);
+    try {
+      if (!members || !layout) return;
+      const cells = await cutSheet(url, layout.cols, layout.rows);
+      let n = 0;
+      for (const [row, e] of members.entries())
+        for (let i = 0; i < e.variants.length; i++) {
+          const cell = cells[row * layout.cols + i];
+          if (!cell || !hasSubject(cell)) continue;
+          this.store(e, i, await encodeImage(removeMagentaBackground(cell), 'sprite'));
+          n++;
+        }
+      toast(`Planche du quartier découpée : ${n} images`);
+    } catch {
+      toast('Planche illisible');
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+    this.renderList();
+    if (this.current) this.showDetail(this.current);
+  }
+
+  /** Les fichiers d'un élément dans un .zip : les images demandées et sa fiche qui cite toutes ses images. */
+  private async elementFiles(e: E, indexes: readonly number[]): Promise<ZipFile[]> {
     const files: ZipFile[] = [];
     const variants = e.variants.map((v) => ({ ...v }));
-    for (const [index, blob] of local) {
+    for (const [index, blob] of this.localImages(e)) {
       const name = this.cfg.fileName(index, extensionOf(blob));
       variants[index]!.file = name;
-      files.push({ name: `${e.id}/${name}`, data: new Uint8Array(await blob.arrayBuffer()) });
+      if (indexes.includes(index))
+        files.push({ name: `${e.id}/${name}`, data: new Uint8Array(await blob.arrayBuffer()) });
     }
     const json = `${JSON.stringify({ ...e, variants }, null, 2)}\n`;
     files.push({ name: `${e.id}/element.json`, data: new TextEncoder().encode(json) });
-    downloadZip(files, `${this.cfg.screen}-${e.id}.zip`);
+    return files;
+  }
+
+  /** Le .zip d'un élément : ses nouvelles images et sa fiche qui les cite. */
+  private async exportElement(e: E): Promise<void> {
+    const indexes = [...this.localImages(e).keys()];
+    if (!indexes.length) return toast('Rien à exporter : importe d’abord une image');
+    downloadZip(await this.elementFiles(e, indexes), `${this.cfg.screen}-${e.id}.zip`);
+    this.imported.markExported(e.id, indexes);
+    this.renderBulk();
+  }
+
+  /** Un seul .zip avec tout ce qui n'a pas encore été exporté, un dossier par élément. */
+  private async exportPending(): Promise<void> {
+    const pending = this.imported.pending();
+    const files: ZipFile[] = [];
+    for (const [id, indexes] of pending) {
+      const e = this.elements.find((x) => x.id === id);
+      if (e) files.push(...(await this.elementFiles(e, indexes)));
+    }
+    if (!files.length) return toast('Rien de nouveau à exporter');
+    downloadZip(files, `${this.cfg.screen}-export-${new Date().toISOString().slice(0, 10)}.zip`);
+    for (const [id, indexes] of pending) this.imported.markExported(id, indexes);
+    toast(`${pending.size} élément${pending.size > 1 ? 's' : ''} exporté${pending.size > 1 ? 's' : ''}`);
+    this.renderBulk();
   }
 
   private onDetailClick(target: HTMLElement): void {
@@ -233,7 +313,22 @@ export class CollectionTab<E extends CollectionElement> {
   }
 
   init(): void {
+    on(`#${this.id('Bulk')}`, () => void this.exportPending());
+    $(`#${this.id('List')}`).addEventListener('change', (event) => {
+      const input = event.target as HTMLInputElement;
+      const file = input.files?.[0];
+      if (file && input.dataset.groupImport !== undefined)
+        void this.importGroupSheet(input.dataset.groupImport, file);
+    });
     on(`#${this.id('List')}`, (event) => {
+      const group = (event.target as HTMLElement).closest<HTMLElement>('[data-group-copy]')?.dataset
+        .groupCopy;
+      const members = group !== undefined ? this.groupMembers.get(group) : undefined;
+      if (members && this.cfg.groupSheet)
+        return void copyText(
+          this.cfg.groupSheet.prompt(members),
+          'Prompt du quartier copié : colle-le dans ton IA d’images',
+        );
       const button = (event.target as HTMLElement).closest<HTMLElement>('[data-el]');
       const e = this.elements.find((x) => x.id === button?.dataset.el);
       if (!e) return;
@@ -258,14 +353,23 @@ export class CollectionTab<E extends CollectionElement> {
       ids.map((x) => fetchJson<E>(`${this.cfg.dir}${x}/element.json`)),
     );
     this.elements = all.filter((e): e is E => e !== null);
+    await this.imported.load();
+    this.forgetMerged();
     this.renderList();
+  }
+
+  /** Une image déjà exportée que la banque a reçue (la fiche cite un fichier) est oubliée de l'appareil. */
+  private forgetMerged(): void {
+    for (const e of this.elements)
+      for (const [index, saved] of this.imported.of(e.id))
+        if (saved.exported && e.variants[index]?.file) this.imported.forget(e.id, index);
   }
 
   get html(): string {
     const { screen, title, help } = this.cfg;
     return `
   <div class="screen panel" id="s-${screen}">
-    <div class="bar"><h2>${title}</h2></div>
+    <div class="bar"><h2>${title}</h2><button class="nav sm alt" id="${this.id('Bulk')}" title="Tout ce qui n'a pas encore été exporté, dans un seul .zip">EXPORT GROUPÉ (0)</button></div>
     <div class="scroll">
       <details class="help"><summary>Comment générer les éléments</summary>${help}</details>
       <div id="${this.id('Detail')}" class="hidden"></div>
@@ -273,4 +377,33 @@ export class CollectionTab<E extends CollectionElement> {
     </div>
   </div>`;
   }
+}
+
+/** Les cases d'une planche, chacune sur sa toile (pas encore détourée). */
+async function cutSheet(url: string, cols: number, rows: number): Promise<HTMLCanvasElement[]> {
+  const whole = toCanvas(await loadImage(url));
+  const ctx = whole.getContext('2d', { willReadFrequently: true })!;
+  const { data } = ctx.getImageData(0, 0, whole.width, whole.height);
+  return gridCells(data, whole.width, whole.height, cols, rows).map((c) => {
+    const cell = document.createElement('canvas');
+    cell.width = c.x1 - c.x0;
+    cell.height = c.y1 - c.y0;
+    cell
+      .getContext('2d')!
+      .drawImage(whole, c.x0, c.y0, cell.width, cell.height, 0, 0, cell.width, cell.height);
+    return cell;
+  });
+}
+
+/** Part minimale de la case occupée par le sujet : en dessous, la case est vide (rien à importer). */
+const MIN_SUBJECT = 0.01;
+
+function hasSubject(cell: HTMLCanvasElement): boolean {
+  const { data } = cell
+    .getContext('2d', { willReadFrequently: true })!
+    .getImageData(0, 0, cell.width, cell.height);
+  let n = 0;
+  for (let i = 0; i < data.length; i += 4)
+    if (!isBackground(data[i]!, data[i + 1]!, data[i + 2]!, data[i + 3]!)) n++;
+  return n > (data.length / 4) * MIN_SUBJECT;
 }

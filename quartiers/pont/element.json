@@ -8,7 +8,8 @@
   "framing": "pont seul orienté selon un axe diagonal du sol isométrique, il occupe environ 90 % de la largeur de l'image, centré",
   "variants": [
     {
-      "name": "Pont"
+      "name": "Pont",
+      "file": "1.webp"
     }
   ]
 }

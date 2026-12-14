@@ -8,15 +8,18 @@
   "framing": "bloc seul sur une base en losange isométrique, il occupe environ 70 % de la largeur de l'image, centré, sa base à 90 % de la hauteur",
   "variants": [
     {
-      "name": "Rocher"
+      "name": "Rocher",
+      "file": "1.webp"
     },
     {
       "name": "Montagne",
-      "change": "à la place, une petite montagne rocheuse au sommet enneigé, sur la même base"
+      "change": "à la place, une petite montagne rocheuse au sommet enneigé, sur la même base",
+      "file": "2.webp"
     },
     {
       "name": "Falaise",
-      "change": "à la place, un bloc de falaise haute aux parois verticales, sur la même base"
+      "change": "à la place, un bloc de falaise haute aux parois verticales, sur la même base",
+      "file": "3.webp"
     }
   ]
 }
