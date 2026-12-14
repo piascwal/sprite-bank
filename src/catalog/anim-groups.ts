@@ -77,3 +77,29 @@ export function sheetsByGenre(sheets: readonly SheetSpec[]): [SheetGenre, SheetS
     (g) => [g, sheets.filter((s) => genreOf(s) === g)] as [SheetGenre, SheetSpec[]],
   ).filter(([, list]) => list.length);
 }
+
+/**
+ * Le même rangement en deux niveaux, pour les replis du banc d'essai : d'abord le point de vue, puis, pour
+ * la vue de côté qui sert à plusieurs genres, le genre de jeu.
+ */
+export const VIEW_GROUPS: { label: string; genres: { genre: SheetGenre; label: string }[] }[] = [
+  {
+    label: 'De côté',
+    genres: [
+      { genre: 'combat', label: 'Combat' },
+      { genre: 'plateforme', label: 'Plateforme et déplacements' },
+      { genre: 'scenes', label: 'Hors combat (émotions, vie)' },
+    ],
+  },
+  { label: 'Dessus incliné · Aventure (zelda-like)', genres: [{ genre: 'aventure', label: '' }] },
+  { label: 'Dessus incliné · RPG', genres: [{ genre: 'rpg', label: '' }] },
+  { label: 'Vue du dessus (verticale)', genres: [{ genre: 'dessus', label: '' }] },
+  { label: 'Isométrique', genres: [{ genre: 'iso', label: '' }] },
+];
+
+/** Chemin de replis d'un genre : [vue] ou [vue, genre]. */
+export function genrePath(genre: SheetGenre): string[] {
+  const view = VIEW_GROUPS.find((v) => v.genres.some((g) => g.genre === genre))!;
+  const sub = view.genres.find((g) => g.genre === genre)!.label;
+  return sub ? [view.label, sub] : [view.label];
+}

@@ -17,7 +17,7 @@ import {
 import { spriteEntry } from '../assets/sprite-store';
 import type { ZipFile } from '../assets/zip';
 import { escapeHtml } from '../core/text';
-import { GENRES, sheetsByGenre, type SheetGenre } from '../catalog/anim-groups';
+import { GENRES, genrePath, sheetsByGenre, type SheetGenre } from '../catalog/anim-groups';
 import { buildSheetPrompt, sheetById, sheetsFor } from '../catalog/anim-sheets';
 import type { AnimationsFile, SheetEntry, SheetSpec } from '../catalog/anim-types';
 import type { Character } from '../catalog/types';
@@ -197,7 +197,7 @@ function renderBench(): void {
     sheets
       .map((s) => sheetSource(c.id, s.id))
       .filter((s) => s !== null)
-      .map((s) => ({ ...s, group: GENRES[genre].label })),
+      .map((s) => ({ ...s, path: genrePath(genre) })),
   );
   $('#anBenchBtn').textContent = benchOn
     ? '■ MASQUER LES ANIMATIONS'
