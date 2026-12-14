@@ -8,15 +8,18 @@
   "framing": "touffe seule, elle couvre une zone en losange isométrique (2 fois plus large que haute) qui occupe environ 80 % de la largeur de l'image, centrée, sa pointe basse à 92 % de la hauteur",
   "variants": [
     {
-      "name": "Hautes herbes"
+      "name": "Hautes herbes",
+      "file": "1.webp"
     },
     {
       "name": "Roseaux",
-      "change": "à la place, des roseaux et des massettes de bord d'étang"
+      "change": "à la place, des roseaux et des massettes de bord d'étang",
+      "file": "2.webp"
     },
     {
       "name": "Lavande",
-      "change": "à la place, un carré de lavande en fleurs, rangs serrés"
+      "change": "à la place, un carré de lavande en fleurs, rangs serrés",
+      "file": "3.webp"
     }
   ]
 }
