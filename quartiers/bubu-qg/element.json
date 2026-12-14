@@ -1,0 +1,27 @@
+{
+  "id": "bubu-qg",
+  "name": "QG (la centrale)",
+  "category": "batiment",
+  "hero": "bubu",
+  "use": "Quartier de BUBU. Le cœur du quartier : s'il tombe, le joueur perd. Une image par âge.",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le qg du quartier de BUBU, la centrale.",
+  "look": "petite centrale électrique colorée et sympathique : transformateur, panneaux solaires sur le toit, bobine qui crépite",
+  "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 90 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
+  "variants": [
+    {
+      "name": "Âge 1 : quartier"
+    },
+    {
+      "name": "Âge 2 : ville",
+      "change": "le même QG a grandi : un étage et une aile en plus, plus de détails, toujours sur la même dalle"
+    },
+    {
+      "name": "Âge 3 : métropole",
+      "change": "le même QG devenu un grand bâtiment moderne et imposant, qui garde ses signes distinctifs, sur la même dalle"
+    },
+    {
+      "name": "Âge 4 : capitale",
+      "change": "le même QG à son apogée : spectaculaire, illuminé, touche dorée, qui garde ses signes distinctifs, sur la même dalle"
+    }
+  ]
+}

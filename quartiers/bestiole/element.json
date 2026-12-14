@@ -1,0 +1,22 @@
+{
+  "id": "bestiole",
+  "name": "Bestiole du camp",
+  "category": "neutre",
+  "use": "Les créatures qui gardent les camps neutres.",
+  "subject": "Crée une créature de jeu de stratégie isométrique, drôle et pas effrayante.",
+  "look": "raton laveur géant en sweat à capuche, l'air malin, une pizza à la main",
+  "framing": "personnage entier en pied, orienté en DIAGONALE vers le bas-droite (trois quarts face : on voit son visage et son flanc, PAS de profil, PAS de face), proportions trapues (tête un peu grosse), il occupe environ 60 % de la hauteur de l'image, centré, les pieds à environ 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Debout"
+    },
+    {
+      "name": "Attaque",
+      "change": "le même raton laveur qui donne un coup de patte vers le bas-droite"
+    },
+    {
+      "name": "KO",
+      "change": "le même raton laveur assommé, allongé, des étoiles au-dessus de la tête"
+    }
+  ]
+}

@@ -42,6 +42,7 @@ multimons/                   multimon : créatures compagnons qui évoluent (12 
   <id>/multimon.json         fiche : nom, type, couleurs, identité, et chaque évolution (nom, apparence, image)
   <id>/<nn>.webp             image d'une évolution (01.webp à 12.webp), fond transparent
 monde-multimon/              monde des multimon : dresseur, gardiens de zone, badges, œuf, coffre
+quartiers/                   quartiers isométriques : bâtiments par personnage, tours, terrain, effets
   index.json                 liste des identifiants
   <id>/element.json          fiche : nom, catégorie, usage, apparence, cadrage, variantes (poses, états, image)
   <id>/<n>.webp              image d'une variante (1.webp, 2.webp…), fond transparent
@@ -161,6 +162,19 @@ bonus. Chaque élément a une ou plusieurs variantes (poses, états). Même styl
 court pour les suivantes, avec l'image de la 1re jointe. Un jeu les demande dans ses besoins
 (`"monde": ["*"]`, des identifiants ou des catégories : personnage, insigne, objet), et `copy-for-game.mjs`
 les copie dans un 6e dossier.
+
+### Quartiers isométriques
+
+Pour les jeux de stratégie en vue isométrique (`quartiers/`), même direction artistique que les
+personnages : chaque personnage a son **quartier**, dont les bâtiments ont la même fonction d'un quartier à
+l'autre (QG avec une image par âge, atelier, commerce, vestiaire, tour de garde, stand de tir, laboratoire,
+monument) mais un look à lui (le chantier de LOLO, le club de boxe de MAT…), plus sa **recrue**. S'y
+ajoutent les éléments communs aux cartes : tours d'avenue, camps neutres, boss, colis, antenne relais,
+tuiles de sol, relief, végétation, mobilier, ruines et effets (une variante par image de l'effet). Les
+fiches `element.json` ont le même format que celles du monde des multimon, avec en plus `hero` (le
+personnage du quartier). L'onglet **Quartiers** de l'atelier donne les prompts (`src/catalog/quartiers.ts`)
+et importe les images. Un jeu les demande dans ses besoins (`"quartiers": ["*"]`, des identifiants, des
+catégories ou des personnages), et `copy-for-game.mjs` les copie dans un 8e dossier.
 
 ## Planches d'animation des personnages
 

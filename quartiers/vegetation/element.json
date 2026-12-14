@@ -1,0 +1,26 @@
+{
+  "id": "vegetation",
+  "name": "Végétation",
+  "category": "terrain",
+  "use": "Arbres et buissons qui habillent la carte.",
+  "subject": "Crée un arbre pour un jeu de stratégie isométrique.",
+  "look": "arbre feuillu bien rond, tronc court",
+  "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Feuillu"
+    },
+    {
+      "name": "Sapin",
+      "change": "à la place, un sapin"
+    },
+    {
+      "name": "Buisson",
+      "change": "à la place, un buisson rond, deux fois plus petit"
+    },
+    {
+      "name": "Palmier",
+      "change": "à la place, un palmier dans un grand pot"
+    }
+  ]
+}

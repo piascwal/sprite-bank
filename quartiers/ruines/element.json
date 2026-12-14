@@ -1,0 +1,22 @@
+{
+  "id": "ruines",
+  "name": "Ruines",
+  "category": "terrain",
+  "use": "Ce qui reste d'un bâtiment détruit.",
+  "subject": "Crée les ruines d'un bâtiment moderne pour un jeu de stratégie isométrique.",
+  "look": "petit tas de gravats, poutres tordues, panneau renversé, sur une dalle fissurée",
+  "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 50 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
+  "variants": [
+    {
+      "name": "Petites"
+    },
+    {
+      "name": "Moyennes",
+      "change": "les mêmes ruines en plus grand, sur une dalle qui occupe 70 % de la largeur"
+    },
+    {
+      "name": "Grandes",
+      "change": "les mêmes ruines en beaucoup plus grand, sur une dalle qui occupe 90 % de la largeur"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "pont",
+  "name": "Pont",
+  "category": "terrain",
+  "use": "Les ponts qui traversent la rivière.",
+  "subject": "Crée un pont pour un jeu de stratégie isométrique.",
+  "look": "pont routier moderne en béton avec garde-corps métalliques",
+  "framing": "pont seul orienté selon un axe diagonal du sol isométrique, il occupe environ 90 % de la largeur de l'image, centré",
+  "variants": [
+    {
+      "name": "Pont"
+    }
+  ]
+}

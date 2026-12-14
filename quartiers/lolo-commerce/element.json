@@ -1,0 +1,19 @@
+{
+  "id": "lolo-commerce",
+  "name": "Commerce (le chantier)",
+  "category": "batiment",
+  "hero": "lolo",
+  "use": "Quartier de LOLO. Produit l'Argent.",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le commerce du quartier de LOLO, le chantier.",
+  "look": "quincaillerie de quartier : vitrine pleine d'outils, enseigne en forme de marteau géant",
+  "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
+  "variants": [
+    {
+      "name": "Niveau 1"
+    },
+    {
+      "name": "Niveau max",
+      "change": "même bâtiment au niveau maximum : agrandi d'un étage ou d'une aile, plus soigné et plus riche en détails, enseigne lumineuse, mais sur la MÊME dalle et au même angle"
+    }
+  ]
+}

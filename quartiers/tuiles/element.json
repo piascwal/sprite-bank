@@ -1,0 +1,38 @@
+{
+  "id": "tuiles",
+  "name": "Tuiles de sol",
+  "category": "terrain",
+  "use": "Le sol de la carte, tuile par tuile.",
+  "subject": "Crée une tuile de sol pour un jeu de stratégie isométrique.",
+  "look": "herbe verte drue avec quelques touffes",
+  "framing": "une seule tuile isométrique en losange (2 fois plus large que haute), vue en plongée à 30°, avec son épaisseur de terre visible sur les deux bords avant ; elle occupe environ 90 % de la largeur de l'image, centrée",
+  "variants": [
+    {
+      "name": "Herbe"
+    },
+    {
+      "name": "Herbe fleurie",
+      "change": "même tuile, herbe parsemée de petites fleurs"
+    },
+    {
+      "name": "Terre",
+      "change": "même tuile en terre battue avec cailloux"
+    },
+    {
+      "name": "Bitume",
+      "change": "même tuile en bitume gris avec marquage blanc en pointillés"
+    },
+    {
+      "name": "Pavés",
+      "change": "même tuile en pavés de place"
+    },
+    {
+      "name": "Eau",
+      "change": "même tuile remplie d'eau de rivière bleue avec reflets"
+    },
+    {
+      "name": "Neige",
+      "change": "même tuile couverte de neige"
+    }
+  ]
+}

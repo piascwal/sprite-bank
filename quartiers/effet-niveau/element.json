@@ -1,0 +1,22 @@
+{
+  "id": "effet-niveau",
+  "name": "Niveau supérieur",
+  "category": "effet",
+  "use": "Quand un héros ou un bâtiment monte de niveau.",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "colonne de lumière dorée étroite avec étoiles",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "le même effet à son maximum : plus grand et plus éclatant"
+    },
+    {
+      "name": "Fin",
+      "change": "la même colonne qui se résorbe en quelques étoiles"
+    }
+  ]
+}

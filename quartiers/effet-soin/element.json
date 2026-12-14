@@ -1,0 +1,22 @@
+{
+  "id": "effet-soin",
+  "name": "Soin",
+  "category": "effet",
+  "use": "Soins et régénération.",
+  "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
+  "look": "petits cœurs et signes plus verts qui montent",
+  "framing": "effet seul, centré, il occupe environ 60 % de l'image",
+  "variants": [
+    {
+      "name": "Début"
+    },
+    {
+      "name": "Pic",
+      "change": "le même effet à son maximum : plus grand et plus éclatant"
+    },
+    {
+      "name": "Fin",
+      "change": "les mêmes cœurs plus hauts et plus petits, qui s'effacent"
+    }
+  ]
+}

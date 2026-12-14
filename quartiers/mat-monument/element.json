@@ -1,0 +1,19 @@
+{
+  "id": "mat-monument",
+  "name": "Monument (le club de boxe)",
+  "category": "batiment",
+  "hero": "mat",
+  "use": "Quartier de MAT. Âge 3 : produit la Réputation et donne un bonus à tout le quartier.",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le monument du quartier de MAT, le club de boxe.",
+  "look": "gant de boxe rouge géant sur un socle, une ceinture de champion dorée à ses pieds",
+  "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
+  "variants": [
+    {
+      "name": "Niveau 1"
+    },
+    {
+      "name": "Niveau max",
+      "change": "même bâtiment au niveau maximum : agrandi d'un étage ou d'une aile, plus soigné et plus riche en détails, enseigne lumineuse, mais sur la MÊME dalle et au même angle"
+    }
+  ]
+}
