@@ -187,8 +187,36 @@
   align-items: center;
   justify-content: center;
 }
-.anBenchGroup {
-  grid-column: 1 / -1;
-  margin: 10px 0 0;
+.anFold {
+  margin: 6px 0;
+  border: 2px solid var(--ln);
+  border-radius: 10px;
+  background: #120a24;
+}
+.anFold > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 12px;
+  cursor: pointer;
+  font: 800 15px system-ui;
   color: var(--y);
+}
+.anFold > summary span:first-child {
+  flex: 1;
+}
+.anFold .anFold {
+  margin: 6px 8px;
+  background: var(--pn);
+}
+.anFold .anFold > summary {
+  font-size: 14px;
+  color: #fff;
+}
+.anFold .anFold .anFold > summary {
+  font-weight: 600;
+}
+.anFold .anBenchGrid {
+  margin: 6px 8px 10px;
 }
