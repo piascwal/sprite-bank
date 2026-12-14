@@ -20,18 +20,17 @@ export const ANIM_HEIGHTS: Readonly<Record<string, number>> = {
   course_ne: 0.95,
   poing_fort: 0.95,
   touche_bas: 0.95,
-  epuise: 0.85,
-  se_ressaisir: 0.9,
   pousser: 0.9,
   tirer: 0.9,
   // en l'air, jambes repliées
   saut: 0.95,
   saut_avant: 0.8,
   saut_long: 0.85,
-  reception: 0.85,
   pied_saute: 0.9,
   pied_saute_fort: 0.85,
   salto_arriere: 0.8,
+  // à genoux, les mains au sol (mesuré sur vie_depassement de LOLO)
+  epuise: 0.68,
   // assis
   assis: 0.65,
   chaise_assis: 0.65,
@@ -44,6 +43,8 @@ export const ANIM_HEIGHTS: Readonly<Record<string, number>> = {
   brandir_bas: 1.15,
   porter_bas: 1.15,
   // trop variable : ne mesure pas l'échelle
+  se_ressaisir: 0,
+  reception: 0,
   ko: 0,
   ko_se: 0,
   ko_bas: 0,
