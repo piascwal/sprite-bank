@@ -8,11 +8,13 @@
   "framing": "objet seul, de trois quarts, il occupe environ 45 % de la largeur de l'image, centré, sa base à 85 % de la hauteur",
   "variants": [
     {
-      "name": "Fermé"
+      "name": "Fermé",
+      "file": "1.webp"
     },
     {
       "name": "Ouvert",
-      "change": "le même colis ouvert, rabats écartés, lumière dorée qui en sort, sans objet visible"
+      "change": "le même colis ouvert, rabats écartés, lumière dorée qui en sort, sans objet visible",
+      "file": "2.webp"
     }
   ]
 }

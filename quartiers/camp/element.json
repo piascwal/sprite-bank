@@ -8,11 +8,13 @@
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {
-      "name": "Occupé"
+      "name": "Occupé",
+      "file": "1.webp"
     },
     {
       "name": "Libéré",
-      "change": "le même camp abandonné : canapé renversé, barbecue éteint, guirlande tombée"
+      "change": "le même camp abandonné : canapé renversé, barbecue éteint, guirlande tombée",
+      "file": "2.webp"
     }
   ]
 }

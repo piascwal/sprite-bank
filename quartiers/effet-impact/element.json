@@ -8,15 +8,18 @@
   "framing": "effet seul, centré, il occupe environ 60 % de l'image",
   "variants": [
     {
-      "name": "Début"
+      "name": "Début",
+      "file": "1.webp"
     },
     {
       "name": "Pic",
-      "change": "le même effet à son maximum : plus grand et plus éclatant"
+      "change": "le même effet à son maximum : plus grand et plus éclatant",
+      "file": "2.webp"
     },
     {
       "name": "Fin",
-      "change": "le même effet qui se disperse en petits éclats"
+      "change": "le même effet qui se disperse en petits éclats",
+      "file": "3.webp"
     }
   ]
 }

@@ -8,15 +8,18 @@
   "framing": "effet seul, centré, il occupe environ 60 % de l'image",
   "variants": [
     {
-      "name": "Début"
+      "name": "Début",
+      "file": "1.webp"
     },
     {
       "name": "Pic",
-      "change": "le même nuage énorme, débris et poussière partout"
+      "change": "le même nuage énorme, débris et poussière partout",
+      "file": "2.webp"
     },
     {
       "name": "Fin",
-      "change": "le même nuage qui se dissipe en traînées grises"
+      "change": "le même nuage qui se dissipe en traînées grises",
+      "file": "3.webp"
     }
   ]
 }

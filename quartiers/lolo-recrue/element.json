@@ -9,19 +9,23 @@
   "framing": "personnage entier en pied, orienté en DIAGONALE vers le bas-droite (trois quarts face : on voit son visage et son flanc, PAS de profil, PAS de face), proportions trapues (tête un peu grosse), il occupe environ 60 % de la hauteur de l'image, centré, les pieds à environ 90 % de la hauteur",
   "variants": [
     {
-      "name": "Debout bas-droite"
+      "name": "Debout bas-droite",
+      "file": "1.webp"
     },
     {
       "name": "Marche bas-droite",
-      "change": "le même personnage en pleine marche, une jambe en avant, même orientation"
+      "change": "le même personnage en pleine marche, une jambe en avant, même orientation",
+      "file": "2.webp"
     },
     {
       "name": "Attaque bas-droite",
-      "change": "le même personnage qui frappe vers le bas-droite, bras tendu, même orientation"
+      "change": "le même personnage qui frappe vers le bas-droite, bras tendu, même orientation",
+      "file": "3.webp"
     },
     {
       "name": "Debout haut-droite",
-      "change": "le même personnage vu de trois quarts DOS, orienté en diagonale vers le haut-droite"
+      "change": "le même personnage vu de trois quarts DOS, orienté en diagonale vers le haut-droite",
+      "file": "4.webp"
     }
   ]
 }
