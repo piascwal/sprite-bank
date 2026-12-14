@@ -11,12 +11,12 @@
       "name": "Debout"
     },
     {
-      "name": "Attaque",
-      "change": "le même pigeon qui frappe le sol de ses ailes, une onde de choc à ses pieds"
+      "name": "Danse",
+      "change": "le même pigeon qui fait un pas de danse en battant des ailes, un cercle de lumière disco à ses pieds ; aucun coup"
     },
     {
-      "name": "KO",
-      "change": "le même pigeon assommé, sur le dos, des plumes qui volent"
+      "name": "Épuisé",
+      "change": "le même pigeon assis par terre, épuisé, qui s'évente avec une aile"
     }
   ]
 }

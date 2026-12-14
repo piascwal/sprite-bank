@@ -5,23 +5,27 @@
   "hero": "lolo",
   "use": "Quartier de LOLO. Le cœur du quartier : s'il tombe, le joueur perd. Une image par âge.",
   "subject": "Crée un bâtiment de jeu de stratégie isométrique : le qg du quartier de LOLO, le chantier.",
-  "look": "base de chantier : un bungalow de chantier blanc et bleu, une petite grue jaune, une palissade et des cônes orange",
+  "look": "base de chantier : un bungalow de chantier blanc et bleu, une petite grue jaune, une palissade et des cônes orange — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : le plus grand et le plus imposant du quartier : plusieurs volumes de hauteurs différentes autour d'une petite place, avec un mât et un grand drapeau",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 90 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {
-      "name": "Âge 1 : quartier"
+      "name": "Âge 1 : quartier",
+      "file": "1.webp"
     },
     {
       "name": "Âge 2 : ville",
-      "change": "le même QG a grandi : un étage et une aile en plus, plus de détails, toujours sur la même dalle"
+      "change": "le même QG a grandi : un étage et une aile en plus, plus de détails, toujours sur la même dalle",
+      "file": "2.webp"
     },
     {
       "name": "Âge 3 : métropole",
-      "change": "le même QG devenu un grand bâtiment moderne et imposant, qui garde ses signes distinctifs, sur la même dalle"
+      "change": "le même QG devenu un grand bâtiment moderne et imposant, qui garde ses signes distinctifs, sur la même dalle",
+      "file": "3.webp"
     },
     {
       "name": "Âge 4 : capitale",
-      "change": "le même QG à son apogée : spectaculaire, illuminé, touche dorée, qui garde ses signes distinctifs, sur la même dalle"
+      "change": "le même QG à son apogée : spectaculaire, illuminé, touche dorée, qui garde ses signes distinctifs, sur la même dalle",
+      "file": "4.webp"
     }
   ]
 }

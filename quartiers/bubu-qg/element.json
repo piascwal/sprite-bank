@@ -5,7 +5,7 @@
   "hero": "bubu",
   "use": "Quartier de BUBU. Le cœur du quartier : s'il tombe, le joueur perd. Une image par âge.",
   "subject": "Crée un bâtiment de jeu de stratégie isométrique : le qg du quartier de BUBU, la centrale.",
-  "look": "petite centrale électrique colorée et sympathique : transformateur, panneaux solaires sur le toit, bobine qui crépite",
+  "look": "petite centrale électrique colorée et sympathique : transformateur, panneaux solaires sur le toit, bobine qui crépite — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : le plus grand et le plus imposant du quartier : plusieurs volumes de hauteurs différentes autour d'une petite place, avec un mât et un grand drapeau",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 90 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

@@ -221,9 +221,9 @@ export const VIEW_SHEETS: readonly SheetSpec[] = [
   }),
   view('iso', {
     id: 'iso_capacites',
-    label: 'Isométrique : capacités et ultime',
+    label: 'Isométrique : capacités et grand show',
     priority: 2,
-    use: 'Les deux capacités et le coup ultime du héros sur une carte isométrique (les effets sont dessinés à part).',
+    use: 'Les deux capacités et le grand show du héros sur une carte isométrique, sans aucune violence (les effets sont dessinés à part).',
     rows: [
       [
         seg(
@@ -231,7 +231,7 @@ export const VIEW_SHEETS: readonly SheetSpec[] = [
           'Capacité 1',
           6,
           14,
-          `sa technique signature, celle de son style de combat (coup chargé, tir d’énergie, ruée…) : élan marqué, déclenchement bien lisible, retour au repos, orienté ${SE}`,
+          `son geste signature, joyeux et sans violence : il lance à deux mains une gerbe de confettis (ou de bulles, de notes de musique, de flocons selon son style) loin devant lui ; élan marqué, lancer bien lisible, retour au repos ; aucun coup, aucune arme, orienté ${SE}`,
         ),
       ],
       [
@@ -240,16 +240,58 @@ export const VIEW_SHEETS: readonly SheetSpec[] = [
           'Capacité 2',
           6,
           14,
-          `un coup de zone : il frappe le sol ou tourne sur lui-même pour toucher tout autour, puis revient au repos, orienté ${SE}`,
+          `il fait un pas de danse en tournant sur lui-même, les bras ouverts, comme pour entraîner tout le monde autour à danser, puis revient au repos ; aucun coup, orienté ${SE}`,
         ),
       ],
       [
         seg(
           'ultime_se',
-          'Ultime',
+          'Grand show',
           8,
           12,
-          `son coup ultime : il se concentre, bondit haut, retombe en frappant le sol des deux poings, puis prend une pose fière, orienté ${SE}`,
+          `son grand show : il se concentre, bondit haut en levant les bras, retombe en lançant un feu d'artifice de confettis à deux mains, puis prend une pose fière de star ; aucun coup, orienté ${SE}`,
+        ),
+      ],
+    ],
+  }),
+  view('iso', {
+    id: 'iso_fete',
+    label: 'Isométrique : lancer, danse, fatigue',
+    priority: 2,
+    use: "Jeux sans violence : lancer des confettis au lieu de frapper, danser, et s'asseoir épuisé au lieu d'un KO.",
+    rows: [
+      [
+        seg(
+          'lancer_se',
+          'Lancer bas-droite',
+          6,
+          14,
+          `il lance une poignée de confettis colorés devant lui, bras levé, l'air joyeux ; aucun coup, orienté ${SE}`,
+        ),
+      ],
+      [
+        seg(
+          'lancer_ne',
+          'Lancer haut-droite',
+          6,
+          14,
+          `il lance une poignée de confettis colorés devant lui, bras levé, orienté ${NE}`,
+        ),
+      ],
+      [
+        seg(
+          'chahute_se',
+          'Chahuté',
+          3,
+          12,
+          `il est surpris par une pluie de confettis et se protège en riant, orienté ${SE}`,
+        ),
+        seg(
+          'fatigue_se',
+          'Épuisé',
+          5,
+          10,
+          `épuisé d'avoir trop fait la fête, il s'assoit par terre puis s'endort, orienté ${SE}`,
         ),
       ],
     ],

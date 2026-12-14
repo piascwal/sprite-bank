@@ -1,10 +1,10 @@
 {
   "id": "effet-impact",
-  "name": "Impact",
+  "name": "Éclat de confettis",
   "category": "effet",
-  "use": "Quand un coup touche.",
+  "use": "Quand des confettis atteignent quelqu'un.",
   "subject": "Crée un effet visuel de jeu de stratégie isométrique (une image d'une animation).",
-  "look": "petite étoile de choc jaune et blanche aux pointes nettes",
+  "look": "petite gerbe de confettis et d'étoiles colorées aux bords nets",
   "framing": "effet seul, centré, il occupe environ 60 % de l'image",
   "variants": [
     {
