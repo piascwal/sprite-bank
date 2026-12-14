@@ -44,7 +44,9 @@ describe('planche du quartier', () => {
     for (const e of all) {
       const prompts = [buildQuartierSheetPrompt(e), ...e.variants.map((_, i) => buildQuartierPrompt(e, i))];
       for (const prompt of prompts) expect(prompt, e.id).not.toMatch(/magenta|#FF00FF/i);
-      expect(buildQuartierPrompt(e, 0)).toContain('FOND TRANSPARENT');
+      // une texture de sol remplit toute son image ; sa planche garde des bandes transparentes
+      if (e.texture) expect(buildQuartierSheetPrompt(e)).toContain('FOND TRANSPARENT');
+      else expect(buildQuartierPrompt(e, 0)).toContain('FOND TRANSPARENT');
     }
   });
 
@@ -59,7 +61,9 @@ describe('planche de toute une catégorie', () => {
     (category) => {
       const list = all.filter((e) => !e.hero && e.category === category);
       const sheets = groupSheets(list);
-      expect(sheets.flat().map((e) => e.id)).toEqual(list.filter((e) => !e.rows?.length).map((e) => e.id));
+      expect(sheets.flat().map((e) => e.id)).toEqual(
+        list.filter((e) => !e.rows?.length && !e.texture).map((e) => e.id),
+      );
       for (const members of sheets) {
         expect(members.length).toBeLessThanOrEqual(MAX_LIGNES);
         const prompt = buildGroupSheetPrompt(members);
@@ -76,5 +80,21 @@ describe('planche de toute une catégorie', () => {
     const sheets = groupSheets(all.filter((e) => e.hero === 'lolo'));
     expect(sheets).toHaveLength(1);
     expect(buildGroupSheetPrompt(sheets[0]!)).toContain('quartier de LOLO');
+  });
+});
+
+describe('textures de sol', () => {
+  const tuiles = all.find((e) => e.id === 'tuiles')!;
+
+  it('peintes, vues de dessus, raccordables, jamais en pixel art', () => {
+    for (const prompt of [
+      buildQuartierSheetPrompt(tuiles),
+      ...tuiles.variants.map((_, i) => buildQuartierPrompt(tuiles, i)),
+    ]) {
+      expect(prompt).toMatch(/raccordable/i);
+      expect(prompt).toMatch(/PAS de pixel art|peint/i);
+      expect(prompt).not.toMatch(/32 bits|isométrique classique/);
+      expect(prompt).toContain('PNG');
+    }
   });
 });
