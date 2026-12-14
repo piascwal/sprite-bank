@@ -8,15 +8,18 @@
   "framing": "effet seul, centré, il occupe environ 60 % de l'image",
   "variants": [
     {
-      "name": "Image 1"
+      "name": "Image 1",
+      "file": "1.webp"
     },
     {
       "name": "Image 2",
-      "change": "les mêmes étoiles qui ont tourné d'un tiers de tour, avec un petit oiseau bleu"
+      "change": "les mêmes étoiles qui ont tourné d'un tiers de tour, avec un petit oiseau bleu",
+      "file": "2.webp"
     },
     {
       "name": "Image 3",
-      "change": "les mêmes étoiles qui ont encore tourné d'un tiers de tour"
+      "change": "les mêmes étoiles qui ont encore tourné d'un tiers de tour",
+      "file": "3.webp"
     }
   ]
 }
