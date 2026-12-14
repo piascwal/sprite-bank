@@ -1,7 +1,8 @@
 /* Quartiers isométriques (quartiers/<id>/element.json) : les bâtiments du quartier propre à chaque
    personnage, et ce qui est commun à toutes les cartes isométriques (tours d'avenue, terrain, camps,
-   coffres, effets). Chaque élément a une ou plusieurs variantes (âges, états, images d'un effet) ; la 1re
-   reçoit le prompt complet, les suivantes un prompt court, avec l'image de la 1re jointe.
+   coffres, effets). Chaque élément a une ou plusieurs variantes (âges, états, images d'un effet). On les
+   génère de préférence toutes ensemble sur UNE planche (buildQuartierSheetPrompt), que l'atelier découpe ;
+   sinon une par une : la 1re reçoit le prompt complet, les suivantes un prompt court, avec la 1re jointe.
    Même direction artistique que les personnages, vue isométrique comme leurs planches « iso_* ». */
 import { ART_DIRECTION, BACKGROUND, FORMAT } from './prompts';
 
@@ -75,4 +76,48 @@ export function buildQuartierPrompt(element: QuartierElement, index: number): st
     `Reprends exactement le sujet de l'image jointe (« ${element.name} », ${element.variants[0]!.name.toLowerCase()}) : ${variant.change}.`,
     'Même style pixel art, même angle isométrique, mêmes couleurs, même fond magenta uni #FF00FF, même format carré, même échelle et même position de la dalle au sol. Aucun texte.',
   ].join('\n');
+}
+
+/** Grille d'une planche : colonnes × lignes, et le format d'image à demander. */
+export interface SheetLayout {
+  cols: number;
+  rows: number;
+  format: string;
+}
+
+const PAYSAGE = 'Format paysage 1536×1024.';
+const CARRE = 'Format carré 1024×1024.';
+
+/** La grille d'une planche de n variantes : des cases à peu près carrées, au plus 2 lignes. */
+export function sheetLayout(n: number): SheetLayout {
+  if (n <= 2) return { cols: Math.max(1, n), rows: 1, format: n === 1 ? CARRE : PAYSAGE };
+  if (n <= 4) return { cols: 2, rows: 2, format: CARRE };
+  return { cols: Math.ceil(n / 2), rows: 2, format: PAYSAGE };
+}
+
+/** Une case de la planche : son numéro, son nom et ce qu'elle montre. */
+function sheetCell(element: QuartierElement, index: number): string {
+  const v = element.variants[index]!;
+  const what = index === 0 ? element.look : `${v.change} (par rapport à la case 1)`;
+  return `- Case ${index + 1} (${v.name}) : ${what}.`;
+}
+
+/** Le prompt d'une planche : toutes les variantes de l'élément sur une seule image, en grille. */
+export function buildQuartierSheetPrompt(element: QuartierElement): string {
+  const n = element.variants.length;
+  const { cols, rows, format } = sheetLayout(n);
+  const empty = cols * rows - n;
+  return [
+    `${element.subject} Génère UNE SEULE image : une planche qui montre ${n} versions de ce même sujet, rangées en grille invisible de ${cols} colonnes sur ${rows} ligne${rows > 1 ? 's' : ''}, de gauche à droite puis de haut en bas.`,
+    `Style : ${ART_DIRECTION}, en ${ISO}. ${THEME}`,
+    ...element.variants.map((_, i) => sheetCell(element, i)),
+    empty ? `La dernière case reste vide (fond seul).` : '',
+    `Cadrage dans chaque case : ${element.framing.replaceAll("de l'image", 'de sa case')}.`,
+    "Chaque version est seule et centrée dans sa case, avec une large marge de fond tout autour : rien ne déborde d'une case à l'autre. Même angle, mêmes couleurs, même échelle et même position au sol dans toutes les cases. Aucun cadre, aucun trait de séparation, aucun numéro.",
+    ONLY[element.category],
+    BACKGROUND,
+    format,
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
