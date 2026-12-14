@@ -1,11 +1,11 @@
 {
   "id": "mat-caserne",
-  "name": "Vestiaire (le club de boxe)",
+  "name": "Vestiaire (le festival de glisse)",
   "category": "batiment",
   "hero": "mat",
   "use": "Quartier de MAT. Forme les recrues qui partent sur les avenues.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le vestiaire du quartier de MAT, le club de boxe.",
-  "look": "vestiaire du club : bâtiment bas avec bancs, casiers et serviettes qui sèchent sur un fil — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : long bâtiment bas d'un seul niveau en forme de L, devant un petit terrain d'entraînement peint au sol (lignes, plots, cerceaux) ; dominante verte",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le vestiaire du quartier de MAT, le festival de glisse (ambiance d'un grand festival de sports urbains en plein air au bord d'un fleuve, façon FISE de Montpellier : BMX, skate, roller, trottinette ; couleurs vives, bâches, rampes et modules de béton, sans logo ni nom réel).",
+  "look": "école de glisse : casiers, casques et protections suspendus, une mini-rampe d'initiation devant — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : long bâtiment bas d'un seul niveau en forme de L, devant un petit terrain d'entraînement peint au sol (lignes, plots, cerceaux) ; dominante verte",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {

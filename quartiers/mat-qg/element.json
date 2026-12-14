@@ -1,11 +1,11 @@
 {
   "id": "mat-qg",
-  "name": "QG (le club de boxe)",
+  "name": "QG (le festival de glisse)",
   "category": "batiment",
   "hero": "mat",
   "use": "Quartier de MAT. Le cœur du quartier : s'il tombe, le joueur perd. Une image par âge.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le qg du quartier de MAT, le club de boxe.",
-  "look": "salle de boxe de quartier en briques rouges, grande baie vitrée qui laisse voir un ring, enseigne en forme de gant — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : le plus grand et le plus imposant du quartier : plusieurs volumes de hauteurs différentes autour d'une petite place, avec un mât et un grand drapeau",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le qg du quartier de MAT, le festival de glisse (ambiance d'un grand festival de sports urbains en plein air au bord d'un fleuve, façon FISE de Montpellier : BMX, skate, roller, trottinette ; couleurs vives, bâches, rampes et modules de béton, sans logo ni nom réel).",
+  "look": "village du festival de glisse : grand skatepark en béton avec bowl et rampes, tribune, arche d'entrée gonflable et podium des vainqueurs — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : le plus grand et le plus imposant du quartier : plusieurs volumes de hauteurs différentes autour d'une petite place, avec un mât et un grand drapeau",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 90 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {
