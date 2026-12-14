@@ -173,7 +173,11 @@ ajoutent les éléments communs aux cartes : tours d'avenue, camps neutres, boss
 tuiles de sol, relief, végétation, mobilier, ruines et effets (une variante par image de l'effet). Les
 fiches `element.json` ont le même format que celles du monde des multimon, avec en plus `hero` (le
 personnage du quartier). L'onglet **Quartiers** de l'atelier donne les prompts (`src/catalog/quartiers.ts`)
-et importe les images. Un jeu les demande dans ses besoins (`"quartiers": ["*"]`, des identifiants, des
+et importe les images. Pour économiser les générations, chaque élément a un prompt de **planche** : toutes
+ses variantes sur une seule image, en grille (2 × 1, 2 × 2 ou 4 × 2, `sheetLayout`). À l'import, l'atelier
+découpe la planche (`src/assets/grid-cut.ts` : coupes régulières décalées vers les bandes de fond vides),
+détoure chaque case et la range dans sa variante : les fiches gardent une image par variante, rien ne
+change pour les jeux. Un jeu les demande dans ses besoins (`"quartiers": ["*"]`, des identifiants, des
 catégories ou des personnages), et `copy-for-game.mjs` les copie dans un 8e dossier.
 
 ## Planches d'animation des personnages

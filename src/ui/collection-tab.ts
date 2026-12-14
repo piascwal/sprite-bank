@@ -1,10 +1,11 @@
 /* Onglet d'une collection d'éléments à variantes (monde des multimon, quartiers isométriques) : la liste
    des éléments, et pour chaque variante son image (ou l'emplacement vide), son prompt à copier, l'import
-   d'une image générée. Les images importées restent en mémoire jusqu'à l'export (.zip de l'élément, à
+   d'une image générée, ou d'une planche qui les montre toutes (découpée en cases). Les images importées restent en mémoire jusqu'à l'export (.zip de l'élément, à
    déposer dans le dossier de la collection). */
 import { downloadZip } from '../assets/character-files';
 import { loadImage, removeMagentaBackground } from '../assets/chroma-key';
-import { encodeImage, extensionOf } from '../assets/image-codec';
+import { gridCells } from '../assets/grid-cut';
+import { encodeImage, extensionOf, toCanvas } from '../assets/image-codec';
 import type { ZipFile } from '../assets/zip';
 import { escapeHtml } from '../core/text';
 import { $, copyText, on, toast } from './dom';
@@ -33,6 +34,11 @@ export interface CollectionConfig<E extends CollectionElement> {
   fileName: (index: number, ext: string) => string;
   /** Titre du groupe d'un élément (les éléments sont rangés par groupe, dans l'ordre de l'index). */
   group?: (element: E) => string;
+  /** Toutes les variantes sur une seule planche : son prompt et sa grille. */
+  sheet?: {
+    prompt: (element: E) => string;
+    layout: (variants: number) => { cols: number; rows: number };
+  };
 }
 
 async function fetchJson<T>(url: string): Promise<T | null> {
@@ -116,12 +122,28 @@ export class CollectionTab<E extends CollectionElement> {
       </div>`;
   }
 
+  /** Le bloc « planche complète », pour un élément à plusieurs variantes. */
+  private sheetRow(e: E): string {
+    if (!this.cfg.sheet || e.variants.length < 2) return '';
+    return `<div class="mmStage">
+        <div class="mmInfo">
+          <b>Planche complète : les ${e.variants.length} versions sur une seule image</b>
+          <small>Une seule génération ; l'atelier la découpe et range chaque case dans son emplacement.</small>
+          <div class="row">
+            <button class="nav sm" data-copy-sheet="1">COPIER LE PROMPT DE LA PLANCHE</button>
+            <label class="nav sm alt">IMPORTER LA PLANCHE<input type="file" accept="image/*" data-import-sheet="1" hidden /></label>
+          </div>
+        </div>
+      </div>`;
+  }
+
   private showDetail(e: E): void {
     this.current = e;
     const detail = $(`#${this.id('Detail')}`);
     detail.innerHTML =
       `<h3>${escapeHtml(e.name)} <small>${escapeHtml(e.category)}</small></h3>` +
       `<p class="note">${escapeHtml(e.use)}</p>` +
+      this.sheetRow(e) +
       e.variants.map((_, i) => this.variantRow(e, i)).join('') +
       `<div class="row"><button class="nav sm" id="${this.id('Export')}">EXPORTER (${this.localImages(e).size})</button>` +
       `<button class="nav sm alt" id="${this.id('Close')}">FERMER</button></div>`;
@@ -132,12 +154,45 @@ export class CollectionTab<E extends CollectionElement> {
     const url = URL.createObjectURL(file);
     try {
       const canvas = removeMagentaBackground(await loadImage(url));
-      const blob = await encodeImage(canvas, 'sprite');
-      if (!this.imported.has(e.id)) this.imported.set(e.id, new Map());
-      this.imported.get(e.id)!.set(index, blob);
+      this.store(e, index, await encodeImage(canvas, 'sprite'));
       toast(`${e.variants[index]!.name} importé`);
     } catch {
       toast('Image illisible');
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+    this.showDetail(e);
+    this.renderList();
+  }
+
+  private store(e: E, index: number, blob: Blob): void {
+    if (!this.imported.has(e.id)) this.imported.set(e.id, new Map());
+    this.imported.get(e.id)!.set(index, blob);
+  }
+
+  /** Découpe une planche en cases : chacune, détourée, devient l'image de sa variante. */
+  private async importSheet(e: E, file: File): Promise<void> {
+    const layout = this.cfg.sheet?.layout(e.variants.length);
+    const url = URL.createObjectURL(file);
+    try {
+      if (!layout) return;
+      const whole = toCanvas(await loadImage(url));
+      const ctx = whole.getContext('2d', { willReadFrequently: true })!;
+      const { data } = ctx.getImageData(0, 0, whole.width, whole.height);
+      const cells = gridCells(data, whole.width, whole.height, layout.cols, layout.rows);
+      for (let i = 0; i < e.variants.length; i++) {
+        const c = cells[i]!;
+        const cell = document.createElement('canvas');
+        cell.width = c.x1 - c.x0;
+        cell.height = c.y1 - c.y0;
+        cell
+          .getContext('2d')!
+          .drawImage(whole, c.x0, c.y0, cell.width, cell.height, 0, 0, cell.width, cell.height);
+        this.store(e, i, await encodeImage(removeMagentaBackground(cell), 'sprite'));
+      }
+      toast(`Planche découpée : ${e.variants.length} images`);
+    } catch {
+      toast('Planche illisible');
     } finally {
       URL.revokeObjectURL(url);
     }
@@ -166,6 +221,8 @@ export class CollectionTab<E extends CollectionElement> {
     if (!e) return;
     if (target.id === this.id('Close')) $(`#${this.id('Detail')}`).classList.add('hidden');
     if (target.id === this.id('Export')) void this.exportElement(e);
+    if (target.dataset.copySheet && this.cfg.sheet)
+      void copyText(this.cfg.sheet.prompt(e), 'Prompt de la planche copié : colle-le dans ton IA d’images');
     const copy = target.dataset.copy;
     if (copy !== undefined)
       void copyText(this.cfg.prompt(e, Number(copy)), 'Prompt copié : colle-le dans ton IA d’images');
@@ -183,7 +240,8 @@ export class CollectionTab<E extends CollectionElement> {
     $(`#${this.id('Detail')}`).addEventListener('change', (event) => {
       const input = event.target as HTMLInputElement;
       const file = input.files?.[0];
-      if (this.current && file && input.dataset.import !== undefined)
+      if (this.current && file && input.dataset.importSheet) void this.importSheet(this.current, file);
+      else if (this.current && file && input.dataset.import !== undefined)
         void this.importVariant(this.current, Number(input.dataset.import), file);
     });
   }

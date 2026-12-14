@@ -1,0 +1,79 @@
+/* Découpe des planches de quartiers en grille, et grille demandée dans leur prompt. */
+import { describe, expect, it } from 'vitest';
+import { findCuts, gridCells } from '../src/assets/grid-cut';
+import { buildQuartierSheetPrompt, sheetLayout, type QuartierElement } from '../src/catalog/quartiers';
+
+/** Une planche magenta de w × h avec des rectangles de sujet (gris). */
+function sheet(w: number, h: number, boxes: [number, number, number, number][]): Uint8ClampedArray {
+  const d = new Uint8ClampedArray(w * h * 4);
+  for (let p = 0; p < w * h; p++) d.set([255, 0, 255, 255], p * 4);
+  for (const [x0, y0, x1, y1] of boxes)
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) d.set([90, 90, 90, 255], (y * w + x) * 4);
+  return d;
+}
+
+describe('découpe en grille', () => {
+  it('garde la coupe régulière quand la bande est vide', () => {
+    expect(findCuts([1, 1, 0, 0, 0, 0, 1, 1], 2)).toEqual([0, 4, 8]);
+  });
+
+  it('décale la coupe hors d’un sujet qui déborde', () => {
+    // le sujet de gauche déborde de 5 px sur la 2e case ; la coupe passe dans le vide juste après
+    const cells = gridCells(
+      sheet(200, 100, [
+        [20, 20, 105, 90],
+        [130, 20, 180, 90],
+      ]),
+      200,
+      100,
+      2,
+      1,
+    );
+    expect(cells[0]!.x1).toBeGreaterThanOrEqual(105);
+    expect(cells[1]!.x0).toBeLessThanOrEqual(130);
+  });
+
+  it('range les cases de gauche à droite puis de haut en bas', () => {
+    const cells = gridCells(sheet(100, 100, []), 100, 100, 2, 2);
+    expect(cells.map((c) => [c.x0, c.y0])).toEqual([
+      [0, 0],
+      [50, 0],
+      [0, 50],
+      [50, 50],
+    ]);
+  });
+});
+
+describe('prompt de planche', () => {
+  it.each([
+    [2, 2, 1],
+    [3, 2, 2],
+    [4, 2, 2],
+    [7, 4, 2],
+  ])('%i variantes : %i × %i cases', (n, cols, rows) => {
+    const layout = sheetLayout(n);
+    expect([layout.cols, layout.rows]).toEqual([cols, rows]);
+    expect(cols * rows).toBeGreaterThanOrEqual(n);
+  });
+
+  it('décrit chaque variante dans sa case', () => {
+    const element: QuartierElement = {
+      id: 'x-qg',
+      name: 'QG',
+      category: 'batiment',
+      use: '',
+      subject: 'Crée un bâtiment.',
+      look: 'un bungalow',
+      framing: "la dalle occupe 90 % de la largeur de l'image",
+      variants: [
+        { name: 'Âge 1' },
+        { name: 'Âge 2', change: 'plus grand' },
+        { name: 'Âge 3', change: 'énorme' },
+      ],
+    };
+    const prompt = buildQuartierSheetPrompt(element);
+    expect(prompt).toContain('Case 3 (Âge 3) : énorme');
+    expect(prompt).toContain('largeur de sa case');
+    expect(prompt).toContain('dernière case reste vide');
+  });
+});
