@@ -9,35 +9,43 @@
   "framing": "texture carrée vue de dessus, raccordable sur ses 4 bords, qui remplit toute l'image",
   "variants": [
     {
-      "name": "Herbe"
+      "name": "Herbe",
+      "file": "1.webp"
     },
     {
       "name": "Herbe fleurie",
-      "change": "le même gazon parsemé de toutes petites fleurs blanches, jaunes et violettes, bien réparties"
+      "change": "le même gazon parsemé de toutes petites fleurs blanches, jaunes et violettes, bien réparties",
+      "file": "2.webp"
     },
     {
       "name": "Terre",
-      "change": "terre battue brun clair, petits cailloux et quelques brins d'herbe sèche"
+      "change": "terre battue brun clair, petits cailloux et quelques brins d'herbe sèche",
+      "file": "3.webp"
     },
     {
       "name": "Bitume",
-      "change": "asphalte gris anthracite à grain fin, légères taches plus sombres et petites fissures, sans aucun marquage"
+      "change": "asphalte gris anthracite à grain fin, légères taches plus sombres et petites fissures, sans aucun marquage",
+      "file": "4.webp"
     },
     {
       "name": "Pavés",
-      "change": "pavés de place beige clair et gris rosé, joints fins, posés en arcs réguliers"
+      "change": "pavés de place beige clair et gris rosé, joints fins, posés en arcs réguliers",
+      "file": "5.webp"
     },
     {
       "name": "Eau",
-      "change": "eau de rivière bleu turquoise vue de dessus, petites vaguelettes et reflets clairs peints, sans fond visible"
+      "change": "eau de rivière bleu turquoise vue de dessus, petites vaguelettes et reflets clairs peints, sans fond visible",
+      "file": "6.webp"
     },
     {
       "name": "Roche",
-      "change": "sol rocheux gris de montagne, dalles de pierre fissurées, un peu de mousse dans les creux"
+      "change": "sol rocheux gris de montagne, dalles de pierre fissurées, un peu de mousse dans les creux",
+      "file": "7.webp"
     },
     {
       "name": "Neige",
-      "change": "neige tassée blanc bleuté, légères ondulations et traces de vent"
+      "change": "neige tassée blanc bleuté, légères ondulations et traces de vent",
+      "file": "8.webp"
     }
   ]
 }
