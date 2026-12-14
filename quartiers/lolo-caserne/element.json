@@ -1,11 +1,11 @@
 {
   "id": "lolo-caserne",
-  "name": "Vestiaire (le chantier)",
+  "name": "Vestiaire (le bar du Lez)",
   "category": "batiment",
   "hero": "lolo",
   "use": "Quartier de LOLO. Forme les recrues qui partent sur les avenues.",
-  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le vestiaire du quartier de LOLO, le chantier.",
-  "look": "vestiaire d'ouvriers : préfabriqué avec des casques jaunes alignés sur des patères dehors et une pointeuse — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : long bâtiment bas d'un seul niveau en forme de L, devant un petit terrain d'entraînement peint au sol (lignes, plots, cerceaux) ; dominante verte",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique : le vestiaire du quartier de LOLO, le bar du Lez (ambiance d'un bar festif et d'un parcours de running au bord du Lez à Montpellier : terrasses, guinguette, vin, bière pression, soirées salsa, coureurs le long du fleuve ; couleurs chaudes, guirlandes lumineuses, sans logo ni nom réel).",
+  "look": "club de running : casiers, dossards épinglés, chaussures qui sèchent dehors, ligne de départ peinte au sol — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : long bâtiment bas d'un seul niveau en forme de L, devant un petit terrain d'entraînement peint au sol (lignes, plots, cerceaux) ; dominante verte",
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {
