@@ -8,19 +8,23 @@
   "framing": "élément seul, il occupe environ 60 % de la hauteur de l'image, centré, sa base à 90 % de la hauteur",
   "variants": [
     {
-      "name": "Lampadaire"
+      "name": "Lampadaire",
+      "file": "1.webp"
     },
     {
       "name": "Banc",
-      "change": "à la place, un banc public en bois, plus bas"
+      "change": "à la place, un banc public en bois, plus bas",
+      "file": "2.webp"
     },
     {
       "name": "Poubelle",
-      "change": "à la place, une poubelle de rue verte"
+      "change": "à la place, une poubelle de rue verte",
+      "file": "3.webp"
     },
     {
       "name": "Barrière",
-      "change": "à la place, une barrière de chantier rouge et blanche"
+      "change": "à la place, une barrière de chantier rouge et blanche",
+      "file": "4.webp"
     }
   ]
 }
