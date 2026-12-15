@@ -1,0 +1,99 @@
+{
+  "id": "bubu-recrue-tireur-anim",
+  "name": "Recrue tireur (la Tarasque) : animation",
+  "category": "recrue",
+  "hero": "bubu",
+  "use": "Planche d'animation de « Recrue tireur (la Tarasque) » : le jeu la joue image par image (la gauche s'obtient en miroir).",
+  "subject": "Crée une planche d'animation d'un petit personnage de jeu de stratégie isométrique : une recrue à distance du quartier de BUBU, la Tarasque (ambiance de la fête de la Tarasque à Tarascon en Provence : la Tarasque, dragon de carnaval rigolo en carton-pâte vert, bodegas animées, taureaux de Camargue, arènes, toits de tuiles ocre, platanes, guirlandes et fanions rouges et jaunes ; couleurs chaudes, sans logo ni nom réel).",
+  "look": "festayre de feria, plus fin : béret, foulard rouge, ceinture de flanelle rouge, panier de cocardes de course camarguaise au bras, une cocarde à la main",
+  "framing": "dans chaque case, le personnage entier en pied, orienté en DIAGONALE vers le bas-droite (trois quarts face, PAS de profil), proportions trapues (tête un peu grosse), il occupe environ 70 % de la hauteur de la case, centré, les pieds à environ 90 % de la hauteur de la case",
+  "rows": [
+    {
+      "name": "Marche",
+      "frames": 6,
+      "fps": 10,
+      "action": "cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Attaque",
+      "frames": 6,
+      "fps": 12,
+      "action": "il lance une cocarde de course camarguaise vers le bas-droite : élan du bras, lancer bien lisible (la cocarde quitte sa main en tournoyant), retour en garde"
+    },
+    {
+      "name": "KO",
+      "frames": 5,
+      "fps": 10,
+      "action": "il encaisse un coup, recule, puis s'effondre au sol"
+    }
+  ],
+  "variants": [
+    {
+      "name": "Marche 1"
+    },
+    {
+      "name": "Marche 2",
+      "change": "image 2 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 3",
+      "change": "image 3 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 4",
+      "change": "image 4 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 5",
+      "change": "image 5 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Marche 6",
+      "change": "image 6 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+    },
+    {
+      "name": "Attaque 1",
+      "change": "image 1 sur 6 du mouvement « attaque » : il lance une cocarde de course camarguaise vers le bas-droite : élan du bras, lancer bien lisible (la cocarde quitte sa main en tournoyant), retour en garde"
+    },
+    {
+      "name": "Attaque 2",
+      "change": "image 2 sur 6 du mouvement « attaque » : il lance une cocarde de course camarguaise vers le bas-droite : élan du bras, lancer bien lisible (la cocarde quitte sa main en tournoyant), retour en garde"
+    },
+    {
+      "name": "Attaque 3",
+      "change": "image 3 sur 6 du mouvement « attaque » : il lance une cocarde de course camarguaise vers le bas-droite : élan du bras, lancer bien lisible (la cocarde quitte sa main en tournoyant), retour en garde"
+    },
+    {
+      "name": "Attaque 4",
+      "change": "image 4 sur 6 du mouvement « attaque » : il lance une cocarde de course camarguaise vers le bas-droite : élan du bras, lancer bien lisible (la cocarde quitte sa main en tournoyant), retour en garde"
+    },
+    {
+      "name": "Attaque 5",
+      "change": "image 5 sur 6 du mouvement « attaque » : il lance une cocarde de course camarguaise vers le bas-droite : élan du bras, lancer bien lisible (la cocarde quitte sa main en tournoyant), retour en garde"
+    },
+    {
+      "name": "Attaque 6",
+      "change": "image 6 sur 6 du mouvement « attaque » : il lance une cocarde de course camarguaise vers le bas-droite : élan du bras, lancer bien lisible (la cocarde quitte sa main en tournoyant), retour en garde"
+    },
+    {
+      "name": "KO 1",
+      "change": "image 1 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+    },
+    {
+      "name": "KO 2",
+      "change": "image 2 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+    },
+    {
+      "name": "KO 3",
+      "change": "image 3 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+    },
+    {
+      "name": "KO 4",
+      "change": "image 4 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+    },
+    {
+      "name": "KO 5",
+      "change": "image 5 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+    }
+  ]
+}
