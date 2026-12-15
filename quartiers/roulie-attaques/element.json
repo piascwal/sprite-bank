@@ -9,67 +9,83 @@
   "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
   "variants": [
     {
-      "name": "Carte oracle 1"
+      "name": "Carte oracle 1",
+      "file": "1.webp"
     },
     {
       "name": "Carte oracle 2",
-      "change": "image 2 sur 4 de « Attaque de base : Carte oracle »"
+      "change": "image 2 sur 4 de « Attaque de base : Carte oracle »",
+      "file": "2.webp"
     },
     {
       "name": "Carte oracle 3",
-      "change": "image 3 sur 4 de « Attaque de base : Carte oracle »"
+      "change": "image 3 sur 4 de « Attaque de base : Carte oracle »",
+      "file": "3.webp"
     },
     {
       "name": "Carte oracle 4",
-      "change": "image 4 sur 4 de « Attaque de base : Carte oracle »"
+      "change": "image 4 sur 4 de « Attaque de base : Carte oracle »",
+      "file": "4.webp"
     },
     {
       "name": "Tirage du destin 1",
-      "change": "image 1 sur 4 de « Capacité 1 : Tirage du destin »"
+      "change": "image 1 sur 4 de « Capacité 1 : Tirage du destin »",
+      "file": "5.webp"
     },
     {
       "name": "Tirage du destin 2",
-      "change": "image 2 sur 4 de « Capacité 1 : Tirage du destin »"
+      "change": "image 2 sur 4 de « Capacité 1 : Tirage du destin »",
+      "file": "6.webp"
     },
     {
       "name": "Tirage du destin 3",
-      "change": "image 3 sur 4 de « Capacité 1 : Tirage du destin »"
+      "change": "image 3 sur 4 de « Capacité 1 : Tirage du destin »",
+      "file": "7.webp"
     },
     {
       "name": "Tirage du destin 4",
-      "change": "image 4 sur 4 de « Capacité 1 : Tirage du destin »"
+      "change": "image 4 sur 4 de « Capacité 1 : Tirage du destin »",
+      "file": "8.webp"
     },
     {
       "name": "Accord magique 1",
-      "change": "image 1 sur 4 de « Capacité 2 : Accord magique »"
+      "change": "image 1 sur 4 de « Capacité 2 : Accord magique »",
+      "file": "9.webp"
     },
     {
       "name": "Accord magique 2",
-      "change": "image 2 sur 4 de « Capacité 2 : Accord magique »"
+      "change": "image 2 sur 4 de « Capacité 2 : Accord magique »",
+      "file": "10.webp"
     },
     {
       "name": "Accord magique 3",
-      "change": "image 3 sur 4 de « Capacité 2 : Accord magique »"
+      "change": "image 3 sur 4 de « Capacité 2 : Accord magique »",
+      "file": "11.webp"
     },
     {
       "name": "Accord magique 4",
-      "change": "image 4 sur 4 de « Capacité 2 : Accord magique »"
+      "change": "image 4 sur 4 de « Capacité 2 : Accord magique »",
+      "file": "12.webp"
     },
     {
       "name": "Pleine lune 1",
-      "change": "image 1 sur 4 de « Ultime : Pleine lune »"
+      "change": "image 1 sur 4 de « Ultime : Pleine lune »",
+      "file": "13.webp"
     },
     {
       "name": "Pleine lune 2",
-      "change": "image 2 sur 4 de « Ultime : Pleine lune »"
+      "change": "image 2 sur 4 de « Ultime : Pleine lune »",
+      "file": "14.webp"
     },
     {
       "name": "Pleine lune 3",
-      "change": "image 3 sur 4 de « Ultime : Pleine lune »"
+      "change": "image 3 sur 4 de « Ultime : Pleine lune »",
+      "file": "15.webp"
     },
     {
       "name": "Pleine lune 4",
-      "change": "image 4 sur 4 de « Ultime : Pleine lune »"
+      "change": "image 4 sur 4 de « Ultime : Pleine lune »",
+      "file": "16.webp"
     }
   ],
   "rows": [

@@ -8,15 +8,18 @@
   "framing": "effet seul, centré, il occupe environ 60 % de l'image",
   "variants": [
     {
-      "name": "Début"
+      "name": "Début",
+      "file": "1.webp"
     },
     {
       "name": "Pic",
-      "change": "une gerbe de pièces dorées et de billets verts à son maximum"
+      "change": "une gerbe de pièces dorées et de billets verts à son maximum",
+      "file": "2.webp"
     },
     {
       "name": "Fin",
-      "change": "quelques pièces qui retombent en scintillant"
+      "change": "quelques pièces qui retombent en scintillant",
+      "file": "3.webp"
     }
   ]
 }

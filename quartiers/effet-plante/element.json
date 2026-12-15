@@ -8,15 +8,18 @@
   "framing": "effet seul, centré, il occupe environ 70 % de l'image",
   "variants": [
     {
-      "name": "Début"
+      "name": "Début",
+      "file": "1.webp"
     },
     {
       "name": "Pic",
-      "change": "l'éclaboussure à son maximum, gouttes et feuilles dans tous les sens"
+      "change": "l'éclaboussure à son maximum, gouttes et feuilles dans tous les sens",
+      "file": "2.webp"
     },
     {
       "name": "Fin",
-      "change": "quelques gouttes et feuilles qui retombent"
+      "change": "quelques gouttes et feuilles qui retombent",
+      "file": "3.webp"
     }
   ]
 }

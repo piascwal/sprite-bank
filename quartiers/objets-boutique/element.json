@@ -8,43 +8,53 @@
   "framing": "objet seul, vu de trois quarts, centré, il occupe environ 75 % de l'image, contour sombre net comme une icône d'inventaire de jeu mobile",
   "variants": [
     {
-      "name": "Baskets"
+      "name": "Baskets",
+      "file": "1.webp"
     },
     {
       "name": "Gants",
-      "change": "à la place, une paire de gants de boxe rouges usés"
+      "change": "à la place, une paire de gants de boxe rouges usés",
+      "file": "2.webp"
     },
     {
       "name": "Casque",
-      "change": "à la place, un casque de vélo BMX orange avec autocollants"
+      "change": "à la place, un casque de vélo BMX orange avec autocollants",
+      "file": "3.webp"
     },
     {
       "name": "Montre",
-      "change": "à la place, une montre connectée de sport à bracelet fluo"
+      "change": "à la place, une montre connectée de sport à bracelet fluo",
+      "file": "4.webp"
     },
     {
       "name": "Gourde",
-      "change": "à la place, une gourde de sport bleue avec une paille"
+      "change": "à la place, une gourde de sport bleue avec une paille",
+      "file": "5.webp"
     },
     {
       "name": "Sono portable",
-      "change": "à la place, une petite enceinte portable avec des notes de musique qui en sortent"
+      "change": "à la place, une petite enceinte portable avec des notes de musique qui en sortent",
+      "file": "6.webp"
     },
     {
       "name": "Mégaphone",
-      "change": "à la place, un mégaphone jaune et noir"
+      "change": "à la place, un mégaphone jaune et noir",
+      "file": "7.webp"
     },
     {
       "name": "Sac banane",
-      "change": "à la place, un sac banane violet d'où dépassent des billets"
+      "change": "à la place, un sac banane violet d'où dépassent des billets",
+      "file": "8.webp"
     },
     {
       "name": "Lunettes de soleil",
-      "change": "à la place, des lunettes de soleil miroir à monture blanche"
+      "change": "à la place, des lunettes de soleil miroir à monture blanche",
+      "file": "9.webp"
     },
     {
       "name": "Trottinette",
-      "change": "à la place, une trottinette électrique pliée verte"
+      "change": "à la place, une trottinette électrique pliée verte",
+      "file": "10.webp"
     }
   ]
 }
