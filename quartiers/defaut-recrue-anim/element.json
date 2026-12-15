@@ -28,71 +28,88 @@
   ],
   "variants": [
     {
-      "name": "Marche 1"
+      "name": "Marche 1",
+      "file": "1.webp"
     },
     {
       "name": "Marche 2",
-      "change": "image 2 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+      "change": "image 2 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite",
+      "file": "2.webp"
     },
     {
       "name": "Marche 3",
-      "change": "image 3 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+      "change": "image 3 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite",
+      "file": "3.webp"
     },
     {
       "name": "Marche 4",
-      "change": "image 4 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+      "change": "image 4 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite",
+      "file": "4.webp"
     },
     {
       "name": "Marche 5",
-      "change": "image 5 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+      "change": "image 5 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite",
+      "file": "5.webp"
     },
     {
       "name": "Marche 6",
-      "change": "image 6 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite"
+      "change": "image 6 sur 6 du mouvement « marche » : cycle de marche complet, en diagonale vers le bas-droite",
+      "file": "6.webp"
     },
     {
       "name": "Attaque 1",
-      "change": "image 1 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde"
+      "change": "image 1 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde",
+      "file": "7.webp"
     },
     {
       "name": "Attaque 2",
-      "change": "image 2 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde"
+      "change": "image 2 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde",
+      "file": "8.webp"
     },
     {
       "name": "Attaque 3",
-      "change": "image 3 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde"
+      "change": "image 3 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde",
+      "file": "9.webp"
     },
     {
       "name": "Attaque 4",
-      "change": "image 4 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde"
+      "change": "image 4 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde",
+      "file": "10.webp"
     },
     {
       "name": "Attaque 5",
-      "change": "image 5 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde"
+      "change": "image 5 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde",
+      "file": "11.webp"
     },
     {
       "name": "Attaque 6",
-      "change": "image 6 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde"
+      "change": "image 6 sur 6 du mouvement « attaque » : il frappe vers le bas-droite avec ses gants de boxe : élan, coup de poing bien lisible, retour en garde",
+      "file": "12.webp"
     },
     {
       "name": "KO 1",
-      "change": "image 1 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+      "change": "image 1 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol",
+      "file": "13.webp"
     },
     {
       "name": "KO 2",
-      "change": "image 2 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+      "change": "image 2 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol",
+      "file": "14.webp"
     },
     {
       "name": "KO 3",
-      "change": "image 3 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+      "change": "image 3 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol",
+      "file": "15.webp"
     },
     {
       "name": "KO 4",
-      "change": "image 4 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+      "change": "image 4 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol",
+      "file": "16.webp"
     },
     {
       "name": "KO 5",
-      "change": "image 5 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol"
+      "change": "image 5 sur 5 du mouvement « ko » : il encaisse un coup, recule, puis s'effondre au sol",
+      "file": "17.webp"
     }
   ]
 }
