@@ -1,0 +1,22 @@
+{
+  "id": "defaut-tour-avenue",
+  "name": "Tour d'avenue (par défaut)",
+  "category": "batiment",
+  "use": "Commune à tous les héros. Tour de défense posée sur chaque avenue entre les quartiers (une par avenue et par joueur) : tire sur les recrues et les héros ennemis qui passent. Le jeu peint le blanc à la couleur de l'équipe.",
+  "subject": "Crée une tour de défense de jeu de stratégie isométrique, commune à toutes les équipes, dans un village de loisirs d'aujourd'hui installé dans un grand parc boisé, comme le reste de la carte (bois clair, béton lisse, métal peint de couleurs vives, toiles tendues, plantes en pot) : ni grande ville ni ferme, ni château ni donjon.",
+  "look": "tour de régie de festival, EMBLÈME vu de loin : une grosse enceinte-canon sur pivot au sommet, qui envoie des ondes sonores, et deux projecteurs — Silhouette propre aux tours, à ne confondre avec aucun bâtiment du quartier : tour ÉPAISSE et TRAPUE (deux fois plus haute que large), socle large en béton, fût en treillis métallique peint en gris anthracite et orange, plateforme circulaire au sommet avec garde-corps — COULEUR D'ÉQUIPE : un drapeau sur un mât et une large bannière tendue sur le fût sont en BLANC PUR uni, sans motif ni ombrage marqué, le jeu les peint à la couleur de l'équipe (bleu, rouge, vert ou jaune) ; ce sont les SEULS éléments blancs de l'image : béton, métal, sol et vitres ne sont jamais blancs ni gris très clair",
+  "framing": "tour seule, posée sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 50 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
+  "variants": [
+    {
+      "name": "Intacte"
+    },
+    {
+      "name": "Endommagée",
+      "change": "la même tour abîmée : fissures dans le béton, treillis tordu, enceinte de travers, bannière déchirée, petite fumée grise stylisée à bords nets ; même dalle, même angle"
+    },
+    {
+      "name": "Détruite",
+      "change": "la même tour effondrée : tas de gravats, de treillis tordu et de morceaux d'enceinte sur la même dalle, plus de sommet, bannière blanche au sol ; même dalle, même angle"
+    }
+  ]
+}

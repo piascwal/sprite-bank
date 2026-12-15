@@ -66,6 +66,7 @@ describe('planche du quartier', () => {
         'monument',
         'qg',
         'stand-de-tir',
+        'tour-avenue',
         'tour-de-garde',
       ].map((t) => `defaut-${t}`),
     );
