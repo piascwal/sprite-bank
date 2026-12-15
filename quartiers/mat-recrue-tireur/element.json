@@ -1,0 +1,27 @@
+{
+  "id": "mat-recrue-tireur",
+  "name": "Recrue tireur (le festival de glisse)",
+  "category": "recrue",
+  "hero": "mat",
+  "use": "Les recrues à distance du quartier (formées au stand de tir) : elles tirent de loin. (la gauche s'obtient en miroir).",
+  "subject": "Crée un petit personnage de jeu de stratégie isométrique : une recrue à distance du quartier de MAT, le festival de glisse (ambiance d'un grand festival de sports urbains en plein air au bord d'un fleuve, façon FISE de Montpellier : BMX, skate, roller, trottinette ; couleurs vives, bâches, rampes et modules de béton, sans logo ni nom réel).",
+  "look": "jeune spectatrice du festival de glisse, plus fine : sweat oversize, casquette à l'envers, banane en bandoulière pleine de roues de skate colorées, une roue à la main",
+  "framing": "personnage entier en pied, orienté en DIAGONALE vers le bas-droite (trois quarts face : on voit son visage et son flanc, PAS de profil, PAS de face), proportions trapues (tête un peu grosse), il occupe environ 60 % de la hauteur de l'image, centré, les pieds à environ 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Debout bas-droite"
+    },
+    {
+      "name": "Marche bas-droite",
+      "change": "le même personnage en pleine marche, une jambe en avant, même orientation"
+    },
+    {
+      "name": "Attaque bas-droite",
+      "change": "le même personnage qui lance une roue de skate colorée vers le bas-droite, bras tendu, même orientation"
+    },
+    {
+      "name": "Debout haut-droite",
+      "change": "le même personnage vu de trois quarts DOS, orienté en diagonale vers le haut-droite"
+    }
+  ]
+}

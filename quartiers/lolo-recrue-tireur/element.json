@@ -1,0 +1,27 @@
+{
+  "id": "lolo-recrue-tireur",
+  "name": "Recrue tireur (le bar du Lez)",
+  "category": "recrue",
+  "hero": "lolo",
+  "use": "Les recrues à distance du quartier (formées au stand de tir) : elles tirent de loin. (la gauche s'obtient en miroir).",
+  "subject": "Crée un petit personnage de jeu de stratégie isométrique : une recrue à distance du quartier de LOLO, le bar du Lez (ambiance d'un bar festif et d'un parcours de running au bord du Lez à Montpellier : terrasses, guinguette, vin, bière pression, soirées salsa, coureurs le long du fleuve ; couleurs chaudes, guirlandes lumineuses, sans logo ni nom réel).",
+  "look": "serveur de guinguette, plus fin : chemise à manches retroussées, tablier de bar, petit sac de bouchons de liège en bandoulière, un bouchon entre les doigts",
+  "framing": "personnage entier en pied, orienté en DIAGONALE vers le bas-droite (trois quarts face : on voit son visage et son flanc, PAS de profil, PAS de face), proportions trapues (tête un peu grosse), il occupe environ 60 % de la hauteur de l'image, centré, les pieds à environ 90 % de la hauteur",
+  "variants": [
+    {
+      "name": "Debout bas-droite"
+    },
+    {
+      "name": "Marche bas-droite",
+      "change": "le même personnage en pleine marche, une jambe en avant, même orientation"
+    },
+    {
+      "name": "Attaque bas-droite",
+      "change": "le même personnage qui lance un bouchon de liège d'une pichenette vers le bas-droite, bras tendu, même orientation"
+    },
+    {
+      "name": "Debout haut-droite",
+      "change": "le même personnage vu de trois quarts DOS, orienté en diagonale vers le haut-droite"
+    }
+  ]
+}
