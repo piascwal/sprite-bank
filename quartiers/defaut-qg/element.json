@@ -1,0 +1,26 @@
+{
+  "id": "defaut-qg",
+  "name": "QG (par défaut)",
+  "category": "batiment",
+  "use": "Commun à tous les héros. Le QG par défaut (héros qui n'a pas encore le sien) : s'il tombe, le joueur perd. Une image par âge.",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique, commun à toutes les équipes : le qg par défaut, dans un village de loisirs d'aujourd'hui installé dans un grand parc boisé, comme le reste de la carte (bois clair, béton lisse, métal peint de couleurs vives, toiles tendues, plantes en pot) : ni grande ville ni ferme.",
+  "look": "maison de quartier festive : grande salle avec baie vitrée, petite scène couverte sur le côté, guirlandes d'ampoules, EMBLÈME : une grande étoile dorée en relief au-dessus de l'entrée et le plus grand drapeau du quartier — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : le plus grand et le plus imposant du quartier : plusieurs volumes de hauteurs différentes autour d'une petite place, avec un mât et un grand drapeau — COULEUR D'ÉQUIPE : un drapeau sur un mât et les toiles du bâtiment (auvent, bannière) sont en BLANC PUR uni, sans motif ni ombrage marqué, le jeu les peint à la couleur de l'équipe (bleu, rouge, vert ou jaune) ; ce sont les SEULS éléments blancs de l'image : murs, toits, sol, enseignes et vitres ne sont jamais blancs ni gris très clair. L'EMBLÈME reste bien visible et au même endroit à tous les niveaux",
+  "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 90 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
+  "variants": [
+    {
+      "name": "Âge 1 : quartier"
+    },
+    {
+      "name": "Âge 2 : ville",
+      "change": "le même QG a grandi : un étage et une aile en plus, plus de détails, toujours sur la même dalle"
+    },
+    {
+      "name": "Âge 3 : métropole",
+      "change": "le même QG devenu un grand bâtiment moderne et imposant, qui garde ses signes distinctifs, sur la même dalle"
+    },
+    {
+      "name": "Âge 4 : capitale",
+      "change": "le même QG à son apogée : spectaculaire, illuminé, touche dorée, qui garde ses signes distinctifs, sur la même dalle"
+    }
+  ]
+}

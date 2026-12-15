@@ -1,0 +1,100 @@
+{
+  "id": "defaut-attaques-2",
+  "name": "Attaques par défaut : capacités et ultimes",
+  "category": "attaque",
+  "use": "Effets par défaut des héros qui n'ont pas encore leur planche : ligne 1 gros projectile (capacité de tir), ligne 2 soin, ligne 3 ultime de zone, ligne 4 ultime en projectile. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels d'attaques génériques pour un jeu de bataille en arène vu en isométrique, utilisables par n'importe quel héros.",
+  "look": "effets bien lisibles et spectaculaires dans des couleurs neutres qui vont avec toutes les équipes (doré, orange et cyan), formes franches, contours nets",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Gros projectile 1"
+    },
+    {
+      "name": "Gros projectile 2",
+      "change": "image 2 sur 4 de « Gros projectile »"
+    },
+    {
+      "name": "Gros projectile 3",
+      "change": "image 3 sur 4 de « Gros projectile »"
+    },
+    {
+      "name": "Gros projectile 4",
+      "change": "image 4 sur 4 de « Gros projectile »"
+    },
+    {
+      "name": "Soin 1",
+      "change": "image 1 sur 4 de « Soin »"
+    },
+    {
+      "name": "Soin 2",
+      "change": "image 2 sur 4 de « Soin »"
+    },
+    {
+      "name": "Soin 3",
+      "change": "image 3 sur 4 de « Soin »"
+    },
+    {
+      "name": "Soin 4",
+      "change": "image 4 sur 4 de « Soin »"
+    },
+    {
+      "name": "Ultime de zone 1",
+      "change": "image 1 sur 4 de « Ultime de zone »"
+    },
+    {
+      "name": "Ultime de zone 2",
+      "change": "image 2 sur 4 de « Ultime de zone »"
+    },
+    {
+      "name": "Ultime de zone 3",
+      "change": "image 3 sur 4 de « Ultime de zone »"
+    },
+    {
+      "name": "Ultime de zone 4",
+      "change": "image 4 sur 4 de « Ultime de zone »"
+    },
+    {
+      "name": "Ultime en projectile 1",
+      "change": "image 1 sur 4 de « Ultime en projectile »"
+    },
+    {
+      "name": "Ultime en projectile 2",
+      "change": "image 2 sur 4 de « Ultime en projectile »"
+    },
+    {
+      "name": "Ultime en projectile 3",
+      "change": "image 3 sur 4 de « Ultime en projectile »"
+    },
+    {
+      "name": "Ultime en projectile 4",
+      "change": "image 4 sur 4 de « Ultime en projectile »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Gros projectile",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : une grosse sphère d'énergie cyan et dorée qui tourbillonne, en vol vers la droite, avec sa traînée ; image 3 : l'impact, une explosion d'énergie cyan en étoile ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Soin",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet apparaît au sol (un cercle de lumière verte au sol avec des petites croix) ; image 2 : l'effet monte ; image 3 : le pic, une colonne de lumière verte douce et de petites croix lumineuses ; image 4 : les dernières lueurs qui s'élèvent et disparaissent"
+    },
+    {
+      "name": "Ultime de zone",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (de grandes fissures lumineuses dorées dans le sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, une énorme onde de choc dorée et orange, colonnes de lumière et gerbes de cailloux dans toute la zone ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Ultime en projectile",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : une immense comète d'énergie dorée et orange avec une longue traînée, en vol vers la droite, avec sa traînée ; image 3 : l'impact, une grande explosion dorée et orange ; image 4 : l'impact qui se dissipe en petits éclats"
+    }
+  ]
+}

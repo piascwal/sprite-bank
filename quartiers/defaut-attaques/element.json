@@ -1,0 +1,100 @@
+{
+  "id": "defaut-attaques",
+  "name": "Attaques par défaut : coups et tirs",
+  "category": "attaque",
+  "use": "Effets par défaut des héros qui n'ont pas encore leur planche : ligne 1 coup au contact (attaque de base en mêlée), ligne 2 tir (attaque de base à distance), ligne 3 onde au sol (capacité de zone), ligne 4 ruée. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels d'attaques génériques pour un jeu de bataille en arène vu en isométrique, utilisables par n'importe quel héros.",
+  "look": "effets bien lisibles et spectaculaires dans des couleurs neutres qui vont avec toutes les équipes (doré, orange et cyan), formes franches, contours nets",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Coup au contact 1"
+    },
+    {
+      "name": "Coup au contact 2",
+      "change": "image 2 sur 4 de « Coup au contact »"
+    },
+    {
+      "name": "Coup au contact 3",
+      "change": "image 3 sur 4 de « Coup au contact »"
+    },
+    {
+      "name": "Coup au contact 4",
+      "change": "image 4 sur 4 de « Coup au contact »"
+    },
+    {
+      "name": "Tir 1",
+      "change": "image 1 sur 4 de « Tir »"
+    },
+    {
+      "name": "Tir 2",
+      "change": "image 2 sur 4 de « Tir »"
+    },
+    {
+      "name": "Tir 3",
+      "change": "image 3 sur 4 de « Tir »"
+    },
+    {
+      "name": "Tir 4",
+      "change": "image 4 sur 4 de « Tir »"
+    },
+    {
+      "name": "Onde au sol 1",
+      "change": "image 1 sur 4 de « Onde au sol »"
+    },
+    {
+      "name": "Onde au sol 2",
+      "change": "image 2 sur 4 de « Onde au sol »"
+    },
+    {
+      "name": "Onde au sol 3",
+      "change": "image 3 sur 4 de « Onde au sol »"
+    },
+    {
+      "name": "Onde au sol 4",
+      "change": "image 4 sur 4 de « Onde au sol »"
+    },
+    {
+      "name": "Ruée 1",
+      "change": "image 1 sur 4 de « Ruée »"
+    },
+    {
+      "name": "Ruée 2",
+      "change": "image 2 sur 4 de « Ruée »"
+    },
+    {
+      "name": "Ruée 3",
+      "change": "image 3 sur 4 de « Ruée »"
+    },
+    {
+      "name": "Ruée 4",
+      "change": "image 4 sur 4 de « Ruée »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Coup au contact",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le début du geste, l'arc s'amorce (un arc de mouvement doré et épais) ; image 2 : l'arc à pleine amplitude ; image 3 : le point d'impact, une étoile de choc orange et jaune avec des éclats ; image 4 : la fin, l'effet qui se dissipe"
+    },
+    {
+      "name": "Tir",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : une petite boule d'énergie cyan, en vol vers la droite, avec sa traînée ; image 3 : l'impact, un petit éclat cyan en étoile ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Onde au sol",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (un anneau d'énergie cyan au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un large anneau d'onde de choc cyan et doré qui soulève de la poussière et des cailloux ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Ruée",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, la traînée s'amorce (une traînée de vitesse dorée avec des lignes de mouvement) ; image 2 : la traînée étirée vers la droite, pleine vitesse ; image 3 : l'arrivée, un choc orange en étoile et un nuage de poussière ; image 4 : la poussière et les éclats qui retombent"
+    }
+  ]
+}

@@ -109,5 +109,19 @@
   "roulian-attaques",
   "clem-attaques",
   "tom-attaques",
-  "jbg-attaques"
+  "jbg-attaques",
+  "defaut-qg",
+  "defaut-atelier",
+  "defaut-commerce",
+  "defaut-caserne",
+  "defaut-tour-de-garde",
+  "defaut-stand-de-tir",
+  "defaut-laboratoire",
+  "defaut-monument",
+  "defaut-recrue",
+  "defaut-recrue-anim",
+  "defaut-recrue-tireur",
+  "defaut-recrue-tireur-anim",
+  "defaut-attaques",
+  "defaut-attaques-2"
 ]

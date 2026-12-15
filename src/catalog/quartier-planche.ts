@@ -12,7 +12,10 @@ const THEME =
 
 /** Les éléments d'un quartier qui vont sur sa planche : ses bâtiments (pas les recrues). */
 export const quarterMembers = (elements: readonly QuartierElement[]): QuartierElement[] =>
-  elements.filter((e) => e.hero && e.category === 'batiment' && !e.rows?.length);
+  elements.filter((e) => (e.hero || estParDefaut(e)) && e.category === 'batiment' && !e.rows?.length);
+
+/** Éléments par défaut, communs à tous les héros (« defaut-… ») : ils forment un quartier à eux. */
+export const estParDefaut = (e: Pick<QuartierElement, 'id'>): boolean => e.id.startsWith('defaut-');
 
 /** La grille : une ligne par bâtiment, autant de colonnes que le bâtiment qui a le plus de versions. */
 export function quarterLayout(members: readonly QuartierElement[]): { cols: number; rows: number } {
@@ -61,9 +64,12 @@ function row(e: QuartierElement, index: number, cols: number): string {
 /** Le prompt de la planche du quartier entier. */
 export function buildQuarterSheetPrompt(members: readonly QuartierElement[]): string {
   const { cols, rows } = quarterLayout(members);
-  const hero = (members[0]?.hero ?? '').toUpperCase();
+  const hero = members[0]?.hero;
+  const quartier = hero
+    ? `du quartier de ${hero.toUpperCase()}`
+    : 'par défaut, communs à toutes les équipes,';
   return [
-    `Crée tous les bâtiments du quartier de ${hero} pour un jeu de stratégie isométrique, sur UNE SEULE image : une planche en grille invisible de ${cols} colonnes sur ${rows} lignes. UNE LIGNE PAR BÂTIMENT, et dans chaque ligne le MÊME bâtiment qui évolue de gauche à droite.`,
+    `Crée tous les bâtiments ${quartier} pour un jeu de stratégie isométrique, sur UNE SEULE image : une planche en grille invisible de ${cols} colonnes sur ${rows} lignes. UNE LIGNE PAR BÂTIMENT, et dans chaque ligne le MÊME bâtiment qui évolue de gauche à droite.`,
     `Style : ${ART_DIRECTION}, en ${ISO}. ${THEME}`,
     "Tous les bâtiments appartiennent au même quartier (mêmes matériaux, même palette, même humour), mais chacun a une silhouette bien à lui : on doit les reconnaître d'un coup d'œil.",
     'Évolution, colonne par colonne (pour chaque bâtiment, sur la MÊME dalle et au même angle) :',
