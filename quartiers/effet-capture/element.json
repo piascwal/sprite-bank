@@ -8,15 +8,18 @@
   "framing": "effet seul, centré, il occupe environ 60 % de l'image",
   "variants": [
     {
-      "name": "Un quart"
+      "name": "Un quart",
+      "file": "1.webp"
     },
     {
       "name": "Moitié",
-      "change": "le même anneau à moitié rempli"
+      "change": "le même anneau à moitié rempli",
+      "file": "2.webp"
     },
     {
       "name": "Plein",
-      "change": "le même anneau entièrement rempli, qui brille"
+      "change": "le même anneau entièrement rempli, qui brille",
+      "file": "3.webp"
     }
   ]
 }

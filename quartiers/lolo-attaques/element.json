@@ -9,67 +9,83 @@
   "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
   "variants": [
     {
-      "name": "Bouchon tiré 1"
+      "name": "Bouchon tiré 1",
+      "file": "1.webp"
     },
     {
       "name": "Bouchon tiré 2",
-      "change": "image 2 sur 4 de « Attaque de base : Bouchon tiré »"
+      "change": "image 2 sur 4 de « Attaque de base : Bouchon tiré »",
+      "file": "2.webp"
     },
     {
       "name": "Bouchon tiré 3",
-      "change": "image 3 sur 4 de « Attaque de base : Bouchon tiré »"
+      "change": "image 3 sur 4 de « Attaque de base : Bouchon tiré »",
+      "file": "3.webp"
     },
     {
       "name": "Bouchon tiré 4",
-      "change": "image 4 sur 4 de « Attaque de base : Bouchon tiré »"
+      "change": "image 4 sur 4 de « Attaque de base : Bouchon tiré »",
+      "file": "4.webp"
     },
     {
       "name": "Pas de salsa 1",
-      "change": "image 1 sur 4 de « Capacité 1 : Pas de salsa »"
+      "change": "image 1 sur 4 de « Capacité 1 : Pas de salsa »",
+      "file": "5.webp"
     },
     {
       "name": "Pas de salsa 2",
-      "change": "image 2 sur 4 de « Capacité 1 : Pas de salsa »"
+      "change": "image 2 sur 4 de « Capacité 1 : Pas de salsa »",
+      "file": "6.webp"
     },
     {
       "name": "Pas de salsa 3",
-      "change": "image 3 sur 4 de « Capacité 1 : Pas de salsa »"
+      "change": "image 3 sur 4 de « Capacité 1 : Pas de salsa »",
+      "file": "7.webp"
     },
     {
       "name": "Pas de salsa 4",
-      "change": "image 4 sur 4 de « Capacité 1 : Pas de salsa »"
+      "change": "image 4 sur 4 de « Capacité 1 : Pas de salsa »",
+      "file": "8.webp"
     },
     {
       "name": "Sprint du Lez 1",
-      "change": "image 1 sur 4 de « Capacité 2 : Sprint du Lez »"
+      "change": "image 1 sur 4 de « Capacité 2 : Sprint du Lez »",
+      "file": "9.webp"
     },
     {
       "name": "Sprint du Lez 2",
-      "change": "image 2 sur 4 de « Capacité 2 : Sprint du Lez »"
+      "change": "image 2 sur 4 de « Capacité 2 : Sprint du Lez »",
+      "file": "10.webp"
     },
     {
       "name": "Sprint du Lez 3",
-      "change": "image 3 sur 4 de « Capacité 2 : Sprint du Lez »"
+      "change": "image 3 sur 4 de « Capacité 2 : Sprint du Lez »",
+      "file": "11.webp"
     },
     {
       "name": "Sprint du Lez 4",
-      "change": "image 4 sur 4 de « Capacité 2 : Sprint du Lez »"
+      "change": "image 4 sur 4 de « Capacité 2 : Sprint du Lez »",
+      "file": "12.webp"
     },
     {
       "name": "Tournée générale 1",
-      "change": "image 1 sur 4 de « Ultime : Tournée générale »"
+      "change": "image 1 sur 4 de « Ultime : Tournée générale »",
+      "file": "13.webp"
     },
     {
       "name": "Tournée générale 2",
-      "change": "image 2 sur 4 de « Ultime : Tournée générale »"
+      "change": "image 2 sur 4 de « Ultime : Tournée générale »",
+      "file": "14.webp"
     },
     {
       "name": "Tournée générale 3",
-      "change": "image 3 sur 4 de « Ultime : Tournée générale »"
+      "change": "image 3 sur 4 de « Ultime : Tournée générale »",
+      "file": "15.webp"
     },
     {
       "name": "Tournée générale 4",
-      "change": "image 4 sur 4 de « Ultime : Tournée générale »"
+      "change": "image 4 sur 4 de « Ultime : Tournée générale »",
+      "file": "16.webp"
     }
   ],
   "rows": [

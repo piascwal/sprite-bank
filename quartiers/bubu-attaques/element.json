@@ -9,67 +9,83 @@
   "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
   "variants": [
     {
-      "name": "Coup de corne 1"
+      "name": "Coup de corne 1",
+      "file": "1.webp"
     },
     {
       "name": "Coup de corne 2",
-      "change": "image 2 sur 4 de « Attaque de base : Coup de corne »"
+      "change": "image 2 sur 4 de « Attaque de base : Coup de corne »",
+      "file": "2.webp"
     },
     {
       "name": "Coup de corne 3",
-      "change": "image 3 sur 4 de « Attaque de base : Coup de corne »"
+      "change": "image 3 sur 4 de « Attaque de base : Coup de corne »",
+      "file": "3.webp"
     },
     {
       "name": "Coup de corne 4",
-      "change": "image 4 sur 4 de « Attaque de base : Coup de corne »"
+      "change": "image 4 sur 4 de « Attaque de base : Coup de corne »",
+      "file": "4.webp"
     },
     {
       "name": "Charge du taureau 1",
-      "change": "image 1 sur 4 de « Capacité 1 : Charge du taureau »"
+      "change": "image 1 sur 4 de « Capacité 1 : Charge du taureau »",
+      "file": "5.webp"
     },
     {
       "name": "Charge du taureau 2",
-      "change": "image 2 sur 4 de « Capacité 1 : Charge du taureau »"
+      "change": "image 2 sur 4 de « Capacité 1 : Charge du taureau »",
+      "file": "6.webp"
     },
     {
       "name": "Charge du taureau 3",
-      "change": "image 3 sur 4 de « Capacité 1 : Charge du taureau »"
+      "change": "image 3 sur 4 de « Capacité 1 : Charge du taureau »",
+      "file": "7.webp"
     },
     {
       "name": "Charge du taureau 4",
-      "change": "image 4 sur 4 de « Capacité 1 : Charge du taureau »"
+      "change": "image 4 sur 4 de « Capacité 1 : Charge du taureau »",
+      "file": "8.webp"
     },
     {
       "name": "Souffle de la Tarasque 1",
-      "change": "image 1 sur 4 de « Capacité 2 : Souffle de la Tarasque »"
+      "change": "image 1 sur 4 de « Capacité 2 : Souffle de la Tarasque »",
+      "file": "9.webp"
     },
     {
       "name": "Souffle de la Tarasque 2",
-      "change": "image 2 sur 4 de « Capacité 2 : Souffle de la Tarasque »"
+      "change": "image 2 sur 4 de « Capacité 2 : Souffle de la Tarasque »",
+      "file": "10.webp"
     },
     {
       "name": "Souffle de la Tarasque 3",
-      "change": "image 3 sur 4 de « Capacité 2 : Souffle de la Tarasque »"
+      "change": "image 3 sur 4 de « Capacité 2 : Souffle de la Tarasque »",
+      "file": "11.webp"
     },
     {
       "name": "Souffle de la Tarasque 4",
-      "change": "image 4 sur 4 de « Capacité 2 : Souffle de la Tarasque »"
+      "change": "image 4 sur 4 de « Capacité 2 : Souffle de la Tarasque »",
+      "file": "12.webp"
     },
     {
       "name": "Réveil de la Tarasque 1",
-      "change": "image 1 sur 4 de « Ultime : Réveil de la Tarasque »"
+      "change": "image 1 sur 4 de « Ultime : Réveil de la Tarasque »",
+      "file": "13.webp"
     },
     {
       "name": "Réveil de la Tarasque 2",
-      "change": "image 2 sur 4 de « Ultime : Réveil de la Tarasque »"
+      "change": "image 2 sur 4 de « Ultime : Réveil de la Tarasque »",
+      "file": "14.webp"
     },
     {
       "name": "Réveil de la Tarasque 3",
-      "change": "image 3 sur 4 de « Ultime : Réveil de la Tarasque »"
+      "change": "image 3 sur 4 de « Ultime : Réveil de la Tarasque »",
+      "file": "15.webp"
     },
     {
       "name": "Réveil de la Tarasque 4",
-      "change": "image 4 sur 4 de « Ultime : Réveil de la Tarasque »"
+      "change": "image 4 sur 4 de « Ultime : Réveil de la Tarasque »",
+      "file": "16.webp"
     }
   ],
   "rows": [

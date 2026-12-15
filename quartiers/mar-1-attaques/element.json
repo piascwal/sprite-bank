@@ -9,67 +9,83 @@
   "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
   "variants": [
     {
-      "name": "Palet frappé 1"
+      "name": "Palet frappé 1",
+      "file": "1.webp"
     },
     {
       "name": "Palet frappé 2",
-      "change": "image 2 sur 4 de « Attaque de base : Palet frappé »"
+      "change": "image 2 sur 4 de « Attaque de base : Palet frappé »",
+      "file": "2.webp"
     },
     {
       "name": "Palet frappé 3",
-      "change": "image 3 sur 4 de « Attaque de base : Palet frappé »"
+      "change": "image 3 sur 4 de « Attaque de base : Palet frappé »",
+      "file": "3.webp"
     },
     {
       "name": "Palet frappé 4",
-      "change": "image 4 sur 4 de « Attaque de base : Palet frappé »"
+      "change": "image 4 sur 4 de « Attaque de base : Palet frappé »",
+      "file": "4.webp"
     },
     {
       "name": "Mise en échec 1",
-      "change": "image 1 sur 4 de « Capacité 1 : Mise en échec »"
+      "change": "image 1 sur 4 de « Capacité 1 : Mise en échec »",
+      "file": "5.webp"
     },
     {
       "name": "Mise en échec 2",
-      "change": "image 2 sur 4 de « Capacité 1 : Mise en échec »"
+      "change": "image 2 sur 4 de « Capacité 1 : Mise en échec »",
+      "file": "6.webp"
     },
     {
       "name": "Mise en échec 3",
-      "change": "image 3 sur 4 de « Capacité 1 : Mise en échec »"
+      "change": "image 3 sur 4 de « Capacité 1 : Mise en échec »",
+      "file": "7.webp"
     },
     {
       "name": "Mise en échec 4",
-      "change": "image 4 sur 4 de « Capacité 1 : Mise en échec »"
+      "change": "image 4 sur 4 de « Capacité 1 : Mise en échec »",
+      "file": "8.webp"
     },
     {
       "name": "Patinoire 1",
-      "change": "image 1 sur 4 de « Capacité 2 : Patinoire »"
+      "change": "image 1 sur 4 de « Capacité 2 : Patinoire »",
+      "file": "9.webp"
     },
     {
       "name": "Patinoire 2",
-      "change": "image 2 sur 4 de « Capacité 2 : Patinoire »"
+      "change": "image 2 sur 4 de « Capacité 2 : Patinoire »",
+      "file": "10.webp"
     },
     {
       "name": "Patinoire 3",
-      "change": "image 3 sur 4 de « Capacité 2 : Patinoire »"
+      "change": "image 3 sur 4 de « Capacité 2 : Patinoire »",
+      "file": "11.webp"
     },
     {
       "name": "Patinoire 4",
-      "change": "image 4 sur 4 de « Capacité 2 : Patinoire »"
+      "change": "image 4 sur 4 de « Capacité 2 : Patinoire »",
+      "file": "12.webp"
     },
     {
       "name": "Lancer frappé 1",
-      "change": "image 1 sur 4 de « Ultime : Lancer frappé »"
+      "change": "image 1 sur 4 de « Ultime : Lancer frappé »",
+      "file": "13.webp"
     },
     {
       "name": "Lancer frappé 2",
-      "change": "image 2 sur 4 de « Ultime : Lancer frappé »"
+      "change": "image 2 sur 4 de « Ultime : Lancer frappé »",
+      "file": "14.webp"
     },
     {
       "name": "Lancer frappé 3",
-      "change": "image 3 sur 4 de « Ultime : Lancer frappé »"
+      "change": "image 3 sur 4 de « Ultime : Lancer frappé »",
+      "file": "15.webp"
     },
     {
       "name": "Lancer frappé 4",
-      "change": "image 4 sur 4 de « Ultime : Lancer frappé »"
+      "change": "image 4 sur 4 de « Ultime : Lancer frappé »",
+      "file": "16.webp"
     }
   ],
   "rows": [

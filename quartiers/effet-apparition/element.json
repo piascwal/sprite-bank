@@ -8,15 +8,18 @@
   "framing": "effet seul, centré, il occupe environ 60 % de l'image",
   "variants": [
     {
-      "name": "Début"
+      "name": "Début",
+      "file": "1.webp"
     },
     {
       "name": "Pic",
-      "change": "la même colonne plus large et éclatante, anneau au sol bien visible"
+      "change": "la même colonne plus large et éclatante, anneau au sol bien visible",
+      "file": "2.webp"
     },
     {
       "name": "Fin",
-      "change": "la colonne qui s'éteint en étincelles, l'anneau qui s'efface"
+      "change": "la colonne qui s'éteint en étincelles, l'anneau qui s'efface",
+      "file": "3.webp"
     }
   ]
 }
