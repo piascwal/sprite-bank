@@ -176,6 +176,144 @@
         }
       ],
       "updated": 1797248139548
+    },
+    "zelda_marche": {
+      "file": "zelda_marche.webp",
+      "label": "Aventure : course 4 directions",
+      "family": "vue",
+      "view": "zelda",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "course_bas",
+          "label": "Course vers le BAS",
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "course_haut",
+          "label": "Course vers le HAUT",
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "course_droite",
+          "label": "Course vers la DROITE",
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        }
+      ],
+      "updated": 1797373136786
+    },
+    "zelda_attaque": {
+      "file": "zelda_attaque.webp",
+      "label": "Aventure : attaque 4 directions",
+      "family": "vue",
+      "view": "zelda",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "attaque_bas",
+          "label": "Attaque vers le BAS",
+          "row": 0,
+          "frames": 6,
+          "fps": 15,
+          "loop": false
+        },
+        {
+          "name": "attaque_haut",
+          "label": "Attaque vers le HAUT",
+          "row": 1,
+          "frames": 6,
+          "fps": 15,
+          "loop": false
+        },
+        {
+          "name": "attaque_droite",
+          "label": "Attaque vers la DROITE",
+          "row": 2,
+          "frames": 6,
+          "fps": 15,
+          "loop": false
+        }
+      ],
+      "updated": 1797373250014
+    },
+    "zelda_actions": {
+      "file": "zelda_actions.webp",
+      "label": "Aventure : roulade, porter, lancer, touché",
+      "family": "vue",
+      "view": "zelda",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "roulade_bas",
+          "label": "Roulade",
+          "row": 0,
+          "frames": 5,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "roulade_droite",
+          "label": "Roulade de profil",
+          "row": 1,
+          "frames": 5,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "porter_bas",
+          "label": "Porter",
+          "row": 2,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "lancer_bas",
+          "label": "Lancer",
+          "row": 3,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "touche_bas",
+          "label": "Touché",
+          "row": 4,
+          "frames": 3,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "ko_bas",
+          "label": "KO",
+          "row": 5,
+          "frames": 5,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797373656128
     }
   }
 }

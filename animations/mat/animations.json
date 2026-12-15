@@ -1,0 +1,181 @@
+{
+  "id": "mat",
+  "sheets": {
+    "iso_marche": {
+      "file": "iso_marche.webp",
+      "label": "Isométrique : repos et marche",
+      "family": "vue",
+      "view": "iso",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "repos_se",
+          "label": "Repos bas-droite",
+          "row": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "repos_ne",
+          "label": "Repos haut-droite",
+          "row": 1,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "marche_se",
+          "label": "Marche bas-droite",
+          "row": 2,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "marche_ne",
+          "label": "Marche haut-droite",
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "updated": 1797372747229
+    },
+    "iso_actions": {
+      "file": "iso_actions.webp",
+      "label": "Isométrique : attaque, touché, KO",
+      "family": "vue",
+      "view": "iso",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "attaque_se",
+          "label": "Attaque bas-droite",
+          "row": 0,
+          "frames": 6,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "attaque_ne",
+          "label": "Attaque haut-droite",
+          "row": 1,
+          "frames": 6,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "touche_se",
+          "label": "Touché",
+          "row": 2,
+          "frames": 3,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "ko_se",
+          "label": "KO",
+          "row": 3,
+          "frames": 5,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797372791639
+    },
+    "iso_capacites": {
+      "file": "iso_capacites.webp",
+      "label": "Isométrique : capacités et ultime",
+      "family": "vue",
+      "view": "iso",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "capacite_1_se",
+          "label": "Capacité 1",
+          "row": 0,
+          "frames": 6,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "capacite_2_se",
+          "label": "Capacité 2",
+          "row": 1,
+          "frames": 6,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "ultime_se",
+          "label": "Ultime",
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "updated": 1797372835813
+    },
+    "iso_course": {
+      "file": "iso_course.webp",
+      "label": "Isométrique : course et gestes",
+      "family": "vue",
+      "view": "iso",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "course_se",
+          "label": "Course bas-droite",
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "course_ne",
+          "label": "Course haut-droite",
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "ramasser_se",
+          "label": "Ramasser",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "victoire_se",
+          "label": "Victoire",
+          "row": 3,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797372876979
+    }
+  }
+}
