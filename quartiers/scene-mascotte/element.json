@@ -8,11 +8,13 @@
   "framing": "scène seule, posée sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image",
   "variants": [
     {
-      "name": "Allumée"
+      "name": "Allumée",
+      "file": "1.webp"
     },
     {
       "name": "Éteinte",
-      "change": "la même scène en attente : projecteurs éteints, ballons dégonflés, une housse sur les enceintes"
+      "change": "la même scène en attente : projecteurs éteints, ballons dégonflés, une housse sur les enceintes",
+      "file": "2.webp"
     }
   ]
 }
