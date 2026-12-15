@@ -1,0 +1,101 @@
+{
+  "id": "elo-attaques",
+  "name": "Attaques de ELO",
+  "category": "attaque",
+  "hero": "elo",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de ELO (mêlée rapide). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : HELLO (Élo), la reine de la boîte de nuit et du dance floor.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (rose néon, violet et éclats argentés scintillants), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type mêlée rapide",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Coup de talon 1"
+    },
+    {
+      "name": "Coup de talon 2",
+      "change": "image 2 sur 4 de « Attaque de base : Coup de talon »"
+    },
+    {
+      "name": "Coup de talon 3",
+      "change": "image 3 sur 4 de « Attaque de base : Coup de talon »"
+    },
+    {
+      "name": "Coup de talon 4",
+      "change": "image 4 sur 4 de « Attaque de base : Coup de talon »"
+    },
+    {
+      "name": "Dance floor 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Dance floor »"
+    },
+    {
+      "name": "Dance floor 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Dance floor »"
+    },
+    {
+      "name": "Dance floor 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Dance floor »"
+    },
+    {
+      "name": "Dance floor 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Dance floor »"
+    },
+    {
+      "name": "Boule à facettes 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Boule à facettes »"
+    },
+    {
+      "name": "Boule à facettes 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Boule à facettes »"
+    },
+    {
+      "name": "Boule à facettes 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Boule à facettes »"
+    },
+    {
+      "name": "Boule à facettes 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Boule à facettes »"
+    },
+    {
+      "name": "Nuit de folie 1",
+      "change": "image 1 sur 4 de « Ultime : Nuit de folie »"
+    },
+    {
+      "name": "Nuit de folie 2",
+      "change": "image 2 sur 4 de « Ultime : Nuit de folie »"
+    },
+    {
+      "name": "Nuit de folie 3",
+      "change": "image 3 sur 4 de « Ultime : Nuit de folie »"
+    },
+    {
+      "name": "Nuit de folie 4",
+      "change": "image 4 sur 4 de « Ultime : Nuit de folie »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Coup de talon",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le début du geste, l'arc s'amorce (un arc rose néon tranchant) ; image 2 : l'arc à pleine amplitude ; image 3 : le point d'impact, une étoile de choc rose et des étincelles argentées ; image 4 : la fin, l'effet qui se dissipe"
+    },
+    {
+      "name": "Capacité 1 : Dance floor",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (des dalles lumineuses carrées de couleurs vives qui s'allument au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, tout un dance floor de dalles multicolores qui clignotent ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Capacité 2 : Boule à facettes",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (l'ombre d'une boule à facettes) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, une boule à facettes argentée suspendue qui projette des rayons de lumière dans toutes les directions ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Ultime : Nuit de folie",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (des faisceaux laser qui balaient le sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un éventail de lasers roses et violets et un flash stroboscopique blanc ; image 4 : l'effet s'efface"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "indianne-attaques",
+  "name": "Attaques de INDIANNE",
+  "category": "attaque",
+  "hero": "indianne",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de INDIANNE (distance (soutien)). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : INDIANNE, la yogi : l'Inde, la spiritualité, la sérénité, le yoga.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (rose lotus, safran et or doux), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type distance (soutien)",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Orbe de lotus 1"
+    },
+    {
+      "name": "Orbe de lotus 2",
+      "change": "image 2 sur 4 de « Attaque de base : Orbe de lotus »"
+    },
+    {
+      "name": "Orbe de lotus 3",
+      "change": "image 3 sur 4 de « Attaque de base : Orbe de lotus »"
+    },
+    {
+      "name": "Orbe de lotus 4",
+      "change": "image 4 sur 4 de « Attaque de base : Orbe de lotus »"
+    },
+    {
+      "name": "Mandala 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Mandala »"
+    },
+    {
+      "name": "Mandala 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Mandala »"
+    },
+    {
+      "name": "Mandala 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Mandala »"
+    },
+    {
+      "name": "Mandala 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Mandala »"
+    },
+    {
+      "name": "Souffle serein 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Souffle serein »"
+    },
+    {
+      "name": "Souffle serein 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Souffle serein »"
+    },
+    {
+      "name": "Souffle serein 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Souffle serein »"
+    },
+    {
+      "name": "Souffle serein 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Souffle serein »"
+    },
+    {
+      "name": "Lotus géant 1",
+      "change": "image 1 sur 4 de « Ultime : Lotus géant »"
+    },
+    {
+      "name": "Lotus géant 2",
+      "change": "image 2 sur 4 de « Ultime : Lotus géant »"
+    },
+    {
+      "name": "Lotus géant 3",
+      "change": "image 3 sur 4 de « Ultime : Lotus géant »"
+    },
+    {
+      "name": "Lotus géant 4",
+      "change": "image 4 sur 4 de « Ultime : Lotus géant »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Orbe de lotus",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : une petite sphère rose et dorée entourée de pétales, en vol vers la droite, avec sa traînée ; image 3 : l'impact, une éclosion de pétales roses ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Capacité 1 : Mandala",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (un mandala doré tracé au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un grand mandala lumineux safran et rose qui tourne lentement ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Capacité 2 : Souffle serein",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet apparaît au sol (un halo de pétales de lotus et de volutes d'encens) ; image 2 : l'effet monte ; image 3 : le pic, une colonne douce de lumière dorée et de pétales ; image 4 : les dernières lueurs qui s'élèvent et disparaissent"
+    },
+    {
+      "name": "Ultime : Lotus géant",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (un bouton de lotus au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un lotus géant qui s'ouvre, onde dorée apaisante tout autour ; image 4 : l'effet s'efface"
+    }
+  ]
+}

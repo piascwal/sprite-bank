@@ -1,0 +1,101 @@
+{
+  "id": "mat-attaques",
+  "name": "Attaques de MAT",
+  "category": "attaque",
+  "hero": "mat",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de MAT (mêlée agile). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : MAT, le rider du festival de glisse (skate, BMX, roller, trottinette, façon FISE de Montpellier).",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (orange vif, bleu électrique et gris béton), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type mêlée agile",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Coup de planche 1"
+    },
+    {
+      "name": "Coup de planche 2",
+      "change": "image 2 sur 4 de « Attaque de base : Coup de planche »"
+    },
+    {
+      "name": "Coup de planche 3",
+      "change": "image 3 sur 4 de « Attaque de base : Coup de planche »"
+    },
+    {
+      "name": "Coup de planche 4",
+      "change": "image 4 sur 4 de « Attaque de base : Coup de planche »"
+    },
+    {
+      "name": "Ollie écrasant 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Ollie écrasant »"
+    },
+    {
+      "name": "Ollie écrasant 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Ollie écrasant »"
+    },
+    {
+      "name": "Ollie écrasant 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Ollie écrasant »"
+    },
+    {
+      "name": "Ollie écrasant 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Ollie écrasant »"
+    },
+    {
+      "name": "Grind éclair 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Grind éclair »"
+    },
+    {
+      "name": "Grind éclair 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Grind éclair »"
+    },
+    {
+      "name": "Grind éclair 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Grind éclair »"
+    },
+    {
+      "name": "Grind éclair 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Grind éclair »"
+    },
+    {
+      "name": "Méga rampe 1",
+      "change": "image 1 sur 4 de « Ultime : Méga rampe »"
+    },
+    {
+      "name": "Méga rampe 2",
+      "change": "image 2 sur 4 de « Ultime : Méga rampe »"
+    },
+    {
+      "name": "Méga rampe 3",
+      "change": "image 3 sur 4 de « Ultime : Méga rampe »"
+    },
+    {
+      "name": "Méga rampe 4",
+      "change": "image 4 sur 4 de « Ultime : Méga rampe »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Coup de planche",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le début du geste, l'arc s'amorce (un arc de mouvement orange laissé par une planche de skate qui balaie) ; image 2 : l'arc à pleine amplitude ; image 3 : le point d'impact, une étoile de choc orange et des éclats de bois ; image 4 : la fin, l'effet qui se dissipe"
+    },
+    {
+      "name": "Capacité 1 : Ollie écrasant",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (une onde de choc circulaire marquée de traces de roues) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un anneau de béton fissuré qui se soulève avec des étincelles bleues ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Capacité 2 : Grind éclair",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, la traînée s'amorce (une longue traînée d'étincelles bleues comme sur un rail de grind) ; image 2 : la traînée étirée vers la droite, pleine vitesse ; image 3 : l'arrivée, une gerbe d'étincelles et un choc orange ; image 4 : la poussière et les éclats qui retombent"
+    },
+    {
+      "name": "Ultime : Méga rampe",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (l'ombre d'une rampe géante au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un impact énorme comme une réception de saut, onde orange, poussière et étincelles dans tous les sens ; image 4 : l'effet s'efface"
+    }
+  ]
+}

@@ -24,6 +24,7 @@ const NOMS: Record<QuartierCategory, string> = {
   decor: 'objets de décor',
   effet: 'effets visuels (chaque ligne est une animation, de gauche à droite)',
   objet: "objets d'équipement (icônes d'inventaire)",
+  attaque: "effets d'attaques et de capacités des héros",
 };
 
 const CADRAGE: Record<QuartierCategory, string> = {
@@ -36,6 +37,7 @@ const CADRAGE: Record<QuartierCategory, string> = {
     "l'objet centré, sa base près du bas de la case, à l'échelle du monde (un banc est petit, un arbre est grand)",
   effet: "l'effet centré dans sa case, au même endroit d'une image à l'autre pour qu'il s'enchaîne bien",
   objet: "l'objet centré dans sa case, à la même taille d'une case à l'autre",
+  attaque: "l'effet centré dans sa case, au même endroit d'une image à l'autre",
 };
 
 const isQuarter = (members: readonly QuartierElement[]) => Boolean(members[0]?.hero);

@@ -24,6 +24,7 @@ export const QUARTIER_CATEGORIES = [
   'decor',
   'effet',
   'objet',
+  'attaque',
 ] as const;
 export type QuartierCategory = (typeof QUARTIER_CATEGORIES)[number];
 
@@ -83,6 +84,8 @@ const ONLY: Record<QuartierCategory, string> = {
     "Uniquement l'objet, seul, sans personnage, sans socle ni sol, aucun texte ni logo de marque réelle, à bords nets.",
   effet:
     "Uniquement l'effet, sans personnage ni objet qui le lance, à bords nets (pas de halo flou ni de dégradé qui se fond dans le fond).",
+  attaque:
+    "Uniquement les effets de l'attaque, SANS le héros qui la lance (le jeu pose l'effet sur lui), à bords nets, sans halo flou ni dégradé qui se fond dans le fond, aucun texte, aucun chiffre, aucun logo de marque réelle. Pas de confettis.",
 };
 
 /** Nom de fichier conseillé pour une variante : 1.webp, 2.webp… */
@@ -164,6 +167,14 @@ export function buildQuartierSheetPrompt(element: QuartierElement): string {
     .join('\n');
 }
 
+/** Ce qui doit rester constant d'une case à l'autre d'une planche d'animation. */
+const CONTINUITE: Partial<Record<QuartierCategory, string>> = {
+  recrue:
+    "Le même personnage dans toutes les cases, à la même taille, les pieds sur la même ligne de sol dans toutes les cases d'une ligne, avec une marge de fond autour : rien ne déborde d'une case à l'autre. Aucun cadre, aucun trait de séparation, aucun numéro, aucun texte.",
+  attaque:
+    "Dans chaque ligne, le même effet de case en case, au même endroit et à la même échelle pour qu'il s'enchaîne bien ; chaque effet reste dans sa case, avec une marge de fond autour : rien ne déborde d'une case à l'autre. Les projectiles en vol sont dessinés allant vers la DROITE, à l'horizontale (le jeu les tourne). Chaque héros a ses couleurs et ses formes à lui, bien reconnaissables d'un héros à l'autre. Aucun cadre, aucun trait de séparation, aucun numéro, aucun texte.",
+};
+
 /** Le prompt d'une planche d'animation : une ligne par mouvement, images régulières, de gauche à droite. */
 function animationPrompt(element: QuartierElement, rows: QuartierRow[]): string {
   const { cols, format } = sheetLayout(element);
@@ -176,7 +187,7 @@ function animationPrompt(element: QuartierElement, rows: QuartierRow[]): string 
         `- Ligne ${i + 1} (${r.name}, ${r.frames} images${r.frames < cols ? ', les cases de droite restent vides' : ''}) : ${r.action}.`,
     ),
     `Cadrage : ${element.framing}.`,
-    "Le même personnage dans toutes les cases, à la même taille, les pieds sur la même ligne de sol dans toutes les cases d'une ligne, avec une marge de fond autour : rien ne déborde d'une case à l'autre. Aucun cadre, aucun trait de séparation, aucun numéro, aucun texte.",
+    CONTINUITE[element.category] ?? CONTINUITE.recrue,
     ONLY[element.category],
     BACKGROUND,
     format,

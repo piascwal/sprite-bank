@@ -23,6 +23,7 @@ const GROUPS: Record<string, string> = {
   decor: 'Décor',
   effet: 'Effets',
   objet: 'Objets',
+  attaque: 'Attaques et capacités des héros',
 };
 
 export const QUARTIERS = new CollectionTab<QuartierElement>({
@@ -54,5 +55,10 @@ export const QUARTIERS = new CollectionTab<QuartierElement>({
     prompt: buildGroupSheetPrompt,
     layout: groupLayout,
   },
-  group: (e) => (e.hero ? `Quartier de ${e.hero.toUpperCase()}` : (GROUPS[e.category] ?? 'Commun')),
+  group: (e) =>
+    e.hero && e.category !== 'attaque'
+      ? `Quartier de ${e.hero.toUpperCase()}`
+      : (GROUPS[e.category] ?? 'Commun'),
+  // les attaques d'un héros se voient aussi dans son quartier
+  alsoIn: (e) => (e.hero && e.category === 'attaque' ? [`Quartier de ${e.hero.toUpperCase()}`] : []),
 });

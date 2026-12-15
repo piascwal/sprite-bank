@@ -1,0 +1,101 @@
+{
+  "id": "mar-1-attaques",
+  "name": "Attaques de MAR-1",
+  "category": "attaque",
+  "hero": "mar-1",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de MAR-1 (distance). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : MAR-1 (Marin), le hockeyeur sur glace.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (bleu glace, blanc givre et noir palet), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type distance",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Palet frappé 1"
+    },
+    {
+      "name": "Palet frappé 2",
+      "change": "image 2 sur 4 de « Attaque de base : Palet frappé »"
+    },
+    {
+      "name": "Palet frappé 3",
+      "change": "image 3 sur 4 de « Attaque de base : Palet frappé »"
+    },
+    {
+      "name": "Palet frappé 4",
+      "change": "image 4 sur 4 de « Attaque de base : Palet frappé »"
+    },
+    {
+      "name": "Mise en échec 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Mise en échec »"
+    },
+    {
+      "name": "Mise en échec 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Mise en échec »"
+    },
+    {
+      "name": "Mise en échec 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Mise en échec »"
+    },
+    {
+      "name": "Mise en échec 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Mise en échec »"
+    },
+    {
+      "name": "Patinoire 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Patinoire »"
+    },
+    {
+      "name": "Patinoire 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Patinoire »"
+    },
+    {
+      "name": "Patinoire 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Patinoire »"
+    },
+    {
+      "name": "Patinoire 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Patinoire »"
+    },
+    {
+      "name": "Lancer frappé 1",
+      "change": "image 1 sur 4 de « Ultime : Lancer frappé »"
+    },
+    {
+      "name": "Lancer frappé 2",
+      "change": "image 2 sur 4 de « Ultime : Lancer frappé »"
+    },
+    {
+      "name": "Lancer frappé 3",
+      "change": "image 3 sur 4 de « Ultime : Lancer frappé »"
+    },
+    {
+      "name": "Lancer frappé 4",
+      "change": "image 4 sur 4 de « Ultime : Lancer frappé »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Palet frappé",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : un palet noir avec une traînée de givre blanc, en vol vers la droite, avec sa traînée ; image 3 : l'impact, un éclat de glace bleue ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Capacité 1 : Mise en échec",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, la traînée s'amorce (une traînée de copeaux de glace comme un patin qui freine) ; image 2 : la traînée étirée vers la droite, pleine vitesse ; image 3 : l'arrivée, un choc bleu et des éclats de glace ; image 4 : la poussière et les éclats qui retombent"
+    },
+    {
+      "name": "Capacité 2 : Patinoire",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (une flaque de glace lisse et brillante) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, une grande plaque de glace bleutée avec reflets et cristaux qui ralentit ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Ultime : Lancer frappé",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : un palet énorme entouré d'un sillage de glace géant, en vol vers la droite, avec sa traînée ; image 3 : l'impact, une explosion de glace et de neige ; image 4 : l'impact qui se dissipe en petits éclats"
+    }
+  ]
+}
