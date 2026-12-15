@@ -1,0 +1,101 @@
+{
+  "id": "lolo-attaques",
+  "name": "Attaques de LOLO",
+  "category": "attaque",
+  "hero": "lolo",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de LOLO (distance). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : LOLO, du bar du Lez (vin, bière, soirées salsa) et coureur au bord du Lez à Montpellier.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (rouge bordeaux, ambre doré et rose salsa), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type distance",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Bouchon tiré 1"
+    },
+    {
+      "name": "Bouchon tiré 2",
+      "change": "image 2 sur 4 de « Attaque de base : Bouchon tiré »"
+    },
+    {
+      "name": "Bouchon tiré 3",
+      "change": "image 3 sur 4 de « Attaque de base : Bouchon tiré »"
+    },
+    {
+      "name": "Bouchon tiré 4",
+      "change": "image 4 sur 4 de « Attaque de base : Bouchon tiré »"
+    },
+    {
+      "name": "Pas de salsa 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Pas de salsa »"
+    },
+    {
+      "name": "Pas de salsa 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Pas de salsa »"
+    },
+    {
+      "name": "Pas de salsa 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Pas de salsa »"
+    },
+    {
+      "name": "Pas de salsa 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Pas de salsa »"
+    },
+    {
+      "name": "Sprint du Lez 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Sprint du Lez »"
+    },
+    {
+      "name": "Sprint du Lez 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Sprint du Lez »"
+    },
+    {
+      "name": "Sprint du Lez 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Sprint du Lez »"
+    },
+    {
+      "name": "Sprint du Lez 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Sprint du Lez »"
+    },
+    {
+      "name": "Tournée générale 1",
+      "change": "image 1 sur 4 de « Ultime : Tournée générale »"
+    },
+    {
+      "name": "Tournée générale 2",
+      "change": "image 2 sur 4 de « Ultime : Tournée générale »"
+    },
+    {
+      "name": "Tournée générale 3",
+      "change": "image 3 sur 4 de « Ultime : Tournée générale »"
+    },
+    {
+      "name": "Tournée générale 4",
+      "change": "image 4 sur 4 de « Ultime : Tournée générale »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Bouchon tiré",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : un bouchon de liège qui tournoie, en vol vers la droite, avec sa traînée ; image 3 : l'impact, une petite explosion de mousse dorée ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Capacité 1 : Pas de salsa",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (un tourbillon de traces de pas de danse rose) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un cyclone rose de rubans et de notes de musique qui tourne ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Capacité 2 : Sprint du Lez",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, la traînée s'amorce (une traînée d'éclaboussures d'eau de rivière bleu-vert) ; image 2 : la traînée étirée vers la droite, pleine vitesse ; image 3 : l'arrivée, une grosse gerbe d'eau qui gicle ; image 4 : la poussière et les éclats qui retombent"
+    },
+    {
+      "name": "Ultime : Tournée générale",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (plusieurs points ambrés au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, une pluie de geysers de mousse dorée et pétillante qui jaillissent partout dans la zone ; image 4 : l'effet s'efface"
+    }
+  ]
+}

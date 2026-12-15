@@ -1,0 +1,101 @@
+{
+  "id": "bubu-attaques",
+  "name": "Attaques de BUBU",
+  "category": "attaque",
+  "hero": "bubu",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de BUBU (mêlée lourde). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : BUBU, de Tarascon (la Tarasque, les bodegas, les taureaux de Camargue).",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (rouge sang de bœuf, vert Tarasque et jaune soleil), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type mêlée lourde",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Coup de corne 1"
+    },
+    {
+      "name": "Coup de corne 2",
+      "change": "image 2 sur 4 de « Attaque de base : Coup de corne »"
+    },
+    {
+      "name": "Coup de corne 3",
+      "change": "image 3 sur 4 de « Attaque de base : Coup de corne »"
+    },
+    {
+      "name": "Coup de corne 4",
+      "change": "image 4 sur 4 de « Attaque de base : Coup de corne »"
+    },
+    {
+      "name": "Charge du taureau 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Charge du taureau »"
+    },
+    {
+      "name": "Charge du taureau 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Charge du taureau »"
+    },
+    {
+      "name": "Charge du taureau 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Charge du taureau »"
+    },
+    {
+      "name": "Charge du taureau 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Charge du taureau »"
+    },
+    {
+      "name": "Souffle de la Tarasque 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Souffle de la Tarasque »"
+    },
+    {
+      "name": "Souffle de la Tarasque 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Souffle de la Tarasque »"
+    },
+    {
+      "name": "Souffle de la Tarasque 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Souffle de la Tarasque »"
+    },
+    {
+      "name": "Souffle de la Tarasque 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Souffle de la Tarasque »"
+    },
+    {
+      "name": "Réveil de la Tarasque 1",
+      "change": "image 1 sur 4 de « Ultime : Réveil de la Tarasque »"
+    },
+    {
+      "name": "Réveil de la Tarasque 2",
+      "change": "image 2 sur 4 de « Ultime : Réveil de la Tarasque »"
+    },
+    {
+      "name": "Réveil de la Tarasque 3",
+      "change": "image 3 sur 4 de « Ultime : Réveil de la Tarasque »"
+    },
+    {
+      "name": "Réveil de la Tarasque 4",
+      "change": "image 4 sur 4 de « Ultime : Réveil de la Tarasque »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Coup de corne",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le début du geste, l'arc s'amorce (un arc rouge épais en forme de corne) ; image 2 : l'arc à pleine amplitude ; image 3 : le point d'impact, un choc rouge et des éclats de terre ; image 4 : la fin, l'effet qui se dissipe"
+    },
+    {
+      "name": "Capacité 1 : Charge du taureau",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, la traînée s'amorce (une traînée de poussière de Camargue avec la silhouette de deux cornes) ; image 2 : la traînée étirée vers la droite, pleine vitesse ; image 3 : l'arrivée, un impact violent, nuage de poussière ocre ; image 4 : la poussière et les éclats qui retombent"
+    },
+    {
+      "name": "Capacité 2 : Souffle de la Tarasque",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (un nuage de vapeur verte en cône vers la droite) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un grand souffle vert tourbillonnant parsemé d'écailles ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Ultime : Réveil de la Tarasque",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (des fissures vertes dans le sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, une immense queue écailleuse verte et translucide qui jaillit du sol et frappe en cercle ; image 4 : l'effet s'efface"
+    }
+  ]
+}

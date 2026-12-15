@@ -238,6 +238,7 @@ checkCollection(QUARTIERS, 'quartiers', [
   'decor',
   'effet',
   'objet',
+  'attaque',
 ]);
 
 /** Largeur et hauteur d'une image WebP ou PNG, lues dans son en-tête (null si format inconnu). */

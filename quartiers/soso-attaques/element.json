@@ -1,0 +1,101 @@
+{
+  "id": "soso-attaques",
+  "name": "Attaques de SOSO",
+  "category": "attaque",
+  "hero": "soso",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de SOSO (distance). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : SOSO, la reine du shopping et des voyages.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (corail, bleu ciel et doré), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type distance",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Cintre boomerang 1"
+    },
+    {
+      "name": "Cintre boomerang 2",
+      "change": "image 2 sur 4 de « Attaque de base : Cintre boomerang »"
+    },
+    {
+      "name": "Cintre boomerang 3",
+      "change": "image 3 sur 4 de « Attaque de base : Cintre boomerang »"
+    },
+    {
+      "name": "Cintre boomerang 4",
+      "change": "image 4 sur 4 de « Attaque de base : Cintre boomerang »"
+    },
+    {
+      "name": "Valise roulante 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Valise roulante »"
+    },
+    {
+      "name": "Valise roulante 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Valise roulante »"
+    },
+    {
+      "name": "Valise roulante 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Valise roulante »"
+    },
+    {
+      "name": "Valise roulante 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Valise roulante »"
+    },
+    {
+      "name": "Pluie de sacs 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Pluie de sacs »"
+    },
+    {
+      "name": "Pluie de sacs 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Pluie de sacs »"
+    },
+    {
+      "name": "Pluie de sacs 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Pluie de sacs »"
+    },
+    {
+      "name": "Pluie de sacs 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Pluie de sacs »"
+    },
+    {
+      "name": "Tour du monde 1",
+      "change": "image 1 sur 4 de « Ultime : Tour du monde »"
+    },
+    {
+      "name": "Tour du monde 2",
+      "change": "image 2 sur 4 de « Ultime : Tour du monde »"
+    },
+    {
+      "name": "Tour du monde 3",
+      "change": "image 3 sur 4 de « Ultime : Tour du monde »"
+    },
+    {
+      "name": "Tour du monde 4",
+      "change": "image 4 sur 4 de « Ultime : Tour du monde »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Cintre boomerang",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : un cintre doré qui tournoie comme un boomerang, en vol vers la droite, avec sa traînée ; image 3 : l'impact, un petit éclat corail ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Capacité 1 : Valise roulante",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, la traînée s'amorce (une valise à roulettes qui fonce avec des traces de roues) ; image 2 : la traînée étirée vers la droite, pleine vitesse ; image 3 : l'arrivée, la valise qui percute, étiquettes de voyage qui volent (sans texte) ; image 4 : la poussière et les éclats qui retombent"
+    },
+    {
+      "name": "Capacité 2 : Pluie de sacs",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (des ombres de sacs au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, une pluie de sacs shopping colorés qui tombent et rebondissent ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Ultime : Tour du monde",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : un avion en papier géant bleu ciel avec une traînée de nuages, en vol vers la droite, avec sa traînée ; image 3 : l'impact, un nuage blanc et des étiquettes de bagages qui s'envolent ; image 4 : l'impact qui se dissipe en petits éclats"
+    }
+  ]
+}

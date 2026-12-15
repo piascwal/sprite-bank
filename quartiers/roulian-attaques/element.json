@@ -1,0 +1,101 @@
+{
+  "id": "roulian-attaques",
+  "name": "Attaques de ROULIAN",
+  "category": "attaque",
+  "hero": "roulian",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de ROULIAN (distance). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : ROULIAN (Julien), l'amoureux du Var et du massif de l'Estérel.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (rouge Estérel, vert pin et bleu Méditerranée), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type distance",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Pomme de pin 1"
+    },
+    {
+      "name": "Pomme de pin 2",
+      "change": "image 2 sur 4 de « Attaque de base : Pomme de pin »"
+    },
+    {
+      "name": "Pomme de pin 3",
+      "change": "image 3 sur 4 de « Attaque de base : Pomme de pin »"
+    },
+    {
+      "name": "Pomme de pin 4",
+      "change": "image 4 sur 4 de « Attaque de base : Pomme de pin »"
+    },
+    {
+      "name": "Chant des cigales 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Chant des cigales »"
+    },
+    {
+      "name": "Chant des cigales 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Chant des cigales »"
+    },
+    {
+      "name": "Chant des cigales 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Chant des cigales »"
+    },
+    {
+      "name": "Chant des cigales 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Chant des cigales »"
+    },
+    {
+      "name": "Sieste à l'ombre 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Sieste à l'ombre »"
+    },
+    {
+      "name": "Sieste à l'ombre 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Sieste à l'ombre »"
+    },
+    {
+      "name": "Sieste à l'ombre 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Sieste à l'ombre »"
+    },
+    {
+      "name": "Sieste à l'ombre 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Sieste à l'ombre »"
+    },
+    {
+      "name": "Coup de mistral 1",
+      "change": "image 1 sur 4 de « Ultime : Coup de mistral »"
+    },
+    {
+      "name": "Coup de mistral 2",
+      "change": "image 2 sur 4 de « Ultime : Coup de mistral »"
+    },
+    {
+      "name": "Coup de mistral 3",
+      "change": "image 3 sur 4 de « Ultime : Coup de mistral »"
+    },
+    {
+      "name": "Coup de mistral 4",
+      "change": "image 4 sur 4 de « Ultime : Coup de mistral »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Pomme de pin",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : une pomme de pin qui tournoie, en vol vers la droite, avec sa traînée ; image 3 : l'impact, un éclat d'écailles de pin ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Capacité 1 : Chant des cigales",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (des ondes sonores qui vibrent) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, une nuée de cigales stylisées et des ondes jaunes qui font vibrer l'air ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Capacité 2 : Sieste à l'ombre",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet apparaît au sol (une flaque d'ombre fraîche de pin parasol) ; image 2 : l'effet monte ; image 3 : le pic, une lueur verte apaisante et des aiguilles de pin qui tombent doucement ; image 4 : les dernières lueurs qui s'élèvent et disparaissent"
+    },
+    {
+      "name": "Ultime : Coup de mistral",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : une bourrasque géante pleine de feuilles d'olivier et de poussière rouge, en vol vers la droite, avec sa traînée ; image 3 : l'impact, un tourbillon de vent et de feuilles ; image 4 : l'impact qui se dissipe en petits éclats"
+    }
+  ]
+}

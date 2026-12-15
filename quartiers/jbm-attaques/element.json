@@ -1,0 +1,101 @@
+{
+  "id": "jbm-attaques",
+  "name": "Attaques de JBM",
+  "category": "attaque",
+  "hero": "jbm",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de JBM (mêlée rapide). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : JBM, le Breton cycliste.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (bleu marine, blanc et vert marée), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type mêlée rapide",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Coup de pompe 1"
+    },
+    {
+      "name": "Coup de pompe 2",
+      "change": "image 2 sur 4 de « Attaque de base : Coup de pompe »"
+    },
+    {
+      "name": "Coup de pompe 3",
+      "change": "image 3 sur 4 de « Attaque de base : Coup de pompe »"
+    },
+    {
+      "name": "Coup de pompe 4",
+      "change": "image 4 sur 4 de « Attaque de base : Coup de pompe »"
+    },
+    {
+      "name": "Échappée 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Échappée »"
+    },
+    {
+      "name": "Échappée 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Échappée »"
+    },
+    {
+      "name": "Échappée 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Échappée »"
+    },
+    {
+      "name": "Échappée 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Échappée »"
+    },
+    {
+      "name": "Grain breton 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Grain breton »"
+    },
+    {
+      "name": "Grain breton 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Grain breton »"
+    },
+    {
+      "name": "Grain breton 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Grain breton »"
+    },
+    {
+      "name": "Grain breton 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Grain breton »"
+    },
+    {
+      "name": "Grande marée 1",
+      "change": "image 1 sur 4 de « Ultime : Grande marée »"
+    },
+    {
+      "name": "Grande marée 2",
+      "change": "image 2 sur 4 de « Ultime : Grande marée »"
+    },
+    {
+      "name": "Grande marée 3",
+      "change": "image 3 sur 4 de « Ultime : Grande marée »"
+    },
+    {
+      "name": "Grande marée 4",
+      "change": "image 4 sur 4 de « Ultime : Grande marée »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Coup de pompe",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le début du geste, l'arc s'amorce (un arc blanc vif laissé par une pompe à vélo) ; image 2 : l'arc à pleine amplitude ; image 3 : le point d'impact, un choc blanc et des gouttes d'eau ; image 4 : la fin, l'effet qui se dissipe"
+    },
+    {
+      "name": "Capacité 1 : Échappée",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, la traînée s'amorce (une traînée de vent et de traces de pneus) ; image 2 : la traînée étirée vers la droite, pleine vitesse ; image 3 : l'arrivée, un choc bleu marine et des feuilles qui volent ; image 4 : la poussière et les éclats qui retombent"
+    },
+    {
+      "name": "Capacité 2 : Grain breton",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (une flaque et des rafales de pluie au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un petit grain de pluie et de vent gris-bleu avec des embruns ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Ultime : Grande marée",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : une vague grise et verte de mer bretonne qui avance vers la droite, en vol vers la droite, avec sa traînée ; image 3 : l'impact, une gerbe d'écume et d'algues ; image 4 : l'impact qui se dissipe en petits éclats"
+    }
+  ]
+}

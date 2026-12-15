@@ -1,0 +1,101 @@
+{
+  "id": "roro-attaques",
+  "name": "Attaques de RORO",
+  "category": "attaque",
+  "hero": "roro",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de RORO (distance). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : RORO, le joueur de padel, de beach tennis et de paddle.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (jaune fluo, turquoise et sable), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type distance",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Balle tendue 1"
+    },
+    {
+      "name": "Balle tendue 2",
+      "change": "image 2 sur 4 de « Attaque de base : Balle tendue »"
+    },
+    {
+      "name": "Balle tendue 3",
+      "change": "image 3 sur 4 de « Attaque de base : Balle tendue »"
+    },
+    {
+      "name": "Balle tendue 4",
+      "change": "image 4 sur 4 de « Attaque de base : Balle tendue »"
+    },
+    {
+      "name": "Smash 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Smash »"
+    },
+    {
+      "name": "Smash 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Smash »"
+    },
+    {
+      "name": "Smash 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Smash »"
+    },
+    {
+      "name": "Smash 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Smash »"
+    },
+    {
+      "name": "Vague de paddle 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Vague de paddle »"
+    },
+    {
+      "name": "Vague de paddle 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Vague de paddle »"
+    },
+    {
+      "name": "Vague de paddle 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Vague de paddle »"
+    },
+    {
+      "name": "Vague de paddle 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Vague de paddle »"
+    },
+    {
+      "name": "Tsunami de plage 1",
+      "change": "image 1 sur 4 de « Ultime : Tsunami de plage »"
+    },
+    {
+      "name": "Tsunami de plage 2",
+      "change": "image 2 sur 4 de « Ultime : Tsunami de plage »"
+    },
+    {
+      "name": "Tsunami de plage 3",
+      "change": "image 3 sur 4 de « Ultime : Tsunami de plage »"
+    },
+    {
+      "name": "Tsunami de plage 4",
+      "change": "image 4 sur 4 de « Ultime : Tsunami de plage »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Balle tendue",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : une balle jaune fluo avec une traînée nette, en vol vers la droite, avec sa traînée ; image 3 : l'impact, un petit éclat jaune ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Capacité 1 : Smash",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (un cercle de sable qui se soulève) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un gros impact en forme de tamis de raquette, sable et éclats jaunes ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Capacité 2 : Vague de paddle",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : une vague turquoise qui roule vers la droite, en vol vers la droite, avec sa traînée ; image 3 : l'impact, une gerbe d'écume ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Ultime : Tsunami de plage",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (une ligne d'écume turquoise) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, une énorme vague turquoise qui déferle, pleine d'écume, de sable et de balles jaunes ; image 4 : l'effet s'efface"
+    }
+  ]
+}

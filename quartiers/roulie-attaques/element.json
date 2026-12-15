@@ -1,0 +1,101 @@
+{
+  "id": "roulie-attaques",
+  "name": "Attaques de ROULIE",
+  "category": "attaque",
+  "hero": "roulie",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de ROULIE (distance). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : ROULIE (Julie), la voyante des oracles et des concerts : spiritualité, destin, cartes oracle, étoiles et lunes, rien de religieux.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (violet nuit, or et argent lunaire), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type distance",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Carte oracle 1"
+    },
+    {
+      "name": "Carte oracle 2",
+      "change": "image 2 sur 4 de « Attaque de base : Carte oracle »"
+    },
+    {
+      "name": "Carte oracle 3",
+      "change": "image 3 sur 4 de « Attaque de base : Carte oracle »"
+    },
+    {
+      "name": "Carte oracle 4",
+      "change": "image 4 sur 4 de « Attaque de base : Carte oracle »"
+    },
+    {
+      "name": "Tirage du destin 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Tirage du destin »"
+    },
+    {
+      "name": "Tirage du destin 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Tirage du destin »"
+    },
+    {
+      "name": "Tirage du destin 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Tirage du destin »"
+    },
+    {
+      "name": "Tirage du destin 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Tirage du destin »"
+    },
+    {
+      "name": "Accord magique 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Accord magique »"
+    },
+    {
+      "name": "Accord magique 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Accord magique »"
+    },
+    {
+      "name": "Accord magique 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Accord magique »"
+    },
+    {
+      "name": "Accord magique 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Accord magique »"
+    },
+    {
+      "name": "Pleine lune 1",
+      "change": "image 1 sur 4 de « Ultime : Pleine lune »"
+    },
+    {
+      "name": "Pleine lune 2",
+      "change": "image 2 sur 4 de « Ultime : Pleine lune »"
+    },
+    {
+      "name": "Pleine lune 3",
+      "change": "image 3 sur 4 de « Ultime : Pleine lune »"
+    },
+    {
+      "name": "Pleine lune 4",
+      "change": "image 4 sur 4 de « Ultime : Pleine lune »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Carte oracle",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : une carte oracle dorée (dos orné d'étoiles, sans texte) qui tournoie, en vol vers la droite, avec sa traînée ; image 3 : l'impact, un éclat d'étoiles dorées ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Capacité 1 : Tirage du destin",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (trois grandes cartes dorées qui se posent en arc au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, les trois cartes qui s'illuminent et explosent en lumière violette et en étoiles ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Capacité 2 : Accord magique",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (des arcs concentriques d'ondes sonores violettes) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, de larges anneaux d'ondes violettes parsemés de petites notes et d'étoiles ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Ultime : Pleine lune",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (un cercle de constellations argentées au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, une grande pleine lune argentée qui descend et inonde la zone de rayons de lumière ; image 4 : l'effet s'efface"
+    }
+  ]
+}

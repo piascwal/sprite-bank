@@ -1,0 +1,101 @@
+{
+  "id": "tom-attaques",
+  "name": "Attaques de TOM",
+  "category": "attaque",
+  "hero": "tom",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de TOM (distance). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : TOM, le fêtard des bars et des grands festivals électro façon Tomorrowland.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (violet électrique, cyan néon et or), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type distance",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Gobelet lancé 1"
+    },
+    {
+      "name": "Gobelet lancé 2",
+      "change": "image 2 sur 4 de « Attaque de base : Gobelet lancé »"
+    },
+    {
+      "name": "Gobelet lancé 3",
+      "change": "image 3 sur 4 de « Attaque de base : Gobelet lancé »"
+    },
+    {
+      "name": "Gobelet lancé 4",
+      "change": "image 4 sur 4 de « Attaque de base : Gobelet lancé »"
+    },
+    {
+      "name": "Drop de basses 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Drop de basses »"
+    },
+    {
+      "name": "Drop de basses 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Drop de basses »"
+    },
+    {
+      "name": "Drop de basses 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Drop de basses »"
+    },
+    {
+      "name": "Drop de basses 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Drop de basses »"
+    },
+    {
+      "name": "Pogo 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Pogo »"
+    },
+    {
+      "name": "Pogo 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Pogo »"
+    },
+    {
+      "name": "Pogo 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Pogo »"
+    },
+    {
+      "name": "Pogo 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Pogo »"
+    },
+    {
+      "name": "Main stage 1",
+      "change": "image 1 sur 4 de « Ultime : Main stage »"
+    },
+    {
+      "name": "Main stage 2",
+      "change": "image 2 sur 4 de « Ultime : Main stage »"
+    },
+    {
+      "name": "Main stage 3",
+      "change": "image 3 sur 4 de « Ultime : Main stage »"
+    },
+    {
+      "name": "Main stage 4",
+      "change": "image 4 sur 4 de « Ultime : Main stage »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Gobelet lancé",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : un gobelet réutilisable de festival qui tournoie, en vol vers la droite, avec sa traînée ; image 3 : l'impact, une petite giclée de boisson cyan ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Capacité 1 : Drop de basses",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (des anneaux d'onde de basse néon) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, d'énormes anneaux d'ondes violets et cyan qui font trembler le sol ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Capacité 2 : Pogo",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (un cercle de poussière au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un impact de saut avec un éclair cyan et de la poussière ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Ultime : Main stage",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (des projecteurs qui s'allument au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, une scène de festival lumineuse avec des jets de flammes, des lasers et des feux d'artifice (sans confettis) ; image 4 : l'effet s'efface"
+    }
+  ]
+}

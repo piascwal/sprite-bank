@@ -1,0 +1,101 @@
+{
+  "id": "jbg-attaques",
+  "name": "Attaques de JBG",
+  "category": "attaque",
+  "hero": "jbg",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de JBG (distance). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : JBG, l'expert-comptable.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (bleu tableur, vert validé et gris bureau), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type distance",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Agrafe lancée 1"
+    },
+    {
+      "name": "Agrafe lancée 2",
+      "change": "image 2 sur 4 de « Attaque de base : Agrafe lancée »"
+    },
+    {
+      "name": "Agrafe lancée 3",
+      "change": "image 3 sur 4 de « Attaque de base : Agrafe lancée »"
+    },
+    {
+      "name": "Agrafe lancée 4",
+      "change": "image 4 sur 4 de « Attaque de base : Agrafe lancée »"
+    },
+    {
+      "name": "Contrôle fiscal 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Contrôle fiscal »"
+    },
+    {
+      "name": "Contrôle fiscal 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Contrôle fiscal »"
+    },
+    {
+      "name": "Contrôle fiscal 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Contrôle fiscal »"
+    },
+    {
+      "name": "Contrôle fiscal 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Contrôle fiscal »"
+    },
+    {
+      "name": "Bilan équilibré 1",
+      "change": "image 1 sur 4 de « Capacité 2 : Bilan équilibré »"
+    },
+    {
+      "name": "Bilan équilibré 2",
+      "change": "image 2 sur 4 de « Capacité 2 : Bilan équilibré »"
+    },
+    {
+      "name": "Bilan équilibré 3",
+      "change": "image 3 sur 4 de « Capacité 2 : Bilan équilibré »"
+    },
+    {
+      "name": "Bilan équilibré 4",
+      "change": "image 4 sur 4 de « Capacité 2 : Bilan équilibré »"
+    },
+    {
+      "name": "Clôture de l'exercice 1",
+      "change": "image 1 sur 4 de « Ultime : Clôture de l'exercice »"
+    },
+    {
+      "name": "Clôture de l'exercice 2",
+      "change": "image 2 sur 4 de « Ultime : Clôture de l'exercice »"
+    },
+    {
+      "name": "Clôture de l'exercice 3",
+      "change": "image 3 sur 4 de « Ultime : Clôture de l'exercice »"
+    },
+    {
+      "name": "Clôture de l'exercice 4",
+      "change": "image 4 sur 4 de « Ultime : Clôture de l'exercice »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Agrafe lancée",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, petit éclat de lancement ; image 2 : une agrafe argentée qui file, en vol vers la droite, avec sa traînée ; image 3 : l'impact, un petit éclat métallique ; image 4 : l'impact qui se dissipe en petits éclats"
+    },
+    {
+      "name": "Capacité 1 : Contrôle fiscal",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (l'ombre d'un tampon géant au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, un tampon encreur géant qui s'abat avec une onde d'encre verte (sans texte) ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Capacité 2 : Bilan équilibré",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet apparaît au sol (un cercle de classeurs colorés qui se dressent autour) ; image 2 : l'effet monte ; image 3 : le pic, un bouclier de classeurs et de feuilles qui brillent ; image 4 : les dernières lueurs qui s'élèvent et disparaissent"
+    },
+    {
+      "name": "Ultime : Clôture de l'exercice",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (une grille lumineuse de tableur au sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, des colonnes de lumière bleue et verte comme des cellules de tableur qui s'abattent sur la zone (sans chiffres ni lettres) ; image 4 : l'effet s'efface"
+    }
+  ]
+}

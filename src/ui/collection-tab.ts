@@ -36,6 +36,8 @@ export interface CollectionConfig<E extends CollectionElement> {
   fileName: (index: number, ext: string) => string;
   /** Titre du groupe d'un élément (les éléments sont rangés par groupe, dans l'ordre de l'index). */
   group?: (element: E) => string;
+  /** Autres groupes où l'élément apparaît aussi (ex. les attaques d'un héros, aussi dans son quartier). */
+  alsoIn?: (element: E) => string[];
   /** Toutes les variantes sur une seule planche : son prompt et sa grille. */
   sheet?: {
     prompt: (element: E) => string;
@@ -108,8 +110,8 @@ export class CollectionTab<E extends CollectionElement> {
   private renderList(): void {
     const groups = new Map<string, E[]>();
     for (const e of this.elements) {
-      const name = this.cfg.group?.(e) ?? '';
-      groups.set(name, [...(groups.get(name) ?? []), e]);
+      for (const name of [this.cfg.group?.(e) ?? '', ...(this.cfg.alsoIn?.(e) ?? [])])
+        groups.set(name, [...(groups.get(name) ?? []), e]);
     }
     this.groupMembers.clear();
     $(`#${this.id('List')}`).innerHTML = this.elements.length

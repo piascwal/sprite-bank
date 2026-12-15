@@ -1,0 +1,101 @@
+{
+  "id": "clem-attaques",
+  "name": "Attaques de CLEM",
+  "category": "attaque",
+  "hero": "clem",
+  "use": "Effets de l'attaque de base, des deux capacités et de l'ultime de CLEM (mêlée avec compagnon). Une ligne par attaque, 4 images : départ, en vol ou pleine amplitude, impact, dissipation. Le jeu tourne les projectiles vers leur cible.",
+  "subject": "Crée les effets visuels des attaques d'un héros de jeu de bataille en arène vu en isométrique : CLEM, la randonneuse des forêts et de ses chiens.",
+  "look": "effets bien lisibles et spectaculaires aux couleurs du héros (vert forêt, brun et blanc), formes franches, contours nets, qui donnent envie de lancer l'attaque ; héros de type mêlée avec compagnon",
+  "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
+  "variants": [
+    {
+      "name": "Morsure du chien 1"
+    },
+    {
+      "name": "Morsure du chien 2",
+      "change": "image 2 sur 4 de « Attaque de base : Morsure du chien »"
+    },
+    {
+      "name": "Morsure du chien 3",
+      "change": "image 3 sur 4 de « Attaque de base : Morsure du chien »"
+    },
+    {
+      "name": "Morsure du chien 4",
+      "change": "image 4 sur 4 de « Attaque de base : Morsure du chien »"
+    },
+    {
+      "name": "Va chercher ! 1",
+      "change": "image 1 sur 4 de « Capacité 1 : Va chercher ! »"
+    },
+    {
+      "name": "Va chercher ! 2",
+      "change": "image 2 sur 4 de « Capacité 1 : Va chercher ! »"
+    },
+    {
+      "name": "Va chercher ! 3",
+      "change": "image 3 sur 4 de « Capacité 1 : Va chercher ! »"
+    },
+    {
+      "name": "Va chercher ! 4",
+      "change": "image 4 sur 4 de « Capacité 1 : Va chercher ! »"
+    },
+    {
+      "name": "La meute 1",
+      "change": "image 1 sur 4 de « Capacité 2 : La meute »"
+    },
+    {
+      "name": "La meute 2",
+      "change": "image 2 sur 4 de « Capacité 2 : La meute »"
+    },
+    {
+      "name": "La meute 3",
+      "change": "image 3 sur 4 de « Capacité 2 : La meute »"
+    },
+    {
+      "name": "La meute 4",
+      "change": "image 4 sur 4 de « Capacité 2 : La meute »"
+    },
+    {
+      "name": "Appel de la forêt 1",
+      "change": "image 1 sur 4 de « Ultime : Appel de la forêt »"
+    },
+    {
+      "name": "Appel de la forêt 2",
+      "change": "image 2 sur 4 de « Ultime : Appel de la forêt »"
+    },
+    {
+      "name": "Appel de la forêt 3",
+      "change": "image 3 sur 4 de « Ultime : Appel de la forêt »"
+    },
+    {
+      "name": "Appel de la forêt 4",
+      "change": "image 4 sur 4 de « Ultime : Appel de la forêt »"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Attaque de base : Morsure du chien",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le début du geste, l'arc s'amorce (un arc de mouvement blanc laissé par un chien qui bondit) ; image 2 : l'arc à pleine amplitude ; image 3 : le point d'impact, des traces de crocs stylisées et des poils qui volent ; image 4 : la fin, l'effet qui se dissipe"
+    },
+    {
+      "name": "Capacité 1 : Va chercher !",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : le départ, la traînée s'amorce (un bâton qui tournoie suivi d'une traînée de poussière de chien qui court) ; image 2 : la traînée étirée vers la droite, pleine vitesse ; image 3 : l'arrivée, un choc et des feuilles soulevées ; image 4 : la poussière et les éclats qui retombent"
+    },
+    {
+      "name": "Capacité 2 : La meute",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (des empreintes de pattes en cercle) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, trois silhouettes de chiens qui chargent en cercle dans un nuage de poussière ; image 4 : l'effet s'efface"
+    },
+    {
+      "name": "Ultime : Appel de la forêt",
+      "frames": 4,
+      "fps": 12,
+      "action": "image 1 : l'effet naît, encore petit (des racines qui percent le sol) ; image 2 : l'effet s'étend, plus large ; image 3 : le pic, des racines et des branches qui jaillissent du sol et enserrent toute la zone, feuilles vertes partout ; image 4 : l'effet s'efface"
+    }
+  ]
+}
