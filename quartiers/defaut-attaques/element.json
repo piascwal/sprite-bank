@@ -8,67 +8,83 @@
   "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
   "variants": [
     {
-      "name": "Coup au contact 1"
+      "name": "Coup au contact 1",
+      "file": "1.webp"
     },
     {
       "name": "Coup au contact 2",
-      "change": "image 2 sur 4 de « Coup au contact »"
+      "change": "image 2 sur 4 de « Coup au contact »",
+      "file": "2.webp"
     },
     {
       "name": "Coup au contact 3",
-      "change": "image 3 sur 4 de « Coup au contact »"
+      "change": "image 3 sur 4 de « Coup au contact »",
+      "file": "3.webp"
     },
     {
       "name": "Coup au contact 4",
-      "change": "image 4 sur 4 de « Coup au contact »"
+      "change": "image 4 sur 4 de « Coup au contact »",
+      "file": "4.webp"
     },
     {
       "name": "Tir 1",
-      "change": "image 1 sur 4 de « Tir »"
+      "change": "image 1 sur 4 de « Tir »",
+      "file": "5.webp"
     },
     {
       "name": "Tir 2",
-      "change": "image 2 sur 4 de « Tir »"
+      "change": "image 2 sur 4 de « Tir »",
+      "file": "6.webp"
     },
     {
       "name": "Tir 3",
-      "change": "image 3 sur 4 de « Tir »"
+      "change": "image 3 sur 4 de « Tir »",
+      "file": "7.webp"
     },
     {
       "name": "Tir 4",
-      "change": "image 4 sur 4 de « Tir »"
+      "change": "image 4 sur 4 de « Tir »",
+      "file": "8.webp"
     },
     {
       "name": "Onde au sol 1",
-      "change": "image 1 sur 4 de « Onde au sol »"
+      "change": "image 1 sur 4 de « Onde au sol »",
+      "file": "9.webp"
     },
     {
       "name": "Onde au sol 2",
-      "change": "image 2 sur 4 de « Onde au sol »"
+      "change": "image 2 sur 4 de « Onde au sol »",
+      "file": "10.webp"
     },
     {
       "name": "Onde au sol 3",
-      "change": "image 3 sur 4 de « Onde au sol »"
+      "change": "image 3 sur 4 de « Onde au sol »",
+      "file": "11.webp"
     },
     {
       "name": "Onde au sol 4",
-      "change": "image 4 sur 4 de « Onde au sol »"
+      "change": "image 4 sur 4 de « Onde au sol »",
+      "file": "12.webp"
     },
     {
       "name": "Ruée 1",
-      "change": "image 1 sur 4 de « Ruée »"
+      "change": "image 1 sur 4 de « Ruée »",
+      "file": "13.webp"
     },
     {
       "name": "Ruée 2",
-      "change": "image 2 sur 4 de « Ruée »"
+      "change": "image 2 sur 4 de « Ruée »",
+      "file": "14.webp"
     },
     {
       "name": "Ruée 3",
-      "change": "image 3 sur 4 de « Ruée »"
+      "change": "image 3 sur 4 de « Ruée »",
+      "file": "15.webp"
     },
     {
       "name": "Ruée 4",
-      "change": "image 4 sur 4 de « Ruée »"
+      "change": "image 4 sur 4 de « Ruée »",
+      "file": "16.webp"
     }
   ],
   "rows": [

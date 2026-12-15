@@ -8,23 +8,28 @@
   "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 50 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
   "variants": [
     {
-      "name": "Niveau 1"
+      "name": "Niveau 1",
+      "file": "1.webp"
     },
     {
       "name": "Niveau 2",
-      "change": "le même bâtiment au niveau 2 : un peu plus grand et mieux équipé (une extension ou un auvent, quelques détails en plus), sur la MÊME dalle et au même angle"
+      "change": "le même bâtiment au niveau 2 : un peu plus grand et mieux équipé (une extension ou un auvent, quelques détails en plus), sur la MÊME dalle et au même angle",
+      "file": "2.webp"
     },
     {
       "name": "Niveau 3",
-      "change": "le même bâtiment au niveau 3 : un étage ou une aile en plus, enseigne lumineuse, plus de détails, sur la MÊME dalle et au même angle"
+      "change": "le même bâtiment au niveau 3 : un étage ou une aile en plus, enseigne lumineuse, plus de détails, sur la MÊME dalle et au même angle",
+      "file": "3.webp"
     },
     {
       "name": "Niveau 4",
-      "change": "le même bâtiment au niveau 4 : nettement plus grand et soigné, éclairages, matériaux plus modernes, toujours reconnaissable, sur la MÊME dalle et au même angle"
+      "change": "le même bâtiment au niveau 4 : nettement plus grand et soigné, éclairages, matériaux plus modernes, toujours reconnaissable, sur la MÊME dalle et au même angle",
+      "file": "4.webp"
     },
     {
       "name": "Niveau 5",
-      "change": "le même bâtiment au niveau 5 (maximum) : spectaculaire et illuminé, touche dorée, le plus grand et le plus détaillé, qui garde ses signes distinctifs, sur la MÊME dalle et au même angle"
+      "change": "le même bâtiment au niveau 5 (maximum) : spectaculaire et illuminé, touche dorée, le plus grand et le plus détaillé, qui garde ses signes distinctifs, sur la MÊME dalle et au même angle",
+      "file": "5.webp"
     }
   ]
 }

@@ -8,67 +8,83 @@
   "framing": "dans chaque case, l'effet centré, il occupe environ 70 % de la case, à la même échelle dans toutes les cases d'une ligne ; les effets au sol sont vus en isométrique (ellipses aplaties), les projectiles de profil allant vers la droite",
   "variants": [
     {
-      "name": "Gros projectile 1"
+      "name": "Gros projectile 1",
+      "file": "1.webp"
     },
     {
       "name": "Gros projectile 2",
-      "change": "image 2 sur 4 de « Gros projectile »"
+      "change": "image 2 sur 4 de « Gros projectile »",
+      "file": "2.webp"
     },
     {
       "name": "Gros projectile 3",
-      "change": "image 3 sur 4 de « Gros projectile »"
+      "change": "image 3 sur 4 de « Gros projectile »",
+      "file": "3.webp"
     },
     {
       "name": "Gros projectile 4",
-      "change": "image 4 sur 4 de « Gros projectile »"
+      "change": "image 4 sur 4 de « Gros projectile »",
+      "file": "4.webp"
     },
     {
       "name": "Soin 1",
-      "change": "image 1 sur 4 de « Soin »"
+      "change": "image 1 sur 4 de « Soin »",
+      "file": "5.webp"
     },
     {
       "name": "Soin 2",
-      "change": "image 2 sur 4 de « Soin »"
+      "change": "image 2 sur 4 de « Soin »",
+      "file": "6.webp"
     },
     {
       "name": "Soin 3",
-      "change": "image 3 sur 4 de « Soin »"
+      "change": "image 3 sur 4 de « Soin »",
+      "file": "7.webp"
     },
     {
       "name": "Soin 4",
-      "change": "image 4 sur 4 de « Soin »"
+      "change": "image 4 sur 4 de « Soin »",
+      "file": "8.webp"
     },
     {
       "name": "Ultime de zone 1",
-      "change": "image 1 sur 4 de « Ultime de zone »"
+      "change": "image 1 sur 4 de « Ultime de zone »",
+      "file": "9.webp"
     },
     {
       "name": "Ultime de zone 2",
-      "change": "image 2 sur 4 de « Ultime de zone »"
+      "change": "image 2 sur 4 de « Ultime de zone »",
+      "file": "10.webp"
     },
     {
       "name": "Ultime de zone 3",
-      "change": "image 3 sur 4 de « Ultime de zone »"
+      "change": "image 3 sur 4 de « Ultime de zone »",
+      "file": "11.webp"
     },
     {
       "name": "Ultime de zone 4",
-      "change": "image 4 sur 4 de « Ultime de zone »"
+      "change": "image 4 sur 4 de « Ultime de zone »",
+      "file": "12.webp"
     },
     {
       "name": "Ultime en projectile 1",
-      "change": "image 1 sur 4 de « Ultime en projectile »"
+      "change": "image 1 sur 4 de « Ultime en projectile »",
+      "file": "13.webp"
     },
     {
       "name": "Ultime en projectile 2",
-      "change": "image 2 sur 4 de « Ultime en projectile »"
+      "change": "image 2 sur 4 de « Ultime en projectile »",
+      "file": "14.webp"
     },
     {
       "name": "Ultime en projectile 3",
-      "change": "image 3 sur 4 de « Ultime en projectile »"
+      "change": "image 3 sur 4 de « Ultime en projectile »",
+      "file": "15.webp"
     },
     {
       "name": "Ultime en projectile 4",
-      "change": "image 4 sur 4 de « Ultime en projectile »"
+      "change": "image 4 sur 4 de « Ultime en projectile »",
+      "file": "16.webp"
     }
   ],
   "rows": [
