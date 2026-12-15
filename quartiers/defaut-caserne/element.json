@@ -1,0 +1,30 @@
+{
+  "id": "defaut-caserne",
+  "name": "Vestiaire (par défaut)",
+  "category": "batiment",
+  "use": "Commun à tous les héros. Forme les recrues de mêlée qui partent sur les avenues.",
+  "subject": "Crée un bâtiment de jeu de stratégie isométrique, commun à toutes les équipes : le vestiaire par défaut, dans un village de loisirs d'aujourd'hui installé dans un grand parc boisé, comme le reste de la carte (bois clair, béton lisse, métal peint de couleurs vives, toiles tendues, plantes en pot) : ni grande ville ni ferme.",
+  "look": "vestiaire de club de sport, EMBLÈME vu de loin : un maillot de sport géant (sans numéro ni texte) accroché sur la façade et une paire de gants de boxe orange géants à l'entrée ; casiers ouverts, bancs, plots et cerceaux sur le terrain d'entraînement — Silhouette propre à ce type de bâtiment, à ne confondre avec aucun autre du quartier : long bâtiment bas d'un seul niveau en forme de L, devant un petit terrain d'entraînement peint au sol (lignes, plots, cerceaux) ; dominante verte — COULEUR D'ÉQUIPE : un drapeau sur un mât et les toiles du bâtiment (auvent, bannière) sont en BLANC PUR uni, sans motif ni ombrage marqué, le jeu les peint à la couleur de l'équipe (bleu, rouge, vert ou jaune) ; ce sont les SEULS éléments blancs de l'image : murs, toits, sol, enseignes et vitres ne sont jamais blancs ni gris très clair. L'EMBLÈME reste bien visible et au même endroit à tous les niveaux",
+  "framing": "bâtiment seul, posé sur une dalle isométrique en losange (2 fois plus large que haute) ; la dalle occupe environ 70 % de la largeur de l'image, centrée, sa pointe basse à environ 92 % de la hauteur de l'image ; on voit les deux façades avant",
+  "variants": [
+    {
+      "name": "Niveau 1"
+    },
+    {
+      "name": "Niveau 2",
+      "change": "le même bâtiment au niveau 2 : un peu plus grand et mieux équipé (une extension ou un auvent, quelques détails en plus), sur la MÊME dalle et au même angle"
+    },
+    {
+      "name": "Niveau 3",
+      "change": "le même bâtiment au niveau 3 : un étage ou une aile en plus, enseigne lumineuse, plus de détails, sur la MÊME dalle et au même angle"
+    },
+    {
+      "name": "Niveau 4",
+      "change": "le même bâtiment au niveau 4 : nettement plus grand et soigné, éclairages, matériaux plus modernes, toujours reconnaissable, sur la MÊME dalle et au même angle"
+    },
+    {
+      "name": "Niveau 5",
+      "change": "le même bâtiment au niveau 5 (maximum) : spectaculaire et illuminé, touche dorée, le plus grand et le plus détaillé, qui garde ses signes distinctifs, sur la MÊME dalle et au même angle"
+    }
+  ]
+}

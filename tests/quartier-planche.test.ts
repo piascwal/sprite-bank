@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   buildQuarterSheetPrompt,
+  estParDefaut,
   quarterCell,
   quarterLayout,
   quarterMembers,
@@ -51,7 +52,25 @@ describe('planche du quartier', () => {
   });
 
   it('ignore les éléments communs', () => {
-    expect(quarterMembers(all.filter((e) => !e.hero))).toHaveLength(0);
+    expect(quarterMembers(all.filter((e) => !e.hero && !estParDefaut(e)))).toHaveLength(0);
+  });
+
+  it('les éléments par défaut forment un quartier à eux, avec la couleur d’équipe en blanc pur', () => {
+    const defaut = quarterMembers(all.filter(estParDefaut));
+    expect(defaut.map((e) => e.id).sort()).toEqual(
+      [
+        'atelier',
+        'caserne',
+        'commerce',
+        'laboratoire',
+        'monument',
+        'qg',
+        'stand-de-tir',
+        'tour-de-garde',
+      ].map((t) => `defaut-${t}`),
+    );
+    for (const e of defaut) expect(e.look).toContain('BLANC PUR');
+    expect(buildQuarterSheetPrompt(defaut)).toContain('par défaut');
   });
 });
 

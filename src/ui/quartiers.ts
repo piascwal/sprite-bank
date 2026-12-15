@@ -14,6 +14,7 @@ import {
   groupSheetLabel,
   groupSheets,
 } from '../catalog/categorie-planche';
+import { estParDefaut } from '../catalog/quartier-planche';
 import { CollectionTab } from './collection-tab';
 
 const GROUPS: Record<string, string> = {
@@ -56,9 +57,11 @@ export const QUARTIERS = new CollectionTab<QuartierElement>({
     layout: groupLayout,
   },
   group: (e) =>
-    e.hero && e.category !== 'attaque'
-      ? `Quartier de ${e.hero.toUpperCase()}`
-      : (GROUPS[e.category] ?? 'Commun'),
+    estParDefaut(e)
+      ? 'Par défaut (tous les héros)'
+      : e.hero && e.category !== 'attaque'
+        ? `Quartier de ${e.hero.toUpperCase()}`
+        : (GROUPS[e.category] ?? 'Commun'),
   // les attaques d'un héros se voient aussi dans son quartier
   alsoIn: (e) => (e.hero && e.category === 'attaque' ? [`Quartier de ${e.hero.toUpperCase()}`] : []),
 });

@@ -3,7 +3,7 @@
    MAX_LIGNES éléments, la catégorie est répartie sur plusieurs planches pour garder des cases lisibles.
    Les quartiers des personnages ont leur propre planche (quartier-planche.ts). */
 import { ART_DIRECTION, BACKGROUND } from './prompts';
-import { buildQuarterSheetPrompt, quarterLayout, quarterMembers } from './quartier-planche';
+import { buildQuarterSheetPrompt, estParDefaut, quarterLayout, quarterMembers } from './quartier-planche';
 import type { QuartierCategory, QuartierElement } from './quartiers';
 
 /** Au-delà, les cases deviennent trop petites : la catégorie passe sur une planche de plus. */
@@ -40,11 +40,12 @@ const CADRAGE: Record<QuartierCategory, string> = {
   attaque: "l'effet centré dans sa case, au même endroit d'une image à l'autre",
 };
 
-const isQuarter = (members: readonly QuartierElement[]) => Boolean(members[0]?.hero);
+const isQuarter = (members: readonly QuartierElement[]) =>
+  Boolean(members[0] && (members[0].hero || estParDefaut(members[0])));
 
 /** Les planches d'un groupe : le quartier d'un personnage tient sur une planche, une catégorie sur plusieurs. */
 export function groupSheets(elements: readonly QuartierElement[]): QuartierElement[][] {
-  if (elements.some((e) => e.hero)) return [quarterMembers(elements)];
+  if (elements.some((e) => e.hero || estParDefaut(e))) return [quarterMembers(elements)];
   // les animations et les textures de sol ont leur propre planche
   const members = elements.filter((e) => !e.rows?.length && !e.texture);
   const count = Math.ceil(members.length / MAX_LIGNES);
