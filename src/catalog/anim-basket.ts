@@ -1,0 +1,78 @@
+/* Panier de génération : plusieurs planches d'un même héros demandées en UNE image à l'IA, pour éviter
+   les allers-retours. Le prompt combiné numérote les lignes de toute l'image, bloc par bloc ; à l'import,
+   l'image est découpée comme une seule grande planche, puis chaque bloc est rangé dans sa planche. Pas de
+   limite de lignes ici : la jauge de l'atelier retient ce que l'IA a déjà réussi ou raté. */
+import { LAYOUT, RULES, SHEET_BACKGROUND, rowText } from './anim-sheets';
+import type { SheetAnimation, SheetSpec } from './anim-types';
+import { VIEW_TEXT } from './anim-views';
+import { ART_DIRECTION } from './prompts';
+import type { Character } from './types';
+
+/** Séparateur entre l'identifiant de la planche et celui de l'animation, dans la planche combinée. */
+const SEP = '::';
+
+/** Seules les planches du personnage lui-même vont au panier (pas les effets seuls ni l'animal). */
+export const basketable = (sheet: SheetSpec): boolean => !sheet.subject || sheet.subject === 'personnage';
+
+export const sheetImages = (sheet: SheetSpec): number => sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
+
+export const basketImages = (sheets: readonly SheetSpec[]): number =>
+  sheets.reduce((n, s) => n + sheetImages(s), 0);
+
+export const basketRows = (sheets: readonly SheetSpec[]): number =>
+  sheets.reduce((n, s) => n + s.rows.length, 0);
+
+/** La planche combinée, vue comme une seule grande planche (animations préfixées par leur planche). */
+export function combinedSpec(sheets: readonly SheetSpec[]): SheetSpec {
+  const first = sheets[0]!;
+  return {
+    ...first,
+    id: 'panier',
+    label: sheets.map((s) => s.label).join(' + '),
+    rows: sheets.flatMap((s) =>
+      s.rows.map((row) => row.map((g) => ({ ...g, anim: `${s.id}${SEP}${g.anim}` }))),
+    ),
+  };
+}
+
+/** Les animations de la grande planche découpée, rendues à chaque planche (lignes renumérotées). */
+export function splitAnimations(
+  animations: readonly SheetAnimation[],
+  sheets: readonly SheetSpec[],
+): Map<string, { from: number; animation: SheetAnimation }[]> {
+  const out = new Map<string, { from: number; animation: SheetAnimation }[]>(sheets.map((s) => [s.id, []]));
+  for (const a of animations) {
+    const cut = a.name.indexOf(SEP);
+    const list = out.get(a.name.slice(0, cut));
+    if (cut < 0 || !list) continue;
+    list.push({ from: a.row, animation: { ...a, name: a.name.slice(cut + SEP.length), row: list.length } });
+  }
+  return out;
+}
+
+export function buildBasketPrompt(char: Character, sheets: readonly SheetSpec[]): string {
+  const total = basketRows(sheets);
+  let line = 0;
+  const blocks = sheets.map((sheet, k) => {
+    const rows = sheet.rows.map((row, i) => rowText(row, line + i, sheet.rows[i - 1]));
+    const first = line + 1;
+    line += sheet.rows.length;
+    const range = first === line ? `ligne ${first}` : `lignes ${first} à ${line}`;
+    return [
+      `Bloc ${k + 1} (${range}) — « ${sheet.label} » — point de vue : ${VIEW_TEXT[sheet.view]}.`,
+      ...rows,
+    ].join('\n');
+  });
+  return [
+    `À partir de l'image de référence jointe du personnage « ${char.name} » (garde exactement le même visage, la même coiffure, la même corpulence, les mêmes vêtements, les mêmes accessoires et les mêmes couleurs), ` +
+      `génère UNE SEULE grande planche d'animation (sprite sheet) de ce personnage, qui regroupe ${sheets.length} planches l'une sous l'autre, dans l'ordre des blocs ci-dessous.` +
+      (char.style.gear ? ` Accessoire : ${char.style.gear.hold}.` : ''),
+    LAYOUT(total),
+    ...blocks,
+    RULES,
+    'Chaque bloc garde son point de vue ; le personnage a exactement la même taille dans tous les blocs. AUCUN texte, titre, étiquette, numéro, cadre ni quadrillage. Aucun effet spécial (ni flammes, ni éclairs, ni énergie, ni traînées de mouvement, ni ombre au sol).',
+    `Style : sprites de jeu vidéo en ${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence.`,
+    SHEET_BACKGROUND,
+    `Fichier PNG ${total > 4 ? 'en format portrait (par exemple 1024×1792)' : 'en format paysage 16:9 (par exemple 1792×1024)'}, assez grand pour que chaque image soit détaillée.`,
+  ].join('\n');
+}
