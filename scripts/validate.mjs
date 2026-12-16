@@ -311,6 +311,36 @@ if (existsSync(ANIMATIONS) && Array.isArray(index)) {
   console.log(`animations : ${folders.length} personnages, ${sheets} planches`);
 }
 
+const TENUES = join(ROOT, 'tenues');
+
+/** Tenues d'un héros (tenues/<perso>/tenues.json) : images présentes, planches au gabarit commun. */
+function checkTenues(id, characters) {
+  if (!characters.includes(id))
+    return warnings.push(`tenues ${id} : personnage absent de characters/index.json`);
+  const dir = join(TENUES, id);
+  const file = readJson(join(dir, 'tenues.json'));
+  if (!file) return errors.push(`tenues ${id} : tenues.json absent ou illisible`);
+  if (file.id !== id) errors.push(`tenues ${id} : tenues.json annonce l'id « ${file.id} »`);
+  for (const [tenue, t] of Object.entries(file.tenues ?? {})) {
+    if (!t.nom) errors.push(`tenues ${id} : tenue « ${tenue} » sans nom`);
+    if (t.garde && !existsSync(join(dir, t.garde)))
+      errors.push(`tenues ${id} : image de garde de « ${tenue} » absente`);
+    for (const [key, s] of Object.entries(t.sheets ?? {})) {
+      if (!s.file || !existsSync(join(dir, s.file)))
+        errors.push(`tenues ${id} : planche « ${tenue}/${key} » absente`);
+      else if (Array.isArray(s.animations) && s.animations.length)
+        checkSheetGrid(`${id}/${tenue}`, key, s, join(dir, s.file));
+      else errors.push(`tenues ${id} : planche « ${tenue}/${key} » mal décrite`);
+    }
+  }
+}
+
+if (existsSync(TENUES) && Array.isArray(index)) {
+  const folders = readdirSync(TENUES).filter((f) => statSync(join(TENUES, f)).isDirectory());
+  for (const id of folders) checkTenues(id, index);
+  console.log(`tenues : ${folders.length} personnages`);
+}
+
 /** Catégories des icônes d'interface. */
 const ICONE_CATEGORIES = ['ressource', 'batiment', 'interface', 'stat', 'capacite', 'objet', 'carte'];
 /** Côté d'une icône (px). */

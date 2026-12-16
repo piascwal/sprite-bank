@@ -13,6 +13,7 @@ import { PROPS_HTML, initProps, openProps } from './ui/props';
 import { MULTIMONS_EXPORT, MULTIMONS_HTML, initMultimons, openMultimons } from './ui/multimons';
 import { registerExportSource } from './assets/export-sources';
 import { registerCharacterExports } from './ui/export-characters';
+import { registerTenueExports } from './ui/export-tenues';
 import { GLOBAL_EXPORT_BUTTON, GLOBAL_EXPORT_HTML, initGlobalExport } from './ui/global-export';
 import './ui/multimons.css';
 import './ui/char-panes.css';
@@ -140,6 +141,7 @@ async function boot(): Promise<void> {
   HERO_ATTAQUES.init();
   // export global : tout ce qui attend sur l'appareil, tous onglets confondus
   registerCharacterExports();
+  registerTenueExports();
   registerExportSource(QUARTIERS.exportSource('Quartiers isométriques'));
   registerExportSource(MONDE.exportSource('Monde des multimon'));
   registerExportSource(MULTIMONS_EXPORT);

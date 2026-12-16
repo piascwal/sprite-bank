@@ -4,6 +4,8 @@ import { COMBAT_SHEETS } from './anim-combat';
 import { COMBO_SHEETS } from './anim-combos';
 import { LIFE_SHEETS } from './anim-life';
 import { LIFE_SHEETS_2 } from './anim-life-2';
+import { PIXEL8_SHEETS, PIXEL8_STYLE } from './anim-pixel8';
+import { VEHICLE_SHEETS } from './anim-vehicules';
 import { styleSheets } from './anim-style';
 import type { SheetFamily, SheetSegment, SheetSpec } from './anim-types';
 import { VIEW_SHEETS, VIEW_TEXT } from './anim-views';
@@ -26,6 +28,8 @@ export const FAMILY_LABELS: Record<SheetFamily, string> = {
   style: 'Coups du style',
   vue: 'Autres vues (RPG, aventure, isométrique, dessus)',
   vie: 'Hors combat',
+  vehicule: 'Véhicules',
+  pixel8: 'Look 8 bits',
 };
 
 export const PRIORITY_LABELS = {
@@ -43,6 +47,8 @@ export function sheetsFor(char: Character): SheetSpec[] {
     ...VIEW_SHEETS,
     ...LIFE_SHEETS,
     ...LIFE_SHEETS_2,
+    ...VEHICLE_SHEETS,
+    ...PIXEL8_SHEETS,
   ];
   return all
     .map((sheet, i) => [sheet, i] as const)
@@ -103,7 +109,9 @@ export function buildSheetPrompt(char: Character, sheet: SheetSpec): string {
     ...rows,
     RULES,
     `AUCUN texte, titre, étiquette, numéro, cadre ni quadrillage.${effects}`,
-    `Style : sprites de jeu vidéo en ${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence.`,
+    sheet.family === 'pixel8'
+      ? `Style : sprites de jeu vidéo en ${PIXEL8_STYLE}.`
+      : `Style : sprites de jeu vidéo en ${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence.`,
     SHEET_BACKGROUND,
     'Fichier PNG, format paysage 16:9 (par exemple 1792×1024), assez grand pour que chaque image soit détaillée.',
   ].join('\n');

@@ -300,6 +300,28 @@ plusieurs **looks**, rangés comme des poses de son dossier :
 Un look est nommé d'après son style, jamais d'après un jeu : n'importe quel jeu peut le demander dans ses
 besoins. Un futur look (vue de dessus pour un RPG…) s'ajoute de la même façon, dans son propre fichier.
 
+Le look **8 bits** a ses propres planches d'animation (groupe « De côté · Look 8 bits »,
+`src/catalog/anim-pixel8.ts`) : le même personnage simplifié façon console 8 bits, 4 images au plus par
+animation, au même gabarit que les autres planches. Ses animations s'appellent `p8_…` pour ne jamais se
+confondre avec celles du look 32 bits.
+
+## Véhicules
+
+Les planches du groupe « De côté · Véhicules » (`src/catalog/anim-vehicules.ts`) animent le personnage
+qui monte dans une voiture, la conduit et en descend, enfourche un deux-roues, ou voyage en passager. Le
+véhicule n'est jamais dessiné : le personnage mime, et le jeu pose le véhicule devant ou derrière lui
+(assis au volant, on le voit à travers la vitre). Les animations s'appellent `v_…`.
+
+## Tenues
+
+Un héros peut avoir d'autres **tenues** (plage, hiver…), choisies sous son nom dans la fiche. La tenue
+actuelle reste celle de `characters/<perso>/` et `animations/<perso>/` : rien ne change pour les jeux.
+Une autre tenue a son dossier `tenues/<perso>/<tenue>/` et sa fiche `tenues/<perso>/tenues.json`
+(`nom`, `description`, `garde` : son image de garde, `sheets` : ses planches, au gabarit commun). Son image
+de garde se génère d'après l'image de garde actuelle, puis ses planches d'après l'image de garde de la
+tenue (`src/catalog/tenue-prompts.ts`). Les imports vont dans l'export global ; `npm run validate` vérifie
+le dossier. Les jeux ne copient pas encore les tenues : un jeu qui en voudra les demandera dans ses besoins.
+
 ## Une nouvelle pose pour un jeu
 
 1. Le catalogue (`src/catalog/sprite-poses.ts` ou `special-poses.ts`) reçoit la pose : nom, description
