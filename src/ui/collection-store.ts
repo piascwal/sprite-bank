@@ -10,9 +10,18 @@ export interface SavedImage {
 }
 
 export class CollectionStore {
+  private static readonly shared = new Map<string, CollectionStore>();
+
+  /** Un seul stockage par collection, partagé par ses écrans (onglet commun et fiche du héros). */
+  static for(screen: string): CollectionStore {
+    let store = CollectionStore.shared.get(screen);
+    if (!store) CollectionStore.shared.set(screen, (store = new CollectionStore(screen)));
+    return store;
+  }
+
   private readonly images = new Map<string, Map<number, SavedImage>>();
 
-  constructor(private readonly screen: string) {}
+  private constructor(private readonly screen: string) {}
 
   private key(id: string, index: number): string {
     return `collection:${this.screen}:${id}:${index}`;
@@ -23,8 +32,20 @@ export class CollectionStore {
     this.images.get(id)!.set(index, saved);
   }
 
-  /** Relit les images gardées sur l'appareil ; sans IndexedDB, on garde seulement celles de la session. */
-  async load(): Promise<void> {
+  private loading: Promise<void> | null = null;
+
+  /** Relit une fois les images gardées sur l'appareil ; sans IndexedDB, on garde seulement celles de la session. */
+  load(): Promise<void> {
+    this.loading ??= this.read();
+    return this.loading;
+  }
+
+  /** Y a-t-il des images importées (exportées ou non) ? */
+  get size(): number {
+    return this.images.size;
+  }
+
+  private async read(): Promise<void> {
     const prefix = `collection:${this.screen}:`;
     try {
       for (const { key, value } of await kvStore.entries<SavedImage>()) {

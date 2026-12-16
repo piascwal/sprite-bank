@@ -59,3 +59,31 @@ jobs:
           git tag "$next"
           git push origin "$next"
           echo "Nouvelle version : $next" >> "$GITHUB_STEP_SUMMARY"
+  # Une fois la version posée, relance la construction de chaque jeu qui utilise la banque : il récupère
+  # aussitôt la nouvelle version. Il faut le secret JEUX_TOKEN (jeton GitHub « fine-grained » avec le droit
+  # Actions en écriture sur ces dépôts, voir README) ; sans lui, rien n'est relancé.
+  rebuild:
+    needs: version
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        jeu:
+          - { repo: fighting-friends, workflow: pages.yml }
+          - { repo: foot-friends, workflow: pages.yml }
+          - { repo: friend-toss, workflow: deploy.yml }
+          - { repo: multix, workflow: deploy.yml }
+          - { repo: smash-friends, workflow: deploy.yml }
+          - { repo: twr-dfs-friend, workflow: pages.yml }
+          - { repo: wrm-friends, workflow: deploy.yml }
+    steps:
+      - name: Relancer ${{ matrix.jeu.repo }}
+        env:
+          GH_TOKEN: ${{ secrets.JEUX_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Secret JEUX_TOKEN absent : ${{ matrix.jeu.repo }} n'est pas relancé"
+            exit 0
+          fi
+          gh api -X POST "repos/piascwal/${{ matrix.jeu.repo }}/actions/workflows/${{ matrix.jeu.workflow }}/dispatches" -f ref=main
+          echo "${{ matrix.jeu.repo }} relancé" >> "$GITHUB_STEP_SUMMARY"

@@ -1,4 +1,4 @@
-/* Fiche d'un personnage en deux volets, SPRITES et ANIMATIONS, sous un même choix de personnage, avec le
+/* Fiche d'un héros en volets, SPRITES, ANIMATIONS, QUARTIER (bâtiments, recrue) et ATTAQUES, avec le
    bandeau « Prompt copié » : au retour de l'appli d'IA, il importe l'image de la dernière pose ou planche
    copiée sans avoir à la chercher. Le volet choisi est gardé d'une visite à l'autre. */
 import { importedSheets } from '../assets/sheet-store';
@@ -9,10 +9,13 @@ import { buildPrompt, spritePosesFor } from '../catalog/prompts';
 import { SPRITE_BY_KEY, isSpriteKey } from '../catalog/sprite-poses';
 import type { Character } from '../catalog/types';
 import { animCounts, hideAnimations, importAnimFile, preloadAnimations, showAnimations } from './animations';
+import type { QuartierElement } from '../catalog/quartiers';
 import { $, copyText, on, toast } from './dom';
+import { HERO_ATTAQUES, HERO_QUARTIER, isHeroElement } from './quartiers';
 import { forgetCopied, lastCopied, rememberCopied, type CopiedPrompt } from './resume';
 
-type Pane = 'sprites' | 'anims';
+type Pane = 'sprites' | 'anims' | 'quartier' | 'attaques';
+const PANES: readonly Pane[] = ['sprites', 'anims', 'quartier', 'attaques'];
 const PANE_KEY = 'sb-pane';
 
 export const PANES_HTML = `
@@ -20,6 +23,8 @@ export const PANES_HTML = `
     <div class="paneTabs" role="tablist">
       <button class="nav sm" data-pane="sprites" role="tab">SPRITES <small id="paneSpCount"></small></button>
       <button class="nav sm alt" data-pane="anims" role="tab">ANIMATIONS <small id="paneAnCount"></small></button>
+      <button class="nav sm alt" data-pane="quartier" role="tab">QUARTIER <small id="paneQtCount"></small></button>
+      <button class="nav sm alt" data-pane="attaques" role="tab">ATTAQUES <small id="paneAtCount"></small></button>
     </div>
     <div id="chResume" class="hidden"></div>
   </div>`;
@@ -30,7 +35,8 @@ let refreshAll: () => void = () => {};
 
 function readPane(): Pane {
   try {
-    return localStorage.getItem(PANE_KEY) === 'anims' ? 'anims' : 'sprites';
+    const saved = localStorage.getItem(PANE_KEY) as Pane;
+    return PANES.includes(saved) ? saved : 'sprites';
   } catch {
     return 'sprites';
   }
@@ -66,6 +72,20 @@ export function updatePanes(c: Character): void {
   $('#paneAnCount').textContent = anims ? `${anims.done}/${anims.total}` : '';
   if (!anims) void preloadAnimations(c).then(() => current === c && updatePanes(c));
   renderResume(c);
+  void countElements(c);
+}
+
+/** Les éléments du quartier d'un héros, et ses attaques. */
+const quartierOf = (c: Character) => (e: QuartierElement) =>
+  e.hero === c.id && isHeroElement(e) && e.category !== 'attaque';
+const attaquesOf = (c: Character) => (e: QuartierElement) =>
+  e.hero === c.id && isHeroElement(e) && e.category === 'attaque';
+
+async function countElements(c: Character): Promise<void> {
+  const [q, a] = await Promise.all([HERO_QUARTIER.stats(quartierOf(c)), HERO_QUARTIER.stats(attaquesOf(c))]);
+  if (current !== c) return;
+  $('#paneQtCount').textContent = q.total ? `${q.ready}/${q.total}` : '';
+  $('#paneAtCount').textContent = a.total ? `${a.ready}/${a.total}` : '';
 }
 
 /** Montre le volet choisi pour ce personnage (appelé à chaque rafraîchissement de la fiche). */
@@ -77,8 +97,12 @@ export function showPane(c: Character): void {
   }
   $('#paneSprites').classList.toggle('hidden', pane !== 'sprites');
   $('#paneAnims').classList.toggle('hidden', pane !== 'anims');
+  $('#hqPane').classList.toggle('hidden', pane !== 'quartier');
+  $('#haPane').classList.toggle('hidden', pane !== 'attaques');
   if (pane === 'anims') void showAnimations(c);
   else hideAnimations();
+  if (pane === 'quartier') void HERO_QUARTIER.show(quartierOf(c));
+  if (pane === 'attaques') void HERO_ATTAQUES.show(attaquesOf(c));
 }
 
 function setPane(next: Pane): void {
@@ -89,6 +113,10 @@ function setPane(next: Pane): void {
     // stockage indisponible : le volet vaut pour cette visite
   }
   if (current) showPane(current);
+  // un autre volet commence en haut, sous les onglets
+  const scroller = document.querySelector<HTMLElement>('#s-chars .scroll');
+  const tabs = document.querySelector<HTMLElement>('.chSticky');
+  if (scroller && tabs && scroller.scrollTop > tabs.offsetTop) scroller.scrollTop = tabs.offsetTop;
 }
 
 async function importResumed(file: File): Promise<void> {

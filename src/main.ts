@@ -10,45 +10,97 @@ import { CHARACTERS_HTML, initCharacters, openCharacters } from './ui/characters
 import { tickPoseModal } from './ui/pose-modal';
 import { NPCS_HTML, initNpcs, openNpcs } from './ui/npcs';
 import { PROPS_HTML, initProps, openProps } from './ui/props';
-import { MULTIMONS_HTML, initMultimons, openMultimons } from './ui/multimons';
+import { MULTIMONS_EXPORT, MULTIMONS_HTML, initMultimons, openMultimons } from './ui/multimons';
+import { registerExportSource } from './assets/export-sources';
+import { registerCharacterExports } from './ui/export-characters';
+import { GLOBAL_EXPORT_BUTTON, GLOBAL_EXPORT_HTML, initGlobalExport } from './ui/global-export';
 import './ui/multimons.css';
 import './ui/char-panes.css';
+import './ui/heroes.css';
 import { MONDE } from './ui/monde';
-import { QUARTIERS } from './ui/quartiers';
-import { $ } from './ui/dom';
+import { HERO_ATTAQUES, HERO_QUARTIER, QUARTIERS } from './ui/quartiers';
+import { closeSheet } from './ui/bottom-sheet';
+import { $, on } from './ui/dom';
+import { escapeHtml } from './core/text';
 
-/** Onglets de l'atelier : les personnages (sprites et planches d'animation), les objets de décor, les ennemis et PNJ, les multimon et leur monde, les quartiers isométriques. */
+/**
+ * Univers de l'atelier : les héros (sprites, animations, quartier et attaques de chacun), Multix (multimon et
+ * leur monde), DKK (décor, ennemis et PNJ), et les éléments communs des cartes isométriques. Un univers à
+ * plusieurs écrans les propose dans une seconde barre.
+ */
+const UNIVERSES: { id: string; label: string; screens: [string, string][] }[] = [
+  { id: 'heros', label: 'HÉROS', screens: [['chars', '']] },
+  {
+    id: 'multix',
+    label: 'MULTIX',
+    screens: [
+      ['multimons', 'MULTIMON'],
+      ['monde', 'MONDE'],
+    ],
+  },
+  {
+    id: 'dkk',
+    label: 'DKK',
+    screens: [
+      ['props', 'DÉCOR'],
+      ['npcs', 'ENNEMIS & PNJ'],
+    ],
+  },
+  { id: 'communs', label: 'COMMUNS', screens: [['quartiers', '']] },
+];
+const SCREENS = UNIVERSES.flatMap((u) => u.screens.map(([id]) => id));
+
 const TABS_HTML = `
   <nav id="tabs">
-    <button class="nav sm on" data-tab="chars">PERSONNAGES</button>
-    <button class="nav sm alt" data-tab="props">DÉCOR</button>
-    <button class="nav sm alt" data-tab="npcs">ENNEMIS &amp; PNJ</button>
-    <button class="nav sm alt" data-tab="multimons">MULTIMON</button>
-    <button class="nav sm alt" data-tab="monde">MONDE</button>
-    <button class="nav sm alt" data-tab="quartiers">QUARTIERS</button>
-  </nav>`;
+    ${GLOBAL_EXPORT_BUTTON}
+    ${UNIVERSES.map((u) => `<button class="nav sm alt" data-universe="${u.id}">${u.label}</button>`).join('')}
+  </nav>
+  <nav id="subtabs" class="hidden"></nav>`;
+
+const OPEN: Record<string, () => unknown> = {
+  chars: () => openCharacters(),
+  props: openProps,
+  npcs: openNpcs,
+  multimons: openMultimons,
+  monde: () => MONDE.open(),
+  quartiers: () => QUARTIERS.open(),
+};
+
+function showScreen(name: string): void {
+  closeSheet();
+  for (const id of SCREENS) $(`#s-${id}`).classList.toggle('on', id === name);
+  for (const b of document.querySelectorAll<HTMLButtonElement>('#subtabs [data-screen]'))
+    b.classList.toggle('alt', b.dataset.screen !== name);
+  void OPEN[name]?.();
+}
+
+function showUniverse(id: string): void {
+  const universe = UNIVERSES.find((u) => u.id === id) ?? UNIVERSES[0]!;
+  for (const b of document.querySelectorAll<HTMLButtonElement>('#tabs [data-universe]')) {
+    b.classList.toggle('on', b.dataset.universe === universe.id);
+    b.classList.toggle('alt', b.dataset.universe !== universe.id);
+  }
+  const sub = $('#subtabs');
+  const several = universe.screens.length > 1;
+  sub.classList.toggle('hidden', !several);
+  document.body.classList.toggle('withSub', several);
+  sub.innerHTML = several
+    ? universe.screens
+        .map(([s, label]) => `<button class="nav sm alt" data-screen="${s}">${escapeHtml(label)}</button>`)
+        .join('')
+    : '';
+  showScreen(universe.screens[0]![0]);
+}
 
 function initTabs(): void {
-  for (const tab of document.querySelectorAll<HTMLButtonElement>('#tabs [data-tab]')) {
-    tab.addEventListener('click', () => {
-      const name = tab.dataset.tab!;
-      for (const other of document.querySelectorAll<HTMLButtonElement>('#tabs [data-tab]')) {
-        other.classList.toggle('on', other === tab);
-        other.classList.toggle('alt', other !== tab);
-      }
-      $('#s-chars').classList.toggle('on', name === 'chars');
-      $('#s-props').classList.toggle('on', name === 'props');
-      $('#s-npcs').classList.toggle('on', name === 'npcs');
-      $('#s-multimons').classList.toggle('on', name === 'multimons');
-      $('#s-monde').classList.toggle('on', name === 'monde');
-      $('#s-quartiers').classList.toggle('on', name === 'quartiers');
-      if (name === 'props') void openProps();
-      if (name === 'npcs') void openNpcs();
-      if (name === 'multimons') void openMultimons();
-      if (name === 'monde') void MONDE.open();
-      if (name === 'quartiers') void QUARTIERS.open();
-    });
-  }
+  on('#tabs', (event) => {
+    const id = (event.target as HTMLElement).closest<HTMLElement>('[data-universe]')?.dataset.universe;
+    if (id) showUniverse(id);
+  });
+  on('#subtabs', (event) => {
+    const name = (event.target as HTMLElement).closest<HTMLElement>('[data-screen]')?.dataset.screen;
+    if (name) showScreen(name);
+  });
 }
 
 async function boot(): Promise<void> {
@@ -60,18 +112,32 @@ async function boot(): Promise<void> {
   if (!roster.length)
     addCharacter({ id: 'recrue', name: 'RECRUE', style: STYLE_IDS[0] ?? '', color: '#ff6a2b', custom: true });
   $('#ui').innerHTML =
-    TABS_HTML + CHARACTERS_HTML + PROPS_HTML + NPCS_HTML + MULTIMONS_HTML + MONDE.html + QUARTIERS.html;
-  $('#s-chars').classList.add('on');
+    TABS_HTML +
+    CHARACTERS_HTML +
+    PROPS_HTML +
+    NPCS_HTML +
+    MULTIMONS_HTML +
+    MONDE.html +
+    QUARTIERS.html +
+    GLOBAL_EXPORT_HTML;
   initTabs();
   initProps();
   initNpcs();
   initMultimons();
   MONDE.init();
   QUARTIERS.init();
+  HERO_QUARTIER.init();
+  HERO_ATTAQUES.init();
+  // export global : tout ce qui attend sur l'appareil, tous onglets confondus
+  registerCharacterExports();
+  registerExportSource(QUARTIERS.exportSource('Quartiers isométriques'));
+  registerExportSource(MONDE.exportSource('Monde des multimon'));
+  registerExportSource(MULTIMONS_EXPORT);
   // l'atelier n'a qu'un écran : le bouton Retour ne sert pas
   $('#chBack').classList.add('hidden');
   initCharacters(() => {});
-  openCharacters();
+  showUniverse('heros');
+  initGlobalExport();
   document.documentElement.dataset.started = '1';
   // l'aperçu de la pose ouverte suit les curseurs de réglage en direct
   const frame = () => {

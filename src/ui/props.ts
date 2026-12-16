@@ -1,6 +1,7 @@
 /* Onglet « Objets de décor » de l'atelier : les objets de la banque (props/), par catégorie, avec leurs
    variantes, leur largeur relative et leur origine. Consultation seulement pour l'instant. */
 import { escapeHtml } from '../core/text';
+import { closeSheet, openSheet } from './bottom-sheet';
 import { $, on } from './dom';
 
 /** Fiche d'un objet de décor (props/<id>/prop.json). */
@@ -85,8 +86,7 @@ function showDetail(prop: Prop): void {
     (prop.source ? ` · origine : <code>${escapeHtml(prop.source)}</code>` : '') +
     (prop.note ? `<br>${escapeHtml(prop.note)}` : '') +
     `</p><button class="nav sm alt" id="propClose">FERMER</button>`;
-  $('#propDetail').classList.remove('hidden');
-  $('#propDetail').scrollIntoView({ behavior: 'smooth' });
+  openSheet($('#propDetail'));
 }
 
 export function initProps(): void {
@@ -96,7 +96,7 @@ export function initProps(): void {
     if (prop) showDetail(prop);
   });
   on('#propDetail', (event) => {
-    if ((event.target as HTMLElement).id === 'propClose') $('#propDetail').classList.add('hidden');
+    if ((event.target as HTMLElement).id === 'propClose') closeSheet();
   });
 }
 

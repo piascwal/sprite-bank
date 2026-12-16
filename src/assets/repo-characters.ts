@@ -93,6 +93,13 @@ export const spritesPending = (id: string): boolean =>
 export const knowsSprite = (id: string, key: SpriteKey): boolean =>
   !!manifests.get(id)?.files.has(key) || !!spriteEntry(id, key);
 
+/** Adresse d'une image de la banque, sans la charger (vignettes de la grille des héros). */
+export function repoImageUrl(id: string, key: SpriteKey): string | null {
+  const m = manifests.get(id);
+  const name = m?.files.get(key);
+  return m && name ? m.dir + name : null;
+}
+
 /** Nombre d'images du personnage (de la banque ou importées), chargées ou non. */
 export function spriteTotal(id: string): number {
   const keys = new Set<SpriteKey>(manifests.get(id)?.files.keys());

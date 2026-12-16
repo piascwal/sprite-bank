@@ -110,12 +110,39 @@ L'atelier est publié sur **https://piascwal.github.io/sprite-bank/**. Pour chaq
 images de la banque, ce qui manque **jeu par jeu** (« Fighting Friends : 26 / 28 »), le prompt de chaque
 pose, le mannequin guide, et permet d'importer, régler et exporter.
 
-Les images importées restent sur l'appareil (marquées ✎ À ENVOYER) jusqu'à l'export : **Exporter les
-changements** pour un personnage, ou **Export en masse** pour tout choisir d'un coup. Le `.zip` se dépose
-dans `characters/` (un dossier par personnage ; un nouveau personnage s'ajoute aussi à `index.json`).
+Pensé pour le téléphone, il est rangé en **univers** (barre du haut) : **Héros** (les personnages),
+**Multix** (multimon et leur monde), **DKK** (décor, ennemis et PNJ) et **Communs** (éléments communs des
+cartes isométriques). L'univers Héros s'ouvre sur une **grille de têtes** (`src/ui/heroes-home.ts`) : pour
+le jeu choisi en haut (ou tous), chaque tête dit ce qui manque (poses, planches d'animation, éléments de
+quartier, d'après `games/<jeu>.json`, voir `src/catalog/game-needs.ts`) et ce qui attend l'export. La fiche
+d'un héros a quatre volets : **Sprites**, **Animations**, **Quartier** (ses bâtiments et sa recrue) et
+**Attaques**. Le détail d'une planche ou d'un élément (prompt, import, aperçu) s'ouvre dans un **volet du
+bas** (`src/ui/bottom-sheet.ts`) : la liste derrière ne bouge pas.
 
-Une fois la banque à jour sur `main`, relancer la construction des jeux concernés (onglet **Actions** du
-dépôt du jeu, **Run workflow**) pour qu'ils récupèrent la nouvelle version.
+Les images importées restent sur l'appareil (IndexedDB, marquées ✎ À ENVOYER) jusqu'à ce que la banque les
+ait, dans tous les onglets (multimon compris). Au démarrage, l'atelier demande au navigateur un **stockage
+protégé** (`navigator.storage.persist()`), pour qu'il ne les efface pas de lui-même quand il manque de place ;
+fermer ou recharger la page avec des images en attente demande confirmation.
+
+### Export global
+
+Le bouton **EXPORTER (n)**, toujours en tête des onglets, compte les images importées et pas encore
+exportées, tous onglets confondus (`src/ui/global-export.ts`). Il ouvre la liste de tout ce qui est à envoyer,
+cochée par défaut ; ce qui est déjà parti dans un `.zip` (en attente d'intégration) est décoché. La sélection
+part dans **un seul `.zip` rangé comme la banque** (`characters/`, `animations/`, `quartiers/`,
+`monde-multimon/`, `multimons/`), à déposer à la racine du dépôt. Chaque partie de l'atelier y déclare ce
+qu'elle a à envoyer (`src/assets/export-sources.ts`). Les exports par onglet (**Exporter les changements**,
+**Export en masse**, **Export groupé**…) restent possibles.
+
+### Les jeux se reconstruisent tout seuls
+
+Après chaque nouvelle version, l'automatisme de la banque relance la construction de chaque jeu qui l'utilise
+(job `rebuild` de `.github/workflows/version.yml` : Fighting Friends, Foot Friends, Friend Toss, Multix,
+Smash Friends, Tower Defense Friends, Worms Friends). Un nouveau jeu qui utilise la banque s'ajoute à cette
+liste. Il faut une fois pour toutes le secret **`JEUX_TOKEN`** dans le dépôt de la banque : un jeton GitHub
+« fine-grained » (Settings → Developer settings → Personal access tokens), limité à ces dépôts, avec la
+permission **Actions : Read and write**. Sans ce secret, rien n'est relancé (un avertissement le signale) et
+il faut faire **Run workflow** dans l'onglet **Actions** de chaque jeu.
 
 ## Objets de décor
 
