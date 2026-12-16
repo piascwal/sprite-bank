@@ -5,6 +5,8 @@
   left: 0;
   right: 0;
   z-index: 19;
+  /* #ui laisse passer les touches : la barre doit les reprendre, comme #tabs */
+  pointer-events: auto;
   display: flex;
   gap: 8px;
   padding: 4px 10px 6px;
