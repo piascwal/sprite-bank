@@ -24,6 +24,16 @@ import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
 import { $, copyText, on, shareOrDownloadImage, toast } from './dom';
 import { BENCH_HTML, initBench, showBench } from './anim-bench';
 import { lastCopied, rememberCopied } from './resume';
+import { basketable } from '../catalog/anim-basket';
+import {
+  basketBarHtml,
+  basketIds,
+  copyBasketPrompt,
+  emptyBasket,
+  importBasket,
+  renderBasket,
+  setInBasket,
+} from './anim-basket';
 
 const DIR = 'animations/';
 const MISSING_KEY = 'sb-anim-missing';
@@ -53,6 +63,8 @@ export const ANIMS_HTML = `
     ${BENCH_HTML}
     <div id="anList"></div>
     <div id="anSheet" class="hidden"></div>
+    <div id="anBasketBar"></div>
+    <div id="anBasket" class="hidden"></div>
   </div>`;
 
 /** Fiches de la banque, par personnage (null : aucune planche encore). */
@@ -146,7 +158,11 @@ function itemHtml(c: Character, sheet: SheetSpec, lastId: string | undefined): s
   const frames = sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
   const open = openId === sheet.id;
   const classes = `anItem ${state}${open ? ' open' : ''}${lastId === sheet.id ? ' last' : ''}`;
-  return `<div class="${classes}" data-sheet="${sheet.id}">
+  const inCart = basketIds(c).includes(sheet.id) ? ' checked' : '';
+  const cart = basketable(sheet)
+    ? `<label class="anCart" title="Mettre au panier"><input type="checkbox" data-cart="${sheet.id}"${inCart} /></label>`
+    : '';
+  return `<div class="${classes}" data-sheet="${sheet.id}">${cart}
       <button class="anName" data-act="open" aria-expanded="${open}"><span class="anMark">${mark}</span>
         <span class="anLabel">${escapeHtml(sheet.label)}<small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images${local ? ' · à envoyer' : ''}</small></span></button>
       <div class="anActs"><button class="nav sm${state === 'miss' ? '' : ' alt'}" data-act="copy">PROMPT</button>
@@ -204,6 +220,7 @@ function render(): void {
     .join('');
   if (scroller) scroller.scrollTop = top;
   $('#anExport').textContent = `EXPORTER (${importedSheets(c.id).size})`;
+  $('#anBasketBar').innerHTML = basketBarHtml(c);
   $<HTMLInputElement>('#anMiss').checked = missingOnly;
   renderBench();
   if (openId) renderPanel(c);
@@ -315,6 +332,38 @@ function onListClick(event: Event): void {
   }
 }
 
+/** Le panier : la barre (ouvrir) et son volet (copier, retirer, vider, importer). */
+function initBasketEvents(): void {
+  for (const where of ['#anBasketBar', '#anBasket'])
+    on(where, (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLElement>('[data-basket]');
+      const act = button?.dataset.basket;
+      if (!char || !act) return;
+      if (act === 'open') renderBasket(char);
+      else if (act === 'copy') copyBasketPrompt(char);
+      else if (act === 'close') closeSheet();
+      else {
+        if (act === 'remove') setInBasket(char, button.dataset.id ?? '', false);
+        else if (act === 'empty') emptyBasket(char);
+        renderBasket(char);
+        render();
+      }
+    });
+  $('#anBasket').addEventListener('change', (event) => {
+    const field = event.target as HTMLInputElement;
+    const file = field.files?.[0];
+    field.value = '';
+    if (!file || !char) return;
+    const c = char;
+    void importBasket(c, file)
+      .catch((error: unknown) => (toast(error instanceof Error ? error.message : 'Image illisible'), []))
+      .then((ids) => {
+        if (ids.length) closeSheet();
+        if (char?.id === c.id) render();
+      });
+  });
+}
+
 /** @param onChange appelé quand les comptes changent (onglets et bandeau de la fiche) */
 export function initAnimations(onChange: () => void): void {
   changed = onChange;
@@ -323,12 +372,15 @@ export function initAnimations(onChange: () => void): void {
     on(where, onListClick);
     $(where).addEventListener('change', (event) => {
       const field = event.target as HTMLInputElement;
+      if (field.dataset.cart && char)
+        return void (setInBasket(char, field.dataset.cart, field.checked), render());
       const file = field.files?.[0];
       const id = field.dataset.import;
       field.value = '';
       if (file && id && char) void importAnimFile(char, id, file);
     });
   }
+  initBasketEvents();
   // un groupe replié le reste d'une visite à l'autre
   $('#anList').addEventListener(
     'toggle',

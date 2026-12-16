@@ -253,6 +253,15 @@ image manquante ou en trop, des images collées (séparées automatiquement) ou 
 à l'endroit). Le **banc d'essai** (bouton VOIR LES ANIMATIONS) fait jouer toutes les planches du personnage (un défilé, puis
 chaque animation seule, avec ralenti, cases et ligne de sol, pelure d'oignon) pour repérer ce qui accroche. **Exporter** donne un `.zip` à déposer dans `animations/`.
 
+### Panier : plusieurs planches en une génération
+
+Chaque planche du personnage (hors effets et animal) a une case **panier**. Les planches cochées (un seul
+héros par panier) donnent un **prompt combiné** : une seule grande planche, les blocs l'un sous l'autre, les
+lignes numérotées d'un bout à l'autre (`src/catalog/anim-basket.ts`). L'image importée depuis le panier est
+découpée et chaque bloc est rangé dans sa planche, comme un import ordinaire (`src/ui/anim-basket.ts`). Une
+**jauge** montre le nombre d'images demandé, la plus grosse génération réussie et la plus petite ratée
+(images manquantes ou en trop), retenues sur l'appareil : elle guide sans rien interdire.
+
 ### Gabarit commun
 
 Toutes les planches, de tous les personnages et de toutes les vues, suivent le même gabarit

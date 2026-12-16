@@ -174,3 +174,91 @@ body.withSub #ui .screen {
   border: 1px solid var(--o);
   font-size: 14px;
 }
+/* panier de génération : case sur chaque planche, barre collée en bas, jauge dans le volet */
+.anItem:has(.anCart) {
+  grid-template-columns: auto 1fr auto;
+}
+.anCart {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  min-height: 44px;
+}
+.anCart input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--y);
+}
+.anBasketBar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 50;
+  max-width: 560px;
+  margin-inline: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: auto;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--y);
+  color: #1a0c00;
+  font: 700 14px system-ui;
+  box-shadow: 0 4px 18px #0009;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.bkItem {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid #ffffff14;
+}
+.bkItem small {
+  display: block;
+  opacity: 0.7;
+}
+.gauge {
+  margin: 8px 0;
+}
+.gBar {
+  position: relative;
+  height: 14px;
+  border-radius: 7px;
+  background: #ffffff1a;
+}
+.gBar b {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 7px;
+  background: var(--y);
+}
+.gBar i {
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: 22px;
+}
+.gOk {
+  background: #3ddc84;
+}
+.gFail {
+  background: #ff5a5a;
+}
+.gOkT {
+  color: #3ddc84;
+  font-weight: 700;
+}
+.gFailT {
+  color: #ff5a5a;
+  font-weight: 700;
+}
+#anBasketBar:not(:empty) {
+  height: 70px;
+}

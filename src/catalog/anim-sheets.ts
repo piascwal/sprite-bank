@@ -56,7 +56,7 @@ export const sheetById = (char: Character, id: string): SheetSpec | undefined =>
 const frames = (n: number) => `${n} image${n > 1 ? 's' : ''}`;
 
 /** Une ligne de la planche, pour le prompt. */
-function rowText(row: SheetSegment[], index: number, previous?: SheetSegment[]): string {
+export function rowText(row: SheetSegment[], index: number, previous?: SheetSegment[]): string {
   const total = row.reduce((sum, s) => sum + s.frames, 0);
   const parts = row.map((s) => {
     const continued = previous?.some((p) => p.anim === s.anim)
@@ -82,11 +82,11 @@ function subjectIntro(char: Character, sheet: SheetSpec): string {
   );
 }
 
-const LAYOUT = (rows: number) =>
+export const LAYOUT = (rows: number) =>
   `Disposition : exactement ${rows} ligne${rows > 1 ? 's' : ''} horizontale${rows > 1 ? 's' : ''} d'images, séparées par une large bande de fond vide. ` +
   "Dans chaque ligne, les images se suivent de gauche à droite dans l'ordre du mouvement, régulièrement espacées, sans jamais se toucher ni se chevaucher : entre deux images, toujours un espace de fond vide d'au moins un quart de la largeur du personnage, même quand un bras ou une jambe est tendu. Si un mouvement prend beaucoup de place (coup tendu, ruée, charge), réduis un peu toutes les images plutôt que de les rapprocher. Exactement le nombre d'images demandé sur chaque ligne, ni plus ni moins.";
 
-const RULES =
+export const RULES =
   "Règles : le sujet est identique sur toutes les images (même taille, même échelle, mêmes couleurs, mêmes détails) ; dans une même ligne, les pieds au repos sont sur une même ligne de sol invisible, et il monte ou descend vraiment quand il saute. Chaque image est complète, rien n'est coupé. " +
   "Même échelle partout : allongé, accroupi, à l'horizontale (ramper, nager, KO) ou en l'air, sa tête et son corps gardent exactement la taille qu'ils ont debout sur les autres lignes ; seule la place occupée change. " +
   "Orientation : dans une même ligne, le sujet regarde TOUJOURS du côté indiqué, sur chaque image sans exception (aucune image retournée en miroir, même la dernière) ; un déplacement vers l'arrière se fait à reculons, toujours tourné du côté indiqué. Chaque coup de poing ou de pied part VERS L'AVANT, du côté où il regarde, jamais vers l'arrière, même quand le buste s'incline en arrière pour l'équilibre. " +
