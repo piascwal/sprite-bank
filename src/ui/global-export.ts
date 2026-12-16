@@ -15,7 +15,7 @@ import { protectStorage } from '../core/persist';
 import { escapeHtml } from '../core/text';
 import { $, $$, on, toast } from './dom';
 
-export const GLOBAL_EXPORT_BUTTON = `<button class="nav sm alt" id="gxOpen">EXPORTER (0)</button>`;
+export const GLOBAL_EXPORT_BUTTON = `<button class="nav sm alt" id="gxOpen">EXPORT (0)</button>`;
 
 export const GLOBAL_EXPORT_HTML = `
   <div class="hidden" id="gx">
@@ -54,7 +54,7 @@ export async function refreshGlobalExport(): Promise<void> {
   const all = await collect();
   pending = all.reduce((n, [, items]) => n + pendingCount(items), 0);
   const button = $('#gxOpen');
-  button.textContent = `EXPORTER (${pending})`;
+  button.textContent = `EXPORT (${pending})`;
   button.classList.toggle('alt', pending === 0);
 }
 

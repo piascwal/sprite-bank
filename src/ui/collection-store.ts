@@ -10,9 +10,18 @@ export interface SavedImage {
 }
 
 export class CollectionStore {
+  private static readonly shared = new Map<string, CollectionStore>();
+
+  /** Un seul stockage par collection, partagé par ses écrans (onglet commun et fiche du héros). */
+  static for(screen: string): CollectionStore {
+    let store = CollectionStore.shared.get(screen);
+    if (!store) CollectionStore.shared.set(screen, (store = new CollectionStore(screen)));
+    return store;
+  }
+
   private readonly images = new Map<string, Map<number, SavedImage>>();
 
-  constructor(private readonly screen: string) {}
+  private constructor(private readonly screen: string) {}
 
   private key(id: string, index: number): string {
     return `collection:${this.screen}:${id}:${index}`;

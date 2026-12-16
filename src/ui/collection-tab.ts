@@ -11,6 +11,7 @@ import type { ExportSource } from '../assets/export-sources';
 import type { ZipFile } from '../assets/zip';
 import { escapeHtml } from '../core/text';
 import { CollectionStore } from './collection-store';
+import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
 import { $, copyText, on, toast } from './dom';
 
 /** Ce que l'onglet lit d'une fiche (element.json). */
@@ -46,6 +47,10 @@ export interface CollectionConfig<E extends CollectionElement> {
     /** Case de la planche où se trouve une variante (par défaut : la n-ième), et si on la recadre. */
     cell?: (element: E, index: number) => { cell: number; crop: boolean };
   };
+  /** Éléments montrés par cet écran (par défaut : tous). */
+  filter?: (element: E) => boolean;
+  /** Écran inclus dans un autre (fiche du héros) plutôt qu'un onglet à lui. */
+  embedded?: boolean;
   /** Tout un groupe sur une ou plusieurs planches : une ligne par élément, une colonne par variante. */
   groupSheet?: {
     /** Les planches du groupe : les éléments de chacune. */
@@ -65,6 +70,25 @@ async function fetchJson<T>(url: string): Promise<T | null> {
   }
 }
 
+const loaded = new Map<string, Promise<CollectionElement[]>>();
+
+/** Les fiches d'une collection, lues une seule fois pour tous ses écrans. */
+function loadElements(dir: string): Promise<CollectionElement[]> {
+  let all = loaded.get(dir);
+  if (!all) {
+    all = (async () => {
+      const ids = (await fetchJson<string[]>(`${dir}index.json`)) ?? [];
+      const list = await Promise.all(ids.map((x) => fetchJson<CollectionElement>(`${dir}${x}/element.json`)));
+      const found = list.filter((e): e is CollectionElement => e !== null);
+      // banque injoignable : on retentera à la prochaine ouverture
+      if (!found.length) loaded.delete(dir);
+      return found;
+    })();
+    loaded.set(dir, all);
+  }
+  return all;
+}
+
 /** L'onglet d'une collection : son HTML, puis `init()` une fois dans la page, et `open()` à chaque ouverture. */
 export class CollectionTab<E extends CollectionElement> {
   private elements: E[] = [];
@@ -75,7 +99,7 @@ export class CollectionTab<E extends CollectionElement> {
   private readonly groupMembers = new Map<string, E[]>();
 
   constructor(private readonly cfg: CollectionConfig<E>) {
-    this.imported = new CollectionStore(cfg.screen);
+    this.imported = CollectionStore.for(cfg.screen);
   }
 
   private id(name: string): string {
@@ -108,14 +132,43 @@ export class CollectionTab<E extends CollectionElement> {
       </button>`;
   }
 
+  /** Les éléments de cet écran (filtre de la configuration, ou celui du héros ouvert). */
+  private visible(): E[] {
+    const keep = this.cfg.filter;
+    return keep ? this.elements.filter(keep) : this.elements;
+  }
+
+  /** Change les éléments montrés (fiche du héros) et redessine la liste. */
+  async show(filter: (element: E) => boolean): Promise<void> {
+    this.cfg.filter = filter;
+    await this.open();
+    this.renderList();
+  }
+
+  /** Variantes demandées, prêtes (banque ou appareil) et en attente d'export, pour ces éléments. */
+  async stats(keep: (element: E) => boolean): Promise<{ total: number; ready: number; pending: number }> {
+    await this.open();
+    let total = 0;
+    let ready = 0;
+    let pending = 0;
+    for (const e of this.elements.filter(keep)) {
+      total += e.variants.length;
+      ready += this.countReady(e);
+      pending += [...this.imported.of(e.id).values()].filter((x) => !x.exported).length;
+    }
+    return { total, ready, pending };
+  }
+
   private renderList(): void {
+    const list = document.querySelector(`#${this.id('List')}`);
+    if (!list) return;
     const groups = new Map<string, E[]>();
-    for (const e of this.elements) {
+    for (const e of this.visible()) {
       for (const name of [this.cfg.group?.(e) ?? '', ...(this.cfg.alsoIn?.(e) ?? [])])
         groups.set(name, [...(groups.get(name) ?? []), e]);
     }
     this.groupMembers.clear();
-    $(`#${this.id('List')}`).innerHTML = this.elements.length
+    list.innerHTML = this.visible().length
       ? [...groups]
           .map(
             ([name, list]) =>
@@ -200,7 +253,7 @@ export class CollectionTab<E extends CollectionElement> {
       e.variants.map((_, i) => this.variantRow(e, i)).join('') +
       `<div class="row"><button class="nav sm" id="${this.id('Export')}">EXPORTER (${this.localImages(e).size})</button>` +
       `<button class="nav sm alt" id="${this.id('Close')}">FERMER</button></div>`;
-    detail.classList.remove('hidden');
+    if (!sheetOpen(detail)) openSheet(detail, () => (this.current = null));
   }
 
   private async importVariant(e: E, index: number, file: File): Promise<void> {
@@ -313,7 +366,7 @@ export class CollectionTab<E extends CollectionElement> {
   private onDetailClick(target: HTMLElement): void {
     const e = this.current;
     if (!e) return;
-    if (target.id === this.id('Close')) $(`#${this.id('Detail')}`).classList.add('hidden');
+    if (target.id === this.id('Close')) closeSheet();
     if (target.id === this.id('Export')) void this.exportElement(e);
     if (target.dataset.copySheet && this.cfg.sheet)
       void copyText(this.cfg.sheet.prompt(e), 'Prompt de la planche copié : colle-le dans ton IA d’images');
@@ -343,7 +396,6 @@ export class CollectionTab<E extends CollectionElement> {
       const e = this.elements.find((x) => x.id === button?.dataset.el);
       if (!e) return;
       this.showDetail(e);
-      $(`#${this.id('Detail')}`).scrollIntoView({ behavior: 'smooth' });
     });
     on(`#${this.id('Detail')}`, (event) => this.onDetailClick(event.target as HTMLElement));
     $(`#${this.id('Detail')}`).addEventListener('change', (event) => {
@@ -385,14 +437,10 @@ export class CollectionTab<E extends CollectionElement> {
     };
   }
 
-  /** Les fiches ne sont lues qu'à la première ouverture. */
+  /** Les fiches ne sont lues qu'à la première ouverture (une fois pour tous les écrans de la collection). */
   async open(): Promise<void> {
     if (this.elements.length) return;
-    const ids = (await fetchJson<string[]>(`${this.cfg.dir}index.json`)) ?? [];
-    const all: (E | null)[] = await Promise.all(
-      ids.map((x) => fetchJson<E>(`${this.cfg.dir}${x}/element.json`)),
-    );
-    this.elements = all.filter((e): e is E => e !== null);
+    this.elements = (await loadElements(this.cfg.dir)) as E[];
     await this.imported.load();
     this.forgetMerged();
     this.renderList();
@@ -407,6 +455,11 @@ export class CollectionTab<E extends CollectionElement> {
 
   get html(): string {
     const { screen, title, help } = this.cfg;
+    if (this.cfg.embedded)
+      return `<div id="${this.id('Pane')}" class="hidden">
+      <div id="${this.id('Detail')}" class="hidden"></div>
+      <div id="${this.id('List')}">Chargement…</div>
+      <button class="hidden" id="${this.id('Bulk')}"></button></div>`;
     return `
   <div class="screen panel" id="s-${screen}">
     <div class="bar"><h2>${title}</h2><button class="nav sm alt" id="${this.id('Bulk')}" title="Tout ce qui n'a pas encore été exporté, dans un seul .zip">EXPORT GROUPÉ (0)</button></div>

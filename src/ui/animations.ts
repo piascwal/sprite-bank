@@ -7,7 +7,6 @@
 import { downloadZip } from '../assets/character-files';
 import { drawFrame, importSheet } from '../assets/sheet-import';
 import {
-  charactersWithImports,
   dropSheetsInBank,
   forgetImportedSheet,
   importedSheets,
@@ -21,6 +20,7 @@ import { GENRES, genrePath, sheetsByGenre, type SheetGenre } from '../catalog/an
 import { buildSheetPrompt, sheetById, sheetsFor } from '../catalog/anim-sheets';
 import type { AnimationsFile, SheetEntry, SheetSpec } from '../catalog/anim-types';
 import type { Character } from '../catalog/types';
+import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
 import { $, copyText, on, shareOrDownloadImage, toast } from './dom';
 import { BENCH_HTML, initBench, showBench } from './anim-bench';
 import { lastCopied, rememberCopied } from './resume';
@@ -36,7 +36,6 @@ export const ANIMS_HTML = `
       <button class="nav sm alt" id="anBenchBtn">▶ VOIR LES ANIMATIONS</button>
       <button class="nav sm alt" id="anGarde">IMAGE DE GARDE</button>
       <button class="nav sm" id="anExport">EXPORTER</button>
-      <button class="nav sm alt" id="anExportAll">EXPORTER TOUS</button>
     </div>
     <details class="help"><summary>Comment générer une planche</summary>
       <ol>
@@ -53,6 +52,7 @@ export const ANIMS_HTML = `
     </details>
     ${BENCH_HTML}
     <div id="anList"></div>
+    <div id="anSheet" class="hidden"></div>
   </div>`;
 
 /** Fiches de la banque, par personnage (null : aucune planche encore). */
@@ -112,7 +112,7 @@ function sheetSource(id: string, sheetId: string): { src: string; entry: SheetEn
   return entry ? { src: `${DIR}${id}/${entry.file}`, entry, local: false } : null;
 }
 
-const hasSheet = (id: string, sheetId: string): boolean =>
+export const hasSheet = (id: string, sheetId: string): boolean =>
   importedSheets(id).has(sheetId) || !!bank.get(id)?.sheets[sheetId];
 
 /** Planches fournies sur planches du catalogue (null tant que la banque n'est pas lue). */
@@ -151,7 +151,6 @@ function itemHtml(c: Character, sheet: SheetSpec, lastId: string | undefined): s
         <span class="anLabel">${escapeHtml(sheet.label)}<small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images${local ? ' · à envoyer' : ''}</small></span></button>
       <div class="anActs"><button class="nav sm${state === 'miss' ? '' : ' alt'}" data-act="copy">PROMPT</button>
         <label class="nav sm alt">IMPORTER<input type="file" accept="image/*" data-import="${sheet.id}" hidden /></label></div>
-      ${open ? bodyHtml(c, sheet) : ''}
     </div>`;
 }
 
@@ -171,21 +170,43 @@ function groupHtml(c: Character, genre: SheetGenre, sheets: SheetSpec[], closed:
       <p class="note">${escapeHtml(GENRES[genre].hint)}</p>${items}</details>`;
 }
 
+/** Le volet du bas d'une planche : à quoi elle sert, prompt, import, avertissements et aperçu animé. */
+function renderPanel(c: Character): void {
+  const sheet = openId ? sheetById(c, openId) : undefined;
+  const panel = $('#anSheet');
+  if (!sheet) return closeSheet();
+  const frames = sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
+  panel.innerHTML = `<div data-sheet="${sheet.id}">
+      <h3>${escapeHtml(sheet.label)} <small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images</small></h3>
+      <div class="row"><button class="nav sm" data-act="copy">COPIER LE PROMPT</button>
+        <label class="nav sm">IMPORTER<input type="file" accept="image/*" data-import="${sheet.id}" hidden /></label>
+        <button class="nav sm alt" data-act="close">FERMER</button></div>
+      ${bodyHtml(c, sheet)}</div>`;
+  if (!sheetOpen(panel))
+    openSheet(panel, () => {
+      openId = '';
+      clearInterval(previewTimer);
+    });
+  const source = sheetSource(c.id, sheet.id);
+  if (source) void startPreview(source.src, source.entry);
+}
+
 function render(): void {
   clearInterval(previewTimer);
   if (!char) return;
   const c = char;
   const closed = readClosed();
+  // la liste est redessinée sans bouger : on garde la position du défilement
+  const scroller = $('#anList').closest<HTMLElement>('.scroll');
+  const top = scroller?.scrollTop ?? 0;
   $('#anList').innerHTML = sheetsByGenre(sheetsFor(c))
     .map(([genre, sheets]) => groupHtml(c, genre, sheets, closed))
     .join('');
+  if (scroller) scroller.scrollTop = top;
   $('#anExport').textContent = `EXPORTER (${importedSheets(c.id).size})`;
-  $('#anExportAll').classList.toggle('hidden', charactersWithImports().length < 2);
   $<HTMLInputElement>('#anMiss').checked = missingOnly;
   renderBench();
-  const opened = openId && sheetById(c, openId);
-  const source = opened ? sheetSource(c.id, opened.id) : null;
-  if (source) void startPreview(source.src, source.entry);
+  if (openId) renderPanel(c);
   changed();
 }
 
@@ -283,9 +304,10 @@ function onListClick(event: Event): void {
   const id = target.closest<HTMLElement>('[data-sheet]')?.dataset.sheet;
   const sheet = char && id ? sheetById(char, id) : undefined;
   if (!char || !sheet || !act) return;
-  if (act === 'open') {
-    openId = openId === sheet.id ? '' : sheet.id;
-    render();
+  if (act === 'close') closeSheet();
+  else if (act === 'open') {
+    openId = sheet.id;
+    renderPanel(char);
   } else if (act === 'copy') copyPrompt(char, sheet);
   else if (act === 'forget') {
     void forgetImportedSheet(char.id, sheet.id).then(render);
@@ -297,14 +319,16 @@ function onListClick(event: Event): void {
 export function initAnimations(onChange: () => void): void {
   changed = onChange;
   initBench();
-  on('#anList', onListClick);
-  $('#anList').addEventListener('change', (event) => {
-    const field = event.target as HTMLInputElement;
-    const file = field.files?.[0];
-    const id = field.dataset.import;
-    field.value = '';
-    if (file && id && char) void importAnimFile(char, id, file);
-  });
+  for (const where of ['#anList', '#anSheet']) {
+    on(where, onListClick);
+    $(where).addEventListener('change', (event) => {
+      const field = event.target as HTMLInputElement;
+      const file = field.files?.[0];
+      const id = field.dataset.import;
+      field.value = '';
+      if (file && id && char) void importAnimFile(char, id, file);
+    });
+  }
   // un groupe replié le reste d'une visite à l'autre
   $('#anList').addEventListener(
     'toggle',
@@ -334,21 +358,11 @@ export function initAnimations(onChange: () => void): void {
     void shareOrDownloadImage(garde.img, `${char.id}-garde.png`);
   });
   on('#anExport', () => char && void exportCharacters([char.id], `animations-${char.id}.zip`));
-  on(
-    '#anExportAll',
-    () =>
-      void exportCharacters(
-        charactersWithImports(),
-        `animations-${new Date().toISOString().slice(0, 10)}.zip`,
-      ),
-  );
 }
 
 /** Montre les planches de ce personnage (la banque est lue au premier passage). */
 export async function showAnimations(c: Character): Promise<void> {
-  if (char?.id !== c.id) {
-    openId = '';
-  }
+  if (char?.id !== c.id && openId) closeSheet();
   char = c;
   await Promise.all([loadImportedSheets(), loadBank(c.id)]);
   if (char === c) render();
@@ -357,6 +371,7 @@ export async function showAnimations(c: Character): Promise<void> {
 /** Le volet est caché : plus d'animation qui tourne pour rien. */
 export function hideAnimations(): void {
   clearInterval(previewTimer);
+  if (openId) closeSheet();
   showBench([]);
 }
 

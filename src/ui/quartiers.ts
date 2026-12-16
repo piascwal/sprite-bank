@@ -1,5 +1,6 @@
-/* Onglet « Quartiers » de l'atelier : les bâtiments du quartier de chaque personnage et les éléments
-   communs des cartes isométriques (tours d'avenue, terrain, camps, coffres, effets), dans quartiers/. */
+/* Quartiers isométriques (quartiers/) : l'univers « Communs » montre les éléments communs des cartes (tours
+   d'avenue, terrain, camps, coffres, effets, éléments par défaut) ; le quartier et les attaques de chaque
+   héros se voient dans sa fiche (volets QUARTIER et ATTAQUES). */
 import {
   buildQuartierPrompt,
   buildQuartierSheetPrompt,
@@ -27,11 +28,13 @@ const GROUPS: Record<string, string> = {
   attaque: 'Attaques et capacités des héros',
 };
 
-export const QUARTIERS = new CollectionTab<QuartierElement>({
-  key: 'qt',
+/** Élément propre à un héros (son quartier, ses attaques), plutôt que commun à toutes les cartes. */
+export const isHeroElement = (e: Pick<QuartierElement, 'id' | 'hero'>): boolean =>
+  !!e.hero && !estParDefaut(e);
+
+const CONFIG = {
   screen: 'quartiers',
   dir: 'quartiers/',
-  title: 'QUARTIERS ISOMÉTRIQUES',
   color: '#2bd4a4',
   help: `<p>Chaque personnage a son quartier : ses bâtiments ont la même fonction partout, mais un look à
         lui. Le plus économe : <b>une planche par élément</b>, avec toutes ses évolutions (âges, niveaux,
@@ -47,6 +50,7 @@ export const QUARTIERS = new CollectionTab<QuartierElement>({
         <p>Les images importées (PNG à fond transparent) restent sur cet appareil.
         <b>Exporter</b> sur un élément, ou <b>Export groupé</b> en haut pour tout ce qui n'a pas encore été
         exporté, tous quartiers confondus : le .zip se dépose dans <code>quartiers/</code> de la banque.</p>`,
+  title: 'QUARTIERS ISOMÉTRIQUES',
   prompt: buildQuartierPrompt,
   fileName: quartierFileName,
   sheet: { prompt: buildQuartierSheetPrompt, layout: sheetLayout, cell: quartierCell },
@@ -56,12 +60,41 @@ export const QUARTIERS = new CollectionTab<QuartierElement>({
     prompt: buildGroupSheetPrompt,
     layout: groupLayout,
   },
-  group: (e) =>
+  group: (e: QuartierElement) =>
     estParDefaut(e)
       ? 'Par défaut (tous les héros)'
       : e.hero && e.category !== 'attaque'
         ? `Quartier de ${e.hero.toUpperCase()}`
         : (GROUPS[e.category] ?? 'Commun'),
   // les attaques d'un héros se voient aussi dans son quartier
-  alsoIn: (e) => (e.hero && e.category === 'attaque' ? [`Quartier de ${e.hero.toUpperCase()}`] : []),
+  alsoIn: (e: QuartierElement) =>
+    e.hero && e.category === 'attaque' ? [`Quartier de ${e.hero.toUpperCase()}`] : [],
+};
+
+/** Univers « Communs » : tout ce qui n'appartient pas à un héros. */
+export const QUARTIERS = new CollectionTab<QuartierElement>({
+  ...CONFIG,
+  key: 'qt',
+  title: 'ÉLÉMENTS COMMUNS',
+  filter: (e) => !isHeroElement(e),
+});
+
+/** Volet QUARTIER de la fiche d'un héros : ses bâtiments et sa recrue. */
+export const HERO_QUARTIER = new CollectionTab<QuartierElement>({
+  ...CONFIG,
+  key: 'hq',
+  title: '',
+  embedded: true,
+  filter: () => false,
+  alsoIn: () => [],
+});
+
+/** Volet ATTAQUES de la fiche d'un héros. */
+export const HERO_ATTAQUES = new CollectionTab<QuartierElement>({
+  ...CONFIG,
+  key: 'ha',
+  title: '',
+  embedded: true,
+  filter: () => false,
+  alsoIn: () => [],
 });

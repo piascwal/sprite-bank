@@ -110,6 +110,15 @@ L'atelier est publié sur **https://piascwal.github.io/sprite-bank/**. Pour chaq
 images de la banque, ce qui manque **jeu par jeu** (« Fighting Friends : 26 / 28 »), le prompt de chaque
 pose, le mannequin guide, et permet d'importer, régler et exporter.
 
+Pensé pour le téléphone, il est rangé en **univers** (barre du haut) : **Héros** (les personnages),
+**Multix** (multimon et leur monde), **DKK** (décor, ennemis et PNJ) et **Communs** (éléments communs des
+cartes isométriques). L'univers Héros s'ouvre sur une **grille de têtes** (`src/ui/heroes-home.ts`) : pour
+le jeu choisi en haut (ou tous), chaque tête dit ce qui manque (poses, planches d'animation, éléments de
+quartier, d'après `games/<jeu>.json`, voir `src/catalog/game-needs.ts`) et ce qui attend l'export. La fiche
+d'un héros a quatre volets : **Sprites**, **Animations**, **Quartier** (ses bâtiments et sa recrue) et
+**Attaques**. Le détail d'une planche ou d'un élément (prompt, import, aperçu) s'ouvre dans un **volet du
+bas** (`src/ui/bottom-sheet.ts`) : la liste derrière ne bouge pas.
+
 Les images importées restent sur l'appareil (IndexedDB, marquées ✎ À ENVOYER) jusqu'à ce que la banque les
 ait, dans tous les onglets (multimon compris). Au démarrage, l'atelier demande au navigateur un **stockage
 protégé** (`navigator.storage.persist()`), pour qu'il ne les efface pas de lui-même quand il manque de place ;

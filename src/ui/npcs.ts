@@ -2,6 +2,7 @@
    par catégorie. Le détail d'une famille montre chaque variante et fait jouer ses animations (repos, marche,
    attaque…) d'après la description de sa planche. Consultation seulement pour l'instant. */
 import { escapeHtml } from '../core/text';
+import { closeSheet, openSheet } from './bottom-sheet';
 import { $, on } from './dom';
 
 interface Animation {
@@ -155,8 +156,7 @@ function showDetail(npc: Npc): void {
     sheet.src = url(npc, v.animation.sheet);
   });
   stopAnimations = () => stops.forEach((stop) => stop());
-  $('#npcDetail').classList.remove('hidden');
-  $('#npcDetail').scrollIntoView({ behavior: 'smooth' });
+  openSheet($('#npcDetail'), () => stopAnimations?.());
 }
 
 export function initNpcs(): void {
@@ -168,7 +168,7 @@ export function initNpcs(): void {
   on('#npcDetail', (event) => {
     if ((event.target as HTMLElement).id !== 'npcClose') return;
     stopAnimations?.();
-    $('#npcDetail').classList.add('hidden');
+    closeSheet();
   });
 }
 

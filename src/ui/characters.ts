@@ -1,4 +1,5 @@
-/* Écran « Personnages & sprites » : créer un personnage, voir les images manquantes, copier les prompts. */
+/* Univers « Héros » : l'accueil en grille de têtes (heroes-home.ts), puis la fiche d'un héros en volets
+   (SPRITES, ANIMATIONS, QUARTIER, ATTAQUES) : créer un personnage, voir ce qui manque, copier les prompts. */
 import { exportCharacterZip, saveCharacterSettings, saveCustomCharacters } from '../assets/character-files';
 import {
   exportChanges,
@@ -7,7 +8,7 @@ import {
   pendingChanges,
   settingsChanges,
 } from '../assets/local-changes';
-import { ensureSprites, isLoaded, spriteTotal } from '../assets/repo-characters';
+import { ensureSprites, isLoaded, repoImageUrl, spriteTotal } from '../assets/repo-characters';
 import { hasSprite, removeCharacterSprites, spriteCount, spriteEntries } from '../assets/sprite-store';
 import { pick } from '../core/math';
 import { escapeHtml, slug } from '../core/text';
@@ -34,7 +35,9 @@ import {
 } from './pose-modal';
 import { BULK_HTML, initBulkExport, openBulkExport } from './bulk-export';
 import { CREATION_HTML, initCreation, refreshCreation } from './creation-prompt';
-import { ANIMS_HTML, initAnimations } from './animations';
+import { ANIMS_HTML, hideAnimations, initAnimations } from './animations';
+import { HOME_HTML, initHome, renderHome } from './heroes-home';
+import { HERO_ATTAQUES, HERO_QUARTIER } from './quartiers';
 import { PANES_HTML, initPanes, showPane, updatePanes } from './char-panes';
 
 const SIZE_OPTIONS = SIZES.map(
@@ -43,10 +46,12 @@ const SIZE_OPTIONS = SIZES.map(
 
 export const CHARACTERS_HTML = `
   <div class="screen panel" id="s-chars">
-    <div class="bar"><button class="nav sm alt" id="chBack">◀ RETOUR</button><h2>BANQUE DE SPRITES</h2></div>
+    <div class="bar"><button class="nav sm alt" id="chBack">◀ RETOUR</button><h2>HÉROS</h2></div>
     <div class="scroll">
-      <div class="row" id="chTop"><button class="nav sm" id="chNewBtn">＋ NOUVEAU PERSONNAGE</button><button class="nav sm alt" id="chBulkBtn">EXPORT EN MASSE</button><select id="chSel"></select></div>
+      ${HOME_HTML}
       ${BULK_HTML}
+      <div id="chSheetView" class="hidden">
+      <div class="row" id="chTop"><button class="nav sm alt" id="chHomeBtn">◀ HÉROS</button><span id="chFace"></span><b id="chTitle"></b></div>
       <div class="hidden" id="chNew">
         <h3>NOUVEAU PERSONNAGE</h3>
         <div class="row">
@@ -92,6 +97,9 @@ export const CHARACTERS_HTML = `
       <div id="chGrid"></div>
       </div>
       ${ANIMS_HTML}
+      ${HERO_QUARTIER.html}
+      ${HERO_ATTAQUES.html}
+      </div>
     </div>
     ${POSE_MODAL_HTML}
   </div>`;
@@ -164,11 +172,10 @@ function refresh(): void {
   selectCharacter(char.id);
   const count = (c: Character) =>
     `${spriteTotal(c.id)} sprite${spriteTotal(c.id) > 1 ? 's' : ''}${pendingChanges(c.id).length || settingsChanges(c).length ? ' · ✎ à envoyer' : ''}`;
-  const select = $<HTMLSelectElement>('#chSel');
-  select.innerHTML = roster
-    .map((c) => `<option value="${c.id}">${escapeHtml(c.name)} (${count(c)})</option>`)
-    .join('');
-  select.value = char.id;
+  $('#chTitle').innerHTML =
+    `<span style="color:${char.color}">${escapeHtml(char.name)}</span> <small>${count(char)}</small>`;
+  const face = repoImageUrl(char.id, 'head_ready') ?? repoImageUrl(char.id, 'portrait');
+  $('#chFace').innerHTML = face ? `<img src="${face}" alt="" />` : '';
   showPane(char);
 
   // style et couleur se changent pour tous ; seul un personnage créé sur cet appareil se supprime
@@ -309,6 +316,26 @@ const sizeChoice = (size: number): number =>
 function setCreating(creating: boolean): void {
   $('#s-chars').classList.toggle('creating', creating);
   $('#chNew').classList.toggle('hidden', !creating);
+  if (creating) $('#chHome').classList.add('hidden');
+  else if ($('#chSheetView').classList.contains('hidden')) $('#chHome').classList.remove('hidden');
+}
+
+/** L'accueil (grille des têtes) ou la fiche d'un héros. */
+function showView(sheet: boolean): void {
+  $('#chHome').classList.toggle('hidden', sheet);
+  $('#chSheetView').classList.toggle('hidden', !sheet);
+  closePoseModal();
+  if (sheet) refresh();
+  else {
+    hideAnimations();
+    void renderHome();
+  }
+  $('#s-chars .scroll').scrollTop = 0;
+}
+
+function openHero(id: string): void {
+  selectCharacter(id);
+  showView(true);
 }
 
 function createCharacter(): void {
@@ -331,7 +358,7 @@ function createCharacter(): void {
   selectCharacter(char.id);
   field.value = '';
   setCreating(false);
-  refresh();
+  openHero(char.id);
   toast(`${char.name} créé ! Importe d'abord la pose « Garde (repos) ».`);
 }
 
@@ -342,7 +369,7 @@ async function deleteCharacter(): Promise<void> {
   removeCharacter(char);
   saveCustomCharacters();
   selectCharacter(null);
-  refresh();
+  showView(false);
 }
 
 function copyMissingPrompts(): void {
@@ -361,10 +388,9 @@ function copyMissingPrompts(): void {
  */
 export function openCharacters(back?: () => void): void {
   goBack = back ?? defaultBack;
-  closePoseModal();
   setCreating(false);
   openBulkExport(false);
-  refresh();
+  showView(false);
 }
 
 export function initCharacters(onBack: () => void): void {
@@ -374,7 +400,8 @@ export function initCharacters(onBack: () => void): void {
   on('#chBack', () => {
     goBack();
   });
-  on('#chSel', (e) => (selectCharacter(valueOf(e)), refresh()), 'change');
+  initHome(openHero);
+  on('#chHomeBtn', () => showView(false));
   on('#chNewBtn', () => {
     fillStyleSelect($<HTMLSelectElement>('#newStyle'));
     $<HTMLSelectElement>('#newSize').value = '1';
@@ -449,7 +476,6 @@ export function initCharacters(onBack: () => void): void {
     await exportChanges(char);
   });
   on('#chCopyAll', copyMissingPrompts);
-  on('#chBulkBtn', () => openBulkExport(true));
   initBulkExport(refresh);
   initPanes(refresh);
   initAnimations(() => updatePanes(selected()));

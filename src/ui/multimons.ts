@@ -9,6 +9,7 @@ import type { ZipFile } from '../assets/zip';
 import { escapeHtml } from '../core/text';
 import { buildMultimonPrompt, stageFileName, type Multimon } from '../catalog/multimons';
 import { CollectionStore } from './collection-store';
+import { closeSheet, openSheet } from './bottom-sheet';
 import { $, copyText, on, toast } from './dom';
 
 const DIR = 'multimons/';
@@ -34,7 +35,7 @@ export const MULTIMONS_HTML = `
 
 let multimons: Multimon[] = [];
 /** Images importées sur cet appareil, par multimon puis par évolution. */
-const imported = new CollectionStore('multimons');
+const imported = CollectionStore.for('multimons');
 let current: Multimon | null = null;
 
 async function fetchJson<T>(url: string): Promise<T | null> {
@@ -113,7 +114,7 @@ function showDetail(m: Multimon): void {
     m.stages.map((_, i) => stageRow(m, i)).join('') +
     `<div class="row"><button class="nav sm" id="mmExport">EXPORTER (${localImages(m).size})</button>` +
     `<button class="nav sm alt" id="mmClose">FERMER</button></div>`;
-  $('#mmDetail').classList.remove('hidden');
+  openSheet($('#mmDetail'));
 }
 
 async function importStage(m: Multimon, index: number, file: File): Promise<void> {
@@ -182,13 +183,12 @@ export function initMultimons(): void {
     const m = multimons.find((x) => x.id === button?.dataset.mm);
     if (m) {
       showDetail(m);
-      $('#mmDetail').scrollIntoView({ behavior: 'smooth' });
     }
   });
   on('#mmDetail', (event) => {
     const target = event.target as HTMLElement;
     if (!current) return;
-    if (target.id === 'mmClose') $('#mmDetail').classList.add('hidden');
+    if (target.id === 'mmClose') closeSheet();
     if (target.id === 'mmExport') void exportMultimon(current);
     const copy = target.dataset.copy;
     if (copy !== undefined)

@@ -1,0 +1,156 @@
+/* univers : seconde barre (Multix, DKK) */
+#subtabs {
+  position: fixed;
+  top: 54px;
+  left: 0;
+  right: 0;
+  z-index: 19;
+  display: flex;
+  gap: 8px;
+  padding: 4px 10px 6px;
+  background: #0b0618;
+  border-bottom: 1px solid var(--ln);
+}
+#subtabs.hidden {
+  display: none;
+}
+body.withSub #ui .screen {
+  top: 100px;
+}
+
+/* accueil des héros : grille des têtes */
+.heroTools {
+  align-items: center;
+  justify-content: space-between;
+}
+.heroGame select {
+  min-height: 40px;
+  font-size: 15px;
+}
+.heroHint {
+  margin: 6px 2px 10px;
+  font-size: 13px;
+  color: #c9bfe6;
+}
+.heroGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 10px;
+}
+.heroCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 8px 4px 6px;
+  min-height: 96px;
+  background: var(--pn);
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.heroCard img,
+.heroInitial {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+.heroInitial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-family: var(--f);
+  font-size: 28px;
+}
+.heroCard b {
+  font-family: var(--f);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+.heroMiss,
+.heroOk {
+  position: absolute;
+  top: -6px;
+  right: -4px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.heroMiss {
+  background: var(--o);
+}
+.heroOk {
+  background: #2fbf71;
+  color: #0b0618;
+}
+.heroPending {
+  color: var(--y);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* fiche d'un héros : retour à la grille, tête et nom */
+#chTop {
+  align-items: center;
+}
+#chFace img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+#chTitle {
+  font-family: var(--f);
+  font-weight: 400;
+  font-size: 22px;
+}
+#chTitle small {
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  color: #c9bfe6;
+}
+.paneTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.paneTabs .nav {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+.paneTabs small {
+  display: block;
+}
+@media (max-width: 480px) {
+  .paneTabs .nav {
+    font-size: 12px;
+  }
+}
+@media (max-width: 480px) {
+  #tabs,
+  #subtabs {
+    gap: 4px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  #tabs .nav,
+  #subtabs .nav {
+    font-size: 11.5px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}
