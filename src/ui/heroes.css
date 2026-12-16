@@ -154,3 +154,21 @@ body.withSub #ui .screen {
     padding-right: 6px;
   }
 }
+
+/* banque injoignable au démarrage */
+#offline {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 950;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #4a1e10;
+  border: 1px solid var(--o);
+  font-size: 14px;
+}
