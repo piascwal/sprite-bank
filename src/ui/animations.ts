@@ -256,7 +256,7 @@ function copyPrompt(c: Character, sheet: SheetSpec): void {
 }
 
 /** Fichiers d'un personnage : sa fiche (banque + planches importées) et les images importées. */
-async function characterFiles(id: string): Promise<ZipFile[]> {
+export async function characterFiles(id: string): Promise<ZipFile[]> {
   const local = importedSheets(id);
   if (!local.size) return [];
   const base = (await loadBank(id)) ?? { id, sheets: {} };

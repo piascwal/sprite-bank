@@ -7,6 +7,7 @@ import { downloadZip } from '../assets/character-files';
 import { loadImage, removeMagentaBackground } from '../assets/chroma-key';
 import { gridCells, isBackground } from '../assets/grid-cut';
 import { encodeImage, extensionOf, toCanvas } from '../assets/image-codec';
+import type { ExportSource } from '../assets/export-sources';
 import type { ZipFile } from '../assets/zip';
 import { escapeHtml } from '../core/text';
 import { CollectionStore } from './collection-store';
@@ -352,6 +353,36 @@ export class CollectionTab<E extends CollectionElement> {
       else if (this.current && file && input.dataset.import !== undefined)
         void this.importVariant(this.current, Number(input.dataset.import), file);
     });
+  }
+
+  /** Ce que la collection a à envoyer, pour l'export global (voir export-sources.ts). */
+  exportSource(title: string): ExportSource {
+    const withImages = () => this.elements.filter((e) => this.imported.of(e.id).size);
+    return {
+      dir: this.cfg.dir,
+      title,
+      items: async () => {
+        await this.imported.load();
+        if (!this.imported.size) return [];
+        await this.open();
+        return withImages().map((e) => {
+          const saved = [...this.imported.of(e.id).values()];
+          const exported = saved.every((s) => s.exported);
+          const count = exported ? saved.length : saved.filter((s) => !s.exported).length;
+          return { id: e.id, label: e.name, detail: e.category, count, exported };
+        });
+      },
+      files: async (ids) => {
+        const out: ZipFile[] = [];
+        for (const e of withImages().filter((x) => ids.includes(x.id)))
+          out.push(...(await this.elementFiles(e, [...this.imported.of(e.id).keys()])));
+        return out;
+      },
+      markExported: (ids) => {
+        for (const id of ids) this.imported.markExported(id, this.imported.of(id).keys());
+        this.renderBulk();
+      },
+    };
   }
 
   /** Les fiches ne sont lues qu'à la première ouverture. */

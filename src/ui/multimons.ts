@@ -1,12 +1,14 @@
 /* Onglet « Multimon » de l'atelier : les créatures compagnons et leurs évolutions (multimons/). Pour chaque
    évolution : son image (ou l'emplacement vide), son prompt à copier, l'import d'une image générée. Les
-   images importées restent en mémoire jusqu'à l'export (.zip à déposer dans multimons/). */
+   images importées restent sur l'appareil (IndexedDB) jusqu'à l'export (.zip à déposer dans multimons/). */
 import { downloadZip } from '../assets/character-files';
 import { loadImage, removeMagentaBackground } from '../assets/chroma-key';
 import { encodeImage, extensionOf } from '../assets/image-codec';
+import type { ExportSource } from '../assets/export-sources';
 import type { ZipFile } from '../assets/zip';
 import { escapeHtml } from '../core/text';
 import { buildMultimonPrompt, stageFileName, type Multimon } from '../catalog/multimons';
+import { CollectionStore } from './collection-store';
 import { $, copyText, on, toast } from './dom';
 
 const DIR = 'multimons/';
@@ -22,8 +24,8 @@ export const MULTIMONS_HTML = `
         seulement ce qu'elle gagne. Pas d'aura ni de décor : la puissance vient du personnage et de son
         équipement. Fond transparent (PNG).</p>
         <p>Importe chaque image dans son emplacement, puis <b>Exporter</b> : le .zip se dépose dans
-        <code>multimons/</code> de la banque. Les images importées ne sont gardées que tant que la page est
-        ouverte.</p>
+        <code>multimons/</code> de la banque. Les images importées restent sur cet appareil jusqu'à ce que la
+        banque les ait.</p>
       </details>
       <div id="mmDetail" class="hidden"></div>
       <div id="mmList">Chargement des multimon…</div>
@@ -32,7 +34,7 @@ export const MULTIMONS_HTML = `
 
 let multimons: Multimon[] = [];
 /** Images importées sur cet appareil, par multimon puis par évolution. */
-const imported = new Map<string, Map<number, Blob>>();
+const imported = new CollectionStore('multimons');
 let current: Multimon | null = null;
 
 async function fetchJson<T>(url: string): Promise<T | null> {
@@ -50,7 +52,8 @@ async function loadMultimons(): Promise<Multimon[]> {
   return all.filter((m): m is Multimon => !!m);
 }
 
-const localImages = (m: Multimon) => imported.get(m.id) ?? new Map<number, Blob>();
+const localImages = (m: Multimon): Map<number, Blob> =>
+  new Map([...imported.of(m.id)].map(([i, s]) => [i, s.blob]));
 
 /** Image affichée pour une évolution : importée ici, sinon celle de la banque, sinon rien. */
 function stageImage(m: Multimon, index: number): string | null {
@@ -118,8 +121,7 @@ async function importStage(m: Multimon, index: number, file: File): Promise<void
   try {
     const canvas = removeMagentaBackground(await loadImage(url));
     const blob = await encodeImage(canvas, 'sprite');
-    if (!imported.has(m.id)) imported.set(m.id, new Map());
-    imported.get(m.id)!.set(index, blob);
+    imported.put(m.id, index, blob);
     toast(`${m.stages[index]!.name} importé`);
   } catch {
     toast('Image illisible');
@@ -130,10 +132,9 @@ async function importStage(m: Multimon, index: number, file: File): Promise<void
   renderList();
 }
 
-/** Le .zip d'un multimon : ses nouvelles images et sa fiche qui les cite. */
-async function exportMultimon(m: Multimon): Promise<void> {
+/** Les fichiers d'un multimon : ses nouvelles images et sa fiche qui les cite. */
+async function multimonFiles(m: Multimon): Promise<ZipFile[]> {
   const local = localImages(m);
-  if (!local.size) return toast('Rien à exporter : importe d’abord une image');
   const files: ZipFile[] = [];
   const stages = m.stages.map((s) => ({ ...s }));
   for (const [index, blob] of local) {
@@ -143,8 +144,37 @@ async function exportMultimon(m: Multimon): Promise<void> {
   }
   const json = `${JSON.stringify({ ...m, stages }, null, 2)}\n`;
   files.push({ name: `${m.id}/multimon.json`, data: new TextEncoder().encode(json) });
-  downloadZip(files, `multimon-${m.id}.zip`);
+  return files;
 }
+
+/** Le .zip d'un multimon. */
+async function exportMultimon(m: Multimon): Promise<void> {
+  if (!localImages(m).size) return toast('Rien à exporter : importe d’abord une image');
+  downloadZip(await multimonFiles(m), `multimon-${m.id}.zip`);
+  imported.markExported(m.id, localImages(m).keys());
+}
+
+/** Ce que les multimon ont à envoyer, pour l'export global. */
+export const MULTIMONS_EXPORT: ExportSource = {
+  dir: DIR,
+  title: 'Multimon',
+  items: async () => {
+    await imported.load();
+    if (!imported.size) return [];
+    await openMultimons();
+    return multimons
+      .filter((m) => imported.of(m.id).size)
+      .map((m) => {
+        const saved = [...imported.of(m.id).values()];
+        const exported = saved.every((s) => s.exported);
+        const count = exported ? saved.length : saved.filter((s) => !s.exported).length;
+        return { id: m.id, label: m.name, detail: 'évolutions', count, exported };
+      });
+  },
+  files: async (ids) =>
+    (await Promise.all(multimons.filter((m) => ids.includes(m.id)).map(multimonFiles))).flat(),
+  markExported: (ids) => ids.forEach((id) => imported.markExported(id, imported.of(id).keys())),
+};
 
 export function initMultimons(): void {
   on('#mmList', (event) => {
@@ -179,6 +209,11 @@ export function initMultimons(): void {
 export async function openMultimons(): Promise<void> {
   if (!multimons.length) {
     multimons = await loadMultimons();
+    await imported.load();
+    // une image déjà exportée que la banque a reçue n'a plus à rester sur l'appareil
+    for (const m of multimons)
+      for (const [index, saved] of imported.of(m.id))
+        if (saved.exported && m.stages[index]?.file) imported.forget(m.id, index);
     renderList();
   }
 }

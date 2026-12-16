@@ -10,7 +10,10 @@ import { CHARACTERS_HTML, initCharacters, openCharacters } from './ui/characters
 import { tickPoseModal } from './ui/pose-modal';
 import { NPCS_HTML, initNpcs, openNpcs } from './ui/npcs';
 import { PROPS_HTML, initProps, openProps } from './ui/props';
-import { MULTIMONS_HTML, initMultimons, openMultimons } from './ui/multimons';
+import { MULTIMONS_EXPORT, MULTIMONS_HTML, initMultimons, openMultimons } from './ui/multimons';
+import { registerExportSource } from './assets/export-sources';
+import { registerCharacterExports } from './ui/export-characters';
+import { GLOBAL_EXPORT_BUTTON, GLOBAL_EXPORT_HTML, initGlobalExport } from './ui/global-export';
 import './ui/multimons.css';
 import './ui/char-panes.css';
 import { MONDE } from './ui/monde';
@@ -20,6 +23,7 @@ import { $ } from './ui/dom';
 /** Onglets de l'atelier : les personnages (sprites et planches d'animation), les objets de décor, les ennemis et PNJ, les multimon et leur monde, les quartiers isométriques. */
 const TABS_HTML = `
   <nav id="tabs">
+    ${GLOBAL_EXPORT_BUTTON}
     <button class="nav sm on" data-tab="chars">PERSONNAGES</button>
     <button class="nav sm alt" data-tab="props">DÉCOR</button>
     <button class="nav sm alt" data-tab="npcs">ENNEMIS &amp; PNJ</button>
@@ -60,7 +64,14 @@ async function boot(): Promise<void> {
   if (!roster.length)
     addCharacter({ id: 'recrue', name: 'RECRUE', style: STYLE_IDS[0] ?? '', color: '#ff6a2b', custom: true });
   $('#ui').innerHTML =
-    TABS_HTML + CHARACTERS_HTML + PROPS_HTML + NPCS_HTML + MULTIMONS_HTML + MONDE.html + QUARTIERS.html;
+    TABS_HTML +
+    CHARACTERS_HTML +
+    PROPS_HTML +
+    NPCS_HTML +
+    MULTIMONS_HTML +
+    MONDE.html +
+    QUARTIERS.html +
+    GLOBAL_EXPORT_HTML;
   $('#s-chars').classList.add('on');
   initTabs();
   initProps();
@@ -68,10 +79,16 @@ async function boot(): Promise<void> {
   initMultimons();
   MONDE.init();
   QUARTIERS.init();
+  // export global : tout ce qui attend sur l'appareil, tous onglets confondus
+  registerCharacterExports();
+  registerExportSource(QUARTIERS.exportSource('Quartiers isométriques'));
+  registerExportSource(MONDE.exportSource('Monde des multimon'));
+  registerExportSource(MULTIMONS_EXPORT);
   // l'atelier n'a qu'un écran : le bouton Retour ne sert pas
   $('#chBack').classList.add('hidden');
   initCharacters(() => {});
   openCharacters();
+  initGlobalExport();
   document.documentElement.dataset.started = '1';
   // l'aperçu de la pose ouverte suit les curseurs de réglage en direct
   const frame = () => {

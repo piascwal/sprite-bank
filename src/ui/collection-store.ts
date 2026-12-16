@@ -23,8 +23,20 @@ export class CollectionStore {
     this.images.get(id)!.set(index, saved);
   }
 
-  /** Relit les images gardées sur l'appareil ; sans IndexedDB, on garde seulement celles de la session. */
-  async load(): Promise<void> {
+  private loading: Promise<void> | null = null;
+
+  /** Relit une fois les images gardées sur l'appareil ; sans IndexedDB, on garde seulement celles de la session. */
+  load(): Promise<void> {
+    this.loading ??= this.read();
+    return this.loading;
+  }
+
+  /** Y a-t-il des images importées (exportées ou non) ? */
+  get size(): number {
+    return this.images.size;
+  }
+
+  private async read(): Promise<void> {
     const prefix = `collection:${this.screen}:`;
     try {
       for (const { key, value } of await kvStore.entries<SavedImage>()) {

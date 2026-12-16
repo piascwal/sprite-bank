@@ -38,10 +38,10 @@ const FIELD_LABEL: Record<SettingsField, string> = {
 };
 
 /** Personnage créé sur cet appareil (pas encore dans la banque) : on exporte son dossier complet. */
-const isNew = (c: Character): boolean => c.custom && !hasRepoLayer(c.id) && spriteCount(c.id) > 0;
+export const isNew = (c: Character): boolean => c.custom && !hasRepoLayer(c.id) && spriteCount(c.id) > 0;
 
 /** Les personnages qui ont quelque chose à exporter. */
-function candidates(): Character[] {
+export function candidates(): Character[] {
   return roster.filter((c) => isNew(c) || pendingChanges(c.id).length > 0 || settingsChanges(c).length > 0);
 }
 
