@@ -39,6 +39,7 @@ import { ANIMS_HTML, hideAnimations, initAnimations } from './animations';
 import { HOME_HTML, initHome, renderHome } from './heroes-home';
 import { HERO_ATTAQUES, HERO_QUARTIER } from './quartiers';
 import { PANES_HTML, initPanes, showPane, updatePanes } from './char-panes';
+import { TENUES_HTML, chosenTenue, initTenues, showTenues } from './tenues';
 
 const SIZE_OPTIONS = SIZES.map(
   (s) => `<option value="${s.value}"${s.value === 1 ? ' selected' : ''}>${s.label}</option>`,
@@ -52,6 +53,7 @@ export const CHARACTERS_HTML = `
       ${BULK_HTML}
       <div id="chSheetView" class="hidden">
       <div class="row" id="chTop"><button class="nav sm alt" id="chHomeBtn">◀ HÉROS</button><span id="chFace"></span><b id="chTitle"></b></div>
+      ${TENUES_HTML}
       <div class="hidden" id="chNew">
         <h3>NOUVEAU PERSONNAGE</h3>
         <div class="row">
@@ -176,7 +178,10 @@ function refresh(): void {
     `<span style="color:${char.color}">${escapeHtml(char.name)}</span> <small>${count(char)}</small>`;
   const face = repoImageUrl(char.id, 'head_ready') ?? repoImageUrl(char.id, 'portrait');
   $('#chFace').innerHTML = face ? `<img src="${face}" alt="" />` : '';
-  showPane(char);
+  void showTenues(char);
+  // une autre tenue que l'actuelle a son propre volet : la fiche habituelle se met en veille
+  if (chosenTenue(char)) hideAnimations();
+  else showPane(char);
 
   // style et couleur se changent pour tous ; seul un personnage créé sur cet appareil se supprime
   fillStyleSelect($<HTMLSelectElement>('#edStyle'), char.styleId, char);
@@ -478,5 +483,6 @@ export function initCharacters(onBack: () => void): void {
   on('#chCopyAll', copyMissingPrompts);
   initBulkExport(refresh);
   initPanes(refresh);
+  initTenues(refresh);
   initAnimations(() => updatePanes(selected()));
 }

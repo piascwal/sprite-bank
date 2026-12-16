@@ -4,7 +4,8 @@
    personnage pour tel genre de jeu. Aucune priorité ici : c'est celui qui génère qui choisit. */
 import type { SheetSpec } from './anim-types';
 
-export type SheetGenre = 'combat' | 'plateforme' | 'scenes' | 'aventure' | 'rpg' | 'dessus' | 'iso';
+export type SheetGenre =
+  'combat' | 'plateforme' | 'scenes' | 'vehicules' | 'pixel8' | 'aventure' | 'rpg' | 'dessus' | 'iso';
 
 export interface GenreInfo {
   label: string;
@@ -25,6 +26,14 @@ export const GENRES: Record<SheetGenre, GenreInfo> = {
   scenes: {
     label: 'De côté · Hors combat (émotions, vie)',
     hint: 'Scènes, dialogues, jeux d’ambiance : émotions, postures, objets, relations, célébrations.',
+  },
+  vehicules: {
+    label: 'De côté · Véhicules',
+    hint: 'Monter, conduire, descendre : le personnage mime, le jeu dessine le véhicule devant lui.',
+  },
+  pixel8: {
+    label: 'De côté · Look 8 bits',
+    hint: 'Le même personnage en 8 bits rétro, 4 images au plus par animation.',
   },
   aventure: {
     label: 'Dessus incliné · Aventure (zelda-like)',
@@ -66,6 +75,8 @@ export function genreOf(sheet: SheetSpec): SheetGenre {
     case 'iso':
       return sheet.view;
     case 'cote':
+      if (sheet.family === 'vehicule') return 'vehicules';
+      if (sheet.family === 'pixel8') return 'pixel8';
       if (sheet.family !== 'vie') return 'combat';
       return MOVES.has(sheet.id) ? 'plateforme' : 'scenes';
   }
