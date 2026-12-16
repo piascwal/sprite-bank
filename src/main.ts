@@ -103,10 +103,20 @@ function initTabs(): void {
   });
 }
 
+function showOffline(): void {
+  const bar = document.createElement('div');
+  bar.id = 'offline';
+  bar.innerHTML =
+    'La banque ne répond pas (réseau ?) : les héros ne sont pas chargés. Tes imports restent sur cet appareil. ' +
+    '<button class="nav sm">RECHARGER</button>';
+  bar.querySelector('button')!.addEventListener('click', () => location.reload());
+  document.body.appendChild(bar);
+}
+
 async function boot(): Promise<void> {
   loadCustomCharacters();
   await loadLocalSprites(() => null).catch(() => {});
-  await loadRepoCharacters().catch(() => {});
+  const heroes = await loadRepoCharacters().catch(() => 0);
   applyOverrides();
   // banque injoignable (hors ligne) : un personnage vide pour que l'atelier reste utilisable
   if (!roster.length)
@@ -137,6 +147,8 @@ async function boot(): Promise<void> {
   $('#chBack').classList.add('hidden');
   initCharacters(() => {});
   showUniverse('heros');
+  // banque injoignable : on le dit plutôt que de montrer un atelier vide (tes imports restent sur l'appareil)
+  if (!heroes) showOffline();
   initGlobalExport();
   document.documentElement.dataset.started = '1';
   // l'aperçu de la pose ouverte suit les curseurs de réglage en direct

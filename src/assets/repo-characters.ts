@@ -142,14 +142,22 @@ export async function ensureSprites(id: string, group: SpriteGroup = 'all'): Pro
  * Au démarrage : les fiches de tous les personnages de la banque (de petits fichiers texte), jamais leurs images.
  * Celles-ci se chargent à la demande (ensureSprites), ou en arrière-plan (preloadRoster).
  */
-export async function loadRepoCharacters(): Promise<void> {
-  const ids = (await fetchJson<string[]>(`${REPO_DIR}index.json`)) ?? [];
+export async function loadRepoCharacters(): Promise<number> {
+  // sur téléphone, le réseau peut lâcher un instant : la liste des héros est redemandée avant d'abandonner
+  let list: string[] | null = null;
+  for (const wait of [0, 800, 2500]) {
+    if (wait) await new Promise((resolve) => setTimeout(resolve, wait));
+    list = await fetchJson<string[]>(`${REPO_DIR}index.json`);
+    if (list) break;
+  }
+  const ids = list ?? [];
   const files = await Promise.all(
     ids.map(async (id) => (await fetchJson<CharacterFile>(`${REPO_DIR}${id}/character.json`)) ?? {}),
   );
   // déclarés dans l'ordre de index.json (ordre de la sélection)
   ids.forEach((id, i) => registerCharacter(id, files[i]!));
   await Promise.all(ids.map((id, i) => declareImages(id, files[i]!)));
+  return ids.length;
 }
 
 /** Charge en arrière-plan les images que les menus affichent : portraits d'abord, puis poses de repos. */
