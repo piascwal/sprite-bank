@@ -176,6 +176,244 @@
         }
       ],
       "updated": 1797372876979
+    },
+    "p8_base": {
+      "file": "p8_base.webp",
+      "label": "8 bits : repos, marche, saut",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_repos",
+          "label": "Repos",
+          "row": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "p8_marche",
+          "label": "Marche",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_course",
+          "label": "Course",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_saut",
+          "label": "Saut",
+          "row": 3,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_accroupi",
+          "label": "Accroupi",
+          "row": 4,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_grimper",
+          "label": "Grimper",
+          "row": 5,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "updated": 1797531594553
+    },
+    "combat_poings": {
+      "file": "combat_poings.webp",
+      "label": "Coups de poing",
+      "family": "combat",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "poing_leger",
+          "label": "Poing léger",
+          "row": 0,
+          "frames": 4,
+          "fps": 16,
+          "loop": false
+        },
+        {
+          "name": "poing_fort",
+          "label": "Poing fort",
+          "row": 1,
+          "frames": 5,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "marteau",
+          "label": "Marteau",
+          "row": 2,
+          "frames": 7,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "uppercut",
+          "label": "Uppercut lanceur",
+          "row": 3,
+          "frames": 7,
+          "fps": 14,
+          "loop": false
+        }
+      ],
+      "updated": 1797531627301
+    },
+    "p8_actions": {
+      "file": "p8_actions.webp",
+      "label": "8 bits : coup, touché, victoire",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_coup",
+          "label": "Coup",
+          "row": 0,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_lancer",
+          "label": "Lancer",
+          "row": 1,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_touche",
+          "label": "Touché",
+          "row": 2,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_ko",
+          "label": "KO",
+          "row": 3,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "p8_victoire",
+          "label": "Victoire",
+          "row": 4,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        }
+      ],
+      "updated": 1797531676243
+    },
+    "zelda_marche": {
+      "file": "zelda_marche.webp",
+      "label": "Aventure : course 4 directions",
+      "family": "vue",
+      "view": "zelda",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "course_bas",
+          "label": "Course vers le BAS",
+          "row": 0,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "course_haut",
+          "label": "Course vers le HAUT",
+          "row": 1,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "course_droite",
+          "label": "Course vers la DROITE",
+          "row": 2,
+          "frames": 8,
+          "fps": 12,
+          "loop": true
+        }
+      ],
+      "updated": 1797531736833
+    },
+    "zelda_attaque": {
+      "file": "zelda_attaque.webp",
+      "label": "Aventure : attaque 4 directions",
+      "family": "vue",
+      "view": "zelda",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "attaque_bas",
+          "label": "Attaque vers le BAS",
+          "row": 0,
+          "frames": 6,
+          "fps": 15,
+          "loop": false
+        },
+        {
+          "name": "attaque_haut",
+          "label": "Attaque vers le HAUT",
+          "row": 1,
+          "frames": 6,
+          "fps": 15,
+          "loop": false
+        },
+        {
+          "name": "attaque_droite",
+          "label": "Attaque vers la DROITE",
+          "row": 2,
+          "frames": 6,
+          "fps": 15,
+          "loop": false
+        }
+      ],
+      "updated": 1797531786015
     }
   }
 }
