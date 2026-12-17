@@ -2,7 +2,8 @@
    les allers-retours. Le prompt combiné numérote les lignes de toute l'image, bloc par bloc ; à l'import,
    l'image est découpée comme une seule grande planche, puis chaque bloc est rangé dans sa planche. Pas de
    limite de lignes ici : la jauge de l'atelier retient ce que l'IA a déjà réussi ou raté. */
-import { LAYOUT, RULES, SHEET_BACKGROUND, rowText } from './anim-sheets';
+import { PIXEL8_STYLE } from './anim-pixel8';
+import { LAYOUT, RULES, SHEET_BACKGROUND, rowText, sheetEffectsText } from './anim-sheets';
 import type { SheetAnimation, SheetSpec } from './anim-types';
 import { VIEW_TEXT } from './anim-views';
 import { ART_DIRECTION } from './prompts';
@@ -50,6 +51,23 @@ export function splitAnimations(
   return out;
 }
 
+const isPixel8 = (sheet: SheetSpec): boolean => sheet.family === 'pixel8';
+
+/** Ce qu'un bloc ajoute à son en-tête : son look quand le panier mélange 8 bits et 32 bits, ses effets permis. */
+function blockExtras(sheets: readonly SheetSpec[], sheet: SheetSpec): string {
+  const mixed = sheets.some(isPixel8) && !sheets.every(isPixel8);
+  const look = mixed ? (isPixel8(sheet) ? ' Look 8 bits.' : ' Look détaillé de l’image de référence.') : '';
+  return look + sheetEffectsText(sheet);
+}
+
+/** Style du panier : celui du 8 bits si toutes ses planches le sont, les deux si le panier les mélange. */
+function basketStyle(sheets: readonly SheetSpec[]): string {
+  const detailed = `${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence`;
+  if (sheets.every(isPixel8)) return `Style : sprites de jeu vidéo en ${PIXEL8_STYLE}.`;
+  if (!sheets.some(isPixel8)) return `Style : sprites de jeu vidéo en ${detailed}.`;
+  return `Style : les blocs « Look 8 bits » en ${PIXEL8_STYLE} ; les autres en ${detailed}.`;
+}
+
 export function buildBasketPrompt(char: Character, sheets: readonly SheetSpec[]): string {
   const total = basketRows(sheets);
   let line = 0;
@@ -59,7 +77,7 @@ export function buildBasketPrompt(char: Character, sheets: readonly SheetSpec[])
     line += sheet.rows.length;
     const range = first === line ? `ligne ${first}` : `lignes ${first} à ${line}`;
     return [
-      `Bloc ${k + 1} (${range}) — « ${sheet.label} » — point de vue : ${VIEW_TEXT[sheet.view]}.`,
+      `Bloc ${k + 1} (${range}) — « ${sheet.label} » — point de vue : ${VIEW_TEXT[sheet.view]}.${blockExtras(sheets, sheet)}`,
       ...rows,
     ].join('\n');
   });
@@ -70,8 +88,11 @@ export function buildBasketPrompt(char: Character, sheets: readonly SheetSpec[])
     LAYOUT(total),
     ...blocks,
     RULES,
-    'Chaque bloc garde son point de vue ; le personnage a exactement la même taille dans tous les blocs. AUCUN texte, titre, étiquette, numéro, cadre ni quadrillage. Aucun effet spécial (ni flammes, ni éclairs, ni énergie, ni traînées de mouvement, ni ombre au sol).',
-    `Style : sprites de jeu vidéo en ${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence.`,
+    'Chaque bloc garde son point de vue ; le personnage a exactement la même taille dans tous les blocs. AUCUN texte, titre, étiquette, numéro, cadre ni quadrillage. ' +
+      (sheets.some((s) => s.effects)
+        ? 'Aucun effet spécial, sauf ceux qu’un bloc permet expressément.'
+        : 'Aucun effet spécial (ni flammes, ni éclairs, ni énergie, ni traînées de mouvement, ni ombre au sol).'),
+    basketStyle(sheets),
     SHEET_BACKGROUND,
     `Fichier PNG ${total > 4 ? 'en format portrait (par exemple 1024×1792)' : 'en format paysage 16:9 (par exemple 1792×1024)'}, assez grand pour que chaque image soit détaillée.`,
   ].join('\n');
