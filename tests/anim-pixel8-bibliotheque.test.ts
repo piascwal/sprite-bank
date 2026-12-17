@@ -44,6 +44,13 @@ describe('bibliothèque 8 bits', () => {
     expect(buildSheetPrompt(char, byId('p8_base'))).toContain('Aucun effet spécial (ni flammes');
   });
 
+  it('skate : flips, grabs et grinds, la planche dessinée', () => {
+    for (const anim of ['p8_sk_ollie', 'p8_sk_kickflip', 'p8_sk_treflip', 'p8_sk_indy', 'p8_sk_5050'])
+      expect(names).toContain(anim);
+    for (const s of PIXEL8_SHEETS.filter((x) => x.id.startsWith('p8_skate')))
+      expect(buildSheetPrompt(char, s)).toContain('la planche de skate est dessinée');
+  });
+
   it('relations : l’autre personnage n’est jamais dessiné', () => {
     for (const id of ['p8_ensemble', 'p8_ensemble_2'])
       expect(buildSheetPrompt(char, byId(id))).toContain('n’est pas dessiné');

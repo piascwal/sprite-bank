@@ -33,7 +33,7 @@ export const GENRES: Record<SheetGenre, GenreInfo> = {
   },
   pixel8: {
     label: 'De côté · Look 8 bits',
-    hint: 'Le même personnage en 8 bits rétro, 4 images au plus par animation : base, émotions, acrobaties, eau, escalade, relations avec un autre personnage, véhicules.',
+    hint: 'Le même personnage en 8 bits rétro, 4 images au plus par animation : base, émotions, acrobaties, eau, escalade, relations avec un autre personnage, véhicules, skate.',
   },
   aventure: {
     label: 'Dessus incliné · Aventure (zelda-like)',
