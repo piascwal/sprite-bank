@@ -314,6 +314,122 @@
         }
       ],
       "updated": 1797373656128
+    },
+    "p8_base": {
+      "file": "p8_base.webp",
+      "label": "8 bits : repos, marche, saut",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_repos",
+          "label": "Repos",
+          "row": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "p8_marche",
+          "label": "Marche",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_course",
+          "label": "Course",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_saut",
+          "label": "Saut",
+          "row": 3,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_accroupi",
+          "label": "Accroupi",
+          "row": 4,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_grimper",
+          "label": "Grimper",
+          "row": 5,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "updated": 1797429483392
+    },
+    "p8_actions": {
+      "file": "p8_actions.webp",
+      "label": "8 bits : coup, touché, victoire",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_coup",
+          "label": "Coup",
+          "row": 0,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_lancer",
+          "label": "Lancer",
+          "row": 1,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_touche",
+          "label": "Touché",
+          "row": 2,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_ko",
+          "label": "KO",
+          "row": 3,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "p8_victoire",
+          "label": "Victoire",
+          "row": 4,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        }
+      ],
+      "updated": 1797429483392
     }
   }
 }

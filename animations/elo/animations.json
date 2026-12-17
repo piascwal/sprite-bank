@@ -1,0 +1,51 @@
+{
+  "id": "elo",
+  "sheets": {
+    "iso_marche": {
+      "file": "iso_marche.webp",
+      "label": "Isométrique : repos et marche",
+      "family": "vue",
+      "view": "iso",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "repos_se",
+          "label": "Repos bas-droite",
+          "row": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "repos_ne",
+          "label": "Repos haut-droite",
+          "row": 1,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "marche_se",
+          "label": "Marche bas-droite",
+          "row": 2,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "marche_ne",
+          "label": "Marche haut-droite",
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "updated": 1797429892362
+    }
+  }
+}

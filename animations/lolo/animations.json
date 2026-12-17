@@ -1514,6 +1514,68 @@
       "updated": 1797230252841,
       "sol": 248,
       "hauteurDebout": 192
+    },
+    "veh_voiture": {
+      "file": "veh_voiture.webp",
+      "label": "Voiture : monter, conduire, descendre",
+      "family": "vehicule",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "v_ouvrir_portiere",
+          "label": "Ouvrir la portière",
+          "row": 0,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "v_monter_voiture",
+          "label": "Monter en voiture",
+          "row": 1,
+          "frames": 5,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "v_conduire",
+          "label": "Conduire",
+          "row": 2,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "v_klaxon",
+          "label": "Klaxonner",
+          "row": 3,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "v_descendre_voiture",
+          "label": "Descendre de voiture",
+          "row": 4,
+          "frames": 5,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "v_fermer_portiere",
+          "label": "Fermer la portière",
+          "row": 5,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797431315267
     }
   }
 }

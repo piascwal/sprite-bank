@@ -1,0 +1,189 @@
+{
+  "id": "soso",
+  "sheets": {
+    "iso_marche": {
+      "file": "iso_marche.webp",
+      "label": "Isométrique : repos et marche",
+      "family": "vue",
+      "view": "iso",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "repos_se",
+          "label": "Repos bas-droite",
+          "row": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "repos_ne",
+          "label": "Repos haut-droite",
+          "row": 1,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "marche_se",
+          "label": "Marche bas-droite",
+          "row": 2,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "marche_ne",
+          "label": "Marche haut-droite",
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "updated": 1797431008609
+    },
+    "combat_garde": {
+      "file": "combat_garde.webp",
+      "label": "Garde et marche",
+      "family": "combat",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "garde",
+          "label": "Garde",
+          "row": 0,
+          "frames": 6,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "marche_avant",
+          "label": "Marche avant",
+          "row": 1,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "marche_arriere",
+          "label": "Marche arrière",
+          "row": 2,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "updated": 1797431091681
+    },
+    "combat_poings": {
+      "file": "combat_poings.webp",
+      "label": "Coups de poing",
+      "family": "combat",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "poing_leger",
+          "label": "Poing léger",
+          "row": 0,
+          "frames": 4,
+          "fps": 16,
+          "loop": false
+        },
+        {
+          "name": "poing_fort",
+          "label": "Poing fort",
+          "row": 1,
+          "frames": 5,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "marteau",
+          "label": "Marteau",
+          "row": 2,
+          "frames": 7,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "uppercut",
+          "label": "Uppercut lanceur",
+          "row": 3,
+          "frames": 7,
+          "fps": 14,
+          "loop": false
+        }
+      ],
+      "updated": 1797431091681
+    },
+    "combat_pieds": {
+      "file": "combat_pieds.webp",
+      "label": "Coups de pied",
+      "family": "combat",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "pied_leger",
+          "label": "Pied léger",
+          "row": 0,
+          "frames": 4,
+          "fps": 16,
+          "loop": false
+        },
+        {
+          "name": "pied_fort",
+          "label": "Pied fort",
+          "row": 1,
+          "frames": 5,
+          "fps": 13,
+          "loop": false
+        },
+        {
+          "name": "balayette",
+          "label": "Balayette",
+          "row": 2,
+          "frames": 7,
+          "fps": 13,
+          "loop": false
+        },
+        {
+          "name": "pied_saute",
+          "label": "Pied sauté",
+          "row": 3,
+          "frames": 4,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "pied_saute_fort",
+          "label": "Pied sauté fort",
+          "row": 4,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "updated": 1797431091681
+    }
+  }
+}
