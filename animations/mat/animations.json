@@ -1374,6 +1374,130 @@
       ],
       "updated": 1797596533314,
       "file": "p8_voiture.webp"
+    },
+    "p8_acrobaties": {
+      "label": "8 bits : saltos, roulade, glissade",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_salto_avant",
+          "label": "Salto avant",
+          "row": 0,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "p8_salto_arriere",
+          "label": "Salto arrière",
+          "row": 1,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "p8_roulade",
+          "label": "Roulade",
+          "row": 2,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "p8_glissade",
+          "label": "Glissade",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_chute",
+          "label": "Chute",
+          "row": 4,
+          "frames": 2,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_reception",
+          "label": "Réception",
+          "row": 5,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797596473932,
+      "file": "p8_acrobaties.webp"
+    },
+    "p8_deplacements": {
+      "label": "8 bits : ramper, se faufiler, pousser, porter",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_furtif",
+          "label": "Se faufiler",
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_ramper",
+          "label": "Ramper",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_pousser",
+          "label": "Pousser",
+          "row": 2,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_tirer",
+          "label": "Tirer",
+          "row": 3,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_soulever",
+          "label": "Soulever",
+          "row": 4,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_porter",
+          "label": "Marcher en portant",
+          "row": 5,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        }
+      ],
+      "updated": 1797596533314,
+      "file": "p8_deplacements.webp"
     }
   }
 }

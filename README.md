@@ -301,7 +301,9 @@ pâtés, dessin irrégulier). Claude la remplit à l'intégration d'un export, e
 marque ces planches d'une étiquette rouge **À RÉGÉNÉRER** (pastille ↻), bien distincte de l'étiquette jaune
 **EN LOCAL** (crayon ✎ : importée sur l'appareil, pas encore exportée), avec le compte sur l'onglet Animations, sur
 le groupe et sur la carte du héros, et les garde visibles avec « Manquantes seulement ». La raison s'affiche dans le volet de la planche. La
-ligne est retirée quand une nouvelle version est intégrée. Le fichier n'est pas copié dans les jeux.
+ligne est retirée quand une nouvelle version est intégrée. Un import fait sur l'appareil qui a raté (images manquantes, ou image coupée ou
+abaissée de 32 px ou plus) porte lui aussi l'étiquette **À RÉGÉNÉRER**, à côté de **EN LOCAL**, avant même
+l'export (`importFailure` de `src/assets/redo-list.ts`). Le fichier n'est pas copié dans les jeux.
 
 ### Panier : plusieurs planches en une génération
 
