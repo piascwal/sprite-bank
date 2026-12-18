@@ -94,7 +94,7 @@
       "updated": 1797403972717
     },
     "p8_base": {
-      "file": "p8_base.png",
+      "file": "p8_base.webp",
       "label": "8 bits : repos, marche, saut",
       "family": "pixel8",
       "view": "cote",
@@ -156,7 +156,7 @@
       "updated": 1797545391590
     },
     "p8_actions": {
-      "file": "p8_actions.png",
+      "file": "p8_actions.webp",
       "label": "8 bits : coup, touché, victoire",
       "family": "pixel8",
       "view": "cote",

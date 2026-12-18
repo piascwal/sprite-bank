@@ -17,7 +17,7 @@
    - le résultat est recalé sur la grille fixe de la planche, pour qu'un agrandissement entier (×2, ×4…)
      reste net partout, et que toutes les planches d'un personnage aient la même taille de pixel.
    Sans DOM : testable tel quel, et utilisé aussi par le script de retraitement de la banque. */
-import { detectBackground } from '../vendor/depix/background.js';
+import { detectBackground, isBackgroundPixel } from '../vendor/depix/background.js';
 import { cleanup } from '../vendor/depix/cleanup.js';
 import { detectGrid, gridLines } from '../vendor/depix/gridDetect.js';
 import { applyPalette, colorHistogram, medianCut } from '../vendor/depix/palette.js';
@@ -35,6 +35,22 @@ export interface Rgba {
 export const PIXEL8_BLOCK = PIXEL8_PIXEL;
 /** Couleurs de toute une planche 8 bits (le personnage, son contour, ses ombres et les symboles). */
 export const PIXEL8_COLORS = 32;
+/** Fond des images de la banque : la transparence. */
+const TRANSPARENT_BACKGROUND = { r: 0, g: 0, b: 0, transparent: true };
+
+/** Un magenta de fond d'IA (jamais exactement #FF00FF) : rouge et bleu forts et proches, vert faible. */
+const isMagenta = ({ r, g, b }: { r: number; g: number; b: number }): boolean =>
+  r > 120 && b > 120 && g < 0.6 * Math.min(r, b) && Math.abs(r - b) < 0.35 * Math.max(r, b);
+
+/**
+ * Fond d'une image : la transparence (images déjà détourées), ou le magenta de l'IA s'il borde encore l'image,
+ * pour qu'il ne compte jamais dans la palette. Une texture opaque (herbe…) n'a pas de fond : sa couleur de
+ * bord n'en est pas un.
+ */
+function backgroundOf(img: Rgba): { r: number; g: number; b: number; transparent: boolean } {
+  const found = detectBackground(img);
+  return !found.transparent && isMagenta(found) ? found : TRANSPARENT_BACKGROUND;
+}
 /** En dessous de cette confiance, la grille détectée n'est pas crue : la case est lue sur la grille fixe. */
 const MIN_CONFIDENCE = 0.2;
 
@@ -78,6 +94,7 @@ export function cellToPixels(cell: Rgba, block: number, detect = true, zoom = 1,
   let opaque = 0;
   for (let i = 3; i < cell.data.length; i += 4) if (cell.data[i]! >= 128) opaque++;
   if (!opaque) return out;
+  if (block === 1 && zoom === 1) return alphaOnly(cell);
   const found = detect ? detectGrid(cell) : { period: block, offsetX: 0, offsetY: 0, confidence: 0 };
   // une grille plus fine que la grille fixe perdrait des détails : la grille fixe est lue directement
   const grid =
@@ -85,7 +102,7 @@ export function cellToPixels(cell: Rgba, block: number, detect = true, zoom = 1,
       ? found
       : { period: block, offsetX: 0, offsetY: 0 };
   const lines = gridLines(grid, cell.width, cell.height);
-  const big = sampleCells(cell, lines, detectBackground(cell));
+  const big = sampleCells(cell, lines, backgroundOf(cell));
   // chaque pixel de dessin prend la couleur du « gros pixel » d'origine qui contient son centre, après mise
   // à l'échelle `zoom` autour du milieu de la case, au niveau du sol (les pieds ne bougent pas)
   const cx = cell.width / 2;
@@ -98,6 +115,18 @@ export function cellToPixels(cell: Rgba, block: number, detect = true, zoom = 1,
       const from = (j * big.width + i) * 4;
       out.data.set(big.data.subarray(from, from + 4), (y * cols + x) * 4);
     }
+  }
+  return out;
+}
+
+/** Grille de 1 px : chaque pixel garde sa couleur, opaque ou transparent (le fond magenta est retiré). */
+function alphaOnly(img: Rgba): Rgba {
+  const out = blank(img.width, img.height);
+  const bg = backgroundOf(img);
+  for (let i = 0; i < img.data.length; i += 4) {
+    if (isBackgroundPixel(img.data, i, bg)) continue;
+    out.data.set(img.data.subarray(i, i + 3), i);
+    out.data[i + 3] = 255;
   }
   return out;
 }
@@ -161,6 +190,28 @@ export function pixelizeSheet(sheet: Rgba, options: PixelizeOptions): { image: R
   return { image: upscale(small, block), small };
 }
 
+/**
+ * Une image seule (pose, élément de quartier, multimon…) → la même, même taille, en vrai pixel art : grille de
+ * `block` px (fixe, ou celle du dessin si `detect` la trouve), palette de `colors` couleurs, alpha franc.
+ */
+export function pixelizeImage(img: Rgba, options: { block: number; colors: number; detect?: boolean }): Rgba {
+  const { block, colors, detect = false } = options;
+  let small = cellToPixels(img, block, detect);
+  small = applyPalette(small, medianCut(colorHistogram(small), colors));
+  small = cleanup(small, { isolated: true, minIsland: 3, fillHoles: true });
+  // même taille que l'original : la bande de moins d'un bloc à droite et en bas prolonge le dernier bloc
+  // (une texture qui se répète reste pleine jusqu'au bord)
+  const out = blank(img.width, img.height);
+  for (let y = 0; y < img.height; y++)
+    for (let x = 0; x < img.width; x++) {
+      const sx = Math.min(Math.floor(x / block), small.width - 1);
+      const sy = Math.min(Math.floor(y / block), small.height - 1);
+      const from = (sy * small.width + sx) * 4;
+      out.data.set(small.data.subarray(from, from + 4), (y * img.width + x) * 4);
+    }
+  return out;
+}
+
 /** Écart relatif toléré entre les tailles de « gros pixel » des cases d'une planche régulière. */
 const REGULAR_SPREAD = 0.06;
 
@@ -193,6 +244,108 @@ export function sheetGrid(
     periods.length >= drawn * 0.8 &&
     sorted.every((p) => Math.abs(p / median - 1) <= REGULAR_SPREAD);
   return { periods, regular };
+}
+
+/** Écart entre une image et sa conversion : silhouette (part de pixels opaques qui changent) et couleur. */
+export function conversionGap(before: Rgba, after: Rgba): { shape: number; color: number } {
+  const a = before.data;
+  const b = after.data;
+  let opaque = 0;
+  let changed = 0;
+  let both = 0;
+  let err = 0;
+  for (let i = 0; i < a.length; i += 4) {
+    const oa = a[i + 3]! >= 128;
+    const ob = b[i + 3]! >= 128;
+    if (oa) opaque++;
+    if (oa !== ob) changed++;
+    if (oa && ob) {
+      both++;
+      err +=
+        (Math.abs(a[i]! - b[i]!) + Math.abs(a[i + 1]! - b[i + 1]!) + Math.abs(a[i + 2]! - b[i + 2]!)) / 3;
+    }
+  }
+  return { shape: opaque ? changed / opaque : 0, color: both ? err / both : 0 };
+}
+
+/** Écarts tolérés : au-delà, la conversion se verrait (détails fins perdus, couleurs ternies). */
+export const MAX_GAP = { shape: 0.03, color: 7 };
+
+/** Confiance et taille minimales d'une grille détectée pour s'en servir (en dessous : pas de vrais gros pixels). */
+const RESTORE_MIN = { confidence: 0.5, period: 2.5 };
+
+/**
+ * Depix à l'identique, même taille : la grille du dessin est retrouvée, chaque case prend une seule couleur
+ * (médiane de son intérieur) et la garde sur toute sa surface. Les cases restent exactement là où le dessin
+ * les avait mises (aucun recalage), ce qui ne déplace aucun détail. Null si l'image n'a pas de vraie grille.
+ */
+export function restoreGrid(img: Rgba, colors: number): Rgba | null {
+  const grid = detectGrid(img);
+  if (grid.confidence < RESTORE_MIN.confidence || grid.period < RESTORE_MIN.period) return null;
+  const lines = gridLines(grid, img.width, img.height);
+  let cells = sampleCells(img, lines, backgroundOf(img));
+  cells = applyPalette(cells, medianCut(colorHistogram(cells), colors));
+  cells = cleanup(cells, { isolated: true, minIsland: 3, fillHoles: true });
+  const out = blank(img.width, img.height);
+  for (let y = 0; y < img.height; y++) {
+    const j = Math.max(
+      0,
+      Math.min(
+        cells.height - 1,
+        cellIndex(lines.ys, y) < 0 ? (y < lines.ys[0]! ? 0 : cells.height - 1) : cellIndex(lines.ys, y),
+      ),
+    );
+    for (let x = 0; x < img.width; x++) {
+      const ci = cellIndex(lines.xs, x);
+      const i = Math.max(
+        0,
+        Math.min(cells.width - 1, ci < 0 ? (x < lines.xs[0]! ? 0 : cells.width - 1) : ci),
+      );
+      const from = (j * cells.width + i) * 4;
+      out.data.set(cells.data.subarray(from, from + 4), (y * img.width + x) * 4);
+    }
+  }
+  return out;
+}
+
+/**
+ * La conversion la plus légère qui ne se voit pas, d'après l'écart mesuré avec l'original :
+ * - si le dessin a de vrais gros pixels, Depix à l'identique (restoreGrid) : une couleur par gros pixel ;
+ * - sinon (dessin fin, trait d'un pixel), une grille de 1 px : palette limitée et alpha franc seulement ;
+ * - si même cela se voit, null : l'image est gardée telle quelle.
+ */
+export function bestPixelize(img: Rgba): { image: Rgba; mode: 'grille' | 'pixel' } | null {
+  const fits = (out: Rgba) => {
+    const gap = conversionGap(img, out);
+    return gap.shape <= MAX_GAP.shape && gap.color <= MAX_GAP.color;
+  };
+  const restored = restoreGrid(img, 128);
+  if (restored && fits(restored)) return { image: restored, mode: 'grille' };
+  const flat = pixelizeImage(img, { block: 1, colors: 160 });
+  return fits(flat) ? { image: flat, mode: 'pixel' } : null;
+}
+
+/**
+ * Part des pixels visibles semi-transparents À L'INTÉRIEUR du dessin (lueurs, effets, fumée), sans compter le
+ * bord adouci d'un sprite (pixel semi-transparent qui touche le vide). Au-delà de SOFT_LIMIT, l'image vit de sa
+ * transparence en dégradé : la passer en alpha franc la détruirait.
+ */
+export const SOFT_LIMIT = 0.1;
+export function softShare(img: Rgba): number {
+  const { width: w, height: h, data: d } = img;
+  const alpha = (x: number, y: number) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : d[(y * w + x) * 4 + 3]!);
+  let visible = 0;
+  let soft = 0;
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const a = alpha(x, y);
+      if (!a) continue;
+      visible++;
+      // le bruit de compression (alpha 1 à 3, ou 252 à 254) ne compte pas : seule une vraie transparence
+      if (a > 24 && a < 232 && alpha(x - 1, y) && alpha(x + 1, y) && alpha(x, y - 1) && alpha(x, y + 1))
+        soft++;
+    }
+  return visible ? soft / visible : 0;
 }
 
 /** Mesures d'une image : combien de couleurs, combien de pixels semi-transparents. */

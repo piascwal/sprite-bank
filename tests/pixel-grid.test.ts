@@ -97,3 +97,31 @@ describe('prompts calibrés pour la grille', () => {
     }
   });
 });
+
+describe('fond et bords', () => {
+  it('le fond magenta de l’IA ne compte jamais dans la palette', async () => {
+    const { pixelizeImage } = await import('../src/assets/pixel-grid');
+    const w = 64;
+    const data = new Uint8ClampedArray(w * w * 4);
+    for (let y = 0; y < w; y++)
+      for (let x = 0; x < w; x++) {
+        const inside = x > 16 && x < 48 && y > 16 && y < 48;
+        data.set(inside ? [40, 160, 60, 255] : [233, 12, 220, 255], (y * w + x) * 4);
+      }
+    const out = pixelizeImage({ width: w, height: w, data }, { block: 2, colors: 16 });
+    for (let i = 0; i < out.data.length; i += 4) {
+      if (!out.data[i + 3]) continue;
+      expect(out.data[i]! > 150 && out.data[i + 2]! > 150 && out.data[i + 1]! < 80).toBe(false);
+    }
+    expect(out.data[3]).toBe(0);
+  });
+
+  it('une texture opaque reste pleine jusqu’au bord, même de taille impaire', async () => {
+    const { pixelizeImage } = await import('../src/assets/pixel-grid');
+    const w = 33;
+    const data = new Uint8ClampedArray(w * w * 4);
+    for (let i = 0; i < data.length; i += 4) data.set([30 + (i % 50), 140, 40, 255], i);
+    const out = pixelizeImage({ width: w, height: w, data }, { block: 2, colors: 8 });
+    for (let i = 3; i < out.data.length; i += 4) expect(out.data[i]).toBe(255);
+  });
+});

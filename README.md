@@ -144,6 +144,25 @@ liste. Il faut une fois pour toutes le secret **`JEUX_TOKEN`** dans le dépôt d
 permission **Actions : Read and write**. Sans ce secret, rien n'est relancé (un avertissement le signale) et
 il faut faire **Run workflow** dans l'onglet **Actions** de chaque jeu.
 
+## Vrai pixel art et poids des images
+
+`npm run alleger` (`scripts/alleger.ts`) passe les images dessinées de la banque (poses, planches, multimon,
+monde, quartiers) en vrai pixel art, **sous le même nom et à la même taille** : les jeux n'ont rien à changer.
+Pour chaque image, il garde la conversion la plus légère qui ne se voit pas, d'après l'écart mesuré avec
+l'original (silhouette et couleur, `bestPixelize` dans `src/assets/pixel-grid.ts`) :
+
+- dessin à vrais gros pixels (la plupart des poses) : **Depix à l'identique**, une couleur par gros pixel,
+  sans rien déplacer ;
+- dessin fin (trait d'un pixel : quartiers, multimon, planches 32 bits) : palette limitée et alpha franc ;
+- planches 8 bits : grille fixe de 4 px (voir plus haut) ;
+- si même cela se voit, ou si l'image vit de sa transparence en dégradé (lueurs, effets d'attaque), elle est
+  gardée telle quelle.
+
+Le résultat est enregistré en **WebP sans perte** (aucun pixel ne bave ensuite). Le script peut être relancé :
+une image déjà sans perte est laissée. Les objets et PNJ de DKK sont déjà du vrai pixel art, les icônes aussi.
+Une image que l'atelier n'a pas su convertir proprement est listée dans `a-retravailler.json` (bouton
+« garder l'original ») : le script la saute, elle est retravaillée à la main.
+
 ## Objets de décor
 
 Les objets de DKK sont rangés par famille (`props/<id>/`), avec leurs variantes (`1.png`, `2.png`…, ou
