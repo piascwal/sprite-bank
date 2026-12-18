@@ -4,12 +4,11 @@
    limite de lignes ici : la jauge de l'atelier retient ce que l'IA a déjà réussi ou raté. */
 import { LOOK_NAME, lookOf, styleLine } from './anim-looks';
 import { LAYOUT, RULES, SHEET_BACKGROUND, rowText, sheetEffectsText } from './anim-sheets';
-import type { SheetAnimation, SheetSpec } from './anim-types';
+import { BASKET_SEP, type SheetAnimation, type SheetSpec } from './anim-types';
 import { VIEW_TEXT } from './anim-views';
 import type { Character } from './types';
 
-/** Séparateur entre l'identifiant de la planche et celui de l'animation, dans la planche combinée. */
-const SEP = '::';
+const SEP = BASKET_SEP;
 
 /** Seules les planches du personnage lui-même vont au panier (pas les effets seuls ni l'animal). */
 export const basketable = (sheet: SheetSpec): boolean =>

@@ -121,3 +121,6 @@ export function sheetAnimations(sheet: SheetSpec): SheetAnimation[] {
 
 /** Nombre d'images attendu sur chaque ligne de la planche générée, mouvement par mouvement. */
 export const rowFrames = (sheet: SheetSpec): number[][] => sheet.rows.map((row) => row.map((s) => s.frames));
+
+/** Séparateur entre l'identifiant de la planche et celui de l'animation, dans la planche combinée du panier. */
+export const BASKET_SEP = '::';

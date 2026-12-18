@@ -5,6 +5,8 @@
    Valeurs mesurées sur les planches de LOLO (déc. 2026) ; à compléter pour un nouveau mouvement qui
    n'est pas debout. */
 
+import { BASKET_SEP } from './anim-types';
+
 export const ANIM_HEIGHTS: Readonly<Record<string, number>> = {
   // accroupi
   accroupi: 0.75,
@@ -77,6 +79,8 @@ export const ANIM_HEIGHTS: Readonly<Record<string, number>> = {
   p8_sortir_eau: 0,
   p8_suspendu: 1.1,
   p8_suspendu_avance: 1.1,
+  // dans l'eau jusqu'à la taille : la taille vue varie trop
+  p8_flotte: 0,
   p8_se_hisser: 0,
   p8_liane: 1.1,
   p8_furtif: 0.8,
@@ -158,5 +162,11 @@ export const ANIM_HEIGHTS: Readonly<Record<string, number>> = {
   trebucher: 0,
 };
 
-/** Taille habituelle du personnage dans le mouvement `anim`, rapportée à sa taille debout. */
-export const animHeight = (anim: string): number => ANIM_HEIGHTS[anim] ?? 1;
+/** Taille habituelle du personnage dans le mouvement `anim`, rapportée à sa taille debout. Dans la planche
+    combinée du panier, le nom porte devant lui celui de sa planche (« planche::anim ») ; le look 16 bits
+    reprend les mouvements du 8 bits (p16_… se lit comme p8_…). */
+export function animHeight(anim: string): number {
+  const cut = anim.lastIndexOf(BASKET_SEP);
+  const name = cut < 0 ? anim : anim.slice(cut + BASKET_SEP.length);
+  return ANIM_HEIGHTS[name] ?? ANIM_HEIGHTS[name.replace(/^p16_/, 'p8_')] ?? 1;
+}

@@ -6,7 +6,7 @@ import { seg, type SheetSpec } from './anim-types';
 
 /** Rappel commun : la planche est dessinée, toujours la même. */
 const PLANCHE =
-  'la planche de skate est dessinée, toujours la même sur chaque image : une planche 8 bits simple (plateau, deux paires de roues), aux couleurs du personnage';
+  'chaque trick a sa propre image clé, jamais recopiée d’une autre ligne ; la planche de skate est dessinée, toujours la même sur chaque image : une planche 8 bits simple (plateau, deux paires de roues), aux couleurs du personnage';
 
 const skate = (
   spec: Omit<SheetSpec, 'family' | 'view' | 'priority'>,
@@ -86,14 +86,14 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Kickflip',
           4,
           12,
-          `il saute, le pied avant chasse la planche qui fait un tour complet sur sa longueur sous lui, il la rattrape des pieds et se réceptionne (${PLANCHE})`,
+          `il saute, le pied avant chasse la planche qui fait un tour complet sur sa longueur sous lui, il la rattrape des pieds et se réceptionne ; IMAGE CLÉ qui le distingue des autres tricks : image 2, planche inclinée sur le côté, ses roues tournées vers nous (${PLANCHE})`,
         ),
         seg(
           'p8_sk_heelflip',
           'Heelflip',
           4,
           12,
-          `comme un kickflip mais la planche tourne dans l’autre sens, chassée du talon (${PLANCHE})`,
+          `comme un kickflip mais la planche tourne dans l’autre sens, chassée du talon ; IMAGE CLÉ qui le distingue des autres tricks : image 2, planche inclinée de l’autre côté, son dessus (le grip) tourné vers nous, talon avant tendu (${PLANCHE})`,
         ),
       ],
       [
@@ -102,14 +102,14 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Pop shove-it',
           4,
           12,
-          `il saute et la planche fait un demi-tour à plat sous ses pieds (on la voit de dessus à mi-chemin), puis il retombe dessus (${PLANCHE})`,
+          `il saute et la planche fait un demi-tour à plat sous ses pieds (on la voit de dessus à mi-chemin), puis il retombe dessus ; IMAGE CLÉ qui le distingue des autres tricks : image 2, planche vue de dessus, en travers sous lui comme un trait court, roues invisibles (${PLANCHE})`,
         ),
         seg(
           'p8_sk_treflip',
           '360 flip',
           4,
           12,
-          `il saute haut, la planche tourne à la fois sur sa longueur et à plat, un tour complet, il la rattrape et se réceptionne (${PLANCHE})`,
+          `il saute haut, la planche tourne à la fois sur sa longueur et à plat, un tour complet, il la rattrape et se réceptionne ; IMAGE CLÉ qui le distingue des autres tricks : image 2, planche à la fois en travers et retournée, roues en haut (${PLANCHE})`,
         ),
       ],
       [
@@ -118,14 +118,14 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Hardflip',
           4,
           12,
-          `la planche se dresse verticalement entre ses jambes en tournant, puis revient à plat sous ses pieds (${PLANCHE})`,
+          `la planche se dresse verticalement entre ses jambes en tournant, puis revient à plat sous ses pieds ; IMAGE CLÉ qui le distingue des autres tricks : image 2, planche DEBOUT à la verticale entre ses jambes écartées (${PLANCHE})`,
         ),
         seg(
           'p8_sk_impossible',
           'Impossible',
           4,
           12,
-          `la planche s’enroule autour de son pied arrière, un tour complet de bout en bout, puis il retombe dessus (${PLANCHE})`,
+          `la planche s’enroule autour de son pied arrière, un tour complet de bout en bout, puis il retombe dessus ; IMAGE CLÉ qui le distingue des autres tricks : image 2, planche dressée verticalement derrière lui, enroulée autour de son pied arrière, pied avant levé (${PLANCHE})`,
         ),
       ],
     ],
@@ -141,14 +141,14 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Indy',
           3,
           8,
-          `en l’air, genoux repliés, la main arrière attrape le bord de la planche entre ses pieds côté orteils, puis il lâche (${PLANCHE})`,
+          `en l’air, genoux repliés, la main arrière attrape le bord de la planche entre ses pieds côté orteils, puis il lâche ; IMAGE CLÉ qui le distingue des autres tricks : image 2, main arrière sur le bord de la planche, au milieu, entre ses pieds (${PLANCHE})`,
         ),
         seg(
           'p8_sk_melon',
           'Melon',
           3,
           8,
-          `en l’air, la main avant passe entre les jambes et attrape le bord de la planche côté talons, puis il lâche (${PLANCHE})`,
+          `en l’air, la main avant passe entre les jambes et attrape le bord de la planche côté talons, puis il lâche ; IMAGE CLÉ qui le distingue des autres tricks : image 2, main avant tendue vers le bas entre ses jambes, sur le bord de la planche (${PLANCHE})`,
         ),
       ],
       [
@@ -157,14 +157,14 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Method',
           3,
           8,
-          `en l’air, il cambre le dos, ramène la planche derrière lui à hauteur de hanche, tenue de la main avant, l’autre bras tendu, puis il revient (${PLANCHE})`,
+          `en l’air, il cambre le dos, ramène la planche derrière lui à hauteur de hanche, tenue de la main avant, l’autre bras tendu, puis il revient ; IMAGE CLÉ qui le distingue des autres tricks : image 2, planche ramenée derrière ses fesses, presque verticale, dos cambré, bras libre tendu vers l’avant (${PLANCHE})`,
         ),
         seg(
           'p8_sk_stalefish',
           'Stalefish',
           3,
           8,
-          `en l’air, la main arrière passe derrière la jambe arrière et attrape le bord côté talons, puis il lâche (${PLANCHE})`,
+          `en l’air, la main arrière passe derrière la jambe arrière et attrape le bord côté talons, puis il lâche ; IMAGE CLÉ qui le distingue des autres tricks : image 2, bras arrière derrière sa jambe arrière, la main sur la planche (${PLANCHE})`,
         ),
       ],
       [
@@ -173,14 +173,14 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Nose grab',
           3,
           8,
-          `en l’air, il se penche en avant et attrape le bout avant de la planche, puis il lâche (${PLANCHE})`,
+          `en l’air, il se penche en avant et attrape le bout avant de la planche, puis il lâche ; IMAGE CLÉ qui le distingue des autres tricks : image 2, penché en avant, jambe avant pliée, main sur le BOUT AVANT, planche inclinée nez en haut (${PLANCHE})`,
         ),
         seg(
           'p8_sk_tailgrab',
           'Tail grab',
           3,
           8,
-          `en l’air, il se penche en arrière et attrape le bout arrière de la planche, puis il lâche (${PLANCHE})`,
+          `en l’air, il se penche en arrière et attrape le bout arrière de la planche, puis il lâche ; IMAGE CLÉ qui le distingue des autres tricks : image 2, penché en arrière, main sur le BOUT ARRIÈRE, planche inclinée queue en haut (${PLANCHE})`,
         ),
       ],
     ],
@@ -196,7 +196,7 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           '50-50',
           2,
           6,
-          `les deux axes de la planche posés sur un rail invisible, il glisse droit, bras écartés (${PLANCHE})`,
+          `les deux axes de la planche posés sur un rail invisible, il glisse droit, bras écartés ; IMAGE CLÉ qui le distingue des autres tricks : planche bien à plat, droite, debout bien droit (${PLANCHE})`,
           true,
         ),
         seg(
@@ -204,7 +204,7 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Boardslide',
           2,
           6,
-          `la planche en travers sur le rail (on voit le plateau de dessus), le milieu du plateau sur le rail, il glisse de côté (${PLANCHE})`,
+          `la planche en travers sur le rail (on voit le plateau de dessus), le milieu du plateau sur le rail, il glisse de côté ; IMAGE CLÉ qui le distingue des autres tricks : planche EN TRAVERS (vue de dessus, un trait court), corps tourné de face (${PLANCHE})`,
           true,
         ),
       ],
@@ -214,7 +214,7 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Noseslide',
           2,
           6,
-          `seul le bout avant de la planche frotte sur le rebord, l’arrière levé, le poids sur le pied avant (${PLANCHE})`,
+          `seul le bout avant de la planche frotte sur le rebord, l’arrière levé, le poids sur le pied avant ; IMAGE CLÉ qui le distingue des autres tricks : planche penchée nez en bas, queue levée haut, accroupi sur le pied avant (${PLANCHE})`,
           true,
         ),
         seg(
@@ -222,7 +222,7 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Crooked grind',
           2,
           6,
-          `sur l’axe avant seulement, la planche un peu de travers, l’arrière levé, penché vers l’avant (${PLANCHE})`,
+          `sur l’axe avant seulement, la planche un peu de travers, l’arrière levé, penché vers l’avant ; IMAGE CLÉ qui le distingue des autres tricks : planche penchée nez en bas et un peu en travers, il se penche vers l’avant, bras en avant (${PLANCHE})`,
           true,
         ),
       ],
@@ -255,7 +255,7 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Drop in',
           4,
           8,
-          `debout en haut d’une rampe invisible, l’arrière de la planche sur le rebord, il bascule le poids en avant et plonge dans la pente (${PLANCHE})`,
+          `debout en haut d’une rampe invisible, l’arrière de la planche sur le rebord, il bascule le poids en avant et plonge dans la pente ; IMAGE CLÉ qui le distingue des autres tricks : image 1, planche en bascule, roues avant en l’air au-dessus du vide (${PLANCHE})`,
         ),
         seg(
           'p8_sk_fakie',
@@ -272,7 +272,7 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Rock to fakie',
           4,
           8,
-          `en haut de la rampe, il pose le milieu de la planche sur le rebord, bascule l’avant par-dessus, puis repart en arrière (${PLANCHE})`,
+          `en haut de la rampe, il pose le milieu de la planche sur le rebord, bascule l’avant par-dessus, puis repart en arrière ; IMAGE CLÉ qui le distingue des autres tricks : image 2, planche à cheval sur le rebord, nez dans le vide (${PLANCHE})`,
         ),
         seg(
           'p8_sk_handplant',
@@ -288,14 +288,14 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Wallride',
           4,
           10,
-          `ollie vers un mur invisible à droite, il y roule à la verticale, roues contre le mur, puis retombe au sol (${PLANCHE})`,
+          `ollie vers un mur invisible à droite, il y roule à la verticale, roues contre le mur, puis retombe au sol ; IMAGE CLÉ qui le distingue des autres tricks : image 2, corps à l’horizontale, planche VERTICALE contre le mur à droite (${PLANCHE})`,
         ),
         seg(
           'p8_sk_boneless',
           'Boneless',
           3,
           10,
-          `il pose le pied avant au sol, attrape la planche de la main arrière, saute en l’air avec elle et la remet sous ses pieds (${PLANCHE})`,
+          `il pose le pied avant au sol, attrape la planche de la main arrière, saute en l’air avec elle et la remet sous ses pieds ; IMAGE CLÉ qui le distingue des autres tricks : image 2, un pied au sol, la planche tenue à la main au-dessus du sol (${PLANCHE})`,
         ),
       ],
     ],

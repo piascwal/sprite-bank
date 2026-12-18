@@ -6,7 +6,9 @@
    seulement réencodée en WebP sans perte, et sa fiche mise à jour.
    Les décors des personnages (stage*), les objets et PNJ de DKK (déjà du vrai pixel art) et les icônes ne
    sont pas touchés. Les images listées dans a-retravailler.json (« garder l'original » dans l'atelier)
-   sont sautées : Claude les retravaille à la main. */
+   sont sautées : Claude les retravaille à la main.
+   --forcer : convertit aussi les PNG et WebP sans perte donnés (planches du panier de l'atelier, exportées
+   sans conversion depuis la PR 84 : npx tsx scripts/alleger.ts --forcer animations/mat/p8_eau.webp). */
 import { existsSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import sharp from 'sharp';
@@ -17,6 +19,8 @@ const FOLDERS = ['characters', 'animations', 'multimons', 'monde-multimon', 'qua
 /** Nombre d'images converties par mode (bestPixelize). */
 const modes: Record<string, number> = {};
 const IMAGE = /\.(webp|png)$/i;
+/** --forcer : les images déjà sans perte sont converties elles aussi. */
+let force = false;
 
 /** Une image WebP sans perte commence par RIFF….WEBPVP8L. */
 const isLossless = (path: string): boolean => {
@@ -35,6 +39,7 @@ const encode = (img: Rgba, path: string) =>
     .toFile(path);
 
 function walk(dir: string): string[] {
+  if (!statSync(dir).isDirectory()) return IMAGE.test(dir) ? [dir] : [];
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
     return statSync(path).isDirectory() ? walk(path) : IMAGE.test(name) ? [path] : [];
@@ -44,13 +49,13 @@ function walk(dir: string): string[] {
 async function convert(path: string, keep: Set<string>): Promise<[number, number] | null> {
   const rel = relative(ROOT, path);
   if (keep.has(rel) || basename(path).startsWith('stage')) return null;
-  if (/\.webp$/i.test(path) && isLossless(path)) return null;
+  if (!force && /\.webp$/i.test(path) && isLossless(path)) return null;
   const before = statSync(path).size;
   const img = await decode(path);
   let out = img;
-  if (!/\.png$/i.test(path)) {
+  if (force || !/\.png$/i.test(path)) {
     // une lueur ou un effet vit de sa transparence en dégradé : laissé tel quel
-    if (softShare(img) > SOFT_LIMIT) return skip(rel, 'effet en transparence douce');
+    if (!force && softShare(img) > SOFT_LIMIT) return skip(rel, 'effet en transparence douce');
     // toutes les planches, 8 bits compris, gardent la grille de leur dessin : aucune réduction forcée
     // (la grille fixe de 4 px d'avant réduisait les dessins 8 bits détaillés et leur faisait perdre des traits)
     const best = bestPixelize(img);
@@ -89,7 +94,8 @@ function renameInSheets(path: string, name: string): void {
 async function main(): Promise<void> {
   const keepFile = join(ROOT, 'a-retravailler.json');
   const keep = new Set<string>(existsSync(keepFile) ? JSON.parse(readFileSync(keepFile, 'utf8')) : []);
-  const args = process.argv.slice(2);
+  force = process.argv.includes('--forcer');
+  const args = process.argv.slice(2).filter((a) => a !== '--forcer');
   const files = (args.length ? args : FOLDERS).flatMap((f) => walk(join(ROOT, f)));
   let before = 0;
   let after = 0;
