@@ -291,10 +291,16 @@ body.withSub #ui .screen {
   display: block;
   margin: 6px 0;
 }
-#tenuePane input,
+#tenuePane input[type='text'],
 #tenuePane textarea {
   width: 100%;
   box-sizing: border-box;
+  background: #1e153a;
+  border: 2px solid var(--ln);
+  border-radius: 8px;
+  padding: 9px 10px;
+  color: #fff;
+  font-size: 15px;
 }
 .tnGarde {
   display: block;

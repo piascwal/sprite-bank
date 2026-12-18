@@ -340,7 +340,7 @@ véhicule n'est jamais dessiné : le personnage mime, et le jeu pose le véhicul
 Un héros peut avoir d'autres **tenues** (plage, hiver…), choisies sous son nom dans la fiche. La tenue
 actuelle reste celle de `characters/<perso>/` et `animations/<perso>/` : rien ne change pour les jeux.
 Une autre tenue a son dossier `tenues/<perso>/<tenue>/` et sa fiche `tenues/<perso>/tenues.json`
-(`nom`, `description`, `garde` : son image de garde, `sheets` : ses planches, au gabarit commun). Son image
+(`nom`, `description`, `garde` : son image de garde, `sheets` : ses planches, au gabarit commun, et `reference: "photo"` quand son image de garde se fait d’après une photo de la personne plutôt que d’après son sprite, par exemple quand on ne voit pas son visage). Son image
 de garde se génère d'après l'image de garde actuelle, puis ses planches d'après l'image de garde de la
 tenue (`src/catalog/tenue-prompts.ts`). Les imports vont dans l'export global ; `npm run validate` vérifie
 le dossier. Les jeux ne copient pas encore les tenues : un jeu qui en voudra les demandera dans ses besoins.

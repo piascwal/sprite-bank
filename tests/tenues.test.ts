@@ -40,3 +40,13 @@ describe('tenues', () => {
     expect(file.tenues.plage!.sheets.vie_base!.file).toBe('plage/vie_base.webp');
   });
 });
+
+describe('tenue d’après une photo', () => {
+  it('demande la photo et l’image de garde actuelle, fond transparent', () => {
+    const prompt = buildTenueGardePrompt(char, { ...tenue, reference: 'photo' });
+    expect(prompt).toContain('photo de la vraie personne');
+    expect(prompt).toContain('« Plage » : short à fleurs, tongs');
+    expect(prompt).toContain('TRANSPARENT');
+    expect(prompt).not.toMatch(/magenta/i);
+  });
+});
