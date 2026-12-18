@@ -1,7 +1,14 @@
 /* Look 8 bits : le même personnage, simplifié comme sur les consoles 8 bits, en planches courtes (4 images
    au plus par animation). Vue de côté, tourné vers la droite, même gabarit que les autres planches
    (l'atelier les ramène à la même case et à la même taille debout). Les noms d'animation commencent par
-   p8_ pour qu'un jeu ne les confonde jamais avec celles du look 32 bits. */
+   p8_ pour qu'un jeu ne les confonde jamais avec celles du look 32 bits (p8_v_ pour les véhicules).
+   Ici, l'essentiel (base, actions) ; le reste de la bibliothèque est rangé par thème dans
+   anim-pixel8-emotions.ts, anim-pixel8-mouvements.ts, anim-pixel8-ensemble.ts et
+   anim-pixel8-skate.ts. */
+import { PIXEL8_TOGETHER_SHEETS } from './anim-pixel8-ensemble';
+import { PIXEL8_EMOTION_SHEETS } from './anim-pixel8-emotions';
+import { PIXEL8_MOVE_SHEETS } from './anim-pixel8-mouvements';
+import { PIXEL8_SKATE_SHEETS } from './anim-pixel8-skate';
 import { seg, type SheetSpec } from './anim-types';
 
 /** Au plus 4 images par animation dans le look 8 bits (vérifié par les tests). */
@@ -74,4 +81,9 @@ export const PIXEL8_SHEETS: readonly SheetSpec[] = [
       [seg('p8_victoire', 'Victoire', 2, 4, 'bras levés, il saute de joie sur place', true)],
     ],
   }),
+  // Émotions et vie intérieure, puis mouvements, puis les autres et les véhicules.
+  ...PIXEL8_EMOTION_SHEETS.map(pixel8),
+  ...PIXEL8_MOVE_SHEETS.map(pixel8),
+  ...PIXEL8_TOGETHER_SHEETS.map(pixel8),
+  ...PIXEL8_SKATE_SHEETS.map(pixel8),
 ];

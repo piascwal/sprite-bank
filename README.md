@@ -305,6 +305,29 @@ Le look **8 bits** a ses propres planches d'animation (groupe « De côté · Lo
 animation, au même gabarit que les autres planches. Ses animations s'appellent `p8_…` pour ne jamais se
 confondre avec celles du look 32 bits.
 
+C'est une bibliothèque complète, pensée pour qu'un jeu simple paraisse vivant par la seule variété des
+gestes (24 planches, près de 140 animations) :
+
+- **l'essentiel** (`anim-pixel8.ts`) : repos, marche, course, saut, grimper ; coup, lancer, touché, KO, victoire ;
+- **la vie intérieure** (`anim-pixel8-emotions.ts`) : émotions de base et fines, humeurs poussées à fond,
+  gestes d'attente, dialogue, sommeil. Une émotion se lit à la posture, puis à un petit symbole 8 bits
+  au-dessus de la tête (cœur, goutte, point d'exclamation, Z) : ce sont les seuls effets permis, et le prompt
+  les nomme (champ `effects` de la planche) ;
+- **les mouvements** (`anim-pixel8-mouvements.ts`) : saltos, roulade, chute ; plonger, nager ; escalader,
+  se suspendre, liane ; ramper, pousser, porter ; gags rétro (étourdi, électrocuté, aplati) ;
+- **avec les autres et en véhicule** (`anim-pixel8-ensemble.ts`) : tope-là, câlin, consoler, se disputer,
+  bousculer, entraîner par la main, l'autre personnage étant à droite et jamais dessiné (le jeu met deux
+  héros face à face, l'un en miroir) ; voiture, vélo, moto, skate, surf, cheval, véhicule jamais dessiné
+  (animations `p8_v_…`).
+- **le skate** (`anim-pixel8-skate.ts`, pour un jeu de skate 2D) : pousser, ollie, manual ; flips (kickflip,
+  heelflip, shove-it, 360 flip, hardflip, impossible) ; grabs (indy, melon, method, stalefish, nose, tail) ;
+  grinds et slides ; rampe (drop in, rock to fakie, handplant, wallride, boneless) ; ramasser, porter,
+  gamelles, fêter (animations `p8_sk_…`). Ici la planche est dessinée ; le rail, la rampe et le mur ne le
+  sont pas.
+
+Au panier de génération, un bloc 8 bits garde le style 8 bits (et ses effets permis), même mélangé à des
+planches 32 bits.
+
 ## Véhicules
 
 Les planches du groupe « De côté · Véhicules » (`src/catalog/anim-vehicules.ts`) animent le personnage

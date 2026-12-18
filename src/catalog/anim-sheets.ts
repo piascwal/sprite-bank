@@ -98,10 +98,16 @@ export const RULES =
   "Orientation : dans une même ligne, le sujet regarde TOUJOURS du côté indiqué, sur chaque image sans exception (aucune image retournée en miroir, même la dernière) ; un déplacement vers l'arrière se fait à reculons, toujours tourné du côté indiqué. Chaque coup de poing ou de pied part VERS L'AVANT, du côté où il regarde, jamais vers l'arrière, même quand le buste s'incline en arrière pour l'équilibre. " +
   'Les mouvements sont fluides : chaque image est une étape intermédiaire entre la précédente et la suivante ; une animation en boucle revient naturellement à sa première image.';
 
+/** Effets permis d'une planche qui en a : écrits dans le prompt, sauf pour une planche d'effets seuls. */
+export const sheetEffectsText = (sheet: SheetSpec): string =>
+  sheet.effects && sheet.subject !== 'effet'
+    ? ` Aucun autre effet spécial que ceux-ci : ${sheet.effects}.`
+    : '';
+
 export function buildSheetPrompt(char: Character, sheet: SheetSpec): string {
   const rows = sheet.rows.map((row, i) => rowText(row, i, sheet.rows[i - 1]));
   const effects = sheet.effects
-    ? ''
+    ? sheetEffectsText(sheet)
     : ' Aucun effet spécial (ni flammes, ni éclairs, ni énergie, ni traînées de mouvement, ni ombre au sol, ni onomatopées).';
   return [
     subjectIntro(char, sheet),
