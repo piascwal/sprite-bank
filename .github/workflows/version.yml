@@ -73,6 +73,7 @@ jobs:
           - { repo: foot-friends, workflow: pages.yml }
           - { repo: friend-toss, workflow: deploy.yml }
           - { repo: multix, workflow: deploy.yml }
+          - { repo: skate-aventure, workflow: deploy.yml }
           - { repo: smash-friends, workflow: deploy.yml }
           - { repo: twr-dfs-friend, workflow: pages.yml }
           - { repo: wrm-friends, workflow: deploy.yml }
