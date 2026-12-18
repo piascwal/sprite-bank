@@ -70,10 +70,9 @@ export function updatePanes(c: Character): void {
   const sprites = spriteCount(c.id) ? poses.filter((p) => hasSprite(c.id, p.key)).length : 0;
   $('#paneSpCount').textContent = `${sprites}/${poses.length}`;
   const anims = animCounts(c);
-  const redo = redoCountWith(c.id, importedSheets(c.id));
-  $('#paneAnCount').textContent = anims
-    ? `${anims.done}/${anims.total}${redo ? ` · ${redo} à régénérer` : ''}`
-    : '';
+  const { redo, check } = redoCountWith(c.id, importedSheets(c.id));
+  const todo = [redo ? `${redo} à régénérer` : '', check ? `${check} à vérifier` : ''].filter(Boolean);
+  $('#paneAnCount').textContent = anims ? [`${anims.done}/${anims.total}`, ...todo].join(' · ') : '';
   if (!anims) void preloadAnimations(c).then(() => current === c && updatePanes(c));
   renderResume(c);
   void countElements(c);

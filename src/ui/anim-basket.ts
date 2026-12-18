@@ -14,12 +14,15 @@ import {
   combinedSpec,
   sheetImages,
   splitAnimations,
+  warningsFor,
+  basketable,
 } from '../catalog/anim-basket';
 import { sheetById } from '../catalog/anim-sheets';
 import type { SheetSpec } from '../catalog/anim-types';
 import type { Character } from '../catalog/types';
 import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
-import { $, copyText, toast } from './dom';
+import { $, copyText } from './dom';
+import { importFailure } from '../assets/redo-list';
 import { rememberCopied } from './resume';
 
 const KEY = 'sb-basket';
@@ -53,7 +56,8 @@ export const basketIds = (c: Character): string[] => read<Record<string, string[
 export const basketSheets = (c: Character): SheetSpec[] =>
   basketIds(c)
     .map((id) => sheetById(c, id))
-    .filter((s): s is SheetSpec => !!s);
+    // une planche cochée avant qu'elle ne quitte le panier (véhicule dessiné) n'y compte plus
+    .filter((s): s is SheetSpec => !!s && basketable(s));
 
 export function setInBasket(c: Character, sheetId: string, on: boolean): void {
   const all = read<Record<string, string[]>>(KEY, {});
@@ -133,54 +137,121 @@ export function emptyBasket(c: Character): void {
   for (const id of basketIds(c)) setInBasket(c, id, false);
 }
 
-/** Découpe la planche combinée et range chaque bloc dans sa planche ; renvoie les planches importées. */
-export async function importBasket(c: Character, file: File): Promise<string[]> {
+/** Ce que l'import du panier a donné pour une planche. */
+export interface BasketResult {
+  id: string;
+  label: string;
+  /** Animations rangées (0 : aucune image trouvée pour cette planche, rien d'enregistré). */
+  animations: number;
+  warnings: string[];
+}
+
+type Whole = Awaited<ReturnType<typeof importSheet>>;
+type Parts = ReturnType<typeof splitAnimations> extends Map<string, infer V> ? V : never;
+
+/** Range un bloc de la planche combinée dans sa planche, et l'enregistre sur l'appareil. */
+async function storeBlock(
+  c: Character,
+  sheet: SheetSpec,
+  parts: Parts,
+  image: ImageBitmap,
+  whole: Whole,
+  extra: { warnings: string[]; file: File },
+): Promise<void> {
+  const { frameWidth: w, frameHeight: h } = whole.entry;
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, ...parts.map((p) => p.animation.frames)) * w;
+  canvas.height = parts.length * h;
+  const ctx = canvas.getContext('2d')!;
+  for (const p of parts)
+    ctx.drawImage(image, 0, p.from * h, canvas.width, h, 0, p.animation.row * h, canvas.width, h);
+  // une planche 8 bits du panier passe en vrai pixel art à part, avec sa propre palette
+  const pixel = sheet.family === 'pixel8';
+  const converted = pixel ? pixelizeCanvas(canvas, w, h, PIXEL8_NORM.standing / ANIM_NORM.standing) : null;
+  const blob = converted ? await encodeImage(converted.canvas, 'pixel') : await encodeImage(canvas, 'sprite');
+  if (converted?.warning) extra.warnings.push(converted.warning);
+  const entry = {
+    ...whole.entry,
+    file: `${sheet.id}.${extensionOf(blob)}`,
+    label: sheet.label,
+    family: sheet.family,
+    view: sheet.view,
+    animations: parts.map((p) => p.animation),
+  };
+  if (pixel) entry.hauteurDebout = PIXEL8_NORM.standing;
+  if (sheet.family !== 'style') delete entry.style;
+  const { warnings, file } = extra;
+  // une alerte : l'image combinée d'origine part aussi à l'export (une seule fois pour tout le panier)
+  const imported: ImportedSheet = {
+    blob,
+    entry,
+    warnings,
+    ...(keepsSource(warnings) ? { source: file } : {}),
+  };
+  await saveImportedSheet(c.id, sheet.id, imported);
+}
+
+/**
+ * Découpe la planche combinée et range chaque bloc dans sa planche, en disant où il en est.
+ * @param progress appelé à chaque étape, avec un texte court à afficher
+ */
+export async function importBasket(
+  c: Character,
+  file: File,
+  progress: (step: string) => void = () => {},
+): Promise<BasketResult[]> {
   const sheets = basketSheets(c);
   if (!sheets.length) return [];
+  progress('Fond retiré, images retrouvées…');
   const whole = await importSheet(file, combinedSpec(sheets), c.styleId, false);
   const image = await createImageBitmap(whole.blob);
-  const { frameWidth: w, frameHeight: h } = whole.entry;
   const split = splitAnimations(whole.entry.animations, sheets);
-  for (const sheet of sheets) {
+  const results: BasketResult[] = [];
+  for (const [i, sheet] of sheets.entries()) {
+    progress(`Planche ${i + 1}/${sheets.length} : ${sheet.label}…`);
     const parts = split.get(sheet.id) ?? [];
-    const canvas = document.createElement('canvas');
-    canvas.width = Math.max(1, ...parts.map((p) => p.animation.frames)) * w;
-    canvas.height = Math.max(1, parts.length) * h;
-    const ctx = canvas.getContext('2d')!;
-    for (const p of parts)
-      ctx.drawImage(image, 0, p.from * h, canvas.width, h, 0, p.animation.row * h, canvas.width, h);
-    // une planche 8 bits du panier passe en vrai pixel art à part, avec sa propre palette
-    const pixel = sheet.family === 'pixel8';
-    const converted = pixel ? pixelizeCanvas(canvas, w, h, PIXEL8_NORM.standing / ANIM_NORM.standing) : null;
-    const blob = converted
-      ? await encodeImage(converted.canvas, 'pixel')
-      : await encodeImage(canvas, 'sprite');
-    const warnings = [...whole.warnings, ...(converted?.warning ? [converted.warning] : [])];
-    const entry = {
-      ...whole.entry,
-      file: `${sheet.id}.${extensionOf(blob)}`,
-      label: sheet.label,
-      family: sheet.family,
-      view: sheet.view,
-      animations: parts.map((p) => p.animation),
-    };
-    if (pixel) entry.hauteurDebout = PIXEL8_NORM.standing;
-    if (sheet.family !== 'style') delete entry.style;
-    // une alerte : l'image combinée d'origine part aussi à l'export (une seule fois pour tout le panier)
-    const imported: ImportedSheet = {
-      blob,
-      entry,
-      warnings,
-      ...(keepsSource(warnings) ? { source: file } : {}),
-    };
-    await saveImportedSheet(c.id, sheet.id, imported);
+    // chaque planche ne garde que ses alertes : une voisine ratée ne la rend pas douteuse
+    const warnings = warningsFor(whole.warnings, sheets, sheet);
+    if (parts.length) await storeBlock(c, sheet, parts, image, whole, { warnings, file });
+    results.push({ id: sheet.id, label: sheet.label, animations: parts.length, warnings });
   }
-  const ok = recordResult(basketImages(sheets), whole.warnings);
-  toast(
-    ok
-      ? `Planche combinée rangée dans ${sheets.length} planches`
-      : 'Planche rangée, mais des images manquent : à vérifier',
-  );
+  recordResult(basketImages(sheets), whole.warnings);
   emptyBasket(c);
-  return sheets.map((s) => s.id);
+  return results;
+}
+
+/** Pendant l'import du panier : le volet reste ouvert et dit ce qui se passe. */
+export function showBasketBusy(step: string): void {
+  const panel = $('#anBasket');
+  panel.innerHTML = `<h3>IMPORT DU PANIER</h3>
+    <p class="bkBusy"><span class="spin" aria-hidden="true"></span>${escapeHtml(step)}</p>
+    <p class="note">Ne ferme pas : la découpe et le pixel art prennent quelques secondes par planche.</p>`;
+  if (!sheetOpen(panel)) openSheet(panel);
+}
+
+function resultHtml(r: BasketResult): string {
+  const [cls, text] = !r.animations
+    ? ['bad', 'RIEN TROUVÉ']
+    : importFailure(r.warnings)
+      ? ['check', 'À VÉRIFIER']
+      : r.warnings.length
+        ? ['ok', 'RETOUCHÉE']
+        : ['ok', 'OK'];
+  const detail = r.animations
+    ? `${r.animations} animation${r.animations > 1 ? 's' : ''} rangée${r.animations > 1 ? 's' : ''}`
+    : 'aucune image de cette planche dans l’image importée : rien enregistré';
+  const see = r.animations ? `<button class="nav sm" data-basket="see" data-id="${r.id}">VOIR</button>` : '';
+  return `<div class="bkItem bkRes"><span class="anTag ${cls}">${text}</span><span>${escapeHtml(r.label)}<small>${detail}</small></span>${see}</div>`;
+}
+
+/** Après l'import du panier : chaque planche, ce qu'elle a donné, et VOIR pour ouvrir son aperçu. */
+export function showBasketResults(results: readonly BasketResult[]): void {
+  const panel = $('#anBasket');
+  const saved = results.filter((r) => r.animations).length;
+  panel.innerHTML = `<h3>PANIER IMPORTÉ <small>${saved}/${results.length} planche${results.length > 1 ? 's' : ''} enregistrée${saved > 1 ? 's' : ''}</small></h3>
+    ${results.map(resultHtml).join('')}
+    <p class="note">VOIR ouvre l'aperçu animé (zoom avant et arrière). Une planche À VÉRIFIER : regarde-la, puis
+      régénère-la ou exporte-la telle quelle pour avoir l'avis de Claude.</p>
+    <div class="row"><button class="nav sm alt" data-basket="close">FERMER</button></div>`;
+  if (!sheetOpen(panel)) openSheet(panel);
 }

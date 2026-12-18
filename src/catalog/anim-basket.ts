@@ -37,6 +37,35 @@ export function combinedSpec(sheets: readonly SheetSpec[]): SheetSpec {
   };
 }
 
+/**
+ * Les alertes de la planche combinée qui concernent une de ses planches : celles de ses lignes (« Ligne N »,
+ * numérotées dans l'image combinée) et de ses animations (« Nom »), plus les alertes générales. Sans ce tri,
+ * une planche réussie serait marquée à vérifier à cause de sa voisine.
+ */
+export function warningsFor(
+  warnings: readonly string[],
+  sheets: readonly SheetSpec[],
+  sheet: SheetSpec,
+): string[] {
+  let first = 0;
+  for (const s of sheets) {
+    if (s.id === sheet.id) break;
+    first += s.rows.length;
+  }
+  const labels = new Set(sheet.rows.flat().map((g) => g.label));
+  const known = new Set(sheets.flatMap((s) => s.rows.flat().map((g) => g.label)));
+  return warnings.filter((w) => {
+    const line = /^Ligne (\d+) /.exec(w);
+    if (line) {
+      const r = Number(line[1]) - 1;
+      return r >= first && r < first + sheet.rows.length;
+    }
+    const name = /^« (.+?) »/.exec(w)?.[1];
+    if (name && known.has(name)) return labels.has(name);
+    return true;
+  });
+}
+
 /** Les animations de la grande planche découpée, rendues à chaque planche (lignes renumérotées). */
 export function splitAnimations(
   animations: readonly SheetAnimation[],

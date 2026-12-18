@@ -1,7 +1,8 @@
 /* Planches à refaire (animations/a-refaire.json) : à l'intégration d'un export, une planche abîmée (taille
    fausse, pixels en pâtés, dessin irrégulier) y est listée avec la raison, par personnage. L'atelier la marque
    « à régénérer » jusqu'à ce qu'une nouvelle version soit importée puis intégrée (Claude retire alors la ligne).
-   Un import fait sur l'appareil qui a raté (images manquantes, coupées ou déplacées) est marqué de même. */
+   Un import fait sur l'appareil aux alertes graves (images manquantes, coupées ou déplacées) est marqué
+   « à vérifier » : Mathieu choisit de le régénérer ou de l'exporter pour avis. */
 
 /** Par personnage, puis par planche : la raison. */
 export type RedoList = Record<string, Record<string, string>>;
@@ -44,26 +45,28 @@ function grave(warning: string): boolean {
 export function importFailure(warnings: readonly string[]): string | null {
   const bad = warnings.filter(grave);
   if (!bad.length) return null;
-  return `Import raté (${bad.length} alerte${bad.length > 1 ? 's' : ''} grave${bad.length > 1 ? 's' : ''}, par exemple ${bad[0]}) : régénérer la planche, ou la réimporter si l'atelier a été corrigé depuis`;
+  return `Import douteux (${bad.length} alerte${bad.length > 1 ? 's' : ''} grave${bad.length > 1 ? 's' : ''}, par exemple ${bad[0]}). Regarde l'aperçu : si c'est bien, exporte-la et Claude donnera son avis ; sinon régénère-la`;
 }
+
+type Local = { warnings: readonly string[] };
 
 /**
- * Pourquoi la planche est à régénérer : l'import fait sur cet appareil s'il a raté (il remplace la version
- * de la banque), sinon la liste de la banque. Null si rien à refaire.
+ * Pourquoi la planche est à régénérer (liste de la banque), ou null. Un import fait sur cet appareil la
+ * remplace : il est jugé à part (importFailure, « à vérifier »).
  */
-export function sheetRedo(
-  charId: string,
-  sheetId: string,
-  local?: { warnings: readonly string[] },
-): string | null {
-  return local ? importFailure(local.warnings) : redoReason(charId, sheetId);
-}
+export const sheetRedo = (charId: string, sheetId: string, local?: Local): string | null =>
+  local ? null : redoReason(charId, sheetId);
 
-/** Nombre de planches à régénérer d'un personnage, imports de cet appareil compris. */
+/** Ce qu'il faut regarder : à régénérer (banque) ou import douteux (appareil). */
+export const sheetTodo = (charId: string, sheetId: string, local?: Local): string | null =>
+  sheetRedo(charId, sheetId, local) ?? (local ? importFailure(local.warnings) : null);
+
+/** Planches à régénérer et imports à vérifier d'un personnage. */
 export function redoCountWith(
   charId: string,
-  local: ReadonlyMap<string, { warnings: readonly string[] }>,
-): number {
-  const ids = new Set([...Object.keys(list[charId] ?? {}), ...local.keys()]);
-  return [...ids].filter((id) => sheetRedo(charId, id, local.get(id))).length;
+  local: ReadonlyMap<string, Local>,
+): { redo: number; check: number } {
+  const redo = Object.keys(list[charId] ?? {}).filter((id) => !local.has(id)).length;
+  const check = [...local.values()].filter((l) => importFailure(l.warnings)).length;
+  return { redo, check };
 }

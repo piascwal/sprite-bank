@@ -10,7 +10,7 @@ import { heroGames, wantedPoses, wantsElement, wantsSheet } from '../catalog/gam
 import { roster } from '../catalog/roster';
 import { SPRITE_BY_KEY } from '../catalog/sprite-poses';
 import type { Character, GameNeeds } from '../catalog/types';
-import { sheetRedo } from '../assets/redo-list';
+import { sheetTodo } from '../assets/redo-list';
 import { animCounts, hasSheet, preloadAnimations } from './animations';
 import { $, on } from './dom';
 import { HERO_QUARTIER, isHeroElement } from './quartiers';
@@ -51,7 +51,7 @@ async function statusOf(c: Character, game: GameNeeds | undefined): Promise<Hero
     ? sheetsFor(c).filter(
         (s) =>
           wantsSheet(s, game) &&
-          (!hasSheet(c.id, s.id) || !!sheetRedo(c.id, s.id, importedSheets(c.id).get(s.id))),
+          (!hasSheet(c.id, s.id) || !!sheetTodo(c.id, s.id, importedSheets(c.id).get(s.id))),
       ).length
     : 0;
   const mine = (e: { id: string; category: string; hero?: string }) => e.hero === c.id && isHeroElement(e);
