@@ -154,7 +154,6 @@ l'original (silhouette et couleur, `bestPixelize` dans `src/assets/pixel-grid.ts
 - dessin à vrais gros pixels (la plupart des poses) : **Depix à l'identique**, une couleur par gros pixel,
   sans rien déplacer ;
 - dessin fin (trait d'un pixel : quartiers, multimon, planches 32 bits) : palette limitée et alpha franc ;
-- planches 8 bits : grille fixe de 4 px (voir plus haut) ;
 - si même cela se voit, ou si l'image vit de sa transparence en dégradé (lueurs, effets d'attaque), elle est
   gardée telle quelle.
 
@@ -168,7 +167,7 @@ jeux qui citent encore un nom en `.png` demandent d'abord le `.webp`. Les icône
 À l'import d'une planche d'animation (ou d'une planche de tenue), l'atelier montre l'**avant** et l'**après**
 (agrandis sans lissage, zoom réglable) et l'écart mesuré avec l'original. Trois réglages, recalculés à chaque
 changement : le nombre de **couleurs** de la palette commune, **chercher la grille du dessin** (sinon lecture
-directe sur la grille fixe en 8 bits, ou grille de 1 px en 32 bits) et **retirer les pixels seuls**. Un
+directe sur une grille de 1 px) et **retirer les pixels seuls**. Un
 avertissement dit ce qui risque de se voir (gros pixels irréguliers, transparence en dégradé, écart visible).
 La planche est enregistrée sans perte (PNG ; WebP sans perte une fois dans la banque). Le panier combiné, lui,
 convertit sans demander (réglages par défaut).
@@ -385,16 +384,14 @@ gestes (24 planches, près de 140 animations) :
 
 **Vrai pixel art.** L'IA dessine du « faux » pixel art : de gros pixels presque réguliers, mais aux bords
 flous, avec des milliers de nuances et une transparence en dégradé, qui bave une fois agrandi. À l'import,
-l'atelier passe donc chaque planche 8 bits par le cœur de **Depix** (dépôt `pix-pixelart`, copié dans
-`src/vendor/depix/`, voir `src/assets/pixel-grid.ts`) : grille du dessin retrouvée case par case, une couleur
-par pixel du dessin, palette commune à toute la planche (32 couleurs), alpha franc, poussières retirées, puis
-recalage sur une grille fixe de 4 px. La planche est enregistrée en **PNG sans perte**. Gabarit 8 bits
-(`animations/norme.json`, champ `pixel8`) : même case et même sol que les autres planches, personnage debout
-de 40 pixels de dessin (160 px), la taille que l'IA dessine d'elle-même, pour ne presque pas rééchantillonner
-le dessin. Un jeu agrandit ces planches **au plus proche voisin** (`imageSmoothingEnabled = false`,
-`image-rendering: pixelated`), idéalement d'un facteur entier : elles restent nettes à toute taille. Une
-planche sans gros pixels réguliers (dessin trop détaillé, pixels de tailles mélangées) est signalée à
-l'import : mieux vaut la régénérer.
+l'atelier passe chaque planche, 8 bits compris, par le cœur de **Depix** (dépôt `pix-pixelart`, copié dans
+`src/vendor/depix/`, voir `src/assets/pixel-grid.ts`) : grille du dessin retrouvée **à sa vraie taille**, une
+couleur par pixel du dessin, palette limitée, alpha franc, poussières retirées. La planche est enregistrée sans
+perte. Gabarit 8 bits (`animations/norme.json`, champ `pixel8`) : le même que les autres planches (192 px
+debout). Le 18/12, une conversion sur une grille fixe de 4 px (160 px debout) réduisait les dessins 8 bits
+détaillés et leur faisait perdre des traits : abandonnée, ces planches (`ancienneHauteur`) sont signalées par la
+vérification et à réimporter depuis l'image générée d'origine. Un jeu agrandit ces planches **au plus proche voisin** (`imageSmoothingEnabled = false`,
+`image-rendering: pixelated`), idéalement d'un facteur entier : elles restent nettes à toute taille.
 
 **Look 16 bits** (`src/catalog/anim-pixel16.ts`, groupe « De côté · Look 16 bits ») : les mêmes planches que le
 8 bits, en pixel art fin façon consoles 16 bits (petits pixels nets, ombrages en aplats). Planches et animations

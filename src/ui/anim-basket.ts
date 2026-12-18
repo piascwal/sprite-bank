@@ -2,8 +2,7 @@
    prompt, et l'image obtenue est découpée puis rangée dans chaque planche. Une jauge dit combien d'images
    l'IA a déjà réussi en une fois (et à partir de combien elle a raté), sans rien interdire. */
 import { keepsSource } from '../assets/import-sources';
-import { importSheet, pixelizeCanvas, type ImportedSheet } from '../assets/sheet-import';
-import { ANIM_NORM, PIXEL8_NORM } from '../assets/sheet-norm';
+import { importSheet, type ImportedSheet } from '../assets/sheet-import';
 import { saveImportedSheet } from '../assets/sheet-store';
 import { encodeImage, extensionOf } from '../assets/image-codec';
 import { escapeHtml } from '../core/text';
@@ -165,11 +164,8 @@ async function storeBlock(
   const ctx = canvas.getContext('2d')!;
   for (const p of parts)
     ctx.drawImage(image, 0, p.from * h, canvas.width, h, 0, p.animation.row * h, canvas.width, h);
-  // une planche 8 bits du panier passe en vrai pixel art à part, avec sa propre palette
-  const pixel = sheet.family === 'pixel8';
-  const converted = pixel ? pixelizeCanvas(canvas, w, h, PIXEL8_NORM.standing / ANIM_NORM.standing) : null;
-  const blob = converted ? await encodeImage(converted.canvas, 'pixel') : await encodeImage(canvas, 'sprite');
-  if (converted?.warning) extra.warnings.push(converted.warning);
+  // enregistrée sans perte : la conversion en vrai pixel art, à la grille du dessin, se fait à l'intégration
+  const blob = await encodeImage(canvas, 'pixel');
   const entry = {
     ...whole.entry,
     file: `${sheet.id}.${extensionOf(blob)}`,
@@ -178,7 +174,6 @@ async function storeBlock(
     view: sheet.view,
     animations: parts.map((p) => p.animation),
   };
-  if (pixel) entry.hauteurDebout = PIXEL8_NORM.standing;
   if (sheet.family !== 'style') delete entry.style;
   const { warnings, file } = extra;
   // une alerte : l'image combinée d'origine part aussi à l'export (une seule fois pour tout le panier)

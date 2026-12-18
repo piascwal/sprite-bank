@@ -60,3 +60,11 @@ describe('réglages du vrai pixel art à l’import', () => {
     expect(warning).toMatch(/transparence/);
   });
 });
+
+describe('8 bits sans réduction forcée', () => {
+  it('même gabarit que les autres planches : le dessin n’est jamais réduit à une grille fixe', async () => {
+    const { ANIM_NORM, normFor } = await import('../src/assets/sheet-norm');
+    expect(normFor('pixel8').standing).toBe(ANIM_NORM.standing);
+    expect(choicesFor('pixel8')).toEqual(choicesFor('vie'));
+  });
+});

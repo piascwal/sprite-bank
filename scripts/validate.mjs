@@ -276,9 +276,11 @@ function checkSheetGrid(id, key, s, path) {
     ...(pixel8 ? { hauteurDebout: NORME.pixel8.hauteurDebout } : {}),
     ...(vehicule ? { frameWidth: NORME.vehicule.frameWidth } : {}),
   };
-  if (pixel8 && s.hauteurDebout === NORME.hauteurDebout) {
+  // conversion du 18/12 sur une grille fixe de 4 px (personnage réduit à 160 px) : tolérée, à réimporter
+  const ancienne = pixel8 && s.hauteurDebout === NORME.pixel8.ancienneHauteur;
+  if (ancienne) {
     warnings.push(
-      `animations ${id} : planche 8 bits « ${key} » pas encore en vrai pixel art : la régénérer, puis l'importer avec l'atelier`,
+      `animations ${id} : planche 8 bits « ${key} » réduite par l'ancienne conversion (${s.hauteurDebout} px) : réimporter l'image générée d'origine`,
     );
   } else if (pixel8 && !lossless(path))
     errors.push(
@@ -293,7 +295,7 @@ function checkSheetGrid(id, key, s, path) {
   for (const field of ['frameWidth', 'frameHeight', 'sol', 'hauteurDebout'])
     if (
       s[field] !== norme[field] &&
-      !(pixel8 && field === 'hauteurDebout' && s[field] === NORME.hauteurDebout) &&
+      !(ancienne && field === 'hauteurDebout') &&
       !(ancienVehicule && field === 'frameWidth')
     )
       errors.push(

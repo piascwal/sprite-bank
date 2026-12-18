@@ -5,9 +5,10 @@
   "hauteurDebout": 192,
   "sol": 248,
   "pixel8": {
-    "description": "Look 8 bits (planches p8_*) : vrai pixel art, un pixel du dessin = un bloc de « pixel » × « pixel » pixels de la planche. Le personnage debout y fait 40 pixels de dessin (160 px), la taille que l'IA dessine d'elle-même en 8 bits : la planche n'est presque pas rééchantillonnée. Même case et même ligne de sol que les autres planches.",
+    "description": "Look 8 bits (planches p8_*) : même gabarit que les autres planches (personnage debout de 192 px). Le dessin garde sa propre grille de pixels, retrouvée à l'import (aucune réduction forcée). « ancienneHauteur » : taille debout de la conversion du 18/12 sur une grille fixe de 4 px, qui réduisait les dessins détaillés ; ces planches sont tolérées mais à réimporter.",
     "pixel": 4,
-    "hauteurDebout": 160
+    "hauteurDebout": 192,
+    "ancienneHauteur": 160
   },
   "vehicule": {
     "description": "Planches avec véhicule dessiné (voiture, vélo, cheval…) : case deux fois plus large, même hauteur, même sol et même taille du personnage.",
