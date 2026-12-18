@@ -733,7 +733,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 160,
+      "hauteurDebout": 192,
       "animations": [
         {
           "name": "p8_joie",
@@ -784,7 +784,7 @@
           "loop": true
         }
       ],
-      "updated": 1797588530004,
+      "updated": 1797626272442,
       "file": "p8_emotions.webp"
     },
     "p8_attente": {
@@ -795,7 +795,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 160,
+      "hauteurDebout": 192,
       "animations": [
         {
           "name": "p8_regarde_autour",
@@ -846,7 +846,7 @@
           "loop": true
         }
       ],
-      "updated": 1797596191114,
+      "updated": 1797626272442,
       "file": "p8_attente.webp"
     },
     "p8_dialogue": {
@@ -857,7 +857,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 160,
+      "hauteurDebout": 192,
       "animations": [
         {
           "name": "p8_parle",
@@ -908,7 +908,7 @@
           "loop": false
         }
       ],
-      "updated": 1797596191114,
+      "updated": 1797626272442,
       "file": "p8_dialogue.webp"
     },
     "p8_deux_roues": {
@@ -973,7 +973,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 160,
+      "hauteurDebout": 192,
       "animations": [
         {
           "name": "p8_tope",
@@ -1024,7 +1024,7 @@
           "loop": false
         }
       ],
-      "updated": 1797596533314,
+      "updated": 1797626274469,
       "file": "p8_ensemble.webp"
     },
     "p8_escalade": {
@@ -1035,7 +1035,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 160,
+      "hauteurDebout": 192,
       "animations": [
         {
           "name": "p8_escalade_mur",
@@ -1078,7 +1078,7 @@
           "loop": true
         }
       ],
-      "updated": 1797596473932,
+      "updated": 1797626275327,
       "file": "p8_escalade.webp"
     },
     "p8_glisse": {
@@ -1143,7 +1143,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 160,
+      "hauteurDebout": 192,
       "animations": [
         {
           "name": "p8_pleurs",
@@ -1194,7 +1194,7 @@
           "loop": true
         }
       ],
-      "updated": 1797596373274,
+      "updated": 1797626276793,
       "file": "p8_humeurs.webp"
     },
     "p8_skate_base": {
@@ -1205,7 +1205,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 160,
+      "hauteurDebout": 192,
       "animations": [
         {
           "name": "p8_sk_pousse",
@@ -1256,7 +1256,7 @@
           "loop": false
         }
       ],
-      "updated": 1797596191114,
+      "updated": 1797626273385,
       "file": "p8_skate_base.webp"
     },
     "p8_skate_vie": {
@@ -1267,7 +1267,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 160,
+      "hauteurDebout": 192,
       "animations": [
         {
           "name": "p8_sk_kickup",
@@ -1318,7 +1318,7 @@
           "loop": true
         }
       ],
-      "updated": 1797596373274,
+      "updated": 1797626276793,
       "file": "p8_skate_vie.webp"
     },
     "p8_voiture": {
@@ -1383,7 +1383,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 160,
+      "hauteurDebout": 192,
       "animations": [
         {
           "name": "p8_salto_avant",
@@ -1434,7 +1434,7 @@
           "loop": false
         }
       ],
-      "updated": 1797596473932,
+      "updated": 1797626275327,
       "file": "p8_acrobaties.webp"
     },
     "p8_deplacements": {
@@ -1445,7 +1445,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 160,
+      "hauteurDebout": 192,
       "animations": [
         {
           "name": "p8_furtif",
@@ -1496,8 +1496,518 @@
           "loop": true
         }
       ],
-      "updated": 1797596533314,
+      "updated": 1797626274469,
       "file": "p8_deplacements.webp"
+    },
+    "p8_sommeil": {
+      "label": "8 bits : bâiller, s’asseoir, dormir",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_baille",
+          "label": "Bâiller",
+          "row": 0,
+          "frames": 3,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_assis",
+          "label": "Assis par terre",
+          "row": 1,
+          "frames": 2,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "p8_endormir",
+          "label": "S’endormir",
+          "row": 2,
+          "frames": 3,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_dort",
+          "label": "Dormir",
+          "row": 3,
+          "frames": 2,
+          "fps": 2,
+          "loop": true
+        },
+        {
+          "name": "p8_reveil",
+          "label": "Se réveiller",
+          "row": 4,
+          "frames": 4,
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "updated": 1797626275327,
+      "file": "p8_sommeil.webp"
+    },
+    "p8_eau": {
+      "label": "8 bits : plonger, nager, sous l’eau",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_plongeon",
+          "label": "Plonger",
+          "row": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_nage",
+          "label": "Nager en surface",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_nage_dessous",
+          "label": "Nager sous l’eau",
+          "row": 2,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_flotte",
+          "label": "Faire du surplace",
+          "row": 3,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_boit_tasse",
+          "label": "Boire la tasse",
+          "row": 4,
+          "frames": 3,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_sortir_eau",
+          "label": "Sortir de l’eau",
+          "row": 5,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797626275327,
+      "file": "p8_eau.webp"
+    },
+    "p8_gags": {
+      "label": "8 bits : assommé, électrocuté, brûlé, aplati",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_etourdi",
+          "label": "Étourdi",
+          "row": 0,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_electrocute",
+          "label": "Électrocuté",
+          "row": 1,
+          "frames": 2,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "p8_brule",
+          "label": "Fesses brûlées",
+          "row": 2,
+          "frames": 2,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_glisse_tombe",
+          "label": "Glisser et tomber",
+          "row": 3,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_aplati",
+          "label": "Aplati",
+          "row": 4,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_defaite_retro",
+          "label": "Perdre une vie",
+          "row": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "updated": 1797626280865,
+      "file": "p8_gags.webp"
+    },
+    "p8_ensemble_2": {
+      "label": "8 bits : chuchoter, se disputer, bousculer",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_chuchoter",
+          "label": "Chuchoter",
+          "row": 0,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_dispute",
+          "label": "Se disputer",
+          "row": 1,
+          "frames": 2,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_bousculer",
+          "label": "Bousculer",
+          "row": 2,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_bouscule",
+          "label": "Être bousculé",
+          "row": 3,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797626280865,
+      "file": "p8_ensemble_2.webp"
+    },
+    "p16_ensemble": {
+      "label": "16 bits : tope-là, câlin, donner, aider",
+      "family": "pixel16",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p16_tope",
+          "label": "Tope-là",
+          "row": 0,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p16_poignee_main",
+          "label": "Serrer la main",
+          "row": 1,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p16_calin",
+          "label": "Câlin",
+          "row": 2,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "p16_consoler",
+          "label": "Consoler",
+          "row": 3,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p16_donner",
+          "label": "Donner",
+          "row": 4,
+          "frames": 2,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "p16_aider",
+          "label": "Aider à se relever",
+          "row": 5,
+          "frames": 2,
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "updated": 1797626278478,
+      "file": "p16_ensemble.webp"
+    },
+    "p16_voiture": {
+      "label": "16 bits : monter en voiture, conduire",
+      "family": "pixel16",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 512,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p16_v_monter",
+          "label": "Monter en voiture",
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p16_v_conduire",
+          "label": "Conduire",
+          "row": 1,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p16_v_klaxon",
+          "label": "Klaxonner",
+          "row": 2,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p16_v_secoue",
+          "label": "Route qui secoue",
+          "row": 3,
+          "frames": 2,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p16_v_descendre",
+          "label": "Descendre de voiture",
+          "row": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797626278834,
+      "file": "p16_voiture.webp"
+    },
+    "p16_gags": {
+      "label": "16 bits : assommé, électrocuté, brûlé, aplati",
+      "family": "pixel16",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p16_etourdi",
+          "label": "Étourdi",
+          "row": 0,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p16_electrocute",
+          "label": "Électrocuté",
+          "row": 1,
+          "frames": 2,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "p16_brule",
+          "label": "Fesses brûlées",
+          "row": 2,
+          "frames": 2,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p16_glisse_tombe",
+          "label": "Glisser et tomber",
+          "row": 3,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p16_aplati",
+          "label": "Aplati",
+          "row": 4,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p16_defaite_retro",
+          "label": "Perdre une vie",
+          "row": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "updated": 1797626279497,
+      "file": "p16_gags.webp"
+    },
+    "p16_ensemble_2": {
+      "label": "16 bits : chuchoter, se disputer, bousculer",
+      "family": "pixel16",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p16_chuchoter",
+          "label": "Chuchoter",
+          "row": 0,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p16_dispute",
+          "label": "Se disputer",
+          "row": 1,
+          "frames": 2,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p16_bousculer",
+          "label": "Bousculer",
+          "row": 2,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p16_bouscule",
+          "label": "Être bousculé",
+          "row": 3,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p16_entrainer",
+          "label": "Entraîner par la main",
+          "row": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        }
+      ],
+      "updated": 1797626279497,
+      "file": "p16_ensemble_2.webp"
+    },
+    "p16_glisse": {
+      "label": "16 bits : skate, trottinette, surf, cheval",
+      "family": "pixel16",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 512,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p16_v_skate",
+          "label": "Skate",
+          "row": 0,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p16_v_trottinette",
+          "label": "Trottinette",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p16_v_surf",
+          "label": "Surf",
+          "row": 2,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p16_v_luge",
+          "label": "Luge",
+          "row": 3,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p16_v_cheval",
+          "label": "Galoper à cheval",
+          "row": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "updated": 1797626280152,
+      "file": "p16_glisse.webp"
     }
   }
 }
