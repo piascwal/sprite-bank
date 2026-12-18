@@ -138,7 +138,7 @@ qu'elle a à envoyer (`src/assets/export-sources.ts`). Les exports par onglet (*
 
 Après chaque nouvelle version, l'automatisme de la banque relance la construction de chaque jeu qui l'utilise
 (job `rebuild` de `.github/workflows/version.yml` : Fighting Friends, Foot Friends, Friend Toss, Multix,
-Smash Friends, Tower Defense Friends, Worms Friends). Un nouveau jeu qui utilise la banque s'ajoute à cette
+Skate Aventure, Smash Friends, Tower Defense Friends, Worms Friends). Un nouveau jeu qui utilise la banque s'ajoute à cette
 liste. Il faut une fois pour toutes le secret **`JEUX_TOKEN`** dans le dépôt de la banque : un jeton GitHub
 « fine-grained » (Settings → Developer settings → Personal access tokens), limité à ces dépôts, avec la
 permission **Actions : Read and write**. Sans ce secret, rien n'est relancé (un avertissement le signale) et

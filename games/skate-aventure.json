@@ -1,0 +1,53 @@
+{
+  "game": "skate-aventure",
+  "label": "Skate Aventure",
+  "common": ["portrait"],
+  "animations": [
+    "p8_skate_base",
+    "p8_skate_flips",
+    "p8_skate_grabs",
+    "p8_skate_rampe",
+    "p8_skate_street",
+    "p8_skate_vie",
+    "p8_attente",
+    "p8_sommeil",
+    "p8_emotions",
+    "p8_emotions_2",
+    "p8_actions",
+    "p8_gags"
+  ],
+  "props": [
+    "trampoline-metal",
+    "arche-fise",
+    "lampadaire",
+    "palmier",
+    "platane",
+    "barriere",
+    "poubelle",
+    "stand-skate",
+    "table-skate",
+    "van",
+    "voiture",
+    "pneus",
+    "sapin",
+    "rocher-neige",
+    "parasol",
+    "buisson"
+  ],
+  "npcs": ["pigeon", "trottinette", "roller", "skateur"],
+  "icones": [
+    "etoile",
+    "horloge",
+    "trophee",
+    "pause",
+    "son",
+    "son-coupe",
+    "plein-ecran",
+    "reglages",
+    "retour",
+    "valider",
+    "fermer",
+    "joueurs",
+    "wifi"
+  ]
+}
