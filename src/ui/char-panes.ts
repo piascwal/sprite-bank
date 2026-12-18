@@ -8,6 +8,7 @@ import { buildSheetPrompt, sheetById } from '../catalog/anim-sheets';
 import { buildPrompt, spritePosesFor } from '../catalog/prompts';
 import { SPRITE_BY_KEY, isSpriteKey } from '../catalog/sprite-poses';
 import type { Character } from '../catalog/types';
+import { redoCount } from '../assets/redo-list';
 import { animCounts, hideAnimations, importAnimFile, preloadAnimations, showAnimations } from './animations';
 import type { QuartierElement } from '../catalog/quartiers';
 import { $, copyText, on, toast } from './dom';
@@ -69,7 +70,10 @@ export function updatePanes(c: Character): void {
   const sprites = spriteCount(c.id) ? poses.filter((p) => hasSprite(c.id, p.key)).length : 0;
   $('#paneSpCount').textContent = `${sprites}/${poses.length}`;
   const anims = animCounts(c);
-  $('#paneAnCount').textContent = anims ? `${anims.done}/${anims.total}` : '';
+  const redo = redoCount(c.id);
+  $('#paneAnCount').textContent = anims
+    ? `${anims.done}/${anims.total}${redo ? ` · ${redo} à refaire` : ''}`
+    : '';
   if (!anims) void preloadAnimations(c).then(() => current === c && updatePanes(c));
   renderResume(c);
   void countElements(c);

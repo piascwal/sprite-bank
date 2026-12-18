@@ -287,6 +287,14 @@ image manquante ou en trop, des images collées (séparées automatiquement) ou 
 à l'endroit). Le **banc d'essai** (bouton VOIR LES ANIMATIONS) fait jouer toutes les planches du personnage (un défilé, puis
 chaque animation seule, avec ralenti, cases et ligne de sol, pelure d'oignon) pour repérer ce qui accroche. **Exporter** donne un `.zip` à déposer dans `animations/`.
 
+### Planches à refaire
+
+`animations/a-refaire.json` liste, par personnage, les planches abîmées et la raison (taille fausse, pixels en
+pâtés, dessin irrégulier). Claude la remplit à l'intégration d'un export, en mesurant chaque case. L'atelier
+marque ces planches d'un « ! » rouge, avec « à refaire » sur l'onglet Animations, sur le groupe et sur la carte du
+héros, et les garde visibles avec « Manquantes seulement ». La raison s'affiche dans le volet de la planche. La
+ligne est retirée quand une nouvelle version est intégrée. Le fichier n'est pas copié dans les jeux.
+
 ### Panier : plusieurs planches en une génération
 
 Chaque planche du personnage (hors effets et animal) a une case **panier**. Les planches cochées (un seul

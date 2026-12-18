@@ -5,6 +5,7 @@
    lignes, l'aperçu animé). Les aperçus de toutes les planches (banc d'essai) ne s'affichent qu'à la demande.
    Les planches importées restent sur l'appareil (sheet-store.ts) jusqu'à l'export en .zip. */
 import { downloadZip } from '../assets/character-files';
+import { loadRedoList, redoReason } from '../assets/redo-list';
 import { drawFrame } from '../assets/sheet-import';
 import {
   dropSheetsInBank,
@@ -146,7 +147,10 @@ function rowsHtml(sheet: SheetSpec): string {
 
 function bodyHtml(c: Character, sheet: SheetSpec): string {
   const local = importedSheets(c.id).get(sheet.id);
-  const warnings = (local?.warnings ?? []).map((w) => `<p class="note anWarn">⚠ ${escapeHtml(w)}</p>`);
+  const redo = local ? null : redoReason(c.id, sheet.id);
+  const warnings = [...(redo ? [`À refaire : ${redo}`] : []), ...(local?.warnings ?? [])].map(
+    (w) => `<p class="note anWarn">⚠ ${escapeHtml(w)}</p>`,
+  );
   const preview = hasSheet(c.id, sheet.id) ? '<canvas id="anPreview"></canvas>' : '';
   const remove = local ? '<button class="nav sm alt" data-act="forget">RETIRER L’IMPORT</button>' : '';
   return `<div class="anBody"><p class="note">${escapeHtml(sheet.use)}</p>${rowsHtml(sheet)}${warnings.join('')}${preview}${remove}</div>`;
@@ -154,8 +158,9 @@ function bodyHtml(c: Character, sheet: SheetSpec): string {
 
 function itemHtml(c: Character, sheet: SheetSpec, lastId: string | undefined): string {
   const local = importedSheets(c.id).has(sheet.id);
-  const state = local ? 'local' : hasSheet(c.id, sheet.id) ? 'ok' : 'miss';
-  const mark = { local: '✎', ok: '✓', miss: '○' }[state];
+  const redo = !local && redoReason(c.id, sheet.id);
+  const state = local ? 'local' : redo ? 'redo' : hasSheet(c.id, sheet.id) ? 'ok' : 'miss';
+  const mark = { local: '✎', redo: '!', ok: '✓', miss: '○' }[state];
   const frames = sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
   const open = openId === sheet.id;
   const classes = `anItem ${state}${open ? ' open' : ''}${lastId === sheet.id ? ' last' : ''}`;
@@ -165,8 +170,8 @@ function itemHtml(c: Character, sheet: SheetSpec, lastId: string | undefined): s
     : '';
   return `<div class="${classes}" data-sheet="${sheet.id}">${cart}
       <button class="anName" data-act="open" aria-expanded="${open}"><span class="anMark">${mark}</span>
-        <span class="anLabel">${escapeHtml(sheet.label)}<small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images${local ? ' · à envoyer' : ''}</small></span></button>
-      <div class="anActs"><button class="nav sm${state === 'miss' ? '' : ' alt'}" data-act="copy">PROMPT</button>
+        <span class="anLabel">${escapeHtml(sheet.label)}<small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images${local ? ' · à envoyer' : redo ? ' · à refaire' : ''}</small></span></button>
+      <div class="anActs"><button class="nav sm${state === 'miss' || state === 'redo' ? '' : ' alt'}" data-act="copy">PROMPT</button>
         <label class="nav sm alt">IMPORTER<input type="file" accept="image/*" data-import="${sheet.id}" hidden /></label></div>
     </div>`;
 }
@@ -174,16 +179,18 @@ function itemHtml(c: Character, sheet: SheetSpec, lastId: string | undefined): s
 function groupHtml(c: Character, genre: SheetGenre, sheets: SheetSpec[], closed: Set<string>): string {
   const lastId = lastCopied(c.id)?.kind === 'anim' ? lastCopied(c.id)?.id : undefined;
   const done = sheets.filter((s) => hasSheet(c.id, s.id)).length;
+  const todo = (s: SheetSpec) => !hasSheet(c.id, s.id) || !!redoReason(c.id, s.id);
   const shown = sheets.filter(
     // les planches importées ici restent visibles jusqu'à l'export : on peut les vérifier ou les refaire
-    (s) => !missingOnly || !hasSheet(c.id, s.id) || importedSheets(c.id).has(s.id) || openId === s.id,
+    (s) => !missingOnly || todo(s) || importedSheets(c.id).has(s.id) || openId === s.id,
   );
+  const redo = sheets.filter((s) => redoReason(c.id, s.id) && !importedSheets(c.id).has(s.id)).length;
   const items = shown.length
     ? shown.map((s) => itemHtml(c, s, lastId)).join('')
     : '<p class="note">Toutes les planches de ce groupe sont là ✓</p>';
-  const complete = done === sheets.length ? ' complete' : '';
+  const complete = done === sheets.length && !redo ? ' complete' : '';
   return `<details class="anGroup${complete}" data-genre="${genre}"${closed.has(genre) ? '' : ' open'}>
-      <summary><b>${escapeHtml(GENRES[genre].label)}</b><span class="anCount">${done} / ${sheets.length}</span></summary>
+      <summary><b>${escapeHtml(GENRES[genre].label)}</b><span class="anCount">${redo ? `${redo} à refaire · ` : ''}${done} / ${sheets.length}</span></summary>
       <p class="note">${escapeHtml(GENRES[genre].hint)}</p>${items}</details>`;
 }
 
@@ -425,7 +432,7 @@ export function initAnimations(onChange: () => void): void {
 export async function showAnimations(c: Character): Promise<void> {
   if (char?.id !== c.id && openId) closeSheet();
   char = c;
-  await Promise.all([loadImportedSheets(), loadBank(c.id)]);
+  await Promise.all([loadImportedSheets(), loadBank(c.id), loadRedoList()]);
   if (char === c) render();
 }
 
@@ -438,4 +445,4 @@ export function hideAnimations(): void {
 
 /** Lit la banque de ce personnage sans rien afficher (pour le compte de l'onglet). */
 export const preloadAnimations = (c: Character): Promise<unknown> =>
-  Promise.all([loadImportedSheets(), loadBank(c.id)]);
+  Promise.all([loadImportedSheets(), loadBank(c.id), loadRedoList()]);

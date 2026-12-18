@@ -352,3 +352,10 @@
   gap: 6px;
   margin-left: auto;
 }
+/* Planche à refaire (animations/a-refaire.json) */
+.anItem.redo .anMark {
+  border: 0;
+  background: #c0392b;
+  color: #fff;
+  font-weight: bold;
+}

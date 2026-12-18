@@ -786,6 +786,594 @@
       ],
       "updated": 1797588530004,
       "file": "p8_emotions.webp"
+    },
+    "p8_attente": {
+      "label": "8 bits : attendre, regarder, s’étirer",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_regarde_autour",
+          "label": "Regarder autour",
+          "row": 0,
+          "frames": 4,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_gratte_tete",
+          "label": "Se gratter la tête",
+          "row": 1,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_etirement",
+          "label": "S’étirer",
+          "row": 2,
+          "frames": 3,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_regard_joueur",
+          "label": "Regarder le joueur",
+          "row": 3,
+          "frames": 2,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_essouffle",
+          "label": "Essoufflé",
+          "row": 4,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_frissonne",
+          "label": "Avoir froid",
+          "row": 5,
+          "frames": 2,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "updated": 1797596191114,
+      "file": "p8_attente.webp"
+    },
+    "p8_dialogue": {
+      "label": "8 bits : parler, oui, non, saluer",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_parle",
+          "label": "Parler",
+          "row": 0,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_salut",
+          "label": "Saluer",
+          "row": 1,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_oui",
+          "label": "Oui",
+          "row": 2,
+          "frames": 2,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "p8_non",
+          "label": "Non",
+          "row": 3,
+          "frames": 2,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "p8_hausse_epaules",
+          "label": "Hausser les épaules",
+          "row": 4,
+          "frames": 2,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_montre",
+          "label": "Montrer",
+          "row": 5,
+          "frames": 2,
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "updated": 1797596191114,
+      "file": "p8_dialogue.webp"
+    },
+    "p8_deux_roues": {
+      "label": "8 bits : vélo, moto, chute",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_v_velo",
+          "label": "Pédaler",
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_v_danseuse",
+          "label": "En danseuse",
+          "row": 1,
+          "frames": 2,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_v_moto",
+          "label": "Moto",
+          "row": 2,
+          "frames": 2,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_v_wheelie",
+          "label": "Cabrer",
+          "row": 3,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_v_chute",
+          "label": "Passer par-dessus le guidon",
+          "row": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797596373274,
+      "file": "p8_deux_roues.webp"
+    },
+    "p8_ensemble": {
+      "label": "8 bits : tope-là, câlin, donner, aider",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_tope",
+          "label": "Tope-là",
+          "row": 0,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_poignee_main",
+          "label": "Serrer la main",
+          "row": 1,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_calin",
+          "label": "Câlin",
+          "row": 2,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "p8_consoler",
+          "label": "Consoler",
+          "row": 3,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_donner",
+          "label": "Donner",
+          "row": 4,
+          "frames": 2,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "p8_aider",
+          "label": "Aider à se relever",
+          "row": 5,
+          "frames": 2,
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "updated": 1797596533314,
+      "file": "p8_ensemble.webp"
+    },
+    "p8_escalade": {
+      "label": "8 bits : escalader, se suspendre, liane",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_escalade_mur",
+          "label": "Escalader un mur",
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_suspendu",
+          "label": "Suspendu",
+          "row": 1,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "p8_suspendu_avance",
+          "label": "Avancer suspendu",
+          "row": 2,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_se_hisser",
+          "label": "Se hisser",
+          "row": 3,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_liane",
+          "label": "Se balancer à une liane",
+          "row": 4,
+          "frames": 4,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "updated": 1797596473932,
+      "file": "p8_escalade.webp"
+    },
+    "p8_glisse": {
+      "label": "8 bits : skate, trottinette, surf, cheval",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_v_skate",
+          "label": "Skate",
+          "row": 0,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_v_trottinette",
+          "label": "Trottinette",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_v_surf",
+          "label": "Surf",
+          "row": 2,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_v_luge",
+          "label": "Luge",
+          "row": 3,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_v_cheval",
+          "label": "Galoper à cheval",
+          "row": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "updated": 1797596373274,
+      "file": "p8_glisse.webp"
+    },
+    "p8_humeurs": {
+      "label": "8 bits : pleurer, bouder, rage, panique",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_pleurs",
+          "label": "Pleurer",
+          "row": 0,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_bouder",
+          "label": "Bouder",
+          "row": 1,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "p8_rage",
+          "label": "Rage",
+          "row": 2,
+          "frames": 3,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_panique",
+          "label": "Panique",
+          "row": 3,
+          "frames": 4,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "p8_soulagement",
+          "label": "Soulagement",
+          "row": 4,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "p8_impatience",
+          "label": "Impatience",
+          "row": 5,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "updated": 1797596373274,
+      "file": "p8_humeurs.webp"
+    },
+    "p8_skate_base": {
+      "label": "8 bits skate : rouler, ollie, manual",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_sk_pousse",
+          "label": "Pousser",
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_roule",
+          "label": "Rouler",
+          "row": 1,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_ollie",
+          "label": "Ollie",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_reception",
+          "label": "Réception",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_manual",
+          "label": "Manual",
+          "row": 4,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_chute",
+          "label": "Chute",
+          "row": 5,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797596191114,
+      "file": "p8_skate_base.webp"
+    },
+    "p8_skate_vie": {
+      "label": "8 bits skate : ramasser, porter, gamelles, fête",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_sk_kickup",
+          "label": "Ramasser la planche",
+          "row": 0,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_porte",
+          "label": "Marcher planche à la main",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_gamelle_rail",
+          "label": "Gamelle sur le rail",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_wobble",
+          "label": "Déséquilibre",
+          "row": 3,
+          "frames": 2,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_fete",
+          "label": "Fêter un trick",
+          "row": 4,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tape_planche",
+          "label": "Taper la planche",
+          "row": 5,
+          "frames": 2,
+          "fps": 8,
+          "loop": true
+        }
+      ],
+      "updated": 1797596373274,
+      "file": "p8_skate_vie.webp"
+    },
+    "p8_voiture": {
+      "label": "8 bits : monter en voiture, conduire",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_v_monter",
+          "label": "Monter en voiture",
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_v_conduire",
+          "label": "Conduire",
+          "row": 1,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_v_klaxon",
+          "label": "Klaxonner",
+          "row": 2,
+          "frames": 2,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_v_secoue",
+          "label": "Route qui secoue",
+          "row": 3,
+          "frames": 2,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_v_descendre",
+          "label": "Descendre de voiture",
+          "row": 4,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797596533314,
+      "file": "p8_voiture.webp"
     }
   }
 }

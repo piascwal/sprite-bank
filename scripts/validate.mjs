@@ -330,6 +330,23 @@ if (existsSync(ANIMATIONS) && Array.isArray(index)) {
   const folders = readdirSync(ANIMATIONS).filter((f) => statSync(join(ANIMATIONS, f)).isDirectory());
   for (const id of folders) sheets += checkAnimations(id, index) || 0;
   console.log(`animations : ${folders.length} personnages, ${sheets} planches`);
+  checkRedoList(index);
+}
+
+/** animations/a-refaire.json : planches à refaire, par personnage existant, chacune avec sa raison. */
+function checkRedoList(index) {
+  const path = join(ANIMATIONS, 'a-refaire.json');
+  if (!existsSync(path)) return;
+  const list = readJson(path);
+  let n = 0;
+  for (const [id, sheets] of Object.entries(list ?? {})) {
+    if (!index.includes(id)) errors.push(`a-refaire.json : personnage inconnu ${id}`);
+    for (const [sheet, why] of Object.entries(sheets ?? {})) {
+      n++;
+      if (typeof why !== 'string' || !why.trim()) errors.push(`a-refaire.json : ${id}/${sheet} sans raison`);
+    }
+  }
+  if (n) warnings.push(`${n} planche(s) à refaire (animations/a-refaire.json)`);
 }
 
 const TENUES = join(ROOT, 'tenues');
