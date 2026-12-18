@@ -35,6 +35,9 @@ export const normFor = (family: SheetFamily): AnimNorm => (family === 'pixel8' ?
 /** Une ligne dessinée à une taille qui s'écarte de plus de cette part du reste de la planche est remise à
     la taille commune à part (l'IA dessine parfois une ligne plus petite). */
 export const ROW_TOLERANCE = 0.1;
+/** Au-delà de cet écart avec le reste de la planche, ce n'est plus un dessin plus petit ou plus grand, mais
+    une posture que la table des hauteurs ne connaît pas (src/catalog/anim-heights.ts). */
+export const POSTURE_LIMIT = 0.4;
 /** Marge gardée autour d'un effet ou d'un animal mis à l'échelle de la case. */
 const MARGIN = 4;
 
@@ -83,6 +86,14 @@ export function rowScales(
   const scales = rows.map((frames, r) => {
     const own = standingOf(frames);
     if (own === null || Math.abs(own / sheet - 1) <= ROW_TOLERANCE) return norm.standing / sheet;
+    if (Math.abs(own / sheet - 1) > POSTURE_LIMIT) {
+      // un tel écart vient d'une posture que la table des hauteurs ne connaît pas (couché, en boule…) : la
+      // ligne garde la taille du reste de la planche plutôt que d'être agrandie ou réduite à tort
+      warnings.push(
+        `Ligne ${r + 1} : posture inhabituelle (taille ${Math.round((own / sheet) * 100)} % du reste), taille commune gardée`,
+      );
+      return norm.standing / sheet;
+    }
     const gap = Math.round((own / sheet - 1) * 100);
     warnings.push(
       `Ligne ${r + 1} : personnage dessiné ${Math.abs(gap)} % plus ${gap < 0 ? 'petit' : 'grand'} que sur le reste de la planche, remis à la taille commune`,

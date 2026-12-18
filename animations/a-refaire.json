@@ -1,0 +1,15 @@
+{
+  "lolo": {
+    "p8_actions": "Pas de gros pixels réguliers (dessin trop détaillé) : régénérer la planche."
+  },
+  "mar-1": {
+    "p8_base": "Pixels de tailles mélangées : régénérer la planche.",
+    "p8_actions": "Pixels de tailles mélangées : régénérer la planche."
+  },
+  "mat": {
+    "p8_sommeil": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée.",
+    "p8_eau": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée.",
+    "p8_acrobaties": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée.",
+    "p8_deplacements": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée."
+  }
+}

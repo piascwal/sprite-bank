@@ -132,3 +132,31 @@ describe('gabarit commun des planches', () => {
     for (const anim of Object.keys(ANIM_HEIGHTS)) expect(names.has(anim), anim).toBe(true);
   });
 });
+
+describe('postures couchées ou inconnues', () => {
+  it('une posture inconnue (couché, à l’horizontale) n’est pas agrandie à la taille debout', () => {
+    // lignes 1 et 2 debout (100 px) ; ligne 3 : allongé, 40 px de haut, mouvement absent de la table
+    const sheet: Box[] = [
+      [10, 20, 50, 120],
+      [80, 20, 120, 120],
+      [10, 150, 50, 250],
+      [80, 150, 120, 250],
+      [10, 300, 110, 340],
+      [130, 300, 230, 340],
+    ];
+    const segs = [
+      [{ anim: 'garde', label: 'Garde', frames: 2, fps: 8 }],
+      [{ anim: 'marche_avant', label: 'Marche', frames: 2, fps: 8 }],
+      [{ anim: 'pose_inconnue_allongee', label: 'Allongé', frames: 2, fps: 8 }],
+    ];
+    const layout = layoutFrames(findFrames(fakeSheet(W, 360, sheet), W, 360, [2, 2, 2]), segs);
+    expect(layout.warnings).toEqual([expect.stringContaining('Ligne 3 : posture inhabituelle')]);
+    const heights = layout.placements.map((p) => Math.round((p.src.y1 - p.src.y0) * p.scale));
+    expect(heights.slice(4)).toEqual([77, 77]);
+  });
+
+  it('les mouvements couchés ou à l’horizontale de la bibliothèque 8 bits ne mesurent pas la taille', () => {
+    for (const anim of ['p8_dort', 'p8_nage', 'p8_nage_dessous', 'p8_roulade', 'p8_ramper', 'p8_endormir'])
+      expect(ANIM_HEIGHTS[anim]).toBe(0);
+  });
+});
