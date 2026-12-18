@@ -1,11 +1,19 @@
 /* Look 8 bits : avec les autres et en véhicule. Le personnage interagit avec un autre personnage, toujours
    placé à sa droite et jamais dessiné : le jeu met deux héros face à face (l'un retourné en miroir) et
-   leurs gestes se répondent (une main tendue, l'autre qui la serre). Les véhicules ne sont pas dessinés
-   non plus : le personnage mime, le jeu pose le vélo, la moto ou la voiture devant ou sous lui. */
+   leurs gestes se répondent (une main tendue, l'autre qui la serre). Les véhicules, eux, sont dessinés avec le
+   personnage (voiture, vélo, moto, skate, trottinette, surf, luge, poney), dans une case deux fois plus large
+   (norme.vehicule) ; l'échelle vient de l'image la plus haute (`vehicle.tallest`, en tailles debout). */
 import { seg, type SheetSpec } from './anim-types';
 
 const AUTRE = 'l’autre personnage, à sa droite, n’est pas dessiné';
-const INVISIBLE = 'le véhicule est invisible : ne le dessine pas, le personnage mime seul';
+/** Le véhicule est dessiné avec le personnage, collé à lui : la découpe de la planche en fait une seule image. */
+const avec = (vehicule: string): string =>
+  `dessine aussi ${vehicule}, de profil, en entier, à la même échelle que le personnage, collé à lui pour former un seul bloc`;
+const VOITURE = avec(
+  'une petite voiture rétro compacte et arrondie (à peine deux fois plus longue que le personnage n’est haut), portière côté spectateur',
+);
+const VELO = avec('le vélo');
+const MOTO = avec('une petite moto');
 
 export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] = [
   {
@@ -114,9 +122,10 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
   },
   {
     id: 'p8_voiture',
+    vehicle: { tallest: 1 },
     label: '8 bits : monter en voiture, conduire',
     priority: 2,
-    use: 'Entrer dans une voiture, la conduire (vu à travers la vitre), en sortir. Le jeu dessine la voiture.',
+    use: 'Entrer dans une petite voiture, la conduire (vu à travers la vitre), en sortir. La voiture est dessinée avec le personnage.',
     rows: [
       [
         seg(
@@ -124,14 +133,14 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Monter en voiture',
           4,
           8,
-          `il ouvre une portière, se baisse, glisse une jambe puis le buste et s’assoit sur un siège bas (${INVISIBLE})`,
+          `il ouvre la portière de la voiture, se baisse, glisse une jambe puis le buste et s’assoit au volant (${VOITURE})`,
         ),
         seg(
           'p8_v_conduire',
           'Conduire',
           2,
           4,
-          `assis bien droit, les deux mains sur un volant invisible, il le tourne un peu d’un côté puis de l’autre (${INVISIBLE})`,
+          `assis au volant, on le voit à travers la vitre, il tourne un peu le volant d’un côté puis de l’autre (${VOITURE})`,
           true,
         ),
       ],
@@ -141,14 +150,14 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Klaxonner',
           2,
           8,
-          `assis, il frappe le centre du volant du plat de la main, la bouche ouverte (${INVISIBLE})`,
+          `assis au volant, il frappe le centre du volant du plat de la main, la bouche ouverte (${VOITURE})`,
         ),
         seg(
           'p8_v_secoue',
           'Route qui secoue',
           2,
           10,
-          `assis, les mains au volant, il est secoué de haut en bas, les cheveux qui rebondissent (${INVISIBLE})`,
+          `assis au volant, la voiture rebondit sur ses roues et lui est secoué, les cheveux qui rebondissent (${VOITURE})`,
           true,
         ),
       ],
@@ -158,16 +167,17 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Descendre de voiture',
           4,
           8,
-          `assis, il pivote, pose un pied dehors, se relève et referme la portière derrière lui (${INVISIBLE})`,
+          `il ouvre la portière, pivote, pose un pied dehors, se relève à côté de la voiture et referme la portière (${VOITURE})`,
         ),
       ],
     ],
   },
   {
     id: 'p8_deux_roues',
+    vehicle: { tallest: 1.2 },
     label: '8 bits : vélo, moto, chute',
     priority: 2,
-    use: 'Rouler à vélo ou à moto, et tomber. Le jeu dessine le deux-roues sous le personnage.',
+    use: 'Rouler à vélo ou à moto, et tomber. Le vélo ou la moto est dessiné avec le personnage.',
     rows: [
       [
         seg(
@@ -175,7 +185,7 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Pédaler',
           4,
           8,
-          `assis, le buste penché en avant, les mains sur un guidon, ses jambes font un tour de pédale complet (${INVISIBLE})`,
+          `assis sur la selle, le buste penché en avant, les mains au guidon, ses jambes font un tour de pédale complet et les roues tournent (${VELO})`,
           true,
         ),
         seg(
@@ -183,7 +193,7 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'En danseuse',
           2,
           8,
-          `debout sur les pédales, il se balance de gauche à droite en appuyant fort (${INVISIBLE})`,
+          `debout sur les pédales, il se balance de gauche à droite en appuyant fort, le vélo penche avec lui (${VELO})`,
           true,
         ),
       ],
@@ -193,7 +203,7 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Moto',
           2,
           10,
-          `assis, très penché en avant, les bras tendus sur le guidon, il vibre légèrement (${INVISIBLE})`,
+          `assis sur la moto, très penché en avant, les bras tendus sur le guidon, il vibre légèrement (${MOTO})`,
           true,
         ),
         seg(
@@ -201,7 +211,7 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Cabrer',
           2,
           6,
-          `assis, il se penche en arrière, les bras tendus, comme quand la roue avant se lève (${INVISIBLE})`,
+          `assis sur la moto, il se penche en arrière, les bras tendus : la roue avant se lève (${MOTO})`,
           true,
         ),
       ],
@@ -211,16 +221,17 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Passer par-dessus le guidon',
           4,
           10,
-          `assis, il est projeté en avant, fait un vol plané les bras en avant et atterrit à plat ventre (${INVISIBLE})`,
+          `la roue avant du vélo bute, il est projeté par-dessus le guidon, fait un vol plané les bras en avant et atterrit à plat ventre devant le vélo couché (${VELO} ; le vélo reste collé à lui ou à son pied sur chaque image)`,
         ),
       ],
     ],
   },
   {
     id: 'p8_glisse',
+    vehicle: { tallest: 1.45 },
     label: '8 bits : skate, trottinette, surf, cheval',
     priority: 3,
-    use: 'Les autres façons de rouler ou de glisser. Planche, trottinette et monture sont dessinées par le jeu.',
+    use: 'Les autres façons de rouler ou de glisser. Planche, trottinette, luge et poney sont dessinés avec le personnage.',
     rows: [
       [
         seg(
@@ -228,7 +239,7 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Skate',
           2,
           6,
-          `debout de profil, genoux fléchis, bras écartés, il glisse sur une planche invisible (${INVISIBLE})`,
+          `debout de profil, genoux fléchis, bras écartés, il glisse sur sa planche de skate (${avec('la planche de skate sous ses pieds')})`,
           true,
         ),
         seg(
@@ -236,7 +247,7 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Trottinette',
           4,
           8,
-          `un pied posé, les mains sur un guidon haut, il pousse au sol avec l’autre pied (${INVISIBLE})`,
+          `un pied posé sur la trottinette, les mains sur le guidon, il pousse au sol avec l’autre pied (${avec('la trottinette')})`,
           true,
         ),
       ],
@@ -246,7 +257,7 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Surf',
           2,
           4,
-          `debout, jambes écartées et fléchies, bras ouverts, il se penche d’avant en arrière pour garder l’équilibre (${INVISIBLE})`,
+          `debout sur la planche de surf, jambes écartées et fléchies, bras ouverts, il se penche d’avant en arrière pour garder l’équilibre (${avec('la planche de surf, avec un peu d’écume dessous')})`,
           true,
         ),
         seg(
@@ -254,7 +265,7 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Luge',
           2,
           6,
-          `assis, les jambes tendues devant lui, il tient une corde à deux mains, les cheveux au vent (${INVISIBLE})`,
+          `assis sur la luge, les jambes tendues devant lui, il tient la corde à deux mains, les cheveux au vent (${avec('la luge')})`,
           true,
         ),
       ],
@@ -264,7 +275,7 @@ export const PIXEL8_TOGETHER_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>
           'Galoper à cheval',
           4,
           10,
-          `assis à califourchon sur une monture invisible, une main aux rênes, il rebondit au rythme du galop (${INVISIBLE})`,
+          `à califourchon sur un poney, une main aux rênes, il rebondit au rythme du galop, le poney galope (${avec('le poney (tête comprise, pattes qui changent à chaque image)')})`,
           true,
         ),
       ],

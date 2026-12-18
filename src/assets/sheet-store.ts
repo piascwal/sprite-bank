@@ -44,6 +44,7 @@ async function toNorm(sheet: ImportedSheet, sheetId: string): Promise<ImportedSh
   const { canvas, entry, warnings } = renormalizeSheet(image, sheet.entry, sheetId);
   const blob = await encodeImage(canvas, 'sprite');
   return {
+    ...sheet,
     blob,
     entry: { ...entry, file: `${sheetId}.${extensionOf(blob)}` },
     warnings: [...sheet.warnings, ...warnings],

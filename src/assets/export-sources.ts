@@ -37,7 +37,11 @@ export const exportSources = (): readonly ExportSource[] => sources;
 
 /** Range les fichiers d'une source dans son dossier de la banque. */
 export const underDir = (dir: string, files: ZipFile[]): ZipFile[] =>
-  files.map((f) => ({ ...f, name: `${dir}${f.name}` }));
+  files.map((f) => ({
+    ...f,
+    name: `${dir}${f.name}`,
+    ...(f.sourceOf ? { sourceOf: f.sourceOf.map((n) => `${dir}${n}`) } : {}),
+  }));
 
 /** Nombre d'images en attente d'un premier export. */
 export const pendingCount = (items: readonly ExportItem[]): number =>

@@ -10,6 +10,7 @@ import {
   type ExportItem,
   type ExportSource,
 } from '../assets/export-sources';
+import { withImportSources } from '../assets/import-sources';
 import type { ZipFile } from '../assets/zip';
 import { protectStorage } from '../core/persist';
 import { escapeHtml } from '../core/text';
@@ -109,6 +110,7 @@ async function exportSelection(): Promise<void> {
     const added = s.newIds?.(ids) ?? [];
     if (added.length) reminders.push(`${s.dir}index.json : ${added.map((id) => `"${id}"`).join(', ')}`);
   }
+  files.splice(0, files.length, ...withImportSources(files));
   const rework = files.filter((f) => f.rework).map((f) => f.name);
   if (rework.length)
     files.push({ name: REWORK_FILE, data: new TextEncoder().encode(`${JSON.stringify(rework, null, 2)}\n`) });

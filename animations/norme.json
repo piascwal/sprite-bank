@@ -8,5 +8,10 @@
     "description": "Look 8 bits (planches p8_*) : vrai pixel art, un pixel du dessin = un bloc de « pixel » × « pixel » pixels de la planche. Le personnage debout y fait 40 pixels de dessin (160 px), la taille que l'IA dessine d'elle-même en 8 bits : la planche n'est presque pas rééchantillonnée. Même case et même ligne de sol que les autres planches.",
     "pixel": 4,
     "hauteurDebout": 160
+  },
+  "vehicule": {
+    "description": "Planches avec véhicule dessiné (voiture, vélo, cheval…) : case deux fois plus large, même hauteur, même sol et même taille du personnage.",
+    "frameWidth": 512,
+    "planches": ["veh_voiture", "veh_deux_roues", "p8_voiture", "p8_deux_roues", "p8_glisse"]
   }
 }

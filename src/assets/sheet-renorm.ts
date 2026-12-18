@@ -3,7 +3,7 @@
    est relue telle quelle (ses pixels, sans rien trier), puis rangée comme une planche importée. */
 import { sheetSubject } from '../catalog/anim-style';
 import type { SheetEntry } from '../catalog/anim-types';
-import { ANIM_NORM, normFor } from './sheet-norm';
+import { ANIM_NORM, normFor, VEHICLE_FRAME_WIDTH } from './sheet-norm';
 import { gridOf, renderLayout } from './sheet-import';
 import { layoutFrames, type Frame, type Rect } from './sheet-slicer';
 
@@ -13,7 +13,7 @@ const ALPHA_MIN = 40;
 
 /** La planche suit-elle déjà le gabarit ? */
 export const isNormalized = (entry: SheetEntry): boolean =>
-  entry.frameWidth === ANIM_NORM.frameWidth &&
+  (entry.frameWidth === ANIM_NORM.frameWidth || entry.frameWidth === VEHICLE_FRAME_WIDTH) &&
   entry.frameHeight === ANIM_NORM.frameHeight &&
   entry.sol === ANIM_NORM.ground &&
   entry.hauteurDebout === normFor(entry.family).standing;

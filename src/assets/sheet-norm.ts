@@ -29,8 +29,16 @@ export const PIXEL8_NORM: AnimNorm = { ...ANIM_NORM, standing: norme.pixel8.haut
 /** Taille, en pixels de la planche, d'un pixel du dessin 8 bits. */
 export const PIXEL8_PIXEL: number = norme.pixel8.pixel;
 
-/** Le gabarit d'une famille de planches. */
-export const normFor = (family: SheetFamily): AnimNorm => (family === 'pixel8' ? PIXEL8_NORM : ANIM_NORM);
+/** Largeur de case des planches avec véhicule dessiné (norme.vehicule). */
+export const VEHICLE_FRAME_WIDTH: number = norme.vehicule.frameWidth;
+/** Planches avec véhicule dessiné (doit suivre le catalogue : vérifié par les tests). */
+export const VEHICLE_SHEET_IDS: readonly string[] = norme.vehicule.planches;
+
+/** Le gabarit d'une famille de planches ; case élargie si le véhicule est dessiné. */
+export function normFor(family: SheetFamily, vehicle = false): AnimNorm {
+  const norm = family === 'pixel8' ? PIXEL8_NORM : ANIM_NORM;
+  return vehicle ? { ...norm, frameWidth: VEHICLE_FRAME_WIDTH } : norm;
+}
 
 /** Une ligne dessinée à une taille qui s'écarte de plus de cette part du reste de la planche est remise à
     la taille commune à part (l'IA dessine parfois une ligne plus petite). */
@@ -70,9 +78,11 @@ export function rowScales(
   rows: MeasuredFrame[][],
   subject: SheetSubject = 'personnage',
   norm: AnimNorm = ANIM_NORM,
+  tallest?: number,
 ): { scales: number[]; warnings: string[] } {
   const all = rows.flat();
   if (!all.length) return { scales: rows.map(() => 1), warnings: [] };
+  if (tallest) return vehicleScales(rows, all, tallest, norm);
   if (subject !== 'personnage') {
     // un effet ou un animal n'a pas de taille debout : il est seulement réduit s'il dépasse de la case
     const up = Math.max(...all.map((f) => f.up));
@@ -101,4 +111,21 @@ export function rowScales(
     return norm.standing / own;
   });
   return { scales, warnings };
+}
+
+/**
+ * Planche avec véhicule dessiné : le véhicule fausse la taille du personnage, ligne par ligne. Une seule
+ * échelle pour toute la planche, d'après l'image la plus haute (`tallest` fois la taille debout : le cavalier
+ * sur son cheval, le personnage debout à côté de sa voiture), réduite si une image déborde de la case.
+ */
+function vehicleScales(rows: MeasuredFrame[][], all: MeasuredFrame[], tallest: number, norm: AnimNorm) {
+  const k = (tallest * norm.standing) / Math.max(...all.map((f) => f.height));
+  const side = Math.max(...all.map((f) => Math.max(f.left, f.right)));
+  const up = Math.max(...all.map((f) => f.up));
+  const fit = Math.min(k, (norm.frameWidth / 2 - MARGIN) / side, (norm.ground - MARGIN) / up);
+  const warnings =
+    fit < k * 0.98
+      ? [`Véhicule trop grand pour la case : planche réduite de ${Math.round((1 - fit / k) * 100)} %`]
+      : [];
+  return { scales: rows.map(() => fit), warnings };
 }

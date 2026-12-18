@@ -5,6 +5,7 @@
    lignes, l'aperçu animé). Les aperçus de toutes les planches (banc d'essai) ne s'affichent qu'à la demande.
    Les planches importées restent sur l'appareil (sheet-store.ts) jusqu'à l'export en .zip. */
 import { downloadZip } from '../assets/character-files';
+import { sheetFiles, withImportSources } from '../assets/import-sources';
 import { loadRedoList, redoReason } from '../assets/redo-list';
 import { drawFrame } from '../assets/sheet-import';
 import {
@@ -56,7 +57,8 @@ export const ANIMS_HTML = `
         <li>De retour ici, <b>IMPORTER</b> sur la même ligne, ou dans le bandeau « Prompt copié » en haut : il garde
         la dernière planche copiée. Le fond est retiré, chaque image est retrouvée et la planche est rangée en
         grille ; l'aperçu animé s'ouvre pour vérifier.</li>
-        <li>Les planches importées sont gardées sur l'appareil (✎) jusqu'à l'export. <b>EXPORTER</b> donne le .zip
+        <li>Les planches importées sont gardées sur l'appareil (✎, étiquette jaune EN LOCAL) jusqu'à l'export. Une
+        étiquette rouge À RÉGÉNÉRER (↻) signale une planche de la banque à refaire : copier le PROMPT et réimporter. <b>EXPORTER</b> donne le .zip
         à déposer dans <code>animations/</code> de la banque.</li>
         <li>Les groupes rangent les planches par type de jeu : tout ce qui est vu de côté (combat, plateforme,
         hors combat) va ensemble ; les vues de dessus et l'isométrique demandent leurs propres planches.</li>
@@ -148,7 +150,7 @@ function rowsHtml(sheet: SheetSpec): string {
 function bodyHtml(c: Character, sheet: SheetSpec): string {
   const local = importedSheets(c.id).get(sheet.id);
   const redo = local ? null : redoReason(c.id, sheet.id);
-  const warnings = [...(redo ? [`À refaire : ${redo}`] : []), ...(local?.warnings ?? [])].map(
+  const warnings = [...(redo ? [`À régénérer : ${redo}`] : []), ...(local?.warnings ?? [])].map(
     (w) => `<p class="note anWarn">⚠ ${escapeHtml(w)}</p>`,
   );
   const preview = hasSheet(c.id, sheet.id) ? '<canvas id="anPreview"></canvas>' : '';
@@ -160,7 +162,13 @@ function itemHtml(c: Character, sheet: SheetSpec, lastId: string | undefined): s
   const local = importedSheets(c.id).has(sheet.id);
   const redo = !local && redoReason(c.id, sheet.id);
   const state = local ? 'local' : redo ? 'redo' : hasSheet(c.id, sheet.id) ? 'ok' : 'miss';
-  const mark = { local: '✎', redo: '!', ok: '✓', miss: '○' }[state];
+  const mark = { local: '✎', redo: '↻', ok: '✓', miss: '○' }[state];
+  // étiquette visible d'un coup d'œil : « en local » (à exporter) n'a rien à voir avec « à régénérer »
+  const tag = local
+    ? '<span class="anTag local">EN LOCAL</span>'
+    : redo
+      ? '<span class="anTag redo">À RÉGÉNÉRER</span>'
+      : '';
   const frames = sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
   const open = openId === sheet.id;
   const classes = `anItem ${state}${open ? ' open' : ''}${lastId === sheet.id ? ' last' : ''}`;
@@ -170,7 +178,7 @@ function itemHtml(c: Character, sheet: SheetSpec, lastId: string | undefined): s
     : '';
   return `<div class="${classes}" data-sheet="${sheet.id}">${cart}
       <button class="anName" data-act="open" aria-expanded="${open}"><span class="anMark">${mark}</span>
-        <span class="anLabel">${escapeHtml(sheet.label)}<small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images${local ? ' · à envoyer' : redo ? ' · à refaire' : ''}</small></span></button>
+        <span class="anLabel">${escapeHtml(sheet.label)}${tag}<small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images${local ? ' · à exporter' : ''}</small></span></button>
       <div class="anActs"><button class="nav sm${state === 'miss' || state === 'redo' ? '' : ' alt'}" data-act="copy">PROMPT</button>
         <label class="nav sm alt">IMPORTER<input type="file" accept="image/*" data-import="${sheet.id}" hidden /></label></div>
     </div>`;
@@ -190,7 +198,7 @@ function groupHtml(c: Character, genre: SheetGenre, sheets: SheetSpec[], closed:
     : '<p class="note">Toutes les planches de ce groupe sont là ✓</p>';
   const complete = done === sheets.length && !redo ? ' complete' : '';
   return `<details class="anGroup${complete}" data-genre="${genre}"${closed.has(genre) ? '' : ' open'}>
-      <summary><b>${escapeHtml(GENRES[genre].label)}</b><span class="anCount">${redo ? `${redo} à refaire · ` : ''}${done} / ${sheets.length}</span></summary>
+      <summary><b>${escapeHtml(GENRES[genre].label)}</b><span class="anCount">${redo ? `<span class="anTag redo">${redo} À RÉGÉNÉRER</span> ` : ''}${done} / ${sheets.length}</span></summary>
       <p class="note">${escapeHtml(GENRES[genre].hint)}</p>${items}</details>`;
 }
 
@@ -315,10 +323,10 @@ export async function characterFiles(id: string): Promise<ZipFile[]> {
   const base = (await loadBank(id)) ?? { id, sheets: {} };
   const sheets = { ...base.sheets };
   const files: ZipFile[] = [];
-  for (const [sheetId, { blob, entry, retravailler }] of local) {
-    sheets[sheetId] = entry;
-    const data = new Uint8Array(await blob.arrayBuffer());
-    files.push({ name: `${id}/${entry.file}`, data, ...(retravailler ? { rework: true } : {}) });
+  const seen = new Map<string, ZipFile>();
+  for (const [sheetId, sheet] of local) {
+    sheets[sheetId] = sheet.entry;
+    files.push(...(await sheetFiles(`${id}/`, sheetId, sheet, seen)));
   }
   const json = `${JSON.stringify({ id, sheets }, null, 2)}\n`;
   files.push({ name: `${id}/animations.json`, data: new TextEncoder().encode(json) });
@@ -328,7 +336,7 @@ export async function characterFiles(id: string): Promise<ZipFile[]> {
 async function exportCharacters(ids: string[], name: string): Promise<void> {
   const files = (await Promise.all(ids.map(characterFiles))).flat();
   if (!files.length) return toast('Rien à exporter : importe d’abord une planche');
-  downloadZip(files, name);
+  downloadZip(withImportSources(files), name);
 }
 
 function onListClick(event: Event): void {

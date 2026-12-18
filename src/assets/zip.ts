@@ -5,6 +5,10 @@ export interface ZipFile {
   data: Uint8Array;
   /** Original gardé à l'import : listé dans a-retravailler.json de l'export (pas écrit dans l'archive). */
   rework?: boolean;
+  /** Alertes de l'import de cette planche : listées dans sources-import/alertes.json de l'export. */
+  alerts?: string[];
+  /** Image d'origine (générée par l'IA) des planches nommées : rangée dans sources-import/ de l'export. */
+  sourceOf?: string[];
 }
 
 const CRC_TABLE = (() => {
