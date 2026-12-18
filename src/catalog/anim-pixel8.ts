@@ -17,8 +17,9 @@ export const PIXEL8_MAX_FRAMES = 4;
 
 /** Direction artistique du look 8 bits, à la place de celle du 32 bits. */
 export const PIXEL8_STYLE =
-  "pixel art 8 bits façon console des années 80 : très gros pixels nets, palette réduite (4 couleurs au plus par personnage, plus un contour noir), aucun dégradé, très peu de détails, silhouette lisible. C'est le même personnage que l'image de référence, simplifié : mêmes couleurs principales, même coiffure, mêmes vêtements, sans les détails fins. " +
-  `${PIXEL_GRID} ; debout, le personnage mesure environ 40 gros pixels de haut`;
+  "VRAI pixel art 8 bits façon console des années 80 (NES, Master System) : TRÈS gros pixels carrés bien visibles, palette réduite (4 couleurs au plus par personnage, plus un contour noir d'un gros pixel), aucun dégradé, aucun ombrage fin, très peu de détails (les yeux font 1 ou 2 gros pixels, la bouche 1 trait), silhouette lisible. Ce n'est PAS du pixel art fin ni détaillé : si un détail demande des pixels plus petits, supprime le détail. " +
+  "C'est le même personnage que l'image de référence, simplifié : l'image de référence ne sert que pour ses couleurs principales, sa coiffure et ses vêtements, pas pour son niveau de détail. " +
+  `${PIXEL_GRID} ; debout, le personnage mesure environ 40 gros pixels de haut, pas plus`;
 
 const pixel8 = (spec: Omit<SheetSpec, 'family' | 'view'>): SheetSpec => ({
   ...spec,

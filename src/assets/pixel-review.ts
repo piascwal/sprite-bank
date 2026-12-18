@@ -6,11 +6,8 @@ import type { SheetFamily } from '../catalog/anim-types';
 import {
   conversionGap,
   MAX_GAP,
-  PIXEL8_COLORS,
   pixelizeImage,
-  pixelizeSheet,
   restoreGrid,
-  sheetGrid,
   softShare,
   SOFT_LIMIT,
   type Rgba,
@@ -25,20 +22,17 @@ export interface PixelSettings {
   clean: boolean;
 }
 
-/** Couleurs proposées : peu pour le 8 bits (palette de console), davantage pour le dessin fin du 32 bits. */
-export const COLOR_CHOICES: Record<'pixel8' | 'fin', readonly number[]> = {
-  pixel8: [16, 24, PIXEL8_COLORS, 48, 64],
-  fin: [64, 96, 128, 160, 256],
-};
+/** Couleurs proposées, pour tous les looks : assez pour ne rien perdre des ombrages du dessin. */
+export const COLOR_CHOICES: readonly number[] = [32, 64, 96, 128, 160, 256];
 
-/** Couleurs du 32 bits par défaut (celles du retraitement de la banque, scripts/alleger.ts). */
+/** Couleurs par défaut (celles du retraitement de la banque, scripts/alleger.ts). */
 const FINE_COLORS = 160;
 
-export const choicesFor = (family: SheetFamily): readonly number[] =>
-  family === 'pixel8' ? COLOR_CHOICES.pixel8 : COLOR_CHOICES.fin;
+/** La famille ne change plus rien : 8 bits, 16 bits et 32 bits gardent la grille de leur dessin. */
+export const choicesFor = (_family?: SheetFamily): readonly number[] => COLOR_CHOICES;
 
-export const defaultSettings = (family: SheetFamily): PixelSettings => ({
-  colors: family === 'pixel8' ? PIXEL8_COLORS : FINE_COLORS,
+export const defaultSettings = (_family?: SheetFamily): PixelSettings => ({
+  colors: FINE_COLORS,
   detect: true,
   clean: true,
 });
@@ -57,33 +51,24 @@ export interface Conversion {
   gap: { shape: number; color: number };
 }
 
-const IRREGULAR =
-  'Pas de gros pixels réguliers (dessin trop détaillé ou pixels de tailles mélangées) : le dessin peut être déformé';
 const SOFT = 'La planche vit de sa transparence en dégradé (lueurs, fumée) : l’alpha franc peut l’abîmer';
 const VISIBLE = 'L’écart avec l’original se voit : essaie plus de couleurs, ou garde l’original';
 
 /**
- * Planche rangée au gabarit de sa famille → la même en vrai pixel art, selon les réglages :
- * - 8 bits : grille fixe de 4 px, palette commune (pixelizeSheet) ;
- * - 32 bits : Depix à l'identique si le dessin a de vrais gros pixels (et `detect`), sinon grille de 1 px
- *   (palette limitée et alpha franc seulement).
+ * Planche rangée → la même en vrai pixel art, quel que soit son look : Depix à l'identique si le dessin a de
+ * vrais gros pixels (et `detect`), sinon grille de 1 px (palette limitée et alpha franc seulement).
  */
-export function convertSheet(img: Rgba, shape: SheetShape, settings: PixelSettings): Conversion {
+export function convertSheet(img: Rgba, _shape: SheetShape, settings: PixelSettings): Conversion {
   const { colors, detect, clean } = settings;
-  let image: Rgba;
   let warning: string | null = null;
-  if (shape.family === 'pixel8') {
-    const { frameWidth, frameHeight } = shape;
-    image = pixelizeSheet(img, { frameWidth, frameHeight, colors, detect, clean }).image;
-    if (!sheetGrid(img, frameWidth, frameHeight).regular) warning = IRREGULAR;
-  } else {
-    const restored = detect ? restoreGrid(img, colors, clean) : null;
-    const flat = () => pixelizeImage(img, { block: 1, colors, clean });
-    image = restored && fits(img, restored) ? restored : flat();
-  }
+  // 8 bits compris : la grille du dessin est retrouvée à sa vraie taille, jamais réduite à une grille fixe
+  // (une grille fixe de 4 px faisait perdre les traits des dessins 8 bits détaillés)
+  const restored = detect ? restoreGrid(img, colors, clean) : null;
+  const flat = () => pixelizeImage(img, { block: 1, colors, clean });
+  const image = restored && fits(img, restored) ? restored : flat();
   const gap = conversionGap(img, image);
-  if (!warning && softShare(img) > SOFT_LIMIT) warning = SOFT;
-  if (!warning && shape.family !== 'pixel8' && !fits(img, image)) warning = VISIBLE;
+  if (softShare(img) > SOFT_LIMIT) warning = SOFT;
+  if (!warning && !fits(img, image)) warning = VISIBLE;
   return { image, warning, gap };
 }
 

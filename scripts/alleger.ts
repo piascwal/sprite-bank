@@ -10,16 +10,7 @@
 import { existsSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, relative } from 'node:path';
 import sharp from 'sharp';
-import {
-  SOFT_LIMIT,
-  bestPixelize,
-  pixelizeSheet,
-  sheetGrid,
-  softShare,
-  type Rgba,
-} from '../src/assets/pixel-grid';
-import { ANIM_NORM, PIXEL8_NORM } from '../src/assets/sheet-norm';
-import type { AnimationsFile, SheetEntry } from '../src/catalog/anim-types';
+import { SOFT_LIMIT, bestPixelize, softShare, type Rgba } from '../src/assets/pixel-grid';
 
 const ROOT = join(import.meta.dirname, '..');
 const FOLDERS = ['characters', 'animations', 'multimons', 'monde-multimon', 'quartiers'];
@@ -50,14 +41,6 @@ function walk(dir: string): string[] {
   });
 }
 
-/** La fiche de la planche d'une image d'animations/, ou null. */
-function sheetOf(path: string): SheetEntry | null {
-  const json = join(dirname(path), 'animations.json');
-  if (!existsSync(json)) return null;
-  const sheets = (JSON.parse(readFileSync(json, 'utf8')) as AnimationsFile).sheets;
-  return Object.values(sheets).find((s) => s.file === basename(path)) ?? null;
-}
-
 async function convert(path: string, keep: Set<string>): Promise<[number, number] | null> {
   const rel = relative(ROOT, path);
   if (keep.has(rel) || basename(path).startsWith('stage')) return null;
@@ -66,23 +49,14 @@ async function convert(path: string, keep: Set<string>): Promise<[number, number
   const img = await decode(path);
   let out = img;
   if (!/\.png$/i.test(path)) {
-    const sheet = rel.startsWith('animations') ? sheetOf(path) : null;
     // une lueur ou un effet vit de sa transparence en dégradé : laissé tel quel
     if (softShare(img) > SOFT_LIMIT) return skip(rel, 'effet en transparence douce');
-    if (sheet?.family === 'pixel8' && !sheetGrid(img, sheet.frameWidth, sheet.frameHeight).regular)
-      return skip(rel, 'planche 8 bits sans gros pixels réguliers, à régénérer');
-    if (sheet?.family === 'pixel8')
-      out = pixelizeSheet(img, {
-        frameWidth: sheet.frameWidth,
-        frameHeight: sheet.frameHeight,
-        zoom: sheet.hauteurDebout === ANIM_NORM.standing ? PIXEL8_NORM.standing / ANIM_NORM.standing : 1,
-      }).image;
-    else {
-      const best = bestPixelize(img);
-      if (!best) return skip(rel, 'la conversion se verrait (détails fins), gardée telle quelle');
-      out = best.image;
-      modes[best.mode] = (modes[best.mode] ?? 0) + 1;
-    }
+    // toutes les planches, 8 bits compris, gardent la grille de leur dessin : aucune réduction forcée
+    // (la grille fixe de 4 px d'avant réduisait les dessins 8 bits détaillés et leur faisait perdre des traits)
+    const best = bestPixelize(img);
+    if (!best) return skip(rel, 'la conversion se verrait (détails fins), gardée telle quelle');
+    out = best.image;
+    modes[best.mode] = (modes[best.mode] ?? 0) + 1;
   }
   const target = path.replace(/\.png$/i, '.webp');
   await encode(out, target + '.tmp');

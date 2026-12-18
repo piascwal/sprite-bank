@@ -12,6 +12,16 @@
     "p8_eau": "Import d'avant la correction de l'atelier (personnage énorme couché ou dans l'eau, images coupées) : réimporter l'image générée d'origine avec l'atelier à jour, ou régénérer la planche.",
     "p8_voiture": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt.",
     "p8_deux_roues": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt.",
-    "p8_glisse": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt."
+    "p8_glisse": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt.",
+    "p8_emotions": "Détails perdus par l'ancienne conversion 8 bits (18/12, réduite à 160 px) : réimporter l'image générée d'origine.",
+    "p8_attente": "Détails perdus par l'ancienne conversion 8 bits (18/12, réduite à 160 px) : réimporter l'image générée d'origine.",
+    "p8_dialogue": "Détails perdus par l'ancienne conversion 8 bits (18/12, réduite à 160 px) : réimporter l'image générée d'origine.",
+    "p8_humeurs": "Détails perdus par l'ancienne conversion 8 bits (18/12, réduite à 160 px) : réimporter l'image générée d'origine.",
+    "p8_escalade": "Détails perdus par l'ancienne conversion 8 bits (18/12, réduite à 160 px) : réimporter l'image générée d'origine.",
+    "p8_ensemble": "Détails perdus par l'ancienne conversion 8 bits (18/12, réduite à 160 px) : réimporter l'image générée d'origine.",
+    "p8_acrobaties": "Détails perdus par l'ancienne conversion 8 bits (18/12, réduite à 160 px) : réimporter l'image générée d'origine.",
+    "p8_deplacements": "Détails perdus par l'ancienne conversion 8 bits (18/12, réduite à 160 px) : réimporter l'image générée d'origine.",
+    "p8_skate_base": "Détails perdus par l'ancienne conversion 8 bits (18/12, réduite à 160 px) : réimporter l'image générée d'origine.",
+    "p8_skate_vie": "Détails perdus par l'ancienne conversion 8 bits (18/12, réduite à 160 px) : réimporter l'image générée d'origine."
   }
 }

@@ -61,7 +61,8 @@ export async function prepareSheet(
       ...(sheet.family === 'style' ? { style } : {}),
       updated: Date.now(),
     };
-    return { canvas: renderLayout(keyed, layout, pixel8Norm), entry, warnings: layout.warnings };
+    // rangée en douceur pour tous les looks : un plus-proche-voisin réduit fait sauter des pixels du dessin
+    return { canvas: renderLayout(keyed, layout), entry, warnings: layout.warnings };
   } finally {
     URL.revokeObjectURL(url);
   }
@@ -95,7 +96,7 @@ export async function importSheet(
   file: Blob,
   sheet: SheetSpec,
   style: string,
-  pixelize = sheet.family === 'pixel8',
+  pixelize = false,
 ): Promise<ImportedSheet> {
   const prepared = await prepareSheet(file, sheet, style, pixelize);
   const warnings: string[] = [];

@@ -2,11 +2,10 @@
    les allers-retours. Le prompt combiné numérote les lignes de toute l'image, bloc par bloc ; à l'import,
    l'image est découpée comme une seule grande planche, puis chaque bloc est rangé dans sa planche. Pas de
    limite de lignes ici : la jauge de l'atelier retient ce que l'IA a déjà réussi ou raté. */
-import { PIXEL8_STYLE } from './anim-pixel8';
+import { LOOK_NAME, lookOf, styleLine } from './anim-looks';
 import { LAYOUT, RULES, SHEET_BACKGROUND, rowText, sheetEffectsText } from './anim-sheets';
 import type { SheetAnimation, SheetSpec } from './anim-types';
 import { VIEW_TEXT } from './anim-views';
-import { ART_DIRECTION } from './prompts';
 import type { Character } from './types';
 
 /** Séparateur entre l'identifiant de la planche et celui de l'animation, dans la planche combinée. */
@@ -81,21 +80,10 @@ export function splitAnimations(
   return out;
 }
 
-const isPixel8 = (sheet: SheetSpec): boolean => sheet.family === 'pixel8';
-
-/** Ce qu'un bloc ajoute à son en-tête : son look quand le panier mélange 8 bits et 32 bits, ses effets permis. */
+/** Ce qu'un bloc ajoute à son en-tête : son look quand le panier en mélange plusieurs, ses effets permis. */
 function blockExtras(sheets: readonly SheetSpec[], sheet: SheetSpec): string {
-  const mixed = sheets.some(isPixel8) && !sheets.every(isPixel8);
-  const look = mixed ? (isPixel8(sheet) ? ' Look 8 bits.' : ' Look détaillé de l’image de référence.') : '';
-  return look + sheetEffectsText(sheet);
-}
-
-/** Style du panier : celui du 8 bits si toutes ses planches le sont, les deux si le panier les mélange. */
-function basketStyle(sheets: readonly SheetSpec[]): string {
-  const detailed = `${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence`;
-  if (sheets.every(isPixel8)) return `Style : sprites de jeu vidéo en ${PIXEL8_STYLE}.`;
-  if (!sheets.some(isPixel8)) return `Style : sprites de jeu vidéo en ${detailed}.`;
-  return `Style : les blocs « Look 8 bits » en ${PIXEL8_STYLE} ; les autres en ${detailed}.`;
+  const mixed = new Set(sheets.map(lookOf)).size > 1;
+  return (mixed ? ` ${LOOK_NAME[lookOf(sheet)]}.` : '') + sheetEffectsText(sheet);
 }
 
 export function buildBasketPrompt(char: Character, sheets: readonly SheetSpec[]): string {
@@ -122,7 +110,7 @@ export function buildBasketPrompt(char: Character, sheets: readonly SheetSpec[])
       (sheets.some((s) => s.effects)
         ? 'Aucun effet spécial, sauf ceux qu’un bloc permet expressément.'
         : 'Aucun effet spécial (ni flammes, ni éclairs, ni énergie, ni traînées de mouvement, ni ombre au sol).'),
-    basketStyle(sheets),
+    styleLine(sheets),
     SHEET_BACKGROUND,
     `Fichier PNG ${total > 4 ? 'en format portrait (par exemple 1024×1792)' : 'en format paysage 16:9 (par exemple 1792×1024)'}, assez grand pour que chaque image soit détaillée.`,
   ].join('\n');

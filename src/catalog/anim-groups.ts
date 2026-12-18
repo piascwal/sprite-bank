@@ -5,7 +5,16 @@
 import type { SheetSpec } from './anim-types';
 
 export type SheetGenre =
-  'combat' | 'plateforme' | 'scenes' | 'vehicules' | 'pixel8' | 'aventure' | 'rpg' | 'dessus' | 'iso';
+  | 'combat'
+  | 'plateforme'
+  | 'scenes'
+  | 'vehicules'
+  | 'pixel8'
+  | 'pixel16'
+  | 'aventure'
+  | 'rpg'
+  | 'dessus'
+  | 'iso';
 
 export interface GenreInfo {
   label: string;
@@ -34,6 +43,10 @@ export const GENRES: Record<SheetGenre, GenreInfo> = {
   pixel8: {
     label: 'De côté · Look 8 bits',
     hint: 'Le même personnage en 8 bits rétro, 4 images au plus par animation : base, émotions, acrobaties, eau, escalade, relations avec un autre personnage, véhicules, skate.',
+  },
+  pixel16: {
+    label: 'De côté · Look 16 bits',
+    hint: 'Le même personnage en pixel art fin 16 bits, mêmes planches que le 8 bits : base, émotions, mouvements, relations, véhicules, skate.',
   },
   aventure: {
     label: 'Dessus incliné · Aventure (zelda-like)',
@@ -77,6 +90,7 @@ export function genreOf(sheet: SheetSpec): SheetGenre {
     case 'cote':
       if (sheet.family === 'vehicule') return 'vehicules';
       if (sheet.family === 'pixel8') return 'pixel8';
+      if (sheet.family === 'pixel16') return 'pixel16';
       if (sheet.family !== 'vie') return 'combat';
       return MOVES.has(sheet.id) ? 'plateforme' : 'scenes';
   }
@@ -102,6 +116,7 @@ export const VIEW_GROUPS: { label: string; genres: { genre: SheetGenre; label: s
       { genre: 'scenes', label: 'Hors combat (émotions, vie)' },
       { genre: 'vehicules', label: 'Véhicules' },
       { genre: 'pixel8', label: 'Look 8 bits' },
+      { genre: 'pixel16', label: 'Look 16 bits' },
     ],
   },
   { label: 'Dessus incliné · Aventure (zelda-like)', genres: [{ genre: 'aventure', label: '' }] },

@@ -24,7 +24,7 @@ export const ANIM_NORM: AnimNorm = {
   ground: norme.sol,
 };
 
-/** Look 8 bits : même case et même sol, personnage debout de 40 pixels de dessin (voir pixel-grid.ts). */
+/** Look 8 bits : même gabarit que les autres planches ; le dessin garde sa propre grille de pixels. */
 export const PIXEL8_NORM: AnimNorm = { ...ANIM_NORM, standing: norme.pixel8.hauteurDebout };
 /** Taille, en pixels de la planche, d'un pixel du dessin 8 bits. */
 export const PIXEL8_PIXEL: number = norme.pixel8.pixel;
