@@ -159,7 +159,9 @@ l'original (silhouette et couleur, `bestPixelize` dans `src/assets/pixel-grid.ts
   gardée telle quelle.
 
 Le résultat est enregistré en **WebP sans perte** (aucun pixel ne bave ensuite). Le script peut être relancé :
-une image déjà sans perte est laissée. Les objets et PNJ de DKK sont déjà du vrai pixel art, les icônes aussi.
+une image déjà sans perte est laissée. Les objets et PNJ de DKK sont déjà du vrai pixel art : leurs PNG ont
+seulement été réencodés en WebP sans perte (`npm run alleger -- props npcs`, pixels identiques, 17 → 10 Mo) ; les
+jeux qui citent encore un nom en `.png` demandent d'abord le `.webp`. Les icônes restent en PNG.
 
 ### Avant/après à l'import
 
@@ -178,8 +180,8 @@ sont listées dans le `a-retravailler.json` de la banque, `npm run alleger` les 
 
 ## Objets de décor
 
-Les objets de DKK sont rangés par famille (`props/<id>/`), avec leurs variantes (`1.png`, `2.png`…, ou
-`image.png` s'il n'y en a qu'une). Ce sont les images **sources** de DKK (`assets-sources/`), pas ses images de
+Les objets de DKK sont rangés par famille (`props/<id>/`), avec leurs variantes (`1.webp`, `2.webp`…, ou
+`image.webp` s'il n'y en a qu'une). Ce sont les images **sources** de DKK (`assets-sources/`), pas ses images de
 jeu : chaque jeu les met à sa taille. La **largeur** de chaque fiche est relative, reprise de DKK : un
 personnage y mesure environ 21 unités de haut, une vache 19 de large, une voiture 59. Elle garde les objets
 à la bonne échelle les uns par rapport aux autres. L'onglet **Objets de décor** de l'atelier les montre.
@@ -187,8 +189,8 @@ personnage y mesure environ 21 unités de haut, une vache 19 de large, une voitu
 ## Ennemis, PNJ et boss
 
 Les ennemis de DKK sont rangés par famille (`npcs/<id>/`), une variante par apparence (fêtard 1 à 16, pigeon
-1 à 4…). Chaque variante a son image **source** (`<n>.png`) et, quand DKK l'a animée, sa **planche
-d'animation** (`<n>-anim.png`). Sa description (dans `npc.json`, champ `animation`) donne la taille d'une
+1 à 4…). Chaque variante a son image **source** (`<n>.webp`) et, quand DKK l'a animée, sa **planche
+d'animation** (`<n>-anim.webp`). Sa description (dans `npc.json`, champ `animation`) donne la taille d'une
 image (`frameWidth`, `frameHeight`) et, pour chaque animation (repos, marche, attaque, touché…), sa ligne dans
 la planche, son nombre d'images et sa vitesse. La taille de la famille est relative : `height` (un héros
 mesure 20) ou, pour les grands boss, `width`. L'onglet **Ennemis & PNJ** de l'atelier les fait jouer.

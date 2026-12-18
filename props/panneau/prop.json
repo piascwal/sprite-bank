@@ -3,6 +3,6 @@
   "name": "Panneau de bois",
   "category": "ville",
   "width": 26,
-  "files": ["1.png", "2.png", "3.png", "4.png"],
+  "files": ["1.webp", "2.webp", "3.webp", "4.webp"],
   "source": "dkk-rock : assets-sources/decor/panneau-1-base.png"
 }

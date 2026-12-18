@@ -3,6 +3,6 @@
   "name": "Érable enneigé",
   "category": "nature",
   "width": 44,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/erable-neige-base.png"
 }

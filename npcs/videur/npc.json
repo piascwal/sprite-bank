@@ -5,9 +5,9 @@
   "height": 23,
   "variants": [
     {
-      "image": "1.png",
+      "image": "1.webp",
       "animation": {
-        "sheet": "1-anim.png",
+        "sheet": "1-anim.webp",
         "frameWidth": 78,
         "frameHeight": 113,
         "animations": [
@@ -40,9 +40,9 @@
       }
     },
     {
-      "image": "2.png",
+      "image": "2.webp",
       "animation": {
-        "sheet": "2-anim.png",
+        "sheet": "2-anim.webp",
         "frameWidth": 70,
         "frameHeight": 119,
         "animations": [

@@ -3,6 +3,6 @@
   "name": "Tronc",
   "category": "nature",
   "width": 19,
-  "files": ["1.png", "2.png"],
+  "files": ["1.webp", "2.webp"],
   "source": "dkk-rock : assets-sources/decor/tronc-1-base.png"
 }

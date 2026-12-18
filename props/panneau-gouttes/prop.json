@@ -3,6 +3,6 @@
   "name": "Panneau gouttes",
   "category": "publicité",
   "width": 112,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/panneaux/gouttes-jbg-tom-base.png"
 }

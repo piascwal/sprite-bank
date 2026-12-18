@@ -3,6 +3,6 @@
   "name": "Baril explosif",
   "category": "objets",
   "width": 15,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/baril-explosif-base.png"
 }

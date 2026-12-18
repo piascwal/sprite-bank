@@ -3,6 +3,6 @@
   "name": "Pneus",
   "category": "ville",
   "width": 14,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/pneus-base.png"
 }

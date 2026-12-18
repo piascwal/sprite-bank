@@ -3,6 +3,6 @@
   "name": "Lavande",
   "category": "nature",
   "width": 16,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/lavande-base.png"
 }

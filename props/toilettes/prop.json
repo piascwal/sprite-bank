@@ -3,6 +3,6 @@
   "name": "Toilettes",
   "category": "festival",
   "width": 31,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/fise/toilettes-base.png"
 }

@@ -3,6 +3,6 @@
   "name": "Boîte aux lettres",
   "category": "objets",
   "width": 11,
-  "files": ["1.png", "2.png"],
+  "files": ["1.webp", "2.webp"],
   "source": "dkk-rock : assets-sources/decor/boite-1-base.png"
 }

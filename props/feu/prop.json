@@ -3,6 +3,6 @@
   "name": "Feu de camp",
   "category": "objets",
   "width": 14,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/feu-1-base.png"
 }

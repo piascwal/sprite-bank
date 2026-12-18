@@ -3,6 +3,6 @@
   "name": "Table famille",
   "category": "festival",
   "width": 40,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/fise/table-famille-base.png"
 }

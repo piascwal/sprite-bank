@@ -3,6 +3,6 @@
   "name": "Clôture",
   "category": "ville",
   "width": 26,
-  "files": ["1.png", "2.png", "3.png"],
+  "files": ["1.webp", "2.webp", "3.webp"],
   "source": "dkk-rock : assets-sources/decor/cloture-1-base.png"
 }

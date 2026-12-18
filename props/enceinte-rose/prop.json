@@ -3,6 +3,6 @@
   "name": "Enceinte rose",
   "category": "objets",
   "width": 20,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/enceinte-rose-base.png"
 }

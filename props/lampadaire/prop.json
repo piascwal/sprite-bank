@@ -3,6 +3,6 @@
   "name": "Lampadaire",
   "category": "ville",
   "width": 15,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/lampadaire-base.png"
 }
