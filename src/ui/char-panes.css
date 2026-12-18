@@ -316,3 +316,39 @@
   border-radius: 3px;
   background: var(--ln);
 }
+/* Avant/après du vrai pixel art à l'import (pixel-review.ts) */
+#px {
+  position: fixed;
+  inset: 0;
+  z-index: 1001;
+  background: #0b0618;
+  overflow-y: auto;
+  padding: max(12px, env(safe-area-inset-top)) 14px 24px;
+}
+#px.hidden {
+  display: none;
+}
+.pxBox {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pxView {
+  overflow: auto;
+  max-height: 55vh;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  background: repeating-conic-gradient(#2a2340 0% 25%, #1d1730 0% 50%) 0 0 / 16px 16px;
+}
+.pxView canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+.pxZoom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}

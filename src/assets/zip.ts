@@ -3,6 +3,8 @@
 export interface ZipFile {
   name: string;
   data: Uint8Array;
+  /** Original gardé à l'import : listé dans a-retravailler.json de l'export (pas écrit dans l'archive). */
+  rework?: boolean;
 }
 
 const CRC_TABLE = (() => {

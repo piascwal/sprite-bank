@@ -160,8 +160,21 @@ l'original (silhouette et couleur, `bestPixelize` dans `src/assets/pixel-grid.ts
 
 Le résultat est enregistré en **WebP sans perte** (aucun pixel ne bave ensuite). Le script peut être relancé :
 une image déjà sans perte est laissée. Les objets et PNJ de DKK sont déjà du vrai pixel art, les icônes aussi.
-Une image que l'atelier n'a pas su convertir proprement est listée dans `a-retravailler.json` (bouton
-« garder l'original ») : le script la saute, elle est retravaillée à la main.
+
+### Avant/après à l'import
+
+À l'import d'une planche d'animation (ou d'une planche de tenue), l'atelier montre l'**avant** et l'**après**
+(agrandis sans lissage, zoom réglable) et l'écart mesuré avec l'original. Trois réglages, recalculés à chaque
+changement : le nombre de **couleurs** de la palette commune, **chercher la grille du dessin** (sinon lecture
+directe sur la grille fixe en 8 bits, ou grille de 1 px en 32 bits) et **retirer les pixels seuls**. Un
+avertissement dit ce qui risque de se voir (gros pixels irréguliers, transparence en dégradé, écart visible).
+La planche est enregistrée sans perte (PNG ; WebP sans perte une fois dans la banque). Le panier combiné, lui,
+convertit sans demander (réglages par défaut).
+
+Si aucun réglage ne donne un résultat propre, **garder l'original** enregistre la planche telle quelle : l'export
+global la liste dans `a-retravailler.json` (chemins depuis la racine de la banque). À l'intégration, Claude
+reprend ces planches lui-même (itérations de Depix ou script) jusqu'à un vrai pixel art propre ; tant qu'elles
+sont listées dans le `a-retravailler.json` de la banque, `npm run alleger` les saute.
 
 ## Objets de décor
 

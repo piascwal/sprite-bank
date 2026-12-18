@@ -23,7 +23,11 @@ async function tenueFiles(id: string): Promise<ZipFile[]> {
     if (t.garde)
       files.push({ name: `${id}/${tenueId}/garde.${extensionOf(t.garde)}`, data: await bytes(t.garde) });
     for (const [sheetId, s] of Object.entries(t.sheets))
-      files.push({ name: `${id}/${tenueId}/${sheetId}.${extensionOf(s.blob)}`, data: await bytes(s.blob) });
+      files.push({
+        name: `${id}/${tenueId}/${sheetId}.${extensionOf(s.blob)}`,
+        data: await bytes(s.blob),
+        ...(s.retravailler ? { rework: true } : {}),
+      });
   }
   const json = `${JSON.stringify(mergedTenues(id, extensionOf), null, 2)}\n`;
   files.push({ name: `${id}/tenues.json`, data: new TextEncoder().encode(json) });

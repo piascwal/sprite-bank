@@ -24,6 +24,10 @@ import { applyPalette, colorHistogram, medianCut } from '../vendor/depix/palette
 import { sampleCells } from '../vendor/depix/sampleCells.js';
 import { ANIM_NORM, PIXEL8_PIXEL } from './sheet-norm';
 
+/** Retire les pixels seuls et les petits îlots, bouche les petits trous (réglable à l'import : `clean`). */
+const tidy = <T extends Rgba>(img: T, clean = true): T =>
+  clean ? (cleanup(img, { isolated: true, minIsland: 3, fillHoles: true }) as T) : img;
+
 /** Image RVBA sans DOM (compatible ImageData). */
 export interface Rgba {
   width: number;
@@ -154,6 +158,8 @@ export interface PixelizeOptions {
   zoom?: number;
   /** Ligne de sol, depuis le haut de la case. */
   ground?: number;
+  /** Retirer les poussières (pixels seuls) et boucher les petits trous. */
+  clean?: boolean;
 }
 
 /**
@@ -163,7 +169,7 @@ export interface PixelizeOptions {
  */
 export function pixelizeSheet(sheet: Rgba, options: PixelizeOptions): { image: Rgba; small: Rgba } {
   const { frameWidth, frameHeight, block = PIXEL8_BLOCK, colors = PIXEL8_COLORS } = options;
-  const { detect = true, zoom = 1, ground = ANIM_NORM.ground } = options;
+  const { detect = true, zoom = 1, ground = ANIM_NORM.ground, clean = true } = options;
   const cw = frameWidth / block;
   const ch = frameHeight / block;
   const cols = Math.floor(sheet.width / frameWidth);
@@ -186,7 +192,7 @@ export function pixelizeSheet(sheet: Rgba, options: PixelizeOptions): { image: R
   }
   // une seule palette pour toute la planche, puis les pixels seuls et les petits trous
   small = applyPalette(small, medianCut(colorHistogram(small), colors));
-  small = cleanup(small, { isolated: true, minIsland: 3, fillHoles: true });
+  small = tidy(small, clean);
   return { image: upscale(small, block), small };
 }
 
@@ -194,11 +200,14 @@ export function pixelizeSheet(sheet: Rgba, options: PixelizeOptions): { image: R
  * Une image seule (pose, élément de quartier, multimon…) → la même, même taille, en vrai pixel art : grille de
  * `block` px (fixe, ou celle du dessin si `detect` la trouve), palette de `colors` couleurs, alpha franc.
  */
-export function pixelizeImage(img: Rgba, options: { block: number; colors: number; detect?: boolean }): Rgba {
-  const { block, colors, detect = false } = options;
+export function pixelizeImage(
+  img: Rgba,
+  options: { block: number; colors: number; detect?: boolean; clean?: boolean },
+): Rgba {
+  const { block, colors, detect = false, clean = true } = options;
   let small = cellToPixels(img, block, detect);
   small = applyPalette(small, medianCut(colorHistogram(small), colors));
-  small = cleanup(small, { isolated: true, minIsland: 3, fillHoles: true });
+  small = tidy(small, clean);
   // même taille que l'original : la bande de moins d'un bloc à droite et en bas prolonge le dernier bloc
   // (une texture qui se répète reste pleine jusqu'au bord)
   const out = blank(img.width, img.height);
@@ -279,13 +288,13 @@ const RESTORE_MIN = { confidence: 0.5, period: 2.5 };
  * (médiane de son intérieur) et la garde sur toute sa surface. Les cases restent exactement là où le dessin
  * les avait mises (aucun recalage), ce qui ne déplace aucun détail. Null si l'image n'a pas de vraie grille.
  */
-export function restoreGrid(img: Rgba, colors: number): Rgba | null {
+export function restoreGrid(img: Rgba, colors: number, clean = true): Rgba | null {
   const grid = detectGrid(img);
   if (grid.confidence < RESTORE_MIN.confidence || grid.period < RESTORE_MIN.period) return null;
   const lines = gridLines(grid, img.width, img.height);
   let cells = sampleCells(img, lines, backgroundOf(img));
   cells = applyPalette(cells, medianCut(colorHistogram(cells), colors));
-  cells = cleanup(cells, { isolated: true, minIsland: 3, fillHoles: true });
+  cells = tidy(cells, clean);
   const out = blank(img.width, img.height);
   for (let y = 0; y < img.height; y++) {
     const j = Math.max(

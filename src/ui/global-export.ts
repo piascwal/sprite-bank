@@ -34,6 +34,9 @@ export const GLOBAL_EXPORT_HTML = `
     </div>
   </div>`;
 
+/** Les originaux gardés à l'import (« garder l'original »), que Claude retravaillera à l'intégration. */
+const REWORK_FILE = 'a-retravailler.json';
+
 let pending = 0;
 let protectedStore = false;
 
@@ -106,6 +109,9 @@ async function exportSelection(): Promise<void> {
     const added = s.newIds?.(ids) ?? [];
     if (added.length) reminders.push(`${s.dir}index.json : ${added.map((id) => `"${id}"`).join(', ')}`);
   }
+  const rework = files.filter((f) => f.rework).map((f) => f.name);
+  if (rework.length)
+    files.push({ name: REWORK_FILE, data: new TextEncoder().encode(`${JSON.stringify(rework, null, 2)}\n`) });
   if (reminders.length) {
     const note = `Nouveaux identifiants à ajouter :\n${reminders.join('\n')}\n`;
     files.push({ name: 'A-AJOUTER-DANS-index.json.txt', data: new TextEncoder().encode(note) });
