@@ -3,6 +3,6 @@
   "name": "Food truck croque",
   "category": "festival",
   "width": 46,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/fise/food-croque-base.png"
 }

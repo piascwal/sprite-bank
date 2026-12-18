@@ -3,6 +3,6 @@
   "name": "Dolmen",
   "category": "nature",
   "width": 28,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/dolmen-base.png"
 }

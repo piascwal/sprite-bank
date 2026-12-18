@@ -6,7 +6,7 @@
   "variants": [
     {
       "animation": {
-        "sheet": "1-anim.png",
+        "sheet": "1-anim.webp",
         "frameWidth": 88,
         "frameHeight": 88,
         "animations": [

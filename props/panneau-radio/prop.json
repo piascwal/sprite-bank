@@ -3,6 +3,6 @@
   "name": "Panneau radio",
   "category": "publicité",
   "width": 64,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/panneaux/radio-fm-base.png"
 }

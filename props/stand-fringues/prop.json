@@ -3,6 +3,6 @@
   "name": "Stand fringues",
   "category": "festival",
   "width": 42,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/fise/stand-fringues-base.png"
 }

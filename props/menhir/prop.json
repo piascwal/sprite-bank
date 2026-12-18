@@ -3,6 +3,6 @@
   "name": "Menhir",
   "category": "nature",
   "width": 14,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/menhir-1-base.png"
 }

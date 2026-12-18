@@ -3,6 +3,6 @@
   "name": "Platane",
   "category": "nature",
   "width": 50,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/fise/platane-1-base.png"
 }

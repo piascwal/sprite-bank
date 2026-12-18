@@ -5,9 +5,9 @@
   "height": 20,
   "variants": [
     {
-      "image": "1.png",
+      "image": "1.webp",
       "animation": {
-        "sheet": "1-anim.png",
+        "sheet": "1-anim.webp",
         "frameWidth": 97,
         "frameHeight": 120,
         "animations": [
@@ -40,9 +40,9 @@
       }
     },
     {
-      "image": "2.png",
+      "image": "2.webp",
       "animation": {
-        "sheet": "2-anim.png",
+        "sheet": "2-anim.webp",
         "frameWidth": 75,
         "frameHeight": 120,
         "animations": [
@@ -75,9 +75,9 @@
       }
     },
     {
-      "image": "3.png",
+      "image": "3.webp",
       "animation": {
-        "sheet": "3-anim.png",
+        "sheet": "3-anim.webp",
         "frameWidth": 71,
         "frameHeight": 121,
         "animations": [
@@ -110,9 +110,9 @@
       }
     },
     {
-      "image": "4.png",
+      "image": "4.webp",
       "animation": {
-        "sheet": "4-anim.png",
+        "sheet": "4-anim.webp",
         "frameWidth": 97,
         "frameHeight": 120,
         "animations": [

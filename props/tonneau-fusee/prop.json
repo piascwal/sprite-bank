@@ -4,7 +4,7 @@
   "category": "attractions",
   "width": 15,
   "files": [
-    "image.png"
+    "image.webp"
   ],
   "source": "dkk-rock : public/sprites/tonneau-metal.png (détouré de assets-sources/decor/attractions/tonneau-metal.jpg)"
 }

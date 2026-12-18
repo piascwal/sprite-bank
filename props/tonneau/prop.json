@@ -3,6 +3,6 @@
   "name": "Tonneau",
   "category": "objets",
   "width": 13,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/tonneau-base.png"
 }

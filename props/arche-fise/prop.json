@@ -3,6 +3,6 @@
   "name": "Arche du festival",
   "category": "festival",
   "width": 100,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/fise/arche-base.png"
 }

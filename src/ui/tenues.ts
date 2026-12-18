@@ -3,7 +3,6 @@
    puis ses planches d'animation, générées d'après l'image de garde de la tenue. Tout est gardé sur
    l'appareil jusqu'à l'export global (dossier tenues/ de la banque) ; les jeux n'y voient rien changer. */
 import { encodeImage, toCanvas } from '../assets/image-codec';
-import { importSheet } from '../assets/sheet-import';
 import {
   TENUES_DIR,
   bankTenues,
@@ -23,6 +22,7 @@ import { basketable } from '../catalog/anim-basket';
 import { buildTenueGardePrompt, buildTenueSheetPrompt, type TenueText } from '../catalog/tenue-prompts';
 import type { Character } from '../catalog/types';
 import { hideAnimations } from './animations';
+import { importReviewed } from './pixel-review';
 import { $, copyText, on, shareOrDownloadImage, toast } from './dom';
 
 const CHOICE_KEY = 'sb-tenue';
@@ -211,7 +211,8 @@ function trimmed(canvas: HTMLCanvasElement): HTMLCanvasElement {
 async function importTenueSheet(c: Character, id: string, sheetId: string, file: File): Promise<void> {
   const sheet = sheetById(c, sheetId);
   if (!sheet) return;
-  const result = await importSheet(file, sheet, c.styleId);
+  const result = await importReviewed(file, sheet, c.styleId);
+  if (!result) return;
   const tenue = mine(c, id);
   await saveTenue(c.id, id, { ...tenue, sheets: { ...tenue.sheets, [sheetId]: result } });
   toast(

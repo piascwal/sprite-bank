@@ -6,8 +6,13 @@ import { SPRITE_BY_KEY, isSpecialKey, type SpriteKey, type SpritePoseSpec } from
 import { posesFor } from './needs';
 import type { Character, GameStyle } from './types';
 
-export const ART_DIRECTION =
-  "pixel art 32 bits détaillé, façon jeux de combat d'arcade des années 90 : pixels nets et bien visibles, contours sombres, ombrages en aplats et en tramages, sans flou ni dégradé lisse";
+/**
+ * Vrai pixel art, pour que l'import (src/assets/pixel-grid.ts, d'après Depix) retrouve la grille sans erreur :
+ * des pixels carrés tous de la même taille, alignés, d'une seule couleur chacun, et des bords francs.
+ */
+export const PIXEL_GRID =
+  "vrai pixel art sur une grille régulière : chaque pixel est un carré d'une seule couleur unie, tous les pixels ont exactement la même taille et sont alignés en lignes et en colonnes droites (aucun demi-pixel, aucun pixel plus petit pour un détail) ; aucun anticrénelage, aucun flou, aucun dégradé lisse, aucun bord semi-transparent ni halo autour du sujet : chaque pixel est soit entièrement opaque, soit entièrement transparent ; palette limitée de couleurs franches";
+export const ART_DIRECTION = `pixel art 32 bits détaillé, façon jeux de combat d'arcade des années 90 : pixels nets et bien visibles, contours sombres, ombrages en aplats et en tramages, sans flou ni dégradé lisse. ${PIXEL_GRID}`;
 const STYLE = `Style : sprite de jeu de combat 2D en ${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence.`;
 export const BACKGROUND =
   'Format : image PNG avec FOND TRANSPARENT (canal alpha), sans détourage à faire. Ne dessine PAS de damier gris et blanc pour simuler la transparence ; aucun sol, aucun décor, aucune ombre portée, aucun texte, aucun cadre.';

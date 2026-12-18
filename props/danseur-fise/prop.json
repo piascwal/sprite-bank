@@ -3,6 +3,6 @@
   "name": "Danseur",
   "category": "personnes",
   "width": 12,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/fise/danseur-decor-base.png"
 }

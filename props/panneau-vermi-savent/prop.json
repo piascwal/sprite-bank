@@ -3,6 +3,6 @@
   "name": "Panneau vermi savent",
   "category": "publicité",
   "width": 80,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/panneaux/vermi-savent-base.png"
 }

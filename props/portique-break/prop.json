@@ -3,6 +3,6 @@
   "name": "Portique break",
   "category": "festival",
   "width": 72,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/fise/portique-break-base.png"
 }

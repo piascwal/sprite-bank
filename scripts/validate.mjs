@@ -256,15 +256,36 @@ function imageSize(path) {
   return null;
 }
 
+/** Image sans perte : PNG, ou WebP sans perte (en-tête RIFF….WEBPVP8L). */
+function lossless(path) {
+  if (!existsSync(path) || /\.png$/i.test(path)) return true;
+  const head = readFileSync(path).subarray(0, 16).toString('latin1');
+  return head.startsWith('RIFF') && head.slice(8, 16) === 'WEBPVP8L';
+}
+
 const NORME = existsSync(join(ANIMATIONS, 'norme.json')) ? readJson(join(ANIMATIONS, 'norme.json')) : null;
 
 /** Une planche suit le gabarit commun, et son image a la taille de sa grille. */
 function checkSheetGrid(id, key, s, path) {
   if (!NORME) return errors.push('animations/norme.json absent');
+  // look 8 bits : vrai pixel art, à son propre gabarit (norme.pixel8), en PNG sans perte
+  const pixel8 = s.family === 'pixel8' && NORME.pixel8;
+  const norme = pixel8 ? { ...NORME, hauteurDebout: NORME.pixel8.hauteurDebout } : NORME;
+  if (pixel8 && s.hauteurDebout === NORME.hauteurDebout) {
+    warnings.push(
+      `animations ${id} : planche 8 bits « ${key} » pas encore en vrai pixel art : la régénérer, puis l'importer avec l'atelier`,
+    );
+  } else if (pixel8 && !lossless(path))
+    errors.push(
+      `animations ${id} : planche 8 bits « ${key} » en ${s.file} : le vrai pixel art est sans perte (PNG ou WebP sans perte)`,
+    );
   for (const field of ['frameWidth', 'frameHeight', 'sol', 'hauteurDebout'])
-    if (s[field] !== NORME[field])
+    if (
+      s[field] !== norme[field] &&
+      !(pixel8 && field === 'hauteurDebout' && s[field] === NORME.hauteurDebout)
+    )
       errors.push(
-        `animations ${id} : planche « ${key} » hors gabarit (${field} = ${s[field]} au lieu de ${NORME[field]}) : la réimporter avec l'atelier`,
+        `animations ${id} : planche « ${key} » hors gabarit (${field} = ${s[field]} au lieu de ${norme[field]}) : la réimporter avec l'atelier`,
       );
   const size = existsSync(path) ? imageSize(path) : null;
   if (!size) return;

@@ -144,10 +144,44 @@ liste. Il faut une fois pour toutes le secret **`JEUX_TOKEN`** dans le dépôt d
 permission **Actions : Read and write**. Sans ce secret, rien n'est relancé (un avertissement le signale) et
 il faut faire **Run workflow** dans l'onglet **Actions** de chaque jeu.
 
+## Vrai pixel art et poids des images
+
+`npm run alleger` (`scripts/alleger.ts`) passe les images dessinées de la banque (poses, planches, multimon,
+monde, quartiers) en vrai pixel art, **sous le même nom et à la même taille** : les jeux n'ont rien à changer.
+Pour chaque image, il garde la conversion la plus légère qui ne se voit pas, d'après l'écart mesuré avec
+l'original (silhouette et couleur, `bestPixelize` dans `src/assets/pixel-grid.ts`) :
+
+- dessin à vrais gros pixels (la plupart des poses) : **Depix à l'identique**, une couleur par gros pixel,
+  sans rien déplacer ;
+- dessin fin (trait d'un pixel : quartiers, multimon, planches 32 bits) : palette limitée et alpha franc ;
+- planches 8 bits : grille fixe de 4 px (voir plus haut) ;
+- si même cela se voit, ou si l'image vit de sa transparence en dégradé (lueurs, effets d'attaque), elle est
+  gardée telle quelle.
+
+Le résultat est enregistré en **WebP sans perte** (aucun pixel ne bave ensuite). Le script peut être relancé :
+une image déjà sans perte est laissée. Les objets et PNJ de DKK sont déjà du vrai pixel art : leurs PNG ont
+seulement été réencodés en WebP sans perte (`npm run alleger -- props npcs`, pixels identiques, 17 → 10 Mo) ; les
+jeux qui citent encore un nom en `.png` demandent d'abord le `.webp`. Les icônes restent en PNG.
+
+### Avant/après à l'import
+
+À l'import d'une planche d'animation (ou d'une planche de tenue), l'atelier montre l'**avant** et l'**après**
+(agrandis sans lissage, zoom réglable) et l'écart mesuré avec l'original. Trois réglages, recalculés à chaque
+changement : le nombre de **couleurs** de la palette commune, **chercher la grille du dessin** (sinon lecture
+directe sur la grille fixe en 8 bits, ou grille de 1 px en 32 bits) et **retirer les pixels seuls**. Un
+avertissement dit ce qui risque de se voir (gros pixels irréguliers, transparence en dégradé, écart visible).
+La planche est enregistrée sans perte (PNG ; WebP sans perte une fois dans la banque). Le panier combiné, lui,
+convertit sans demander (réglages par défaut).
+
+Si aucun réglage ne donne un résultat propre, **garder l'original** enregistre la planche telle quelle : l'export
+global la liste dans `a-retravailler.json` (chemins depuis la racine de la banque). À l'intégration, Claude
+reprend ces planches lui-même (itérations de Depix ou script) jusqu'à un vrai pixel art propre ; tant qu'elles
+sont listées dans le `a-retravailler.json` de la banque, `npm run alleger` les saute.
+
 ## Objets de décor
 
-Les objets de DKK sont rangés par famille (`props/<id>/`), avec leurs variantes (`1.png`, `2.png`…, ou
-`image.png` s'il n'y en a qu'une). Ce sont les images **sources** de DKK (`assets-sources/`), pas ses images de
+Les objets de DKK sont rangés par famille (`props/<id>/`), avec leurs variantes (`1.webp`, `2.webp`…, ou
+`image.webp` s'il n'y en a qu'une). Ce sont les images **sources** de DKK (`assets-sources/`), pas ses images de
 jeu : chaque jeu les met à sa taille. La **largeur** de chaque fiche est relative, reprise de DKK : un
 personnage y mesure environ 21 unités de haut, une vache 19 de large, une voiture 59. Elle garde les objets
 à la bonne échelle les uns par rapport aux autres. L'onglet **Objets de décor** de l'atelier les montre.
@@ -155,8 +189,8 @@ personnage y mesure environ 21 unités de haut, une vache 19 de large, une voitu
 ## Ennemis, PNJ et boss
 
 Les ennemis de DKK sont rangés par famille (`npcs/<id>/`), une variante par apparence (fêtard 1 à 16, pigeon
-1 à 4…). Chaque variante a son image **source** (`<n>.png`) et, quand DKK l'a animée, sa **planche
-d'animation** (`<n>-anim.png`). Sa description (dans `npc.json`, champ `animation`) donne la taille d'une
+1 à 4…). Chaque variante a son image **source** (`<n>.webp`) et, quand DKK l'a animée, sa **planche
+d'animation** (`<n>-anim.webp`). Sa description (dans `npc.json`, champ `animation`) donne la taille d'une
 image (`frameWidth`, `frameHeight`) et, pour chaque animation (repos, marche, attaque, touché…), sa ligne dans
 la planche, son nombre d'images et sa vitesse. La taille de la famille est relative : `height` (un héros
 mesure 20) ou, pour les grands boss, `width`. L'onglet **Ennemis & PNJ** de l'atelier les fait jouer.
@@ -324,6 +358,19 @@ gestes (24 planches, près de 140 animations) :
   grinds et slides ; rampe (drop in, rock to fakie, handplant, wallride, boneless) ; ramasser, porter,
   gamelles, fêter (animations `p8_sk_…`). Ici la planche est dessinée ; le rail, la rampe et le mur ne le
   sont pas.
+
+**Vrai pixel art.** L'IA dessine du « faux » pixel art : de gros pixels presque réguliers, mais aux bords
+flous, avec des milliers de nuances et une transparence en dégradé, qui bave une fois agrandi. À l'import,
+l'atelier passe donc chaque planche 8 bits par le cœur de **Depix** (dépôt `pix-pixelart`, copié dans
+`src/vendor/depix/`, voir `src/assets/pixel-grid.ts`) : grille du dessin retrouvée case par case, une couleur
+par pixel du dessin, palette commune à toute la planche (32 couleurs), alpha franc, poussières retirées, puis
+recalage sur une grille fixe de 4 px. La planche est enregistrée en **PNG sans perte**. Gabarit 8 bits
+(`animations/norme.json`, champ `pixel8`) : même case et même sol que les autres planches, personnage debout
+de 40 pixels de dessin (160 px), la taille que l'IA dessine d'elle-même, pour ne presque pas rééchantillonner
+le dessin. Un jeu agrandit ces planches **au plus proche voisin** (`imageSmoothingEnabled = false`,
+`image-rendering: pixelated`), idéalement d'un facteur entier : elles restent nettes à toute taille. Une
+planche sans gros pixels réguliers (dessin trop détaillé, pixels de tailles mélangées) est signalée à
+l'import : mieux vaut la régénérer.
 
 Au panier de génération, un bloc 8 bits garde le style 8 bits (et ses effets permis), même mélangé à des
 planches 32 bits.

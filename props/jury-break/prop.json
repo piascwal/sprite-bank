@@ -3,6 +3,6 @@
   "name": "Jury de break",
   "category": "festival",
   "width": 40,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/fise/jury-base.png"
 }

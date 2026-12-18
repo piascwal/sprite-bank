@@ -3,6 +3,6 @@
   "name": "Buisson enneigé",
   "category": "nature",
   "width": 24,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/buisson-neige-base.png"
 }

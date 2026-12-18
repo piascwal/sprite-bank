@@ -3,6 +3,6 @@
   "name": "Panneau grenaprot",
   "category": "publicité",
   "width": 96,
-  "files": ["image.png"],
+  "files": ["image.webp"],
   "source": "dkk-rock : assets-sources/decor/panneaux/grenaprot-base.png"
 }

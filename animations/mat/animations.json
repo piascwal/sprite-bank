@@ -186,7 +186,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_repos",
@@ -294,7 +294,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_coup",
@@ -424,7 +424,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_sk_kickflip",
@@ -486,7 +486,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_sk_indy",
@@ -548,7 +548,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_sk_5050",
@@ -610,7 +610,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_sk_drop",
@@ -672,7 +672,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_amour",

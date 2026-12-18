@@ -5,7 +5,7 @@
    lignes, l'aperçu animé). Les aperçus de toutes les planches (banc d'essai) ne s'affichent qu'à la demande.
    Les planches importées restent sur l'appareil (sheet-store.ts) jusqu'à l'export en .zip. */
 import { downloadZip } from '../assets/character-files';
-import { drawFrame, importSheet } from '../assets/sheet-import';
+import { drawFrame } from '../assets/sheet-import';
 import {
   dropSheetsInBank,
   forgetImportedSheet,
@@ -23,6 +23,7 @@ import type { Character } from '../catalog/types';
 import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
 import { $, copyText, on, shareOrDownloadImage, toast } from './dom';
 import { BENCH_HTML, initBench, showBench } from './anim-bench';
+import { importReviewed } from './pixel-review';
 import { lastCopied, rememberCopied } from './resume';
 import { basketable } from '../catalog/anim-basket';
 import {
@@ -277,10 +278,17 @@ export async function importAnimFile(c: Character, sheetId: string, file: File):
   const sheet = sheetById(c, sheetId);
   if (!sheet) return;
   try {
-    const result = await importSheet(file, sheet, c.styleId);
+    const result = await importReviewed(file, sheet, c.styleId);
+    if (!result) return;
     await saveImportedSheet(c.id, sheet.id, result);
     openId = sheet.id;
-    toast(result.warnings.length ? 'Planche importée, à vérifier' : 'Planche importée');
+    toast(
+      result.retravailler
+        ? 'Original gardé : à retravailler par Claude'
+        : result.warnings.length
+          ? 'Planche importée, à vérifier'
+          : 'Planche importée',
+    );
   } catch (error) {
     toast(error instanceof Error ? error.message : 'Image illisible');
   }
@@ -300,9 +308,10 @@ export async function characterFiles(id: string): Promise<ZipFile[]> {
   const base = (await loadBank(id)) ?? { id, sheets: {} };
   const sheets = { ...base.sheets };
   const files: ZipFile[] = [];
-  for (const [sheetId, { blob, entry }] of local) {
+  for (const [sheetId, { blob, entry, retravailler }] of local) {
     sheets[sheetId] = entry;
-    files.push({ name: `${id}/${entry.file}`, data: new Uint8Array(await blob.arrayBuffer()) });
+    const data = new Uint8Array(await blob.arrayBuffer());
+    files.push({ name: `${id}/${entry.file}`, data, ...(retravailler ? { rework: true } : {}) });
   }
   const json = `${JSON.stringify({ id, sheets }, null, 2)}\n`;
   files.push({ name: `${id}/animations.json`, data: new TextEncoder().encode(json) });

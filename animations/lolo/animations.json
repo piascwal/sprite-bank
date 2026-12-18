@@ -1678,7 +1678,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_repos",

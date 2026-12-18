@@ -5,40 +5,40 @@
   "height": 19,
   "variants": [
     {
-      "image": "1.png"
+      "image": "1.webp"
     },
     {
-      "image": "2.png"
+      "image": "2.webp"
     },
     {
-      "image": "3.png"
+      "image": "3.webp"
     },
     {
-      "image": "4.png"
+      "image": "4.webp"
     },
     {
-      "image": "5.png"
+      "image": "5.webp"
     },
     {
-      "image": "6.png"
+      "image": "6.webp"
     },
     {
-      "image": "7.png"
+      "image": "7.webp"
     },
     {
-      "image": "8.png"
+      "image": "8.webp"
     },
     {
-      "image": "9.png"
+      "image": "9.webp"
     },
     {
-      "image": "10.png"
+      "image": "10.webp"
     },
     {
-      "image": "11.png"
+      "image": "11.webp"
     },
     {
-      "image": "12.png"
+      "image": "12.webp"
     }
   ],
   "source": "dkk-rock : assets-sources/ennemis/rocker-1-base.png"

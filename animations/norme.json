@@ -3,5 +3,10 @@
   "frameWidth": 256,
   "frameHeight": 256,
   "hauteurDebout": 192,
-  "sol": 248
+  "sol": 248,
+  "pixel8": {
+    "description": "Look 8 bits (planches p8_*) : vrai pixel art, un pixel du dessin = un bloc de « pixel » × « pixel » pixels de la planche. Le personnage debout y fait 40 pixels de dessin (160 px), la taille que l'IA dessine d'elle-même en 8 bits : la planche n'est presque pas rééchantillonnée. Même case et même ligne de sol que les autres planches.",
+    "pixel": 4,
+    "hauteurDebout": 160
+  }
 }

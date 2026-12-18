@@ -5,22 +5,22 @@
   "width": 46,
   "variants": [
     {
-      "image": "1.png"
+      "image": "1.webp"
     },
     {
-      "image": "2.png"
+      "image": "2.webp"
     },
     {
-      "image": "3.png"
+      "image": "3.webp"
     },
     {
-      "image": "4.png"
+      "image": "4.webp"
     },
     {
-      "image": "5.png"
+      "image": "5.webp"
     },
     {
-      "image": "6.png"
+      "image": "6.webp"
     }
   ],
   "source": "dkk-rock : assets-sources/boss/yeti-alpha-1-base.png"

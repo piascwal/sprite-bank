@@ -3,6 +3,6 @@
   "name": "Vache",
   "category": "animaux",
   "width": 19,
-  "files": ["1.png", "2.png", "3.png", "4.png", "5.png", "6.png"],
+  "files": ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
   "source": "dkk-rock : assets-sources/decor/vache-1-base.png"
 }
