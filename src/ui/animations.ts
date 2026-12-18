@@ -6,7 +6,7 @@
    Les planches importées restent sur l'appareil (sheet-store.ts) jusqu'à l'export en .zip. */
 import { downloadZip } from '../assets/character-files';
 import { sheetFiles, withImportSources } from '../assets/import-sources';
-import { loadRedoList, redoReason } from '../assets/redo-list';
+import { loadRedoList, sheetRedo } from '../assets/redo-list';
 import { drawFrame } from '../assets/sheet-import';
 import {
   dropSheetsInBank,
@@ -149,7 +149,7 @@ function rowsHtml(sheet: SheetSpec): string {
 
 function bodyHtml(c: Character, sheet: SheetSpec): string {
   const local = importedSheets(c.id).get(sheet.id);
-  const redo = local ? null : redoReason(c.id, sheet.id);
+  const redo = sheetRedo(c.id, sheet.id, local);
   const warnings = [...(redo ? [`À régénérer : ${redo}`] : []), ...(local?.warnings ?? [])].map(
     (w) => `<p class="note anWarn">⚠ ${escapeHtml(w)}</p>`,
   );
@@ -159,16 +159,16 @@ function bodyHtml(c: Character, sheet: SheetSpec): string {
 }
 
 function itemHtml(c: Character, sheet: SheetSpec, lastId: string | undefined): string {
-  const local = importedSheets(c.id).has(sheet.id);
-  const redo = !local && redoReason(c.id, sheet.id);
-  const state = local ? 'local' : redo ? 'redo' : hasSheet(c.id, sheet.id) ? 'ok' : 'miss';
+  const imported = importedSheets(c.id).get(sheet.id);
+  const local = !!imported;
+  // un import raté sur cet appareil est à régénérer lui aussi, même pas encore exporté
+  const redo = !!sheetRedo(c.id, sheet.id, imported);
+  const state = redo ? 'redo' : local ? 'local' : hasSheet(c.id, sheet.id) ? 'ok' : 'miss';
   const mark = { local: '✎', redo: '↻', ok: '✓', miss: '○' }[state];
-  // étiquette visible d'un coup d'œil : « en local » (à exporter) n'a rien à voir avec « à régénérer »
-  const tag = local
-    ? '<span class="anTag local">EN LOCAL</span>'
-    : redo
-      ? '<span class="anTag redo">À RÉGÉNÉRER</span>'
-      : '';
+  // étiquettes visibles d'un coup d'œil : « en local » (à exporter) n'a rien à voir avec « à régénérer »
+  const tag =
+    (redo ? '<span class="anTag redo">À RÉGÉNÉRER</span>' : '') +
+    (local ? '<span class="anTag local">EN LOCAL</span>' : '');
   const frames = sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
   const open = openId === sheet.id;
   const classes = `anItem ${state}${open ? ' open' : ''}${lastId === sheet.id ? ' last' : ''}`;
@@ -187,12 +187,13 @@ function itemHtml(c: Character, sheet: SheetSpec, lastId: string | undefined): s
 function groupHtml(c: Character, genre: SheetGenre, sheets: SheetSpec[], closed: Set<string>): string {
   const lastId = lastCopied(c.id)?.kind === 'anim' ? lastCopied(c.id)?.id : undefined;
   const done = sheets.filter((s) => hasSheet(c.id, s.id)).length;
-  const todo = (s: SheetSpec) => !hasSheet(c.id, s.id) || !!redoReason(c.id, s.id);
+  const redoOf = (s: SheetSpec) => sheetRedo(c.id, s.id, importedSheets(c.id).get(s.id));
+  const todo = (s: SheetSpec) => !hasSheet(c.id, s.id) || !!redoOf(s);
   const shown = sheets.filter(
     // les planches importées ici restent visibles jusqu'à l'export : on peut les vérifier ou les refaire
     (s) => !missingOnly || todo(s) || importedSheets(c.id).has(s.id) || openId === s.id,
   );
-  const redo = sheets.filter((s) => redoReason(c.id, s.id) && !importedSheets(c.id).has(s.id)).length;
+  const redo = sheets.filter(redoOf).length;
   const items = shown.length
     ? shown.map((s) => itemHtml(c, s, lastId)).join('')
     : '<p class="note">Toutes les planches de ce groupe sont là ✓</p>';

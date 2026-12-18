@@ -8,10 +8,8 @@
     "p8_actions": "Pixels de tailles mélangées : régénérer la planche."
   },
   "mat": {
-    "p8_sommeil": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée.",
-    "p8_eau": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée.",
-    "p8_acrobaties": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée.",
-    "p8_deplacements": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée.",
+    "p8_sommeil": "Import d'avant la correction de l'atelier (personnage énorme couché ou dans l'eau, images coupées) : réimporter l'image générée d'origine avec l'atelier à jour, ou régénérer la planche.",
+    "p8_eau": "Import d'avant la correction de l'atelier (personnage énorme couché ou dans l'eau, images coupées) : réimporter l'image générée d'origine avec l'atelier à jour, ou régénérer la planche.",
     "p8_voiture": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt.",
     "p8_deux_roues": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt.",
     "p8_glisse": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt."
