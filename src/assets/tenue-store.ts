@@ -13,6 +13,8 @@ export const TENUES_DIR = 'tenues/';
 export interface BankTenue {
   nom: string;
   description: string;
+  /** Référence de l'image de garde : l'image de garde actuelle (par défaut) ou une photo de la personne. */
+  reference?: 'garde' | 'photo';
   garde?: string;
   sheets: Record<string, SheetEntry>;
   updated?: number;
@@ -27,6 +29,7 @@ export interface TenuesFile {
 export interface LocalTenue {
   nom: string;
   description: string;
+  reference?: 'garde' | 'photo';
   garde?: Blob;
   gardeAt?: number;
   sheets: Record<string, ImportedSheet>;
@@ -121,6 +124,7 @@ export function mergedTenues(charId: string, extension: (blob: Blob) => string):
       ...base,
       nom: mine.nom,
       description: mine.description,
+      ...(mine.reference === 'photo' ? { reference: 'photo' as const } : {}),
       ...(mine.garde ? { garde: `${tenueId}/garde.${extension(mine.garde)}` } : {}),
       sheets,
       updated: mine.updated,

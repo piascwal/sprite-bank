@@ -71,7 +71,13 @@ function mine(c: Character, id: string): LocalTenue {
   const known = localTenues(c.id).get(id);
   if (known) return known;
   const base = bankTenues(c.id)?.tenues[id];
-  return { nom: base?.nom ?? id, description: base?.description ?? '', sheets: {}, updated: Date.now() };
+  return {
+    nom: base?.nom ?? id,
+    description: base?.description ?? '',
+    ...(base?.reference ? { reference: base.reference } : {}),
+    sheets: {},
+    updated: Date.now(),
+  };
 }
 
 const bankUrl = (c: Character, file: string) => `${TENUES_DIR}${c.id}/${file}`;
@@ -91,8 +97,9 @@ function barHtml(c: Character, current: string): string {
 }
 
 const FORM_HTML = `<h3>NOUVELLE TENUE</h3>
-  <label>Nom <input id="tnNom" maxlength="24" placeholder="Plage, hiver, soirée…"></label>
+  <label>Nom <input type="text" id="tnNom" maxlength="24" placeholder="Plage, hiver, soirée…"></label>
   <label>Description <textarea id="tnDesc" rows="3" placeholder="Short à fleurs, tongs, lunettes de soleil…"></textarea></label>
+  <label class="chk"><input type="checkbox" id="tnPhoto"> D'après une photo de la personne (visage caché sur le sprite actuel…)</label>
   <div class="row"><button class="nav sm" data-tenue-act="create">CRÉER</button><button class="nav sm alt" data-tenue-act="cancel">ANNULER</button></div>`;
 
 function sheetRow(c: Character, id: string, sheetId: string, label: string): string {
@@ -122,7 +129,11 @@ function paneHtml(c: Character, id: string): string {
     : '';
   return `<h3>${escapeHtml(tenue.nom)}</h3><p class="note">${escapeHtml(tenue.description) || 'Pas de description'}</p>
     <h4>1. Image de garde</h4>${garde}
-    <p class="note">Joins l'image de garde <b>actuelle</b> du héros au prompt.</p>
+    <p class="note">${
+      tenue.reference === 'photo'
+        ? 'Joins au prompt <b>une photo de la personne</b>, puis l’image de garde <b>actuelle</b> du héros (pour le style).'
+        : 'Joins l’image de garde <b>actuelle</b> du héros au prompt.'
+    }</p>
     <div class="row"><button class="nav sm" data-tenue-act="garde-copy">PROMPT</button>
       <label class="nav sm">IMPORTER<input type="file" accept="image/*" data-tenue-file="garde" hidden /></label>
       <button class="nav sm alt" data-tenue-act="garde-ref">IMAGE DE GARDE ACTUELLE</button>
@@ -161,7 +172,14 @@ async function create(c: Character): Promise<void> {
   let id = tenueSlug(nom);
   for (let n = 2; tenueOf(c, id); n++) id = `${tenueSlug(nom)}-${n}`;
   const description = $<HTMLTextAreaElement>('#tnDesc').value.trim();
-  await saveTenue(c.id, id, { nom, description, sheets: {}, updated: Date.now() });
+  const reference = $<HTMLInputElement>('#tnPhoto').checked ? ('photo' as const) : undefined;
+  await saveTenue(c.id, id, {
+    nom,
+    description,
+    ...(reference ? { reference } : {}),
+    sheets: {},
+    updated: Date.now(),
+  });
   creating = false;
   choose(c, id);
   toast('Tenue créée : génère d’abord son image de garde');
@@ -226,7 +244,12 @@ function onAction(act: string, c: Character, id: string, sheetId: string | undef
       .catch((error: unknown) => toast(error instanceof Error ? error.message : 'Tenue non créée'))
       .then(() => (renderTenues(c), onSwitch()));
   else if (act === 'garde-copy' && tenue)
-    void copyText(buildTenueGardePrompt(c, tenue), 'Prompt copié : joins l’image de garde actuelle');
+    void copyText(
+      buildTenueGardePrompt(c, tenue),
+      tenue.reference === 'photo'
+        ? 'Prompt copié : joins la photo puis l’image de garde actuelle'
+        : 'Prompt copié : joins l’image de garde actuelle',
+    );
   else if (act === 'garde-ref') void shareGarde(c, null);
   else if (act === 'garde-share') void shareGarde(c, id);
   else if (act === 'sheet-copy' && tenue && sheetId) {
