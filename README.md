@@ -314,6 +314,12 @@ découpée et chaque bloc est rangé dans sa planche, comme un import ordinaire 
 **jauge** montre le nombre d'images demandé, la plus grosse génération réussie et la plus petite ratée
 (images manquantes ou en trop), retenues sur l'appareil : elle guide sans rien interdire.
 
+Pendant l'import du panier, le volet montre l'étape en cours ; ensuite il liste chaque planche avec son état
+(OK, RETOUCHÉE, À VÉRIFIER, RIEN TROUVÉ) et un bouton VOIR qui ouvre son aperçu. Chaque planche ne garde que
+les alertes de ses lignes et de ses animations. L'aperçu animé d'une planche a un zoom (−, +, 1:1, AJUSTER) au
+plus proche voisin, pour voir les vrais pixels de près ou le rendu en petit. Un import local douteux est
+marqué **À VÉRIFIER** (orange) : le régénérer, ou l'exporter tel quel pour l'avis de Claude.
+
 ### Gabarit commun
 
 Toutes les planches, de tous les personnages et de toutes les vues, suivent le même gabarit

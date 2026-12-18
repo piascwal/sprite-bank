@@ -32,3 +32,24 @@ describe('panier de génération', () => {
     expect(basketImages(sheets)).toBeGreaterThan(0);
   });
 });
+
+describe('alertes du panier, planche par planche', () => {
+  it('une planche ne reçoit que les alertes de ses lignes et de ses animations', async () => {
+    const { warningsFor } = await import('../src/catalog/anim-basket');
+    const { sheetsFor } = await import('../src/catalog/anim-sheets');
+    const { makeCharacter } = await import('../src/catalog/roster');
+    const c = makeCharacter({ id: 't', name: 'T', style: 'boxe', color: '#fff' });
+    const [a, b] = sheetsFor(c).filter((s) => s.family === 'pixel8');
+    const labelB = b!.rows[0]![0]!.label;
+    const lineB = a!.rows.length + 1;
+    const warnings = [
+      'Ligne 1 : 3 image(s) trouvée(s) au lieu de 4',
+      `Ligne ${lineB} : image 1 retournée, remise à l'endroit`,
+      `« ${labelB} » image 1 : dépasse de la case de 88 px, coupée`,
+      'Véhicule trop grand pour la case',
+    ];
+    const sheets = [a!, b!];
+    expect(warningsFor(warnings, sheets, a!)).toEqual([warnings[0], warnings[3]]);
+    expect(warningsFor(warnings, sheets, b!)).toEqual([warnings[1], warnings[2], warnings[3]]);
+  });
+});

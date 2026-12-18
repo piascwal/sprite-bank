@@ -48,10 +48,27 @@
 /* Volet « Animations » de la fiche d'un personnage : aperçu et banc d'essai (le reste : char-panes.css). */
 #anPreview {
   display: block;
-  max-width: 100%;
-  margin-top: 8px;
   background: #0006;
   image-rendering: pixelated;
+}
+/* zoom de l'aperçu : la boîte défile quand l'aperçu est plus grand que le volet */
+.anPrevBox {
+  max-height: 60vh;
+  overflow: auto;
+  margin-top: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+.anZoom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.anZoom span {
+  min-width: 90px;
+  text-align: center;
+  font-size: 12px;
 }
 .anRows {
   margin: 4px 0 8px 18px;

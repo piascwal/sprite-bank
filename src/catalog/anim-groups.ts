@@ -100,6 +100,8 @@ export const VIEW_GROUPS: { label: string; genres: { genre: SheetGenre; label: s
       { genre: 'combat', label: 'Combat' },
       { genre: 'plateforme', label: 'Plateforme et déplacements' },
       { genre: 'scenes', label: 'Hors combat (émotions, vie)' },
+      { genre: 'vehicules', label: 'Véhicules' },
+      { genre: 'pixel8', label: 'Look 8 bits' },
     ],
   },
   { label: 'Dessus incliné · Aventure (zelda-like)', genres: [{ genre: 'aventure', label: '' }] },
@@ -110,7 +112,9 @@ export const VIEW_GROUPS: { label: string; genres: { genre: SheetGenre; label: s
 
 /** Chemin de replis d'un genre : [vue] ou [vue, genre]. */
 export function genrePath(genre: SheetGenre): string[] {
-  const view = VIEW_GROUPS.find((v) => v.genres.some((g) => g.genre === genre))!;
+  const view = VIEW_GROUPS.find((v) => v.genres.some((g) => g.genre === genre));
+  // un genre oublié ici ne doit pas casser l'affichage : il garde son propre repli
+  if (!view) return [GENRES[genre].label];
   const sub = view.genres.find((g) => g.genre === genre)!.label;
   return sub ? [view.label, sub] : [view.label];
 }

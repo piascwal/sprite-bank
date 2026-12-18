@@ -26,3 +26,11 @@ describe('groupes de planches', () => {
     expect(genre('iso_marche')).toBe('iso');
   });
 });
+
+describe('replis du banc d’essai', () => {
+  it('chaque groupe a sa place (sinon la liste des animations ne se redessine plus)', async () => {
+    const { GENRES, VIEW_GROUPS } = await import('../src/catalog/anim-groups');
+    const placed = new Set(VIEW_GROUPS.flatMap((v) => v.genres.map((g) => g.genre)));
+    for (const genre of Object.keys(GENRES)) expect(placed.has(genre as never), genre).toBe(true);
+  });
+});

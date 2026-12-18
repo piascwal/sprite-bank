@@ -381,7 +381,56 @@
   background: #c0392b;
   color: #fff;
 }
+.anTag.check {
+  background: #e67e22;
+  color: #1a0c00;
+}
+/* import douteux sur l'appareil : à regarder, puis régénérer ou exporter pour avis */
+.anItem.check .anMark {
+  border: 0;
+  background: #e67e22;
+  color: #1a0c00;
+  font-weight: bold;
+}
+.anItem.check {
+  box-shadow: inset 4px 0 0 #e67e22;
+}
 .anTag.local {
   background: var(--y);
   color: #1a0c00;
+}
+.anTag.ok {
+  background: #1f7a41;
+  color: #fff;
+}
+.anTag.bad {
+  background: #c0392b;
+  color: #fff;
+}
+/* import du panier en cours : roue et étape */
+.bkBusy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+}
+.spin {
+  width: 20px;
+  height: 20px;
+  border: 3px solid #fff3;
+  border-top-color: var(--y);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* résultat de l'import du panier : l'étiquette d'état devant chaque planche */
+.bkRes {
+  grid-template-columns: auto 1fr auto;
+}
+.bkRes .anTag {
+  margin: 0;
 }

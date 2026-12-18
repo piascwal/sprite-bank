@@ -6,8 +6,7 @@
    Les planches importées restent sur l'appareil (sheet-store.ts) jusqu'à l'export en .zip. */
 import { downloadZip } from '../assets/character-files';
 import { sheetFiles, withImportSources } from '../assets/import-sources';
-import { loadRedoList, sheetRedo } from '../assets/redo-list';
-import { drawFrame } from '../assets/sheet-import';
+import { importFailure, loadRedoList, sheetRedo } from '../assets/redo-list';
 import {
   dropSheetsInBank,
   forgetImportedSheet,
@@ -26,6 +25,7 @@ import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
 import { $, copyText, on, shareOrDownloadImage, toast } from './dom';
 import { BENCH_HTML, initBench, showBench } from './anim-bench';
 import { importReviewed } from './pixel-review';
+import { PREVIEW_HTML, startPreview, stopPreview, zoomPreview } from './anim-preview';
 import { lastCopied, rememberCopied } from './resume';
 import { basketable } from '../catalog/anim-basket';
 import {
@@ -36,6 +36,8 @@ import {
   importBasket,
   renderBasket,
   setInBasket,
+  showBasketBusy,
+  showBasketResults,
 } from './anim-basket';
 
 const DIR = 'animations/';
@@ -78,7 +80,6 @@ let char: Character | null = null;
 let openId = '';
 let missingOnly = readFlag(MISSING_KEY, true);
 let benchOn = false;
-let previewTimer: ReturnType<typeof setInterval> | undefined;
 let changed: () => void = () => {};
 
 function readFlag(key: string, fallback: boolean): boolean {
@@ -150,10 +151,12 @@ function rowsHtml(sheet: SheetSpec): string {
 function bodyHtml(c: Character, sheet: SheetSpec): string {
   const local = importedSheets(c.id).get(sheet.id);
   const redo = sheetRedo(c.id, sheet.id, local);
-  const warnings = [...(redo ? [`À régénérer : ${redo}`] : []), ...(local?.warnings ?? [])].map(
+  const doubt = local && importFailure(local.warnings);
+  const todo = redo ? [`À régénérer : ${redo}`] : doubt ? [`À vérifier : ${doubt}`] : [];
+  const warnings = [...todo, ...(local?.warnings ?? [])].map(
     (w) => `<p class="note anWarn">⚠ ${escapeHtml(w)}</p>`,
   );
-  const preview = hasSheet(c.id, sheet.id) ? '<canvas id="anPreview"></canvas>' : '';
+  const preview = hasSheet(c.id, sheet.id) ? PREVIEW_HTML : '';
   const remove = local ? '<button class="nav sm alt" data-act="forget">RETIRER L’IMPORT</button>' : '';
   return `<div class="anBody"><p class="note">${escapeHtml(sheet.use)}</p>${rowsHtml(sheet)}${warnings.join('')}${preview}${remove}</div>`;
 }
@@ -163,11 +166,14 @@ function itemHtml(c: Character, sheet: SheetSpec, lastId: string | undefined): s
   const local = !!imported;
   // un import raté sur cet appareil est à régénérer lui aussi, même pas encore exporté
   const redo = !!sheetRedo(c.id, sheet.id, imported);
-  const state = redo ? 'redo' : local ? 'local' : hasSheet(c.id, sheet.id) ? 'ok' : 'miss';
-  const mark = { local: '✎', redo: '↻', ok: '✓', miss: '○' }[state];
+  // import douteux : à regarder, puis régénérer ou exporter pour avis (le choix reste à faire ici)
+  const check = !!imported && !!importFailure(imported.warnings);
+  const state = redo ? 'redo' : check ? 'check' : local ? 'local' : hasSheet(c.id, sheet.id) ? 'ok' : 'miss';
+  const mark = { local: '✎', check: '?', redo: '↻', ok: '✓', miss: '○' }[state];
   // étiquettes visibles d'un coup d'œil : « en local » (à exporter) n'a rien à voir avec « à régénérer »
   const tag =
     (redo ? '<span class="anTag redo">À RÉGÉNÉRER</span>' : '') +
+    (check ? '<span class="anTag check">À VÉRIFIER</span>' : '') +
     (local ? '<span class="anTag local">EN LOCAL</span>' : '');
   const frames = sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
   const open = openId === sheet.id;
@@ -194,12 +200,16 @@ function groupHtml(c: Character, genre: SheetGenre, sheets: SheetSpec[], closed:
     (s) => !missingOnly || todo(s) || importedSheets(c.id).has(s.id) || openId === s.id,
   );
   const redo = sheets.filter(redoOf).length;
+  const check = sheets.filter((s) => {
+    const l = importedSheets(c.id).get(s.id);
+    return l && importFailure(l.warnings);
+  }).length;
   const items = shown.length
     ? shown.map((s) => itemHtml(c, s, lastId)).join('')
     : '<p class="note">Toutes les planches de ce groupe sont là ✓</p>';
   const complete = done === sheets.length && !redo ? ' complete' : '';
   return `<details class="anGroup${complete}" data-genre="${genre}"${closed.has(genre) ? '' : ' open'}>
-      <summary><b>${escapeHtml(GENRES[genre].label)}</b><span class="anCount">${redo ? `<span class="anTag redo">${redo} À RÉGÉNÉRER</span> ` : ''}${done} / ${sheets.length}</span></summary>
+      <summary><b>${escapeHtml(GENRES[genre].label)}</b><span class="anCount">${redo ? `<span class="anTag redo">${redo} À RÉGÉNÉRER</span> ` : ''}${check ? `<span class="anTag check">${check} À VÉRIFIER</span> ` : ''}${done} / ${sheets.length}</span></summary>
       <p class="note">${escapeHtml(GENRES[genre].hint)}</p>${items}</details>`;
 }
 
@@ -218,14 +228,14 @@ function renderPanel(c: Character): void {
   if (!sheetOpen(panel))
     openSheet(panel, () => {
       openId = '';
-      clearInterval(previewTimer);
+      stopPreview();
     });
   const source = sheetSource(c.id, sheet.id);
   if (source) void startPreview(source.src, source.entry);
 }
 
 function render(): void {
-  clearInterval(previewTimer);
+  stopPreview();
   if (!char) return;
   const c = char;
   const closed = readClosed();
@@ -258,35 +268,6 @@ function renderBench(): void {
     ? '■ MASQUER LES ANIMATIONS'
     : `▶ VOIR LES ANIMATIONS (${sources.length})`;
   showBench(benchOn ? sources : []);
-}
-
-/** Aperçu : toutes les animations de la planche jouent côte à côte, chacune à sa vitesse. */
-async function startPreview(src: string, entry: SheetEntry): Promise<void> {
-  const image = new Image();
-  image.src = src;
-  await image.decode().catch(() => {});
-  const canvas = document.querySelector<HTMLCanvasElement>('#anPreview');
-  if (!canvas) return;
-  const scale = Math.min(1, 140 / entry.frameHeight);
-  const cellW = entry.frameWidth * scale;
-  canvas.width = Math.ceil(cellW * entry.animations.length);
-  canvas.height = Math.ceil(entry.frameHeight * scale) + 16;
-  const ctx = canvas.getContext('2d')!;
-  ctx.imageSmoothingEnabled = false;
-  const start = performance.now();
-  clearInterval(previewTimer);
-  previewTimer = setInterval(() => {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const t = (performance.now() - start) / 1000;
-    entry.animations.forEach((a, i) => {
-      const n = Math.floor(t * a.fps);
-      const frame = a.loop ? n % a.frames : Math.min(n % (a.frames + 6), a.frames - 1);
-      drawFrame(ctx, image, entry, a.row, frame, i * cellW, 0, scale);
-      ctx.fillStyle = '#fff';
-      ctx.font = '10px monospace';
-      ctx.fillText(a.label.slice(0, 18), i * cellW + 2, canvas.height - 4);
-    });
-  }, 1000 / 30);
 }
 
 /** Importe l'image générée pour une planche (depuis sa ligne ou le bandeau « Prompt copié »). */
@@ -346,6 +327,7 @@ function onListClick(event: Event): void {
   const id = target.closest<HTMLElement>('[data-sheet]')?.dataset.sheet;
   const sheet = char && id ? sheetById(char, id) : undefined;
   if (!char || !sheet || !act) return;
+  if (act.startsWith('zoom-')) return zoomPreview(act);
   if (act === 'close') closeSheet();
   else if (act === 'open') {
     openId = sheet.id;
@@ -367,7 +349,12 @@ function initBasketEvents(): void {
       if (act === 'open') renderBasket(char);
       else if (act === 'copy') copyBasketPrompt(char);
       else if (act === 'close') closeSheet();
-      else {
+      else if (act === 'see') {
+        // le volet de la planche remplace celui du panier : aperçu animé et alertes
+        openId = button.dataset.id ?? '';
+        closeSheet();
+        render();
+      } else {
         if (act === 'remove') setInBasket(char, button.dataset.id ?? '', false);
         else if (act === 'empty') emptyBasket(char);
         renderBasket(char);
@@ -380,12 +367,14 @@ function initBasketEvents(): void {
     field.value = '';
     if (!file || !char) return;
     const c = char;
-    void importBasket(c, file)
-      .catch((error: unknown) => (toast(error instanceof Error ? error.message : 'Image illisible'), []))
-      .then((ids) => {
-        if (ids.length) closeSheet();
-        if (char?.id === c.id) render();
-      });
+    showBasketBusy('Lecture de l’image…');
+    void importBasket(c, file, showBasketBusy)
+      .then(showBasketResults)
+      .catch((error: unknown) => {
+        toast(error instanceof Error ? error.message : 'Image illisible');
+        renderBasket(c);
+      })
+      .then(() => char?.id === c.id && render());
   });
 }
 
@@ -447,7 +436,7 @@ export async function showAnimations(c: Character): Promise<void> {
 
 /** Le volet est caché : plus d'animation qui tourne pour rien. */
 export function hideAnimations(): void {
-  clearInterval(previewTimer);
+  stopPreview();
   if (openId) closeSheet();
   showBench([]);
 }
