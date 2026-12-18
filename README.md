@@ -325,6 +325,19 @@ gestes (24 planches, près de 140 animations) :
   gamelles, fêter (animations `p8_sk_…`). Ici la planche est dessinée ; le rail, la rampe et le mur ne le
   sont pas.
 
+**Vrai pixel art.** L'IA dessine du « faux » pixel art : de gros pixels presque réguliers, mais aux bords
+flous, avec des milliers de nuances et une transparence en dégradé, qui bave une fois agrandi. À l'import,
+l'atelier passe donc chaque planche 8 bits par le cœur de **Depix** (dépôt `pix-pixelart`, copié dans
+`src/vendor/depix/`, voir `src/assets/pixel-grid.ts`) : grille du dessin retrouvée case par case, une couleur
+par pixel du dessin, palette commune à toute la planche (32 couleurs), alpha franc, poussières retirées, puis
+recalage sur une grille fixe de 4 px. La planche est enregistrée en **PNG sans perte**. Gabarit 8 bits
+(`animations/norme.json`, champ `pixel8`) : même case et même sol que les autres planches, personnage debout
+de 40 pixels de dessin (160 px), la taille que l'IA dessine d'elle-même, pour ne presque pas rééchantillonner
+le dessin. Un jeu agrandit ces planches **au plus proche voisin** (`imageSmoothingEnabled = false`,
+`image-rendering: pixelated`), idéalement d'un facteur entier : elles restent nettes à toute taille. Une
+planche sans gros pixels réguliers (dessin trop détaillé, pixels de tailles mélangées) est signalée à
+l'import : mieux vaut la régénérer.
+
 Au panier de génération, un bloc 8 bits garde le style 8 bits (et ses effets permis), même mélangé à des
 planches 32 bits.
 

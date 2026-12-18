@@ -1670,7 +1670,7 @@
       "updated": 1797499255962
     },
     "p8_base": {
-      "file": "p8_base.webp",
+      "file": "p8_base.png",
       "label": "8 bits : repos, marche, saut",
       "family": "pixel8",
       "view": "cote",
@@ -1678,7 +1678,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_repos",

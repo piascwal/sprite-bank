@@ -6,7 +6,7 @@
    mouvement, voir catalog/anim-heights.ts) pour en déduire l'échelle. Sans DOM : testable tel quel. */
 import norme from '../../animations/norme.json';
 import { animHeight } from '../catalog/anim-heights';
-import type { SheetSubject } from '../catalog/anim-types';
+import type { SheetFamily, SheetSubject } from '../catalog/anim-types';
 
 export interface AnimNorm {
   frameWidth: number;
@@ -23,6 +23,14 @@ export const ANIM_NORM: AnimNorm = {
   standing: norme.hauteurDebout,
   ground: norme.sol,
 };
+
+/** Look 8 bits : même case et même sol, personnage debout de 40 pixels de dessin (voir pixel-grid.ts). */
+export const PIXEL8_NORM: AnimNorm = { ...ANIM_NORM, standing: norme.pixel8.hauteurDebout };
+/** Taille, en pixels de la planche, d'un pixel du dessin 8 bits. */
+export const PIXEL8_PIXEL: number = norme.pixel8.pixel;
+
+/** Le gabarit d'une famille de planches. */
+export const normFor = (family: SheetFamily): AnimNorm => (family === 'pixel8' ? PIXEL8_NORM : ANIM_NORM);
 
 /** Une ligne dessinée à une taille qui s'écarte de plus de cette part du reste de la planche est remise à
     la taille commune à part (l'IA dessine parfois une ligne plus petite). */

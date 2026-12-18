@@ -7,7 +7,8 @@ const SPRITE_QUALITY = 0.95;
 /** Les décors sont de grandes images opaques : une qualité un peu plus basse suffit. */
 const STAGE_QUALITY = 0.9;
 
-export type ImageKind = 'sprite' | 'stage';
+/** pixel : vrai pixel art (look 8 bits), toujours en PNG sans perte pour garder chaque pixel exact. */
+export type ImageKind = 'sprite' | 'stage' | 'pixel';
 
 function toBlob(canvas: HTMLCanvasElement, type: string, quality?: number): Promise<Blob> {
   return new Promise((resolve, reject) =>
@@ -20,6 +21,7 @@ function toBlob(canvas: HTMLCanvasElement, type: string, quality?: number): Prom
  * (sprite, transparence nécessaire) ou du JPEG (décor, opaque).
  */
 export async function encodeImage(canvas: HTMLCanvasElement, kind: ImageKind): Promise<Blob> {
+  if (kind === 'pixel') return toBlob(canvas, 'image/png');
   const webp = await toBlob(canvas, 'image/webp', kind === 'stage' ? STAGE_QUALITY : SPRITE_QUALITY);
   if (webp.type === 'image/webp') return webp;
   return kind === 'stage' ? toBlob(canvas, 'image/jpeg', STAGE_QUALITY) : toBlob(canvas, 'image/png');

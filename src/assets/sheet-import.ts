@@ -3,7 +3,8 @@
 import { rowFrames, type SheetEntry, type SheetSpec } from '../catalog/anim-types';
 import { loadImage, removeMagentaBackground } from './chroma-key';
 import { encodeImage, extensionOf } from './image-codec';
-import { ANIM_NORM } from './sheet-norm';
+import { pixelizeSheet, sheetGrid } from './pixel-grid';
+import { ANIM_NORM, normFor, type AnimNorm } from './sheet-norm';
 import { findFrames, layoutFrames, type SheetLayout } from './sheet-slicer';
 
 /** Plus grand côté gardé de l'image générée avant découpe. */
@@ -15,22 +16,37 @@ export interface ImportedSheet {
   warnings: string[];
 }
 
-export async function importSheet(file: Blob, sheet: SheetSpec, style: string): Promise<ImportedSheet> {
+/**
+ * @param pixelize ramener la planche en vrai pixel art (par défaut : les planches du look 8 bits). Le panier
+ * combiné le fait planche par planche, après l'avoir partagée.
+ */
+export async function importSheet(
+  file: Blob,
+  sheet: SheetSpec,
+  style: string,
+  pixelize = sheet.family === 'pixel8',
+): Promise<ImportedSheet> {
   const url = URL.createObjectURL(file);
   try {
     const keyed = removeMagentaBackground(await loadImage(url), SOURCE_MAX_SIDE);
     const pixels = keyed.getContext('2d')!.getImageData(0, 0, keyed.width, keyed.height).data;
     const expected = rowFrames(sheet).map((row) => row.reduce((a, b) => a + b, 0));
     const found = findFrames(pixels, keyed.width, keyed.height, expected);
-    const layout = layoutFrames(found, sheet.rows, { subject: sheet.subject });
-    const blob = await encodeImage(renderLayout(keyed, layout), 'sprite');
+    const norm = pixelize ? normFor(sheet.family) : ANIM_NORM;
+    const layout = layoutFrames(found, sheet.rows, { subject: sheet.subject, norm });
+    const rendered = renderLayout(keyed, layout, pixelize);
+    if (pixelize) {
+      const done = pixelizeCanvas(rendered, layout.frameWidth, layout.frameHeight);
+      if (done.warning) layout.warnings.push(done.warning);
+    }
+    const blob = await encodeImage(rendered, pixelize ? 'pixel' : 'sprite');
     const entry: SheetEntry = {
       file: `${sheet.id}.${extensionOf(blob)}`,
       label: sheet.label,
       family: sheet.family,
       view: sheet.view,
       regard: sheet.view === 'cote' || sheet.view === 'dessus' ? 'droite' : 'une ligne par direction',
-      ...gridOf(layout),
+      ...gridOf(layout, norm),
       animations: layout.animations,
       ...(sheet.family === 'style' ? { style } : {}),
       updated: Date.now(),
@@ -42,20 +58,52 @@ export async function importSheet(file: Blob, sheet: SheetSpec, style: string): 
 }
 
 /** Ce que la fiche dit du gabarit de la planche. */
-export const gridOf = (layout: SheetLayout) => ({
+export const gridOf = (layout: SheetLayout, norm: AnimNorm = ANIM_NORM) => ({
   frameWidth: layout.frameWidth,
   frameHeight: layout.frameHeight,
   sol: layout.ground,
-  hauteurDebout: ANIM_NORM.standing,
+  hauteurDebout: norm.standing,
 });
 
-/** Dessine la planche rangée : chaque image à son échelle, sans jamais déborder sur sa voisine. */
-export function renderLayout(source: CanvasImageSource, layout: SheetLayout): HTMLCanvasElement {
+/**
+ * Planche rangée → la même en vrai pixel art (modifiée sur place) (pixel-grid.ts) : grille fixe, palette commune, alpha franc.
+ * @param zoom mise à l'échelle autour des pieds (planche rangée au gabarit commun → gabarit 8 bits).
+ */
+export function pixelizeCanvas(
+  canvas: HTMLCanvasElement,
+  frameWidth: number,
+  frameHeight: number,
+  zoom = 1,
+): { canvas: HTMLCanvasElement; warning?: string } {
+  const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+  const { width, height, data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const { regular } = sheetGrid({ width, height, data }, frameWidth, frameHeight);
+  const { image } = pixelizeSheet({ width, height, data }, { frameWidth, frameHeight, zoom });
+  ctx.putImageData(new ImageData(new Uint8ClampedArray(image.data), width, height), 0, 0);
+  return regular
+    ? { canvas }
+    : {
+        canvas,
+        warning:
+          'Pas de gros pixels réguliers (dessin trop détaillé ou pixels de tailles mélangées) : le passage en vrai pixel art peut déformer le dessin, mieux vaut régénérer la planche',
+      };
+}
+
+/**
+ * Dessine la planche rangée : chaque image à son échelle, sans jamais déborder sur sa voisine.
+ * @param crisp au plus proche voisin, sans lissage (pixel art : aucune couleur inventée entre deux pixels).
+ */
+export function renderLayout(
+  source: CanvasImageSource,
+  layout: SheetLayout,
+  crisp = false,
+): HTMLCanvasElement {
   const { frameWidth, frameHeight } = layout;
   const out = document.createElement('canvas');
   out.width = frameWidth * layout.columns;
   out.height = frameHeight * layout.animations.length;
   const ctx = out.getContext('2d')!;
+  ctx.imageSmoothingEnabled = !crisp;
   ctx.imageSmoothingQuality = 'high';
   for (const { src, dx, dy, col, row, scale, flip, own } of layout.placements) {
     const w = src.x1 - src.x0;

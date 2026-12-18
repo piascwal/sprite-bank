@@ -3,7 +3,7 @@
    est relue telle quelle (ses pixels, sans rien trier), puis rangée comme une planche importée. */
 import { sheetSubject } from '../catalog/anim-style';
 import type { SheetEntry } from '../catalog/anim-types';
-import { ANIM_NORM } from './sheet-norm';
+import { ANIM_NORM, normFor } from './sheet-norm';
 import { gridOf, renderLayout } from './sheet-import';
 import { layoutFrames, type Frame, type Rect } from './sheet-slicer';
 
@@ -16,7 +16,7 @@ export const isNormalized = (entry: SheetEntry): boolean =>
   entry.frameWidth === ANIM_NORM.frameWidth &&
   entry.frameHeight === ANIM_NORM.frameHeight &&
   entry.sol === ANIM_NORM.ground &&
-  entry.hauteurDebout === ANIM_NORM.standing;
+  entry.hauteurDebout === normFor(entry.family).standing;
 
 /** Boîte et centre de masse de tous les pixels dessinés d'une case. */
 function cellFrame(rgba: ArrayLike<number>, w: number, cell: Rect): Frame | null {

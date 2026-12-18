@@ -1,7 +1,8 @@
 /* Panier de génération (volet Animations) : on coche des planches d'un héros, l'atelier en fait un seul
    prompt, et l'image obtenue est découpée puis rangée dans chaque planche. Une jauge dit combien d'images
    l'IA a déjà réussi en une fois (et à partir de combien elle a raté), sans rien interdire. */
-import { importSheet, type ImportedSheet } from '../assets/sheet-import';
+import { importSheet, pixelizeCanvas, type ImportedSheet } from '../assets/sheet-import';
+import { ANIM_NORM, PIXEL8_NORM } from '../assets/sheet-norm';
 import { saveImportedSheet } from '../assets/sheet-store';
 import { encodeImage, extensionOf } from '../assets/image-codec';
 import { escapeHtml } from '../core/text';
@@ -135,7 +136,7 @@ export function emptyBasket(c: Character): void {
 export async function importBasket(c: Character, file: File): Promise<string[]> {
   const sheets = basketSheets(c);
   if (!sheets.length) return [];
-  const whole = await importSheet(file, combinedSpec(sheets), c.styleId);
+  const whole = await importSheet(file, combinedSpec(sheets), c.styleId, false);
   const image = await createImageBitmap(whole.blob);
   const { frameWidth: w, frameHeight: h } = whole.entry;
   const split = splitAnimations(whole.entry.animations, sheets);
@@ -147,7 +148,14 @@ export async function importBasket(c: Character, file: File): Promise<string[]> 
     const ctx = canvas.getContext('2d')!;
     for (const p of parts)
       ctx.drawImage(image, 0, p.from * h, canvas.width, h, 0, p.animation.row * h, canvas.width, h);
-    const blob = await encodeImage(canvas, 'sprite');
+    // une planche 8 bits du panier passe en vrai pixel art à part, avec sa propre palette
+    const pixel = sheet.family === 'pixel8';
+    const blob = pixel
+      ? await encodeImage(
+          pixelizeCanvas(canvas, w, h, PIXEL8_NORM.standing / ANIM_NORM.standing).canvas,
+          'pixel',
+        )
+      : await encodeImage(canvas, 'sprite');
     const entry = {
       ...whole.entry,
       file: `${sheet.id}.${extensionOf(blob)}`,
@@ -156,6 +164,7 @@ export async function importBasket(c: Character, file: File): Promise<string[]> 
       view: sheet.view,
       animations: parts.map((p) => p.animation),
     };
+    if (pixel) entry.hauteurDebout = PIXEL8_NORM.standing;
     if (sheet.family !== 'style') delete entry.style;
     const imported: ImportedSheet = { blob, entry, warnings: whole.warnings };
     await saveImportedSheet(c.id, sheet.id, imported);

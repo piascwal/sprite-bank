@@ -178,7 +178,7 @@
       "updated": 1797372876979
     },
     "p8_base": {
-      "file": "p8_base.webp",
+      "file": "p8_base.png",
       "label": "8 bits : repos, marche, saut",
       "family": "pixel8",
       "view": "cote",
@@ -186,7 +186,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_repos",
@@ -286,7 +286,7 @@
       "updated": 1797531627301
     },
     "p8_actions": {
-      "file": "p8_actions.webp",
+      "file": "p8_actions.png",
       "label": "8 bits : coup, touché, victoire",
       "family": "pixel8",
       "view": "cote",
@@ -294,7 +294,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_coup",
@@ -416,7 +416,7 @@
       "updated": 1797531786015
     },
     "p8_skate_flips": {
-      "file": "p8_skate_flips.webp",
+      "file": "p8_skate_flips.png",
       "label": "8 bits skate : kickflip, heelflip, shove-it, tre flip",
       "family": "pixel8",
       "view": "cote",
@@ -424,7 +424,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_sk_kickflip",
@@ -478,7 +478,7 @@
       "updated": 1797572965012
     },
     "p8_skate_grabs": {
-      "file": "p8_skate_grabs.webp",
+      "file": "p8_skate_grabs.png",
       "label": "8 bits skate : indy, melon, method, stalefish",
       "family": "pixel8",
       "view": "cote",
@@ -486,7 +486,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_sk_indy",
@@ -540,7 +540,7 @@
       "updated": 1797573038957
     },
     "p8_skate_street": {
-      "file": "p8_skate_street.webp",
+      "file": "p8_skate_street.png",
       "label": "8 bits skate : grinds et slides",
       "family": "pixel8",
       "view": "cote",
@@ -548,7 +548,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_sk_5050",
@@ -602,7 +602,7 @@
       "updated": 1797573084734
     },
     "p8_skate_rampe": {
-      "file": "p8_skate_rampe.webp",
+      "file": "p8_skate_rampe.png",
       "label": "8 bits skate : rampe, wallride, handplant",
       "family": "pixel8",
       "view": "cote",
@@ -610,7 +610,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_sk_drop",
@@ -664,7 +664,7 @@
       "updated": 1797573166089
     },
     "p8_emotions_2": {
-      "file": "p8_emotions_2.webp",
+      "file": "p8_emotions_2.png",
       "label": "8 bits : amour, gêne, ennui, fierté",
       "family": "pixel8",
       "view": "cote",
@@ -672,7 +672,7 @@
       "frameWidth": 256,
       "frameHeight": 256,
       "sol": 248,
-      "hauteurDebout": 192,
+      "hauteurDebout": 160,
       "animations": [
         {
           "name": "p8_amour",
