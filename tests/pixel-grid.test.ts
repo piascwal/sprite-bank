@@ -84,3 +84,16 @@ describe('vrai pixel art 8 bits', () => {
     expect(sheetGrid(noise, SIZE, SIZE).regular).toBe(false);
   });
 });
+
+describe('prompts calibrés pour la grille', () => {
+  it('les prompts de planches 32 bits et 8 bits demandent une grille régulière sans anticrénelage', async () => {
+    const { buildSheetPrompt, sheetsFor } = await import('../src/catalog/anim-sheets');
+    const { makeCharacter } = await import('../src/catalog/roster');
+    const char = makeCharacter({ id: 't', name: 'TEST', style: 'boxe', color: '#fff' });
+    for (const sheet of sheetsFor(char)) {
+      const prompt = buildSheetPrompt(char, sheet);
+      expect(prompt, sheet.id).toContain('grille régulière');
+      expect(prompt, sheet.id).toContain('aucun anticrénelage');
+    }
+  });
+});

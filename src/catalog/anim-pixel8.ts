@@ -10,13 +10,15 @@ import { PIXEL8_EMOTION_SHEETS } from './anim-pixel8-emotions';
 import { PIXEL8_MOVE_SHEETS } from './anim-pixel8-mouvements';
 import { PIXEL8_SKATE_SHEETS } from './anim-pixel8-skate';
 import { seg, type SheetSpec } from './anim-types';
+import { PIXEL_GRID } from './prompts';
 
 /** Au plus 4 images par animation dans le look 8 bits (vérifié par les tests). */
 export const PIXEL8_MAX_FRAMES = 4;
 
 /** Direction artistique du look 8 bits, à la place de celle du 32 bits. */
 export const PIXEL8_STYLE =
-  "pixel art 8 bits façon console des années 80 : très gros pixels nets, palette réduite (4 couleurs au plus par personnage, plus un contour noir), aucun dégradé, très peu de détails, silhouette lisible. C'est le même personnage que l'image de référence, simplifié : mêmes couleurs principales, même coiffure, mêmes vêtements, sans les détails fins. Vrai pixel art : tous les gros pixels ont exactement la même taille et sont alignés sur une grille régulière (aucun demi-pixel, aucun flou, aucun anticrénelage) ; debout, le personnage mesure environ 40 gros pixels de haut";
+  "pixel art 8 bits façon console des années 80 : très gros pixels nets, palette réduite (4 couleurs au plus par personnage, plus un contour noir), aucun dégradé, très peu de détails, silhouette lisible. C'est le même personnage que l'image de référence, simplifié : mêmes couleurs principales, même coiffure, mêmes vêtements, sans les détails fins. " +
+  `${PIXEL_GRID} ; debout, le personnage mesure environ 40 gros pixels de haut`;
 
 const pixel8 = (spec: Omit<SheetSpec, 'family' | 'view'>): SheetSpec => ({
   ...spec,
