@@ -414,6 +414,316 @@
         }
       ],
       "updated": 1797531786015
+    },
+    "p8_skate_flips": {
+      "file": "p8_skate_flips.webp",
+      "label": "8 bits skate : kickflip, heelflip, shove-it, tre flip",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_kickflip",
+          "label": "Kickflip",
+          "row": 0,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_heelflip",
+          "label": "Heelflip",
+          "row": 1,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_shoveit",
+          "label": "Pop shove-it",
+          "row": 2,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_treflip",
+          "label": "360 flip",
+          "row": 3,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_hardflip",
+          "label": "Hardflip",
+          "row": 4,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_impossible",
+          "label": "Impossible",
+          "row": 5,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "updated": 1797572965012
+    },
+    "p8_skate_grabs": {
+      "file": "p8_skate_grabs.webp",
+      "label": "8 bits skate : indy, melon, method, stalefish",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_indy",
+          "label": "Indy",
+          "row": 0,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_melon",
+          "label": "Melon",
+          "row": 1,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_method",
+          "label": "Method",
+          "row": 2,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_stalefish",
+          "label": "Stalefish",
+          "row": 3,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_nosegrab",
+          "label": "Nose grab",
+          "row": 4,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_tailgrab",
+          "label": "Tail grab",
+          "row": 5,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        }
+      ],
+      "updated": 1797573038957
+    },
+    "p8_skate_street": {
+      "file": "p8_skate_street.webp",
+      "label": "8 bits skate : grinds et slides",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_5050",
+          "label": "50-50",
+          "row": 0,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_boardslide",
+          "label": "Boardslide",
+          "row": 1,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_noseslide",
+          "label": "Noseslide",
+          "row": 2,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_crooked",
+          "label": "Crooked grind",
+          "row": 3,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_entree_rail",
+          "label": "Sauter sur le rail",
+          "row": 4,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_sortie_rail",
+          "label": "Sortir du rail",
+          "row": 5,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797573084734
+    },
+    "p8_skate_rampe": {
+      "file": "p8_skate_rampe.webp",
+      "label": "8 bits skate : rampe, wallride, handplant",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_drop",
+          "label": "Drop in",
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_fakie",
+          "label": "Rouler en fakie",
+          "row": 1,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_rock",
+          "label": "Rock to fakie",
+          "row": 2,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_handplant",
+          "label": "Handplant",
+          "row": 3,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_wallride",
+          "label": "Wallride",
+          "row": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_boneless",
+          "label": "Boneless",
+          "row": 5,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1797573166089
+    },
+    "p8_emotions_2": {
+      "file": "p8_emotions_2.webp",
+      "label": "8 bits : amour, gêne, ennui, fierté",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_amour",
+          "label": "Amour",
+          "row": 0,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_gene",
+          "label": "Gêne",
+          "row": 1,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_ennui",
+          "label": "Ennui",
+          "row": 2,
+          "frames": 3,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "p8_fierte",
+          "label": "Fierté",
+          "row": 3,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_degout",
+          "label": "Dégoût",
+          "row": 4,
+          "frames": 2,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "p8_reflexion",
+          "label": "Réflexion",
+          "row": 5,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        }
+      ],
+      "updated": 1797573219855
     }
   }
 }
