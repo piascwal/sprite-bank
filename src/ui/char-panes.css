@@ -352,10 +352,36 @@
   gap: 6px;
   margin-left: auto;
 }
-/* Planche à refaire (animations/a-refaire.json) */
+/* Planche à régénérer (animations/a-refaire.json) : rouge, flèche de reprise, bien distincte du crayon local */
 .anItem.redo .anMark {
   border: 0;
   background: #c0392b;
   color: #fff;
   font-weight: bold;
+}
+.anItem.redo {
+  box-shadow: inset 4px 0 0 #c0392b;
+}
+.anTag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.anLabel .anTag {
+  display: table;
+  margin: 3px 0 2px;
+}
+.anTag.redo {
+  background: #c0392b;
+  color: #fff;
+}
+.anTag.local {
+  background: var(--y);
+  color: #1a0c00;
 }

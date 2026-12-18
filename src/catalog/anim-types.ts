@@ -46,6 +46,11 @@ export interface SheetSpec {
   effects?: string;
   /** À quoi sert la planche, pour celui qui génère (affiché dans l'atelier). */
   use: string;
+  /**
+   * Le véhicule (voiture, vélo, cheval…) est dessiné avec le personnage : case deux fois plus large
+   * (norme.vehicule), et l'échelle vient de l'image la plus haute, `tallest` fois la taille debout.
+   */
+  vehicle?: { tallest: number };
 }
 
 /** Une animation telle que la décrit la fiche, après découpe : une ligne de la grille par animation. */

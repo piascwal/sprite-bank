@@ -10,6 +10,7 @@ import {
   mergedTenues,
   pendingFiles,
 } from '../assets/tenue-store';
+import { sheetFiles } from '../assets/import-sources';
 import type { ZipFile } from '../assets/zip';
 import { characterById } from '../catalog/roster';
 
@@ -18,16 +19,13 @@ const print = (id: string): string => [...localTenues(id)].map(([t, l]) => `${t}
 async function tenueFiles(id: string): Promise<ZipFile[]> {
   await loadBankTenues(id);
   const files: ZipFile[] = [];
+  const seen = new Map<string, ZipFile>();
   const bytes = async (blob: Blob) => new Uint8Array(await blob.arrayBuffer());
   for (const [tenueId, t] of localTenues(id)) {
     if (t.garde)
       files.push({ name: `${id}/${tenueId}/garde.${extensionOf(t.garde)}`, data: await bytes(t.garde) });
     for (const [sheetId, s] of Object.entries(t.sheets))
-      files.push({
-        name: `${id}/${tenueId}/${sheetId}.${extensionOf(s.blob)}`,
-        data: await bytes(s.blob),
-        ...(s.retravailler ? { rework: true } : {}),
-      });
+      files.push(...(await sheetFiles(`${id}/${tenueId}/`, sheetId, s, seen)));
   }
   const json = `${JSON.stringify(mergedTenues(id, extensionOf), null, 2)}\n`;
   files.push({ name: `${id}/tenues.json`, data: new TextEncoder().encode(json) });

@@ -13,7 +13,8 @@ import type { Character } from './types';
 const SEP = '::';
 
 /** Seules les planches du personnage lui-même vont au panier (pas les effets seuls ni l'animal). */
-export const basketable = (sheet: SheetSpec): boolean => !sheet.subject || sheet.subject === 'personnage';
+export const basketable = (sheet: SheetSpec): boolean =>
+  !sheet.vehicle && (!sheet.subject || sheet.subject === 'personnage');
 
 export const sheetImages = (sheet: SheetSpec): number => sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
 

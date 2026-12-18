@@ -1,4 +1,4 @@
-/* Planches véhicules et look 8 bits : noms d'animation à part, 4 images au plus en 8 bits, prompts. */
+/* Planches véhicules et look 8 bits : noms d'animation à part, 4 images au plus en 8 bits, prompts, véhicule dessiné. */
 import { describe, expect, it } from 'vitest';
 import { genreOf } from '../src/catalog/anim-groups';
 import { buildSheetPrompt, sheetsFor } from '../src/catalog/anim-sheets';
@@ -6,6 +6,14 @@ import { PIXEL8_MAX_FRAMES, PIXEL8_SHEETS } from '../src/catalog/anim-pixel8';
 import { sheetAnimations } from '../src/catalog/anim-types';
 import { VEHICLE_SHEETS } from '../src/catalog/anim-vehicules';
 import { makeCharacter } from '../src/catalog/roster';
+import { basketable } from '../src/catalog/anim-basket';
+import {
+  ANIM_NORM,
+  normFor,
+  rowScales,
+  VEHICLE_SHEET_IDS,
+  type MeasuredFrame,
+} from '../src/assets/sheet-norm';
 
 const char = makeCharacter({ id: 't', name: 'TEST', style: 'boxe', color: '#fff' });
 const others = sheetsFor(char).filter((s) => s.family !== 'vehicule' && s.family !== 'pixel8');
@@ -45,7 +53,46 @@ describe('véhicules et look 8 bits', () => {
     }
   });
 
-  it('véhicules : le véhicule n’est pas dessiné', () => {
-    for (const s of VEHICLE_SHEETS) expect(buildSheetPrompt(char, s)).toMatch(/invisible/);
+  it('véhicules : dessiné avec le personnage, sauf le passager (bus, train : mimé)', () => {
+    for (const s of VEHICLE_SHEETS) {
+      const prompt = buildSheetPrompt(char, s);
+      if (s.vehicle) expect(prompt, s.id).toMatch(/dessine aussi/);
+      else expect(prompt, s.id).toMatch(/invisible/);
+    }
+  });
+
+  it('les planches avec véhicule dessiné sont celles de norme.json, hors panier', () => {
+    const drawn = sheetsFor(char)
+      .filter((s) => s.vehicle)
+      .map((s) => s.id)
+      .sort();
+    expect(drawn).toEqual([...VEHICLE_SHEET_IDS].sort());
+    for (const s of sheetsFor(char).filter((s) => s.vehicle)) expect(basketable(s), s.id).toBe(false);
+  });
+});
+
+describe('échelle des planches avec véhicule', () => {
+  const frame = (height: number, side = 60): MeasuredFrame => ({
+    anim: 'v_x',
+    height,
+    up: height,
+    left: side,
+    right: side,
+  });
+
+  it('une seule échelle, d’après l’image la plus haute', () => {
+    const norm = normFor('pixel8', true);
+    const { scales, warnings } = rowScales([[frame(400)], [frame(300)]], 'personnage', norm, 1);
+    expect(scales[0]).toBeCloseTo(norm.standing / 400);
+    expect(scales[1]).toBe(scales[0]);
+    expect(warnings).toEqual([]);
+    expect(norm.frameWidth).toBe(2 * ANIM_NORM.frameWidth);
+  });
+
+  it('réduite si le véhicule dépasse de la case', () => {
+    const norm = normFor('pixel8', true);
+    const { scales, warnings } = rowScales([[frame(200, 400)]], 'personnage', norm, 1);
+    expect(scales[0]! * 400).toBeLessThanOrEqual(norm.frameWidth / 2);
+    expect(warnings[0]).toMatch(/Véhicule trop grand/);
   });
 });

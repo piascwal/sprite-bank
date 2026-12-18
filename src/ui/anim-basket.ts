@@ -1,6 +1,7 @@
 /* Panier de génération (volet Animations) : on coche des planches d'un héros, l'atelier en fait un seul
    prompt, et l'image obtenue est découpée puis rangée dans chaque planche. Une jauge dit combien d'images
    l'IA a déjà réussi en une fois (et à partir de combien elle a raté), sans rien interdire. */
+import { keepsSource } from '../assets/import-sources';
 import { importSheet, pixelizeCanvas, type ImportedSheet } from '../assets/sheet-import';
 import { ANIM_NORM, PIXEL8_NORM } from '../assets/sheet-norm';
 import { saveImportedSheet } from '../assets/sheet-store';
@@ -150,12 +151,11 @@ export async function importBasket(c: Character, file: File): Promise<string[]> 
       ctx.drawImage(image, 0, p.from * h, canvas.width, h, 0, p.animation.row * h, canvas.width, h);
     // une planche 8 bits du panier passe en vrai pixel art à part, avec sa propre palette
     const pixel = sheet.family === 'pixel8';
-    const blob = pixel
-      ? await encodeImage(
-          pixelizeCanvas(canvas, w, h, PIXEL8_NORM.standing / ANIM_NORM.standing).canvas,
-          'pixel',
-        )
+    const converted = pixel ? pixelizeCanvas(canvas, w, h, PIXEL8_NORM.standing / ANIM_NORM.standing) : null;
+    const blob = converted
+      ? await encodeImage(converted.canvas, 'pixel')
       : await encodeImage(canvas, 'sprite');
+    const warnings = [...whole.warnings, ...(converted?.warning ? [converted.warning] : [])];
     const entry = {
       ...whole.entry,
       file: `${sheet.id}.${extensionOf(blob)}`,
@@ -166,7 +166,13 @@ export async function importBasket(c: Character, file: File): Promise<string[]> 
     };
     if (pixel) entry.hauteurDebout = PIXEL8_NORM.standing;
     if (sheet.family !== 'style') delete entry.style;
-    const imported: ImportedSheet = { blob, entry, warnings: whole.warnings };
+    // une alerte : l'image combinée d'origine part aussi à l'export (une seule fois pour tout le panier)
+    const imported: ImportedSheet = {
+      blob,
+      entry,
+      warnings,
+      ...(keepsSource(warnings) ? { source: file } : {}),
+    };
     await saveImportedSheet(c.id, sheet.id, imported);
   }
   const ok = recordResult(basketImages(sheets), whole.warnings);

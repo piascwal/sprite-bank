@@ -270,7 +270,12 @@ function checkSheetGrid(id, key, s, path) {
   if (!NORME) return errors.push('animations/norme.json absent');
   // look 8 bits : vrai pixel art, à son propre gabarit (norme.pixel8), en PNG sans perte
   const pixel8 = s.family === 'pixel8' && NORME.pixel8;
-  const norme = pixel8 ? { ...NORME, hauteurDebout: NORME.pixel8.hauteurDebout } : NORME;
+  const vehicule = NORME.vehicule?.planches.includes(key);
+  const norme = {
+    ...NORME,
+    ...(pixel8 ? { hauteurDebout: NORME.pixel8.hauteurDebout } : {}),
+    ...(vehicule ? { frameWidth: NORME.vehicule.frameWidth } : {}),
+  };
   if (pixel8 && s.hauteurDebout === NORME.hauteurDebout) {
     warnings.push(
       `animations ${id} : planche 8 bits « ${key} » pas encore en vrai pixel art : la régénérer, puis l'importer avec l'atelier`,
@@ -279,10 +284,17 @@ function checkSheetGrid(id, key, s, path) {
     errors.push(
       `animations ${id} : planche 8 bits « ${key} » en ${s.file} : le vrai pixel art est sans perte (PNG ou WebP sans perte)`,
     );
+  // planche véhicule d'avant le véhicule dessiné (case étroite) : tolérée, mais à régénérer
+  const ancienVehicule = vehicule && s.frameWidth === NORME.frameWidth;
+  if (ancienVehicule)
+    warnings.push(
+      `animations ${id} : planche véhicule « ${key} » sans le véhicule dessiné (case de ${s.frameWidth} px) : la régénérer`,
+    );
   for (const field of ['frameWidth', 'frameHeight', 'sol', 'hauteurDebout'])
     if (
       s[field] !== norme[field] &&
-      !(pixel8 && field === 'hauteurDebout' && s[field] === NORME.hauteurDebout)
+      !(pixel8 && field === 'hauteurDebout' && s[field] === NORME.hauteurDebout) &&
+      !(ancienVehicule && field === 'frameWidth')
     )
       errors.push(
         `animations ${id} : planche « ${key} » hors gabarit (${field} = ${s[field]} au lieu de ${norme[field]}) : la réimporter avec l'atelier`,

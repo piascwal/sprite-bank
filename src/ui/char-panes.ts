@@ -72,7 +72,7 @@ export function updatePanes(c: Character): void {
   const anims = animCounts(c);
   const redo = redoCount(c.id);
   $('#paneAnCount').textContent = anims
-    ? `${anims.done}/${anims.total}${redo ? ` · ${redo} à refaire` : ''}`
+    ? `${anims.done}/${anims.total}${redo ? ` · ${redo} à régénérer` : ''}`
     : '';
   if (!anims) void preloadAnimations(c).then(() => current === c && updatePanes(c));
   renderResume(c);

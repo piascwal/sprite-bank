@@ -17,6 +17,8 @@ export interface ImportedSheet {
   warnings: string[];
   /** « Garder l'original » : aucun réglage n'a donné un vrai pixel art propre, Claude la retravaillera. */
   retravailler?: boolean;
+  /** Image générée d'origine, gardée quand l'import a des alertes : exportée à part (import-sources.ts). */
+  source?: Blob;
 }
 
 /** Planche rangée au gabarit de sa famille, pas encore convertie ni encodée. */
@@ -44,8 +46,11 @@ export async function prepareSheet(
     const pixels = keyed.getContext('2d')!.getImageData(0, 0, keyed.width, keyed.height).data;
     const expected = rowFrames(sheet).map((row) => row.reduce((a, b) => a + b, 0));
     const found = findFrames(pixels, keyed.width, keyed.height, expected);
-    const norm = pixel8Norm ? normFor(sheet.family) : ANIM_NORM;
-    const layout = layoutFrames(found, sheet.rows, { subject: sheet.subject, norm });
+    const vehicle = !!sheet.vehicle;
+    // le panier combiné range tout au gabarit commun (32 bits), sans case élargie (pas de véhicule au panier)
+    const norm = normFor(pixel8Norm ? sheet.family : 'vie', vehicle);
+    const tallest = sheet.vehicle?.tallest;
+    const layout = layoutFrames(found, sheet.rows, { subject: sheet.subject, norm, tallest });
     const entry: Omit<SheetEntry, 'file'> = {
       label: sheet.label,
       family: sheet.family,

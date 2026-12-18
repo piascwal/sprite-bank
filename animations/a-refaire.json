@@ -1,6 +1,7 @@
 {
   "lolo": {
-    "p8_actions": "Pas de gros pixels réguliers (dessin trop détaillé) : régénérer la planche."
+    "p8_actions": "Pas de gros pixels réguliers (dessin trop détaillé) : régénérer la planche.",
+    "veh_voiture": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt."
   },
   "mar-1": {
     "p8_base": "Pixels de tailles mélangées : régénérer la planche.",
@@ -10,6 +11,9 @@
     "p8_sommeil": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée.",
     "p8_eau": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée.",
     "p8_acrobaties": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée.",
-    "p8_deplacements": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée."
+    "p8_deplacements": "Personnage trop grand sur certaines lignes (export du 18/12, corrigé dans l’atelier) : réimporter la même image générée.",
+    "p8_voiture": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt.",
+    "p8_deux_roues": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt.",
+    "p8_glisse": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt."
   }
 }

@@ -219,11 +219,13 @@ export function layoutFrames(
     norm?: AnimNorm;
     /** Ligne de sol de chaque ligne d'origine (sinon : le bas de ses images les plus basses). */
     baselines?: number[];
+    /** Véhicule dessiné : hauteur de l'image la plus haute, en tailles debout (SheetSpec.vehicle). */
+    tallest?: number;
   } = {},
 ): SheetLayout {
-  const { subject = 'personnage', norm = ANIM_NORM, baselines } = options;
+  const { subject = 'personnage', norm = ANIM_NORM, baselines, tallest } = options;
   const { sequences, measured, warnings } = groupFrames(found, rows, baselines);
-  const { scales, warnings: sizes } = rowScales(measured, subject, norm);
+  const { scales, warnings: sizes } = rowScales(measured, subject, norm, tallest);
   warnings.push(...sizes);
   const { frameWidth, frameHeight, ground } = norm;
   const placements: Placement[] = [];

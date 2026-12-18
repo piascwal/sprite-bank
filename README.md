@@ -178,6 +178,13 @@ global la liste dans `a-retravailler.json` (chemins depuis la racine de la banqu
 reprend ces planches lui-même (itérations de Depix ou script) jusqu'à un vrai pixel art propre ; tant qu'elles
 sont listées dans le `a-retravailler.json` de la banque, `npm run alleger` les saute.
 
+**Image d'origine à l'export.** Quand l'import d'une planche signale quelque chose (taille, grille, images
+manquantes, original gardé), l'atelier garde aussi l'image générée par l'IA. L'export la range à part dans
+`sources-import/` (même chemin que la planche, suffixe `.source`, une seule fois pour un panier combiné), avec
+`sources-import/alertes.json` : `{ planche: { alertes, source } }`. À l'intégration, Claude compare la source et
+le résultat pour corriger la planche lui-même, décider qu'il faut la régénérer (`a-refaire.json`) ou améliorer
+l'algorithme. Ce dossier n'entre jamais dans la banque.
+
 ## Objets de décor
 
 Les objets de DKK sont rangés par famille (`props/<id>/`), avec leurs variantes (`1.webp`, `2.webp`…, ou
@@ -291,8 +298,9 @@ chaque animation seule, avec ralenti, cases et ligne de sol, pelure d'oignon) po
 
 `animations/a-refaire.json` liste, par personnage, les planches abîmées et la raison (taille fausse, pixels en
 pâtés, dessin irrégulier). Claude la remplit à l'intégration d'un export, en mesurant chaque case. L'atelier
-marque ces planches d'un « ! » rouge, avec « à refaire » sur l'onglet Animations, sur le groupe et sur la carte du
-héros, et les garde visibles avec « Manquantes seulement ». La raison s'affiche dans le volet de la planche. La
+marque ces planches d'une étiquette rouge **À RÉGÉNÉRER** (pastille ↻), bien distincte de l'étiquette jaune
+**EN LOCAL** (crayon ✎ : importée sur l'appareil, pas encore exportée), avec le compte sur l'onglet Animations, sur
+le groupe et sur la carte du héros, et les garde visibles avec « Manquantes seulement ». La raison s'affiche dans le volet de la planche. La
 ligne est retirée quand une nouvelle version est intégrée. Le fichier n'est pas copié dans les jeux.
 
 ### Panier : plusieurs planches en une génération
@@ -359,8 +367,8 @@ gestes (24 planches, près de 140 animations) :
   se suspendre, liane ; ramper, pousser, porter ; gags rétro (étourdi, électrocuté, aplati) ;
 - **avec les autres et en véhicule** (`anim-pixel8-ensemble.ts`) : tope-là, câlin, consoler, se disputer,
   bousculer, entraîner par la main, l'autre personnage étant à droite et jamais dessiné (le jeu met deux
-  héros face à face, l'un en miroir) ; voiture, vélo, moto, skate, surf, cheval, véhicule jamais dessiné
-  (animations `p8_v_…`).
+  héros face à face, l'un en miroir) ; voiture, vélo, moto, skate, trottinette, surf, luge, cheval, avec le
+  véhicule ou la monture dessiné dans le sprite (animations `p8_v_…`, voir « Véhicules »).
 - **le skate** (`anim-pixel8-skate.ts`, pour un jeu de skate 2D) : pousser, ollie, manual ; flips (kickflip,
   heelflip, shove-it, 360 flip, hardflip, impossible) ; grabs (indy, melon, method, stalefish, nose, tail) ;
   grinds et slides ; rampe (drop in, rock to fakie, handplant, wallride, boneless) ; ramasser, porter,
@@ -386,9 +394,17 @@ planches 32 bits.
 ## Véhicules
 
 Les planches du groupe « De côté · Véhicules » (`src/catalog/anim-vehicules.ts`) animent le personnage
-qui monte dans une voiture, la conduit et en descend, enfourche un deux-roues, ou voyage en passager. Le
-véhicule n'est jamais dessiné : le personnage mime, et le jeu pose le véhicule devant ou derrière lui
-(assis au volant, on le voit à travers la vitre). Les animations s'appellent `v_…`.
+qui monte dans une voiture, la conduit et en descend, enfourche un vélo, ou voyage en passager. Les animations
+s'appellent `v_…` (`p8_v_…` en 8 bits).
+
+Le **véhicule fait partie du sprite** : voiture, vélo, moto, skate, trottinette, surf, luge ou cheval sont
+dessinés de profil, en entier, collés au personnage pour former un seul bloc (le découpage retrouve ainsi une
+image par case). Ces planches (liste `vehicule.planches` de `animations/norme.json`, champ `vehicle` du
+catalogue) ont une **case deux fois plus large** (512 px) et une seule échelle pour toute la planche, calculée
+sur l'image la plus haute (`vehicle.tallest` fois la taille debout) ; elles ne vont pas au panier. Seul le
+passager (bus, train : trop grands) reste mimé, véhicule invisible. Les anciennes planches sans véhicule (case
+de 256 px) sont tolérées par la vérification mais listées dans `animations/a-refaire.json` pour être
+régénérées.
 
 ## Tenues
 

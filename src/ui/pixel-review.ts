@@ -10,6 +10,7 @@ import {
   type PixelSettings,
   type SheetShape,
 } from '../assets/pixel-review';
+import { keepsSource } from '../assets/import-sources';
 import { finishSheet, prepareSheet, type ImportedSheet } from '../assets/sheet-import';
 import type { SheetSpec } from '../catalog/anim-types';
 import { $ } from './dom';
@@ -160,9 +161,14 @@ export async function importReviewed(
     sheet.label,
   );
   if (!choice) return null;
-  if (choice.keep === 'original')
-    return finishSheet(sheet.id, prepared, prepared.canvas, { retravailler: true, warnings: [KEPT] });
-  return finishSheet(sheet.id, prepared, choice.canvas, { warnings: choice.warning ? [choice.warning] : [] });
+  const result =
+    choice.keep === 'original'
+      ? await finishSheet(sheet.id, prepared, prepared.canvas, { retravailler: true, warnings: [KEPT] })
+      : await finishSheet(sheet.id, prepared, choice.canvas, {
+          warnings: choice.warning ? [choice.warning] : [],
+        });
+  // une alerte : l'image d'origine part aussi à l'export, pour que Claude compare source et résultat
+  return keepsSource(result.warnings, result.retravailler) ? { ...result, source: file } : result;
 }
 
 const KEPT = 'Original gardé : Claude le retravaillera à l’intégration';
