@@ -4,12 +4,14 @@ import { COMBAT_SHEETS } from './anim-combat';
 import { COMBO_SHEETS } from './anim-combos';
 import { LIFE_SHEETS } from './anim-life';
 import { LIFE_SHEETS_2 } from './anim-life-2';
-import { PIXEL8_SHEETS, PIXEL8_STYLE } from './anim-pixel8';
+import { PIXEL8_SHEETS } from './anim-pixel8';
+import { PIXEL16_SHEETS } from './anim-pixel16';
+import { styleLine } from './anim-looks';
 import { VEHICLE_SHEETS } from './anim-vehicules';
 import { styleSheets } from './anim-style';
 import type { SheetFamily, SheetSegment, SheetSpec } from './anim-types';
 import { VIEW_SHEETS, VIEW_TEXT } from './anim-views';
-import { ART_DIRECTION, BACKGROUND } from './prompts';
+import { BACKGROUND } from './prompts';
 import type { Character } from './types';
 
 /**
@@ -30,6 +32,7 @@ export const FAMILY_LABELS: Record<SheetFamily, string> = {
   vie: 'Hors combat',
   vehicule: 'Véhicules',
   pixel8: 'Look 8 bits',
+  pixel16: 'Look 16 bits',
 };
 
 export const PRIORITY_LABELS = {
@@ -49,6 +52,7 @@ export function sheetsFor(char: Character): SheetSpec[] {
     ...LIFE_SHEETS_2,
     ...VEHICLE_SHEETS,
     ...PIXEL8_SHEETS,
+    ...PIXEL16_SHEETS,
   ];
   return all
     .map((sheet, i) => [sheet, i] as const)
@@ -115,9 +119,7 @@ export function buildSheetPrompt(char: Character, sheet: SheetSpec): string {
     ...rows,
     RULES,
     `AUCUN texte, titre, étiquette, numéro, cadre ni quadrillage.${effects}`,
-    sheet.family === 'pixel8'
-      ? `Style : sprites de jeu vidéo en ${PIXEL8_STYLE}.`
-      : `Style : sprites de jeu vidéo en ${ART_DIRECTION}. Strictement le même style graphique, les mêmes proportions et le même niveau de détail que l'image de référence.`,
+    styleLine([sheet]),
     SHEET_BACKGROUND,
     'Fichier PNG, format paysage 16:9 (par exemple 1792×1024), assez grand pour que chaque image soit détaillée.',
   ].join('\n');

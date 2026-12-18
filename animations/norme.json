@@ -12,6 +12,15 @@
   "vehicule": {
     "description": "Planches avec véhicule dessiné (voiture, vélo, cheval…) : case deux fois plus large, même hauteur, même sol et même taille du personnage.",
     "frameWidth": 512,
-    "planches": ["veh_voiture", "veh_deux_roues", "p8_voiture", "p8_deux_roues", "p8_glisse"]
+    "planches": [
+      "veh_voiture",
+      "veh_deux_roues",
+      "p8_voiture",
+      "p8_deux_roues",
+      "p8_glisse",
+      "p16_voiture",
+      "p16_deux_roues",
+      "p16_glisse"
+    ]
   }
 }

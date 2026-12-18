@@ -7,7 +7,7 @@
 export type SheetView = 'cote' | 'iso' | 'dessus' | 'rpg' | 'zelda';
 
 /** Famille d'une planche (pour ranger l'atelier et pour qu'un jeu demande « toutes les planches de vie »). */
-export type SheetFamily = 'combat' | 'combo' | 'style' | 'vue' | 'vie' | 'vehicule' | 'pixel8';
+export type SheetFamily = 'combat' | 'combo' | 'style' | 'vue' | 'vie' | 'vehicule' | 'pixel8' | 'pixel16';
 
 /** 1 = essentiel (repos, marche, coups de base), 2 = utile, 3 = bonus. */
 export type SheetPriority = 1 | 2 | 3;

@@ -16,7 +16,7 @@ import {
 } from '../src/assets/sheet-norm';
 
 const char = makeCharacter({ id: 't', name: 'TEST', style: 'boxe', color: '#fff' });
-const others = sheetsFor(char).filter((s) => s.family !== 'vehicule' && s.family !== 'pixel8');
+const others = sheetsFor(char).filter((s) => !['vehicule', 'pixel8', 'pixel16'].includes(s.family));
 const otherNames = new Set(others.flatMap((s) => sheetAnimations(s).map((a) => a.name)));
 
 describe('véhicules et look 8 bits', () => {
@@ -94,5 +94,23 @@ describe('échelle des planches avec véhicule', () => {
     const { scales, warnings } = rowScales([[frame(200, 400)]], 'personnage', norm, 1);
     expect(scales[0]! * 400).toBeLessThanOrEqual(norm.frameWidth / 2);
     expect(warnings[0]).toMatch(/Véhicule trop grand/);
+  });
+});
+
+describe('look 16 bits', () => {
+  it('les mêmes planches que le 8 bits, avec leurs propres noms, et leur style', async () => {
+    const { PIXEL16_SHEETS, PIXEL16_STYLE, to16 } = await import('../src/catalog/anim-pixel16');
+    expect(PIXEL16_SHEETS.map((s) => s.id)).toEqual(PIXEL8_SHEETS.map((s) => to16(s.id)));
+    const ids = sheetsFor(char).map((s) => s.id);
+    for (const s of PIXEL16_SHEETS) {
+      expect(ids).toContain(s.id);
+      expect(genreOf(s)).toBe('pixel16');
+      for (const a of sheetAnimations(s)) {
+        expect(a.name).toMatch(/^p16_/);
+      }
+      const prompt = buildSheetPrompt(char, s);
+      expect(prompt).toContain(PIXEL16_STYLE);
+      expect(prompt).not.toMatch(/8 bits/);
+    }
   });
 });

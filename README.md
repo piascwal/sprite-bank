@@ -396,6 +396,11 @@ le dessin. Un jeu agrandit ces planches **au plus proche voisin** (`imageSmoothi
 planche sans gros pixels réguliers (dessin trop détaillé, pixels de tailles mélangées) est signalée à
 l'import : mieux vaut la régénérer.
 
+**Look 16 bits** (`src/catalog/anim-pixel16.ts`, groupe « De côté · Look 16 bits ») : les mêmes planches que le
+8 bits, en pixel art fin façon consoles 16 bits (petits pixels nets, ombrages en aplats). Planches et animations
+`p16_…`, gabarit commun (taille debout 192 px), converties à l'import en vrai pixel art fin comme le 32 bits.
+Une image générée pour le 8 bits qui sort en pixels fins s'importe donc dans la planche 16 bits correspondante.
+
 Au panier de génération, un bloc 8 bits garde le style 8 bits (et ses effets permis), même mélangé à des
 planches 32 bits.
 
