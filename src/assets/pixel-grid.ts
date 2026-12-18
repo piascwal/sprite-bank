@@ -100,10 +100,11 @@ export function cellToPixels(cell: Rgba, block: number, detect = true, zoom = 1,
   if (!opaque) return out;
   if (block === 1 && zoom === 1) return alphaOnly(cell);
   const found = detect ? detectGrid(cell) : { period: block, offsetX: 0, offsetY: 0, confidence: 0 };
+  const expected = block / zoom;
   // une grille plus fine que la grille fixe perdrait des détails : la grille fixe est lue directement
   const grid =
-    found.confidence >= MIN_CONFIDENCE && found.period >= (block / zoom) * 0.75
-      ? found
+    found.confidence >= MIN_CONFIDENCE && found.period >= expected * 0.75
+      ? { ...found, period: harmonicFix(found.period, expected) }
       : { period: block, offsetX: 0, offsetY: 0 };
   const lines = gridLines(grid, cell.width, cell.height);
   const big = sampleCells(cell, lines, backgroundOf(cell));
@@ -122,6 +123,20 @@ export function cellToPixels(cell: Rgba, block: number, detect = true, zoom = 1,
   }
   return out;
 }
+
+/**
+ * La détection peut trouver un multiple de la vraie taille de « gros pixel » (2 ou 3 fois) quand les couleurs
+ * changent par paquets (main levée devant la tête, bras le long du corps) : le dessin deviendrait des pâtés.
+ * Une période bien plus grande que celle attendue est ramenée à la fraction entière la plus proche ; les lignes
+ * de la grille trouvée restent des lignes de la grille corrigée (même décalage).
+ */
+export function harmonicFix(period: number, expected: number): number {
+  if (period < expected * HARMONIC_LIMIT) return period;
+  return period / Math.max(1, Math.round(period / expected));
+}
+
+/** Au-delà de 1,5 fois la taille attendue, la période détectée est un multiple de la vraie. */
+const HARMONIC_LIMIT = 1.5;
 
 /** Grille de 1 px : chaque pixel garde sa couleur, opaque ou transparent (le fond magenta est retiré). */
 function alphaOnly(img: Rgba): Rgba {

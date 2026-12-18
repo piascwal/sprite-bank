@@ -1,6 +1,13 @@
 /* Vrai pixel art du look 8 bits : grille fixe, palette limitée, alpha franc, gabarit 8 bits cohérent. */
 import { describe, expect, it } from 'vitest';
-import { pixelStats, pixelizeSheet, sheetGrid, type Rgba } from '../src/assets/pixel-grid';
+import {
+  cellToPixels,
+  harmonicFix,
+  pixelStats,
+  pixelizeSheet,
+  sheetGrid,
+  type Rgba,
+} from '../src/assets/pixel-grid';
 import { ANIM_NORM, PIXEL8_NORM, PIXEL8_PIXEL, normFor } from '../src/assets/sheet-norm';
 
 const SIZE = 256;
@@ -123,5 +130,37 @@ describe('fond et bords', () => {
     for (let i = 0; i < data.length; i += 4) data.set([30 + (i % 50), 140, 40, 255], i);
     const out = pixelizeImage({ width: w, height: w, data }, { block: 2, colors: 8 });
     for (let i = 3; i < out.data.length; i += 4) expect(out.data[i]).toBe(255);
+  });
+
+  it('une grille détectée 2 ou 3 fois trop grosse est ramenée à la vraie taille', () => {
+    expect(harmonicFix(14.4, 4.8)).toBeCloseTo(4.8);
+    expect(harmonicFix(9.8, 4.8)).toBeCloseTo(4.9);
+    expect(harmonicFix(5.5, 4.8)).toBe(5.5);
+    // disque en gros pixels de 4,8 px dont les couleurs changent par paquets de 3 (la détection voit 14,4 px)
+    const P = 4.8;
+    const data = new Uint8ClampedArray(SIZE * SIZE * 4);
+    for (let y = 0; y < SIZE; y++)
+      for (let x = 0; x < SIZE; x++) {
+        const ax = Math.floor((x - 56) / P);
+        const ay = Math.floor((y - 56) / P);
+        if ((ax - 15) ** 2 + (ay - 15) ** 2 > 225) continue;
+        const v = (Math.floor(ax / 3) * 7 + Math.floor(ay / 3) * 3) % 5;
+        data.set([40 + v * 40, 200 - v * 30, 90 + v * 20, 255], (y * SIZE + x) * 4);
+      }
+    const out = cellToPixels(
+      { width: SIZE, height: SIZE, data },
+      PIXEL8_PIXEL,
+      true,
+      160 / 192,
+      ANIM_NORM.ground,
+    );
+    // le bord garde son escalier fin : beaucoup de largeurs de ligne différentes (6 avec la grille trop grosse)
+    const widths = new Set<number>();
+    for (let y = 0; y < out.height; y++) {
+      let n = 0;
+      for (let x = 0; x < out.width; x++) if (out.data[(y * out.width + x) * 4 + 3]) n++;
+      if (n) widths.add(n);
+    }
+    expect(widths.size).toBeGreaterThanOrEqual(9);
   });
 });

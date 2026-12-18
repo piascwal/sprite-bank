@@ -724,6 +724,68 @@
         }
       ],
       "updated": 1797573219855
+    },
+    "p8_emotions": {
+      "label": "8 bits : joie, tristesse, colère, peur",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 160,
+      "animations": [
+        {
+          "name": "p8_joie",
+          "label": "Joie",
+          "row": 0,
+          "frames": 3,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_tristesse",
+          "label": "Tristesse",
+          "row": 1,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "p8_colere",
+          "label": "Colère",
+          "row": 2,
+          "frames": 3,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_peur",
+          "label": "Peur",
+          "row": 3,
+          "frames": 2,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_surprise",
+          "label": "Surprise",
+          "row": 4,
+          "frames": 2,
+          "fps": 6,
+          "loop": false
+        },
+        {
+          "name": "p8_rire",
+          "label": "Rire",
+          "row": 5,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "updated": 1797588530004,
+      "file": "p8_emotions.webp"
     }
   }
 }
