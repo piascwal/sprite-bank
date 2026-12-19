@@ -2,7 +2,7 @@
   "id": "hud-skate",
   "name": "Kit d’interface skate",
   "category": "interface",
-  "width": 121,
+  "width": 47,
   "files": [
     "grip.png",
     "autocollant.png",
@@ -14,6 +14,6 @@
     "bouton-slide.png",
     "macaron-rang.png"
   ],
-  "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA »",
+  "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA » ; 2 pixels d’image pour 1 pixel de MAT",
   "note": "Sans texte : le jeu écrit score, figures et rang par-dessus."
 }

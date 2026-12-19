@@ -2,7 +2,7 @@
   "id": "public-tatoue",
   "name": "Skateur tatoué (public du port)",
   "category": "public",
-  "height": 36,
+  "height": 21,
   "variants": [
     {
       "image": "regarde.png"
@@ -11,6 +11,6 @@
       "image": "crie.png"
     }
   ],
-  "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA »",
+  "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA » ; 2 pixels d’image pour 1 pixel de MAT",
   "note": "Vu de 3/4 face ; variantes regarde et crie."
 }

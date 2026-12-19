@@ -2,10 +2,10 @@
   "id": "port-ciel",
   "name": "Ciel du port (coucher de soleil)",
   "category": "fond",
-  "width": 384,
+  "width": 197,
   "files": [
     "image.png"
   ],
-  "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA »",
-  "note": "Fond opaque, 384 px de large ; parallaxe 0."
+  "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA » ; 2 pixels d’image pour 1 pixel de MAT",
+  "note": "Fond opaque ; parallaxe 0."
 }
