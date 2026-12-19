@@ -359,4 +359,39 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
       ],
     ],
   }),
+  skate({
+    id: 'p8_skate_elan',
+    label: '8 bits skate : élan sur place, départ',
+    use: 'Prendre de l’élan à l’arrêt : un pied sur la planche, l’autre court sur place, puis il part en trombe.',
+    rows: [
+      [
+        seg(
+          'p8_sk_elan_debut',
+          'Début de l’élan',
+          3,
+          14,
+          `un pied sur la planche, l’autre se met à courir au sol sans avancer, un petit filet de fumée sort des roues (${PLANCHE})`,
+        ),
+      ],
+      [
+        seg(
+          'p8_sk_elan',
+          'Élan sur place',
+          3,
+          14,
+          `le pied au sol court sur place à toute vitesse, les roues chauffent, un gros nuage de fumée derrière lui (${PLANCHE})`,
+          true,
+        ),
+      ],
+      [
+        seg(
+          'p8_sk_depart',
+          'Départ',
+          4,
+          12,
+          `il pose le second pied sur la planche et part en trombe, penché en avant, la fumée restée derrière (${PLANCHE})`,
+        ),
+      ],
+    ],
+  }),
 ];
