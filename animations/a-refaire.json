@@ -13,7 +13,6 @@
     "p8_glisse": "Véhicule maintenant dessiné avec le personnage : régénérer la planche avec le nouveau prompt.",
     "p8_ensemble_2": "« Entraîner par la main » manquant (les deux personnages dessinés collés) : régénérer la planche.",
     "p8_skate_flips": "Tricks presque identiques d'une ligne à l'autre : régénérer avec le prompt précisé (image clé par trick).",
-    "p8_skate_grabs": "Tricks presque identiques d'une ligne à l'autre : régénérer avec le prompt précisé (image clé par trick).",
     "p8_skate_street": "Tricks presque identiques d'une ligne à l'autre : régénérer avec le prompt précisé (image clé par trick).",
     "p8_skate_rampe": "Tricks presque identiques d'une ligne à l'autre : régénérer avec le prompt précisé (image clé par trick)."
   }
