@@ -10,10 +10,11 @@
     "jauge-pleine.png",
     "bouton-saut.png",
     "bouton-flip.png",
+    "bouton-manual.png",
     "bouton-grab.png",
     "bouton-slide.png",
     "macaron-rang.png"
   ],
   "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA » ; 2 pixels d’image pour 1 pixel de MAT",
-  "note": "Sans texte : le jeu écrit score, figures et rang par-dessus."
+  "note": "Sans texte : le jeu écrit score, figures et rang par-dessus. bouton-manual.png est tiré de bouton-saut.png (outil bouton_manual.py : disque bleu-vert, ligne de sol sous la roue arrière)."
 }
