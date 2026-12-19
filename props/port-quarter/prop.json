@@ -1,0 +1,11 @@
+{
+  "id": "port-quarter",
+  "name": "Quarter-pipe en bois",
+  "category": "module",
+  "width": 45,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA » ; 2 pixels d’image pour 1 pixel de MAT",
+  "note": "Vue de 3/4 ; le dessus est la surface de roulage."
+}
