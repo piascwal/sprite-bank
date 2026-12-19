@@ -2008,6 +2008,44 @@
       ],
       "updated": 1797626280152,
       "file": "p16_glisse.webp"
+    },
+    "p8_skate_elan": {
+      "label": "8 bits skate : élan sur place, départ",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_elan_debut",
+          "label": "Début de l’élan",
+          "row": 0,
+          "frames": 3,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_elan",
+          "label": "Élan sur place",
+          "row": 1,
+          "frames": 3,
+          "fps": 14,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_depart",
+          "label": "Départ",
+          "row": 2,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "updated": 1797716294510,
+      "file": "p8_skate_elan.webp"
     }
   }
 }
