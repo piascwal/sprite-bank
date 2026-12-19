@@ -1,0 +1,9 @@
+{
+  "id": "port-mur",
+  "name": "Mur du quai (pierre et couronnement en béton)",
+  "category": "fond",
+  "width": 460,
+  "files": ["image.png", "corps.png"],
+  "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA » ; bords raccordés et maçonnerie seule découpée par outils/mur_port.py ; 2 pixels d’image pour 1 pixel de MAT",
+  "note": "Raccordable en largeur. image.png : le dessus du couronnement est la surface de roulage ; corps.png : la maçonnerie seule, à empiler dessous pour un mur plus haut."
+}
