@@ -1,0 +1,11 @@
+{
+  "id": "port-premier-plan",
+  "name": "Premier plan du port",
+  "category": "fond",
+  "width": 384,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA »",
+  "note": "Devant le joueur ; parallaxe 1,3."
+}

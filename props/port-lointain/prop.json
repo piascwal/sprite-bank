@@ -1,0 +1,11 @@
+{
+  "id": "port-lointain",
+  "name": "Port au loin (mer, phare, grues)",
+  "category": "fond",
+  "width": 384,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA »",
+  "note": "Raccordable ; parallaxe 0,2."
+}

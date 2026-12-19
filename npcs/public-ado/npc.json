@@ -1,0 +1,16 @@
+{
+  "id": "public-ado",
+  "name": "Ado à la planche (public du port)",
+  "category": "public",
+  "height": 40,
+  "variants": [
+    {
+      "image": "regarde.png"
+    },
+    {
+      "image": "crie.png"
+    }
+  ],
+  "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA »",
+  "note": "Vu de 3/4 face ; variantes regarde et crie."
+}

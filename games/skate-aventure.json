@@ -58,7 +58,17 @@
     "buisson-neige",
     "souche",
     "flambeau",
-    "halfpipe"
+    "halfpipe",
+    "port-ciel",
+    "port-lointain",
+    "port-milieu",
+    "port-premier-plan",
+    "port-sol",
+    "port-quarter",
+    "port-muret",
+    "port-rail",
+    "port-funbox",
+    "hud-skate"
   ],
   "npcs": [
     "pigeon",
@@ -75,7 +85,11 @@
     "bmx",
     "etudiant",
     "champion",
-    "goeland"
+    "goeland",
+    "public-ado",
+    "public-filmeuse",
+    "public-pecheur",
+    "public-tatoue"
   ],
   "icones": [
     "etoile",
