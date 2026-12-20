@@ -192,6 +192,10 @@ jeu : chaque jeu les met à sa taille. La **largeur** de chaque fiche est relati
 personnage y mesure environ 21 unités de haut, une vache 19 de large, une voiture 59. Elle garde les objets
 à la bonne échelle les uns par rapport aux autres. L'onglet **Objets de décor** de l'atelier les montre.
 
+Un objet ou un PNJ généré par IA garde dans sa fiche (`prop.json`, `npc.json`) le champ **`prompt`** : le texte
+exact envoyé au générateur, avec l'image à joindre s'il y en avait une. On peut ainsi refaire le même objet
+(autre lieu, autre personnage) et savoir ce qui manque.
+
 ## Ennemis, PNJ et boss
 
 Les ennemis de DKK sont rangés par famille (`npcs/<id>/`), une variante par apparence (fêtard 1 à 16, pigeon
@@ -303,6 +307,13 @@ le groupe et sur la carte du héros, et les garde visibles avec « Manquantes se
 ligne est retirée quand une nouvelle version est intégrée. Un import fait sur l'appareil qui a raté (images manquantes, ou image coupée ou
 abaissée de 32 px ou plus) porte lui aussi l'étiquette **À RÉGÉNÉRER**, à côté de **EN LOCAL**, avant même
 l'export (`importFailure` de `src/assets/redo-list.ts`). Le fichier n'est pas copié dans les jeux.
+
+### Prompts éprouvés
+
+Quand le prompt construit depuis le catalogue a raté et qu'un texte écrit à la main a donné la planche gardée,
+ce texte est rangé dans `src/catalog/prompts-eprouves.ts` (« {nom} » à la place du personnage) : grabs, flips,
+élan et figures spéciales du skate 8 bits. `buildSheetPrompt` le donne alors tel quel, suivi d'un rappel des
+règles communes, pour refaire la même planche avec un autre personnage.
 
 ### Panier : plusieurs planches en une génération
 

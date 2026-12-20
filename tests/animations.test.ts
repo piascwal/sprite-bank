@@ -4,6 +4,7 @@ import { mkdtempSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { PROMPTS_EPROUVES } from '../src/catalog/prompts-eprouves';
 import { copyAnimationsForNeeds } from '../scripts/copy-for-game.mjs';
 import { ANIM_NORM } from '../src/assets/sheet-norm';
 import { findFrames, layoutFrames } from '../src/assets/sheet-slicer';
@@ -58,8 +59,11 @@ describe('catalogue des planches', () => {
         expect(prompt).toContain(char.name);
         expect(prompt).toContain('FOND TRANSPARENT');
         expect(prompt).not.toMatch(/magenta|#FF00FF/i);
-        expect(prompt).toContain(`Ligne ${sheet.rows.length} `);
-        expect(prompt).not.toContain(`Ligne ${sheet.rows.length + 1} `);
+        // un prompt éprouvé garde sa propre disposition (celle qui a marché)
+        if (!PROMPTS_EPROUVES[sheet.id]) {
+          expect(prompt).toContain(`Ligne ${sheet.rows.length} `);
+          expect(prompt).not.toContain(`Ligne ${sheet.rows.length + 1} `);
+        }
         expect(prompt).toContain('AUCUN texte');
         expect(prompt).toContain('TRANSPARENT');
       }

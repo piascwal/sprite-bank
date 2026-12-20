@@ -7,5 +7,6 @@
     "image.png"
   ],
   "source": "IA (Mathieu, 20/12/2026), prompts de skate-aventure/prompts/centre-ville ; lumière de jour neutre (le jeu étalonne selon l’ambiance) ; 2 pixels d’image pour 1 pixel de MAT",
-  "note": "Fond opaque ; parallaxe 0."
+  "note": "Fond opaque ; parallaxe 0.",
+  "prompt": "Pixel art 16 bits détaillé, style jeu de plateforme 2D rétro haut de gamme, pour la couche la plus lointaine d'un décor en parallaxe : UN CIEL SEUL, format paysage 16:9, sans aucun bâtiment, aucune colline, aucun sol, aucun personnage, aucun texte.\nCiel d'été en plein jour au-dessus d'une grande ville, lumière neutre de milieu de journée : bleu franc en haut qui s'éclaircit vers un bleu très pâle presque blanc à l'horizon (bas de l'image). Quelques gros cumulus blancs bien dessinés, ombrés en gris-bleu doux, répartis sur toute la largeur, plus petits et plus nombreux vers l'horizon. Un ou deux traits fins d'avion, des petits oiseaux très lointains.\nDégradés en bandes horizontales nettes avec tramage ordonné (dithering) entre les bandes, contours de nuages en pixels francs, aucun flou, aucun dégradé lisse, aucune lumière de coucher de soleil, aucun soleil visible.\nLes bords gauche et droit doivent se raccorder parfaitement (l'image se répète à l'horizontale sans couture visible)."
 }

@@ -7,5 +7,6 @@
     "image.png"
   ],
   "source": "IA (Mathieu, 20/12/2026), prompts de skate-aventure/prompts/centre-ville ; lumière de jour neutre (le jeu étalonne selon l’ambiance) ; 2 pixels d’image pour 1 pixel de MAT",
-  "note": "Bande de sol raccordable ; le bord du haut est la surface de roulage."
+  "note": "Bande de sol raccordable ; le bord du haut est la surface de roulage.",
+  "prompt": "Pixel art 16 bits détaillé, style jeu de plateforme 2D rétro haut de gamme : TEXTURE DE SOL pour la piste d'un jeu de skate vu de côté, format 4:1 (très large et peu haut), image pleine sans transparence.\nUne chaussée de centre-ville en plein jour, lumière neutre de midi, vue en coupe comme dans un jeu de plateforme. En haut, sur une bande fine : la surface où l'on roule, un trottoir en dalles de pierre claire avec une bordure de granit, quelques taches, un chewing-gum, une plaque d'égout. En dessous et jusqu'en bas de l'image : la coupe du sous-sol, épaisse, en couches de pavés anciens, de béton et de terre, avec des tuyaux, des câbles, un bout de canalisation et quelques racines, de plus en plus sombre vers le bas.\nCouleurs riches mais pas criardes, contours nets, textures très détaillées. Aucun personnage, aucun objet posé sur le trottoir, aucun texte.\nPixels francs, aucun flou. Les bords gauche et droit se raccordent parfaitement (l'image se répète à l'horizontale sans couture)."
 }

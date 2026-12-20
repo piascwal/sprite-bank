@@ -7,5 +7,6 @@
     "image.png"
   ],
   "source": "IA (Mathieu, 20/12/2026), prompts de skate-aventure/prompts/centre-ville ; lumière de jour neutre (le jeu étalonne selon l’ambiance) ; 2 pixels d’image pour 1 pixel de MAT",
-  "note": "Raccordable ; parallaxe 0,2."
+  "note": "Raccordable ; parallaxe 0,2.",
+  "prompt": "Pixel art 16 bits détaillé, style jeu de plateforme 2D rétro haut de gamme, couche LOINTAINE d'un décor en parallaxe, format panoramique très large (3:1), PNG à FOND TRANSPARENT (tout ce qui n'est pas la ville est transparent : pas de ciel, pas de couleur de fond, pas de damier).\nLa silhouette d'un grand centre-ville européen vu de loin, en plein jour, lumière neutre de midi : une ligne continue d'immeubles sur toute la largeur, posée sur le bas de l'image. Quelques tours de bureaux en verre, des immeubles haussmanniens aux toits de zinc, un clocher, une grande roue, des grues de chantier, des antennes et des châteaux d'eau sur les toits. Hauteurs très variées pour une silhouette intéressante.\nCouleurs atténuées par la distance (perspective atmosphérique : bleu-gris clair, contrastes doux), quelques fenêtres qui reflètent le ciel, détails simples. Le bas de l'image est entièrement rempli d'immeubles jusqu'au bord (aucun sol, aucune route, aucun personnage, aucun texte).\nPixels francs, aucun flou, aucun dégradé lisse, aucun coucher de soleil. Les bords gauche et droit se raccordent parfaitement (l'image se répète à l'horizontale sans couture)."
 }

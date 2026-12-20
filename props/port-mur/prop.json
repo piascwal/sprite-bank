@@ -3,7 +3,11 @@
   "name": "Mur du quai (pierre et couronnement en béton)",
   "category": "fond",
   "width": 460,
-  "files": ["image.png", "corps.png"],
+  "files": [
+    "image.png",
+    "corps.png"
+  ],
   "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA » ; bords raccordés et maçonnerie seule découpée par outils/mur_port.py ; 2 pixels d’image pour 1 pixel de MAT",
-  "note": "Raccordable en largeur. image.png : le dessus du couronnement est la surface de roulage ; corps.png : la maçonnerie seule, à empiler dessous pour un mur plus haut."
+  "note": "Raccordable en largeur. image.png : le dessus du couronnement est la surface de roulage ; corps.png : la maçonnerie seule, à empiler dessous pour un mur plus haut.",
+  "prompt": "Pixel art détaillé, même style, même palette et même lumière de coucher de soleil que les deux images jointes (décor d'un port, quai en béton).\n\nDessine une FAÇADE DE QUAI vue de face, pour un jeu de plateforme 2D vu de côté : un grand mur de soutènement en vieux blocs de pierre et béton, comme une falaise construite, avec :\n- en haut, sur toute la largeur, une bordure de béton plate et horizontale (le dessus est un sol dur sur lequel on roule) ;\n- sur le mur : traces d'humidité, mousse, coulures de rouille, quelques tags, une échelle métallique, deux anneaux d'amarrage, une petite grille d'évacuation, des fissures ;\n- la façade est un DÉCOR DE FOND : on doit sentir qu'elle est derrière le personnage, un peu plus sombre que le sol joint.\n\nFormat : image très large (environ 4 fois plus large que haute, par exemple 1536 × 384), raccordable à gauche et à droite (le bord gauche continue exactement le bord droit), mur plein du haut jusqu'en bas sans rien en dessous.\nFond : PNG à fond transparent autour du mur, aucun ciel, aucun sol, aucun personnage, aucun texte."
 }
