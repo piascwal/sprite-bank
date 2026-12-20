@@ -1,0 +1,11 @@
+{
+  "id": "ville-quarter",
+  "name": "Quarter tagué",
+  "category": "module",
+  "width": 46,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 20/12/2026), prompts de skate-aventure/prompts/centre-ville ; lumière de jour neutre (le jeu étalonne selon l’ambiance) ; 2 pixels d’image pour 1 pixel de MAT",
+  "note": "Vue de 3/4 ; le dessus est la surface de roulage."
+}

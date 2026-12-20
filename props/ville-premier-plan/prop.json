@@ -1,0 +1,11 @@
+{
+  "id": "ville-premier-plan",
+  "name": "Premier plan du centre-ville",
+  "category": "fond",
+  "width": 221,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 20/12/2026), prompts de skate-aventure/prompts/centre-ville ; lumière de jour neutre (le jeu étalonne selon l’ambiance) ; 2 pixels d’image pour 1 pixel de MAT",
+  "note": "Devant le joueur ; parallaxe 1,3."
+}

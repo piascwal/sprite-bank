@@ -1,0 +1,22 @@
+{
+  "id": "ville-kit-rue",
+  "name": "Kit de modules de rue de profil (pièces détachées)",
+  "category": "module",
+  "width": 96,
+  "files": [
+    "banc-g.png",
+    "banc-m.png",
+    "banc-d.png",
+    "bac-g.png",
+    "bac-m.png",
+    "bac-d.png",
+    "barriere-g.png",
+    "barriere-m.png",
+    "barriere-d.png",
+    "main-g.png",
+    "main-m.png",
+    "main-d.png"
+  ],
+  "source": "IA (Mathieu, 20/12/2026), prompts de skate-aventure/prompts/centre-ville ; lumière de jour neutre (le jeu étalonne selon l’ambiance) ; 2 pixels d’image pour 1 pixel de MAT",
+  "note": "Vue de profil stricte. Pour chaque objet (banc, bac = jardinière, barriere, main = main courante) : bout gauche (-g), milieu raccordable à répéter (-m), bout droit (-d), tous de la même hauteur. Le dessus est horizontal : c'est la surface de slide."
+}
