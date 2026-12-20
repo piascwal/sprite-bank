@@ -1,0 +1,11 @@
+{
+  "id": "ville-sol",
+  "name": "Trottoir et sous-sol de la ville (tranche)",
+  "category": "fond",
+  "width": 131,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 20/12/2026), prompts de skate-aventure/prompts/centre-ville ; lumière de jour neutre (le jeu étalonne selon l’ambiance) ; 2 pixels d’image pour 1 pixel de MAT",
+  "note": "Bande de sol raccordable ; le bord du haut est la surface de roulage."
+}

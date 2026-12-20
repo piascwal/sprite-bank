@@ -73,7 +73,19 @@
     "port-mur",
     "kit-rail",
     "kit-looping",
-    "hud-skate"
+    "hud-skate",
+    "ville-ciel",
+    "ville-lointain",
+    "ville-milieu",
+    "ville-premier-plan",
+    "ville-sol",
+    "ville-mur",
+    "ville-banc",
+    "ville-escalier",
+    "ville-bac",
+    "ville-quarter",
+    "ville-kicker",
+    "ville-barriere"
   ],
   "npcs": [
     "pigeon",
@@ -94,7 +106,11 @@
     "public-ado",
     "public-filmeuse",
     "public-pecheur",
-    "public-tatoue"
+    "public-tatoue",
+    "public-employe",
+    "public-livreuse",
+    "public-papi",
+    "public-skateuse"
   ],
   "icones": [
     "etoile",

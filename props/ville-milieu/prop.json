@@ -1,0 +1,11 @@
+{
+  "id": "ville-milieu",
+  "name": "Rue commerçante (façades et boutiques)",
+  "category": "fond",
+  "width": 221,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 20/12/2026), prompts de skate-aventure/prompts/centre-ville ; lumière de jour neutre (le jeu étalonne selon l’ambiance) ; 2 pixels d’image pour 1 pixel de MAT",
+  "note": "Raccordable ; parallaxe 0,5."
+}
