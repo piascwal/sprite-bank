@@ -1,0 +1,17 @@
+{
+  "id": "kit-looping",
+  "name": "Kit de loopings et pistes courbes (pièces détachées)",
+  "category": "module",
+  "width": 123,
+  "files": [
+    "bande.png",
+    "bande-chevrons.png",
+    "pilier.png",
+    "socle.png",
+    "equerre.png",
+    "roue.png",
+    "tremplin.png"
+  ],
+  "source": "IA (Mathieu, 20/12/2026), prompt « kit de loopings » ; pièces détourées et mises à l'échelle par outils/kit_looping.py ; 2 pixels d'image pour 1 pixel de MAT",
+  "note": "Lumière de jour neutre : le jeu l'étalonne selon l'ambiance. bande et bande-chevrons se raccordent en largeur (le haut est la surface de roulage, à plier le long d'une courbe) ; pilier se raccorde en hauteur ; socle, équerre, roue (décor central) et tremplin sont des pièces fixes."
+}
