@@ -69,6 +69,9 @@
     "port-muret",
     "port-rail",
     "port-funbox",
+    "port-mur",
+    "kit-rail",
+    "kit-looping",
     "hud-skate"
   ],
   "npcs": [
