@@ -80,12 +80,10 @@
     "ville-premier-plan",
     "ville-sol",
     "ville-mur",
-    "ville-banc",
     "ville-escalier",
-    "ville-bac",
     "ville-quarter",
     "ville-kicker",
-    "ville-barriere"
+    "ville-kit-rue"
   ],
   "npcs": [
     "pigeon",
