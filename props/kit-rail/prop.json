@@ -1,0 +1,18 @@
+{
+  "id": "kit-rail",
+  "name": "Kit de barres de slide (pièces détachées)",
+  "category": "module",
+  "width": 73,
+  "files": [
+    "barre.png",
+    "barre-rayee.png",
+    "poteau.png",
+    "embout-gauche.png",
+    "embout-droit.png",
+    "collier.png",
+    "muret.png",
+    "pied.png"
+  ],
+  "source": "IA (Mathieu, 20/12/2026), prompt « kit de barres » ; pièces détourées et mises à l'échelle par outils/kit_rail.py ; 2 pixels d'image pour 1 pixel de MAT",
+  "note": "Lumière de jour neutre : le jeu l'étalonne selon l'ambiance. barre et barre-rayee se raccordent en largeur (tube à répéter le long d'une barre de n'importe quelle pente) ; poteau, embouts, collier, muret et pied sont des pièces fixes."
+}
