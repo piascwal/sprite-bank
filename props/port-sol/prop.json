@@ -7,5 +7,6 @@
     "image.png"
   ],
   "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA » ; 2 pixels d’image pour 1 pixel de MAT",
-  "note": "Bande de sol raccordable ; le bord du haut est la surface de roulage."
+  "note": "Bande de sol raccordable ; le bord du haut est la surface de roulage.",
+  "prompt": "Crée une bande de sol pour un jeu de skate en pixel art 8 bits vu de profil : la tranche d'un quai en béton au coucher du soleil, avec exactement la même palette, la même lumière et la même taille de pixel que l'image jointe. Le bord du dessus est éclairé par un liseré crème et corail, avec une ligne de peinture jaune usée juste dessous. Ensuite vient le béton violet, de plus en plus sombre vers le bas, avec du grain, des joints de dalles, de fines fissures noires, des taches d'huile, des éclats plus clairs et quelques traces de roues de skate. C'est une surface vivante et usée, mais calme, pour qu'on lise bien le personnage qui roule dessus. Le bord gauche se raccorde parfaitement au bord droit pour qu'on puisse répéter l'image. Vrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse ; aucun texte. Le sol remplit toute l'image, sans ciel ni objet posé dessus. Format paysage 1536×384."
 }

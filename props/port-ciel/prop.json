@@ -7,5 +7,6 @@
     "image.png"
   ],
   "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA » ; 2 pixels d’image pour 1 pixel de MAT",
-  "note": "Fond opaque ; parallaxe 0."
+  "note": "Fond opaque ; parallaxe 0.",
+  "prompt": "Crée le ciel d'un jeu de skate en pixel art 8 bits, vu de profil, au coucher du soleil sur un port de la Méditerranée, avec la palette de l'image jointe. Bandes horizontales de couleurs tramées : violet nuit en haut, puis mauve, magenta, corail, orange et or près de l'horizon. Un grand soleil crème et or à moitié couché, coupé de stries horizontales qui s'élargissent vers le bas. Quelques nuages plats et allongés, violets dessus, éclairés corail et orange dessous. Quelques étoiles en haut. Aucun sol, aucune mer, aucun bâtiment, aucun texte. Vrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, tous de la même taille ; aucun flou, aucun anticrénelage, aucun dégradé lisse, ombrages en aplats et en tramages. Format paysage 1536×864, image opaque."
 }

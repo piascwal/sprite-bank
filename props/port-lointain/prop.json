@@ -7,5 +7,6 @@
     "image.png"
   ],
   "source": "IA (Mathieu, 19/12/2026), prompts du doc « Skate Aventure, prompts d’assets IA » ; 2 pixels d’image pour 1 pixel de MAT",
-  "note": "Raccordable ; parallaxe 0,2."
+  "note": "Raccordable ; parallaxe 0,2.",
+  "prompt": "Crée la couche lointaine d'un décor de jeu de skate en pixel art 8 bits, vue de profil, qui se pose devant le ciel joint, avec exactement la même palette et la même taille de pixel que ce ciel. Seulement la bande d'horizon d'un port au coucher du soleil, vue de loin : des collines basses violettes, une mer violet sombre avec des reflets or et orange en traits horizontaux, un phare rayé rouge et crème sur une jetée, un cargo chargé de conteneurs, deux grues portuaires en silhouette mauve. Tout est à contre-jour et peu contrasté, pour rester derrière l'action. Seul le tiers bas de l'image est dessiné ; tout le haut est transparent. Le bord gauche se raccorde parfaitement au bord droit pour qu'on puisse répéter l'image. Vrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse ; aucun texte. Image PNG à FOND TRANSPARENT (canal alpha), sans damier gris et blanc. Format paysage 1536×512."
 }

@@ -1,5 +1,6 @@
 /* Catalogue des planches d'animation d'un personnage et leurs prompts. Une planche = une image générée
    d'un coup par l'IA (au plus 3 lignes), avec l'image de référence du personnage (sa garde) jointe. */
+import { promptEprouve } from './prompts-eprouves';
 import { COMBAT_SHEETS } from './anim-combat';
 import { COMBO_SHEETS } from './anim-combos';
 import { LIFE_SHEETS } from './anim-life';
@@ -109,6 +110,8 @@ export const sheetEffectsText = (sheet: SheetSpec): string =>
     : '';
 
 export function buildSheetPrompt(char: Character, sheet: SheetSpec): string {
+  const eprouve = promptEprouve(sheet.id, char.name);
+  if (eprouve) return eprouve;
   const rows = sheet.rows.map((row, i) => rowText(row, i, sheet.rows[i - 1]));
   const effects = sheet.effects
     ? sheetEffectsText(sheet)
