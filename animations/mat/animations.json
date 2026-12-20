@@ -2046,6 +2046,68 @@
       ],
       "updated": 1797716294510,
       "file": "p8_skate_elan.webp"
+    },
+    "p8_skate_speciaux": {
+      "label": "8 bits skate : figures spéciales",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_etoile",
+          "label": "L’Étoile",
+          "row": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_superman",
+          "label": "Le Superman",
+          "row": 1,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_christ",
+          "label": "Le Christ Air",
+          "row": 2,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_helico",
+          "label": "L’Hélico",
+          "row": 3,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_ange",
+          "label": "Le Saut de l’Ange",
+          "row": 4,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_pogo",
+          "label": "Le Pogo Fou",
+          "row": 5,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      ],
+      "updated": 1797756474955,
+      "file": "p8_skate_speciaux.webp"
     }
   }
 }
