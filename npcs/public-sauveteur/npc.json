@@ -1,0 +1,17 @@
+{
+  "id": "public-sauveteur",
+  "name": "Sauveteur à la bouée (public de la plage)",
+  "category": "public",
+  "height": 22,
+  "variants": [
+    {
+      "image": "regarde.png"
+    },
+    {
+      "image": "crie.png"
+    }
+  ],
+  "source": "IA (Mathieu, 22/12/2026), prompts de skate-aventure/prompts/plage, image de style references/skate-aventure-style.png ; 2 pixels d’image pour 1 pixel de MAT",
+  "note": "Tourné vers la droite ; variantes regarde et crie.",
+  "prompt": "L'image jointe est la RÉFÉRENCE DE STYLE : c'est le niveau 1 du même jeu de skate en pixel art. Reprends exactement sa façon de dessiner : même taille de pixel, mêmes contours sombres violet nuit, mêmes ombres en aplats et en tramage (petits damiers de pixels), même niveau de détail et d'usure, même liseré de lumière fin sur les bords éclairés. Ne recopie NI son lieu NI ses objets NI ses couleurs dominantes : ici on est ailleurs, et on doit le voir tout de suite.\n\nLe nouveau lieu est UNE PLAGE DE CALIFORNIE, au bord de l'océan, en plein midi d'été : lumière blanche et franche venant du haut, ciel BLEU VIF, eau TURQUOISE et sable CRÈME (couleurs dominantes), avec des ombres courtes violet clair. Touches de couleur : corail, jaune citron, rose et vert palmier. Ambiance surf et skate, vacances, très lumineuse. Aucun coucher de soleil, aucun ciel orange, rouge ou mauve.\n\nDessine une planche de 4 SPECTATEURS d'une compétition de skate au bord de la plage, tous adultes, vus de profil et tournés vers la droite, avec les mêmes proportions de corps et de tête, les mêmes contours et la même taille que les spectateurs de l'image de référence (un peu plus petits que le skateur). Chaque spectateur apparaît deux fois, côte à côte : d'abord il regarde calmement, puis il lève les bras en criant de joie.\nLigne du haut : une surfeuse en combinaison longue turquoise, cheveux mouillés, planche de surf sous le bras ; puis un sauveteur en t-shirt rouge et short, casquette, bouée à la main.\nLigne du bas : un vendeur de glaces avec tablier rayé et petit chapeau blanc, un cornet à la main ; puis une touriste en chemise à fleurs, grand chapeau de paille, lunettes de soleil et appareil photo.\nGrille de 4 colonnes et 2 lignes, images bien séparées, sans jamais se toucher, pieds alignés sur chaque ligne. Lumière blanche venant du haut. Aucun sol, aucune ombre au sol, aucun décor.\n\nVrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, aucune lettre, aucun chiffre. Image PNG à FOND TRANSPARENT (canal alpha), sans damier gris et blanc ni couleur de fond. Format 1536×1024."
+}

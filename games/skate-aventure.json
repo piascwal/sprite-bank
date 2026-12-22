@@ -88,6 +88,12 @@
     "ville-quarter",
     "ville-kicker",
     "ville-kit-rue",
+    "plage-ciel",
+    "plage-lointain",
+    "plage-milieu",
+    "plage-premier-plan",
+    "plage-sol",
+    "plage-kit-jetee",
     "hangar-ciel",
     "hangar-charpente",
     "hangar-milieu",
@@ -123,7 +129,11 @@
     "public-rideuse",
     "public-enfant",
     "public-gardien",
-    "public-dj"
+    "public-dj",
+    "public-surfeuse",
+    "public-sauveteur",
+    "public-glacier",
+    "public-touriste"
   ],
   "icones": [
     "etoile",
