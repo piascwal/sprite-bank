@@ -2,19 +2,6 @@
   "_": "Images à générer : prompts complets, à coller avec l’image de référence jointe. Une image reçue devient un objet (props/) ou un PNJ (npcs/) avec ce prompt dans sa fiche, et sa ligne est retirée d’ici.",
   "lots": [
     {
-      "id": "hangar",
-      "name": "Le Hangar (skatepark couvert)",
-      "reference": "references/skate-aventure-style.png",
-      "images": [
-        {
-          "id": "hangar-kit-rampe",
-          "name": "Kit de rampes en bois et mezzanine",
-          "opaque": false,
-          "prompt": "L'image jointe est la RÉFÉRENCE DE STYLE : c'est le niveau 1 du même jeu de skate en pixel art. Reprends exactement sa façon de dessiner : même taille de pixel, mêmes contours sombres violet nuit, mêmes ombres en aplats et en tramage (petits damiers de pixels), même niveau de détail et d'usure, même liseré de lumière fin sur les bords éclairés. Ne recopie NI son lieu NI ses objets NI ses couleurs dominantes : ici on est ailleurs, et on doit le voir tout de suite.\n\nLe nouveau lieu est LE HANGAR, un skatepark couvert installé dans une ancienne usine, en pleine journée : grande pénombre fraîche BLEU PÉTROLE (couleur dominante, du bleu-vert très sombre au bleu-gris), traversée par des rayons de soleil DORÉ PÂLE qui tombent en biais du haut à gauche. Touches de couleur : bois de contreplaqué miel, graffitis turquoise, rose et jaune. Aucun coucher de soleil, aucun ciel orange, rouge ou mauve.\n\nDessine une planche de PIÈCES DÉTACHÉES pour construire les rampes en bois du skatepark dans un jeu 2D. VUE DE PROFIL STRICTE, exactement de côté : aucune perspective, aucune vue de dessus, aucun biais ; tous les dessus sont des lignes parfaitement horizontales. Lumière douce venant du haut. Les pièces sont séparées par de larges marges vides et ne se touchent jamais.\nLigne 1 : une longue bande de piste, 10 fois plus longue que haute, raccordable (son bord gauche continue exactement son bord droit) : en haut, une fine surface de roulage lisse en contreplaqué miel ; dessous, la tranche en couches de bois collées, avec des vis. Le jeu la pliera le long des pentes.\nLigne 2 : à gauche, un grand carré de flanc de rampe en contreplaqué avec montants en bois et vis, raccordable à gauche, à droite, en haut et en bas ; à droite, le même carré, raccordable de la même façon, couvert de graffitis abstraits et d'autocollants usés.\nLigne 3 : un long tube d'acier horizontal (le coping), raccordable, 10 fois plus long que haut ; puis un petit bout de tube vu de face, rond.\nLigne 4 : une plateforme de mezzanine en trois morceaux de même hauteur, séparés : le bout gauche, un milieu raccordable, le bout droit ; plancher en bois et poutre d'acier bleu nuit boulonnée dessous ; puis un poteau d'acier vertical, raccordable en hauteur.\nAucun personnage, aucun sol, aucun décor, aucune ombre portée.\n\nVrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, aucune lettre, aucun chiffre. Image PNG à FOND TRANSPARENT (canal alpha), sans damier gris et blanc ni couleur de fond. Format 1536×1024."
-        }
-      ]
-    },
-    {
       "id": "plage",
       "name": "La plage de Californie",
       "reference": "references/skate-aventure-style.png",

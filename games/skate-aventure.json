@@ -83,7 +83,14 @@
     "ville-escalier",
     "ville-quarter",
     "ville-kicker",
-    "ville-kit-rue"
+    "ville-kit-rue",
+    "hangar-ciel",
+    "hangar-charpente",
+    "hangar-milieu",
+    "hangar-premier-plan",
+    "hangar-sol",
+    "hangar-mur",
+    "hangar-kit-rampe"
   ],
   "npcs": [
     "pigeon",
@@ -108,7 +115,11 @@
     "public-employe",
     "public-livreuse",
     "public-papi",
-    "public-skateuse"
+    "public-skateuse",
+    "public-rideuse",
+    "public-enfant",
+    "public-gardien",
+    "public-dj"
   ],
   "icones": [
     "etoile",
