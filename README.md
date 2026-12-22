@@ -315,6 +315,17 @@ ce texte est rangé dans `src/catalog/prompts-eprouves.ts` (« {nom} » à la pl
 élan et figures spéciales du skate 8 bits. `buildSheetPrompt` le donne alors tel quel, suivi d'un rappel des
 règles communes, pour refaire la même planche avec un autre personnage.
 
+### Jeu choisi, prompt de référence, coller
+
+Le jeu choisi en haut de l'accueil filtre la fiche du héros : seulement ses planches (bandeau avec
+**TOUT VOIR**), ses poses et ses éléments de quartier. Le skate a ses propres groupes (Skate 8 bits,
+Skate 16 bits). Le volet d'une planche montre son **prompt de référence** en entier : on peut le
+retoucher (gardé sur l'appareil pour cette planche, donc pour ce look, avec « {nom} » à la place du
+héros) et revenir à la référence. Le texte copié part avec l'import suivant (champ `prompt` de la planche
+dans `animations.json`) : à l'intégration, un prompt qui a donné une bonne planche peut rejoindre
+`src/catalog/prompts-eprouves.ts`. **COLLER** importe l'image copiée dans l'appli d'IA sans passer par
+la galerie.
+
 ### Panier : plusieurs planches en une génération
 
 Chaque planche du personnage (hors effets et animal) a une case **panier**. Les planches cochées (un seul

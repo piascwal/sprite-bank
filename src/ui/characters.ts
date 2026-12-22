@@ -39,6 +39,8 @@ import { ANIMS_HTML, hideAnimations, initAnimations } from './animations';
 import { HOME_HTML, initHome, renderHome } from './heroes-home';
 import { HERO_ATTAQUES, HERO_QUARTIER } from './quartiers';
 import { PANES_HTML, initPanes, showPane, updatePanes } from './char-panes';
+import { wantedPoses } from '../catalog/game-needs';
+import { chosenGame } from './heroes-home';
 import { TENUES_HTML, chosenTenue, initTenues, showTenues } from './tenues';
 
 const SIZE_OPTIONS = SIZES.map(
@@ -200,14 +202,17 @@ function refresh(): void {
     return;
   }
 
-  const poses = spritePosesFor(char);
+  // le jeu choisi en haut de l'accueil : seulement les poses qu'il demande
+  const game = chosenGame();
+  const asked = game && new Set(wantedPoses(char.styleId, game));
+  const poses = spritePosesFor(char).filter((p) => !asked || asked.has(p.key));
   const provided = poses.filter((p) => hasSprite(char.id, p.key)).length;
   const display = hasSprite(char.id, 'idle')
     ? 'Ce personnage est affiché avec <b>tes images</b>.'
     : 'Sans image « Garde (repos) », ce personnage est affiché avec le <b>pantin provisoire</b>.';
   $('#chInfo').innerHTML =
     `<b style="color:${char.color}">${escapeHtml(char.name)}</b> — style ${char.style.label.toLowerCase()} — ` +
-    `<b>${provided} / ${poses.length}</b> sprites. ${display}${gamesHtml(char)}${changesHtml(char)}`;
+    `<b>${provided} / ${poses.length}</b> sprites${game ? ` demandés par <b>${escapeHtml(game.label)}</b>` : ''}. ${display}${gamesHtml(char)}${changesHtml(char)}`;
   $('#chSend').classList.toggle('hidden', !hasRepoLayer(char.id));
   refreshCreation(char);
 

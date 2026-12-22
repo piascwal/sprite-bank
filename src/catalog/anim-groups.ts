@@ -10,7 +10,9 @@ export type SheetGenre =
   | 'scenes'
   | 'vehicules'
   | 'pixel8'
+  | 'skate8'
   | 'pixel16'
+  | 'skate16'
   | 'aventure'
   | 'rpg'
   | 'dessus'
@@ -42,11 +44,19 @@ export const GENRES: Record<SheetGenre, GenreInfo> = {
   },
   pixel8: {
     label: 'De côté · Look 8 bits',
-    hint: 'Le même personnage en 8 bits rétro, 4 images au plus par animation : base, émotions, acrobaties, eau, escalade, relations avec un autre personnage, véhicules, skate.',
+    hint: 'Le même personnage en 8 bits rétro, 4 images au plus par animation : base, émotions, acrobaties, eau, escalade, relations avec un autre personnage, véhicules (le skate a son groupe).',
+  },
+  skate8: {
+    label: 'De côté · Skate 8 bits',
+    hint: 'Le skate du look 8 bits : rouler, élan, grabs, flips, street, rampe, figures spéciales.',
   },
   pixel16: {
     label: 'De côté · Look 16 bits',
-    hint: 'Le même personnage en pixel art fin 16 bits, mêmes planches que le 8 bits : base, émotions, mouvements, relations, véhicules, skate.',
+    hint: 'Le même personnage en pixel art fin 16 bits, mêmes planches que le 8 bits : base, émotions, mouvements, relations, véhicules (le skate a son groupe).',
+  },
+  skate16: {
+    label: 'De côté · Skate 16 bits',
+    hint: 'Le skate du look 16 bits, mêmes planches que le skate 8 bits.',
   },
   aventure: {
     label: 'Dessus incliné · Aventure (zelda-like)',
@@ -89,8 +99,9 @@ export function genreOf(sheet: SheetSpec): SheetGenre {
       return sheet.view;
     case 'cote':
       if (sheet.family === 'vehicule') return 'vehicules';
-      if (sheet.family === 'pixel8') return 'pixel8';
-      if (sheet.family === 'pixel16') return 'pixel16';
+      // le skate a son propre groupe : on le cherche sans parcourir tout le look
+      if (sheet.family === 'pixel8') return sheet.id.includes('_skate') ? 'skate8' : 'pixel8';
+      if (sheet.family === 'pixel16') return sheet.id.includes('_skate') ? 'skate16' : 'pixel16';
       if (sheet.family !== 'vie') return 'combat';
       return MOVES.has(sheet.id) ? 'plateforme' : 'scenes';
   }
@@ -116,7 +127,9 @@ export const VIEW_GROUPS: { label: string; genres: { genre: SheetGenre; label: s
       { genre: 'scenes', label: 'Hors combat (émotions, vie)' },
       { genre: 'vehicules', label: 'Véhicules' },
       { genre: 'pixel8', label: 'Look 8 bits' },
+      { genre: 'skate8', label: 'Skate 8 bits' },
       { genre: 'pixel16', label: 'Look 16 bits' },
+      { genre: 'skate16', label: 'Skate 16 bits' },
     ],
   },
   { label: 'Dessus incliné · Aventure (zelda-like)', genres: [{ genre: 'aventure', label: '' }] },

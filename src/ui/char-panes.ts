@@ -4,14 +4,17 @@
 import { importedSheets } from '../assets/sheet-store';
 import { hasSprite, importSpriteFile, localEntry, spriteCount } from '../assets/sprite-store';
 import { escapeHtml } from '../core/text';
-import { buildSheetPrompt, sheetById } from '../catalog/anim-sheets';
+import { sheetById } from '../catalog/anim-sheets';
+import { promptToCopy } from './anim-prompt';
 import { buildPrompt, spritePosesFor } from '../catalog/prompts';
 import { SPRITE_BY_KEY, isSpriteKey } from '../catalog/sprite-poses';
 import type { Character } from '../catalog/types';
 import { redoCountWith } from '../assets/redo-list';
 import { animCounts, hideAnimations, importAnimFile, preloadAnimations, showAnimations } from './animations';
 import type { QuartierElement } from '../catalog/quartiers';
-import { $, copyText, on, toast } from './dom';
+import { wantsElement } from '../catalog/game-needs';
+import { chosenGame } from './heroes-home';
+import { $, copyText, on, pastedImage, toast } from './dom';
 import { HERO_ATTAQUES, HERO_QUARTIER, isHeroElement } from './quartiers';
 import { forgetCopied, lastCopied, rememberCopied, type CopiedPrompt } from './resume';
 
@@ -59,6 +62,7 @@ function renderResume(c: Character): void {
   box.innerHTML =
     `<span class="resumeText">Prompt copié · ${kind} : <b>${escapeHtml(copied.label)}</b></span>` +
     `<label class="nav sm">IMPORTER<input type="file" accept="image/*" id="resumeFile" hidden /></label>` +
+    `<button class="nav sm" data-resume="paste">COLLER</button>` +
     `<button class="nav sm alt" data-resume="copy">RECOPIER</button>` +
     `<button class="nav sm alt" data-resume="close" aria-label="Fermer">✕</button>`;
 }
@@ -79,10 +83,14 @@ export function updatePanes(c: Character): void {
 }
 
 /** Les éléments du quartier d'un héros, et ses attaques. */
+const forGame = (e: QuartierElement) => {
+  const game = chosenGame();
+  return !game || wantsElement(e, game);
+};
 const quartierOf = (c: Character) => (e: QuartierElement) =>
-  e.hero === c.id && isHeroElement(e) && e.category !== 'attaque';
+  e.hero === c.id && isHeroElement(e) && e.category !== 'attaque' && forGame(e);
 const attaquesOf = (c: Character) => (e: QuartierElement) =>
-  e.hero === c.id && isHeroElement(e) && e.category === 'attaque';
+  e.hero === c.id && isHeroElement(e) && e.category === 'attaque' && forGame(e);
 
 async function countElements(c: Character): Promise<void> {
   const [q, a] = await Promise.all([HERO_QUARTIER.stats(quartierOf(c)), HERO_QUARTIER.stats(attaquesOf(c))]);
@@ -148,7 +156,7 @@ function recopy(): void {
   const sheet = copied.kind === 'anim' ? sheetById(c, copied.id) : undefined;
   // une pose de décor a un prompt à part : il se recopie depuis sa fenêtre
   const pose = isSpriteKey(copied.id) && !SPRITE_BY_KEY[copied.id].stage ? copied.id : undefined;
-  const text = sheet ? buildSheetPrompt(c, sheet) : pose ? buildPrompt(c, pose) : '';
+  const text = sheet ? promptToCopy(c, sheet) : pose ? buildPrompt(c, pose) : '';
   if (!text) return toast('Ouvre la pose pour recopier son prompt');
   rememberCopied(c.id, copied);
   void copyText(text, 'Prompt recopié');
@@ -162,6 +170,12 @@ export function initPanes(refresh: () => void): void {
   on('#chResume', (event) => {
     const act = (event.target as HTMLElement).closest<HTMLElement>('[data-resume]')?.dataset.resume;
     if (act === 'copy') recopy();
+    if (act === 'paste')
+      void pastedImage().then((file) =>
+        file
+          ? importResumed(file)
+          : toast('Aucune image à coller : copie d’abord l’image dans l’appli d’IA', 4000),
+      );
     if (act === 'close' && current) {
       forgetCopied(current.id);
       renderResume(current);

@@ -18,15 +18,18 @@ import { spriteEntry } from '../assets/sprite-store';
 import type { ZipFile } from '../assets/zip';
 import { escapeHtml } from '../core/text';
 import { GENRES, genrePath, sheetsByGenre, type SheetGenre } from '../catalog/anim-groups';
-import { buildSheetPrompt, sheetById, sheetsFor } from '../catalog/anim-sheets';
+import { sheetById, sheetsFor } from '../catalog/anim-sheets';
 import type { AnimationsFile, SheetEntry, SheetSpec } from '../catalog/anim-types';
 import type { Character } from '../catalog/types';
 import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
-import { $, copyText, on, shareOrDownloadImage, toast } from './dom';
+import { $, copyText, on, pastedImage, shareOrDownloadImage, toast } from './dom';
 import { BENCH_HTML, initBench, showBench } from './anim-bench';
 import { importReviewed } from './pixel-review';
 import { PREVIEW_HTML, startPreview, stopPreview, zoomPreview } from './anim-preview';
 import { lastCopied, rememberCopied } from './resume';
+import { wantsSheet } from '../catalog/game-needs';
+import { chosenGame } from './heroes-home';
+import { promptHtml, promptToCopy, promptUsed, resetPrompt, savePromptEdit } from './anim-prompt';
 import { basketable } from '../catalog/anim-basket';
 import {
   basketBarHtml,
@@ -76,6 +79,8 @@ export const ANIMS_HTML = `
 /** Fiches de la banque, par personnage (null : aucune planche encore). */
 const bank = new Map<string, AnimationsFile | null>();
 let char: Character | null = null;
+/** « Tout voir » : le catalogue entier malgré le jeu choisi (le temps de la visite). */
+let showAll = false;
 /** Ligne ouverte (son aperçu joue). */
 let openId = '';
 let missingOnly = readFlag(MISSING_KEY, true);
@@ -221,8 +226,10 @@ function renderPanel(c: Character): void {
   const frames = sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
   panel.innerHTML = `<div data-sheet="${sheet.id}">
       <h3>${escapeHtml(sheet.label)} <small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images</small></h3>
+      ${promptHtml(c, sheet)}
       <div class="row"><button class="nav sm" data-act="copy">COPIER LE PROMPT</button>
         <label class="nav sm">IMPORTER<input type="file" accept="image/*" data-import="${sheet.id}" hidden /></label>
+        <button class="nav sm" data-act="paste">COLLER</button>
         <button class="nav sm alt" data-act="close">FERMER</button></div>
       ${bodyHtml(c, sheet)}</div>`;
   if (!sheetOpen(panel))
@@ -234,6 +241,27 @@ function renderPanel(c: Character): void {
   if (source) void startPreview(source.src, source.entry);
 }
 
+/**
+ * Le jeu choisi en haut de l'accueil : seules ses planches sont montrées (on passe d'un jeu à l'autre, et
+ * une partie de la banque ne sert pas du tout pour un moment). « Tout voir » montre tout le catalogue.
+ */
+function gameFilter(c: Character): { sheets: SheetSpec[]; banner: string } {
+  const all = sheetsFor(c);
+  const game = chosenGame();
+  if (!game?.animations?.length) return { sheets: all, banner: '' };
+  const mine = all.filter((s) => wantsSheet(s, game));
+  const label = escapeHtml(game.label ?? game.game);
+  if (showAll)
+    return {
+      sheets: all,
+      banner: `<div class="anFilter">Tout le catalogue <button class="nav sm" data-filter="game">SEULEMENT ${label} (${mine.length})</button></div>`,
+    };
+  return {
+    sheets: mine,
+    banner: `<div class="anFilter">Planches de <b>${label}</b> (${mine.length}) <button class="nav sm alt" data-filter="all">TOUT VOIR</button></div>`,
+  };
+}
+
 function render(): void {
   stopPreview();
   if (!char) return;
@@ -242,9 +270,12 @@ function render(): void {
   // la liste est redessinée sans bouger : on garde la position du défilement
   const scroller = $('#anList').closest<HTMLElement>('.scroll');
   const top = scroller?.scrollTop ?? 0;
-  $('#anList').innerHTML = sheetsByGenre(sheetsFor(c))
-    .map(([genre, sheets]) => groupHtml(c, genre, sheets, closed))
-    .join('');
+  const { sheets, banner } = gameFilter(c);
+  $('#anList').innerHTML =
+    banner +
+    sheetsByGenre(sheets)
+      .map(([genre, list]) => groupHtml(c, genre, list, closed))
+      .join('');
   if (scroller) scroller.scrollTop = top;
   $('#anExport').textContent = `EXPORTER (${importedSheets(c.id).size})`;
   $('#anBasketBar').innerHTML = basketBarHtml(c);
@@ -274,10 +305,17 @@ function renderBench(): void {
 export async function importAnimFile(c: Character, sheetId: string, file: File): Promise<void> {
   const sheet = sheetById(c, sheetId);
   if (!sheet) return;
+  // retour immédiat : sur téléphone, préparer une grande image prend quelques secondes
+  toast('Image reçue, préparation…', 15000);
   try {
     const result = await importReviewed(file, sheet, c.styleId);
-    if (!result) return;
-    await saveImportedSheet(c.id, sheet.id, result);
+    if (!result) return toast('Import annulé');
+    const prompt = promptUsed(c, sheet.id);
+    await saveImportedSheet(
+      c.id,
+      sheet.id,
+      prompt ? { ...result, entry: { ...result.entry, prompt } } : result,
+    );
     openId = sheet.id;
     toast(
       result.retravailler
@@ -294,7 +332,7 @@ export async function importAnimFile(c: Character, sheetId: string, file: File):
 
 function copyPrompt(c: Character, sheet: SheetSpec): void {
   rememberCopied(c.id, { kind: 'anim', id: sheet.id, label: sheet.label });
-  void copyText(buildSheetPrompt(c, sheet), 'Prompt copié : joins l’image de garde du personnage');
+  void copyText(promptToCopy(c, sheet), 'Prompt copié : joins l’image de garde du personnage');
   render();
 }
 
@@ -321,8 +359,17 @@ async function exportCharacters(ids: string[], name: string): Promise<void> {
   downloadZip(withImportSources(files), name);
 }
 
+/** COLLER : l'image copiée dans l'appli d'IA, sans passer par la galerie. */
+export async function pasteInto(c: Character, sheetId: string): Promise<void> {
+  const file = await pastedImage();
+  if (!file) return toast('Aucune image à coller : copie d’abord l’image dans l’appli d’IA', 4000);
+  await importAnimFile(c, sheetId, file);
+}
+
 function onListClick(event: Event): void {
   const target = event.target as HTMLElement;
+  const filter = target.closest<HTMLElement>('[data-filter]')?.dataset.filter;
+  if (filter) return void ((showAll = filter === 'all'), render());
   const act = target.closest<HTMLElement>('[data-act]')?.dataset.act;
   const id = target.closest<HTMLElement>('[data-sheet]')?.dataset.sheet;
   const sheet = char && id ? sheetById(char, id) : undefined;
@@ -333,7 +380,11 @@ function onListClick(event: Event): void {
     openId = sheet.id;
     renderPanel(char);
   } else if (act === 'copy') copyPrompt(char, sheet);
-  else if (act === 'forget') {
+  else if (act === 'paste') void pasteInto(char, sheet.id);
+  else if (act === 'prompt-reset') {
+    resetPrompt(sheet.id);
+    renderPanel(char);
+  } else if (act === 'forget') {
     void forgetImportedSheet(char.id, sheet.id).then(render);
     toast('Import retiré de l’appareil');
   }
@@ -386,6 +437,11 @@ export function initAnimations(onChange: () => void): void {
     on(where, onListClick);
     $(where).addEventListener('change', (event) => {
       const field = event.target as HTMLInputElement;
+      if (field.dataset.prompt && char) {
+        const edited = sheetById(char, field.dataset.prompt);
+        if (edited) savePromptEdit(char, edited, field.value);
+        return;
+      }
       if (field.dataset.cart && char)
         return void (setInBasket(char, field.dataset.cart, field.checked), render());
       const file = field.files?.[0];
