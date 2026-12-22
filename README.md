@@ -314,6 +314,9 @@ Quand le prompt construit depuis le catalogue a raté et qu'un texte écrit à l
 ce texte est rangé dans `src/catalog/prompts-eprouves.ts` (« {nom} » à la place du personnage) : grabs, flips,
 élan et figures spéciales du skate 8 bits. `buildSheetPrompt` le donne alors tel quel, suivi d'un rappel des
 règles communes, pour refaire la même planche avec un autre personnage.
+Les grabs et les figures spéciales ont une seule POSE CLÉ par figure (`POSES_CLES`) : l'IA les dispose
+comme elle veut (2 lignes de 3, 3 lignes de 2…). L'import les retrouve dans l'ordre de lecture
+(`findKeyPoses`) et répète chaque pose sur toutes les images de son animation (`keyPoseRows`).
 
 ### Jeu choisi, prompt de référence, coller
 

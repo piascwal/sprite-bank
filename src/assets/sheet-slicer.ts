@@ -167,6 +167,65 @@ export function findFrames(rgba: ArrayLike<number>, w: number, h: number, expect
   });
 }
 
+/** Écart (px) en dessous duquel deux bandes de pixels appartiennent à la même pose. */
+const KEY_GAP = 10;
+
+/** Plages occupées d'un profil, sans les poussières, les plus proches fusionnées. */
+function blocks(profile: number[]): Run[] {
+  const runs = runOfMass(runsOf(profile));
+  const out: Run[] = [];
+  for (const r of runs) {
+    const last = out.at(-1);
+    if (last && r.start - last.end < KEY_GAP)
+      out[out.length - 1] = { start: last.start, end: r.end, mass: last.mass + r.mass };
+    else out.push({ ...r });
+  }
+  return out;
+}
+
+function runOfMass(runs: Run[]): Run[] {
+  const max = Math.max(0, ...runs.map((r) => r.mass));
+  return runs.filter((r) => r.mass >= max * SMALL);
+}
+
+/**
+ * Poses clés (une image par figure, prompt éprouvé) : l'IA les range comme elle veut (2 lignes de 3, 3 de 2…).
+ * On les retrouve dans l'ordre de lecture, quelle que soit la disposition.
+ */
+export function findKeyPoses(rgba: ArrayLike<number>, w: number, h: number, count: number): Frame[] {
+  const profileY = new Array<number>(h).fill(0);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (opaque(rgba, w, x, y)) profileY[y]!++;
+  const poses: Frame[] = [];
+  for (const band of blocks(profileY)) {
+    const profileX = new Array<number>(w).fill(0);
+    for (let y = band.start; y < band.end; y++)
+      for (let x = 0; x < w; x++) if (opaque(rgba, w, x, y)) profileX[x]!++;
+    for (const c of blocks(profileX)) {
+      const f = frameIn(rgba, w, { x0: c.start, x1: c.end, y0: band.start, y1: band.end });
+      if (f) poses.push(f);
+    }
+  }
+  if (poses.length !== count)
+    throw new Error(
+      `${poses.length} pose(s) trouvée(s) au lieu de ${count} : les poses se touchent ou il en manque`,
+    );
+  return poses;
+}
+
+/** Range les poses clés comme la planche les attend : chaque animation répète sa pose sur toutes ses images. */
+export function keyPoseRows(
+  poses: readonly Frame[],
+  rows: readonly (readonly ExpectedSegment[])[],
+): Frame[][] {
+  let next = 0;
+  return rows.map((row) =>
+    row.flatMap((s) => {
+      const pose = poses[next++]!;
+      return Array.from({ length: s.frames }, () => pose);
+    }),
+  );
+}
+
 type Item = { f: Frame; baseline: number; source: number };
 
 /** Répartit les images de chaque ligne d'origine entre ses animations, et les mesure. */
