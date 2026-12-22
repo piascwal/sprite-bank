@@ -21,7 +21,10 @@
     "p8_dialogue",
     "p8_ensemble",
     "p8_humeurs",
-    "p8_acrobaties"
+    "p8_acrobaties",
+    "p8_eau",
+    "p8_escalade",
+    "p8_deplacements"
   ],
   "props": [
     "trampoline-metal",
