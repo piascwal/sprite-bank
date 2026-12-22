@@ -28,7 +28,8 @@ describe('véhicules et look 8 bits', () => {
     ] as const)
       for (const s of sheets) {
         expect(ids).toContain(s.id);
-        expect(genreOf(s)).toBe(genre);
+        // le skate de chaque look a son propre groupe
+        expect(genreOf(s)).toBe(genre === 'pixel8' && s.id.includes('_skate') ? 'skate8' : genre);
       }
   });
 
@@ -104,7 +105,7 @@ describe('look 16 bits', () => {
     const ids = sheetsFor(char).map((s) => s.id);
     for (const s of PIXEL16_SHEETS) {
       expect(ids).toContain(s.id);
-      expect(genreOf(s)).toBe('pixel16');
+      expect(genreOf(s)).toBe(s.id.includes('_skate') ? 'skate16' : 'pixel16');
       for (const a of sheetAnimations(s)) {
         expect(a.name).toMatch(/^p16_/);
       }

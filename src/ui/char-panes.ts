@@ -11,6 +11,8 @@ import type { Character } from '../catalog/types';
 import { redoCountWith } from '../assets/redo-list';
 import { animCounts, hideAnimations, importAnimFile, preloadAnimations, showAnimations } from './animations';
 import type { QuartierElement } from '../catalog/quartiers';
+import { wantsElement } from '../catalog/game-needs';
+import { chosenGame } from './heroes-home';
 import { $, copyText, on, pastedImage, toast } from './dom';
 import { HERO_ATTAQUES, HERO_QUARTIER, isHeroElement } from './quartiers';
 import { forgetCopied, lastCopied, rememberCopied, type CopiedPrompt } from './resume';
@@ -80,10 +82,14 @@ export function updatePanes(c: Character): void {
 }
 
 /** Les éléments du quartier d'un héros, et ses attaques. */
+const forGame = (e: QuartierElement) => {
+  const game = chosenGame();
+  return !game || wantsElement(e, game);
+};
 const quartierOf = (c: Character) => (e: QuartierElement) =>
-  e.hero === c.id && isHeroElement(e) && e.category !== 'attaque';
+  e.hero === c.id && isHeroElement(e) && e.category !== 'attaque' && forGame(e);
 const attaquesOf = (c: Character) => (e: QuartierElement) =>
-  e.hero === c.id && isHeroElement(e) && e.category === 'attaque';
+  e.hero === c.id && isHeroElement(e) && e.category === 'attaque' && forGame(e);
 
 async function countElements(c: Character): Promise<void> {
   const [q, a] = await Promise.all([HERO_QUARTIER.stats(quartierOf(c)), HERO_QUARTIER.stats(attaquesOf(c))]);

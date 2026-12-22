@@ -24,6 +24,8 @@ describe('groupes de planches', () => {
     expect(genre('vie_emotions')).toBe('scenes');
     expect(genre('zelda_marche')).toBe('aventure');
     expect(genre('iso_marche')).toBe('iso');
+    expect(genre('p8_skate_grabs')).toBe('skate8');
+    expect(genre('p8_base')).toBe('pixel8');
   });
 });
 

@@ -308,3 +308,16 @@ body.withSub #ui .screen {
   margin: 6px auto;
   image-rendering: pixelated;
 }
+/* jeu choisi : la liste des planches ne montre que les siennes */
+.anFilter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #3a2a0a66;
+  box-shadow: inset 4px 0 0 var(--y);
+  font-size: 13px;
+}

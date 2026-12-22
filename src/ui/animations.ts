@@ -27,6 +27,8 @@ import { BENCH_HTML, initBench, showBench } from './anim-bench';
 import { importReviewed } from './pixel-review';
 import { PREVIEW_HTML, startPreview, stopPreview, zoomPreview } from './anim-preview';
 import { lastCopied, rememberCopied } from './resume';
+import { wantsSheet } from '../catalog/game-needs';
+import { chosenGame } from './heroes-home';
 import { basketable } from '../catalog/anim-basket';
 import {
   basketBarHtml,
@@ -76,6 +78,8 @@ export const ANIMS_HTML = `
 /** Fiches de la banque, par personnage (null : aucune planche encore). */
 const bank = new Map<string, AnimationsFile | null>();
 let char: Character | null = null;
+/** « Tout voir » : le catalogue entier malgré le jeu choisi (le temps de la visite). */
+let showAll = false;
 /** Ligne ouverte (son aperçu joue). */
 let openId = '';
 let missingOnly = readFlag(MISSING_KEY, true);
@@ -235,6 +239,27 @@ function renderPanel(c: Character): void {
   if (source) void startPreview(source.src, source.entry);
 }
 
+/**
+ * Le jeu choisi en haut de l'accueil : seules ses planches sont montrées (on passe d'un jeu à l'autre, et
+ * une partie de la banque ne sert pas du tout pour un moment). « Tout voir » montre tout le catalogue.
+ */
+function gameFilter(c: Character): { sheets: SheetSpec[]; banner: string } {
+  const all = sheetsFor(c);
+  const game = chosenGame();
+  if (!game?.animations?.length) return { sheets: all, banner: '' };
+  const mine = all.filter((s) => wantsSheet(s, game));
+  const label = escapeHtml(game.label ?? game.game);
+  if (showAll)
+    return {
+      sheets: all,
+      banner: `<div class="anFilter">Tout le catalogue <button class="nav sm" data-filter="game">SEULEMENT ${label} (${mine.length})</button></div>`,
+    };
+  return {
+    sheets: mine,
+    banner: `<div class="anFilter">Planches de <b>${label}</b> (${mine.length}) <button class="nav sm alt" data-filter="all">TOUT VOIR</button></div>`,
+  };
+}
+
 function render(): void {
   stopPreview();
   if (!char) return;
@@ -243,9 +268,12 @@ function render(): void {
   // la liste est redessinée sans bouger : on garde la position du défilement
   const scroller = $('#anList').closest<HTMLElement>('.scroll');
   const top = scroller?.scrollTop ?? 0;
-  $('#anList').innerHTML = sheetsByGenre(sheetsFor(c))
-    .map(([genre, sheets]) => groupHtml(c, genre, sheets, closed))
-    .join('');
+  const { sheets, banner } = gameFilter(c);
+  $('#anList').innerHTML =
+    banner +
+    sheetsByGenre(sheets)
+      .map(([genre, list]) => groupHtml(c, genre, list, closed))
+      .join('');
   if (scroller) scroller.scrollTop = top;
   $('#anExport').textContent = `EXPORTER (${importedSheets(c.id).size})`;
   $('#anBasketBar').innerHTML = basketBarHtml(c);
@@ -333,6 +361,8 @@ export async function pasteInto(c: Character, sheetId: string): Promise<void> {
 
 function onListClick(event: Event): void {
   const target = event.target as HTMLElement;
+  const filter = target.closest<HTMLElement>('[data-filter]')?.dataset.filter;
+  if (filter) return void ((showAll = filter === 'all'), render());
   const act = target.closest<HTMLElement>('[data-act]')?.dataset.act;
   const id = target.closest<HTMLElement>('[data-sheet]')?.dataset.sheet;
   const sheet = char && id ? sheetById(char, id) : undefined;
