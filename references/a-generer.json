@@ -7,12 +7,6 @@
       "reference": "references/skate-aventure-style.png",
       "images": [
         {
-          "id": "hangar-ciel",
-          "name": "Mur du fond et verrières",
-          "opaque": true,
-          "prompt": "L'image jointe est la RÉFÉRENCE DE STYLE : c'est le niveau 1 du même jeu de skate en pixel art. Reprends exactement sa façon de dessiner : même taille de pixel, mêmes contours sombres violet nuit, mêmes ombres en aplats et en tramage (petits damiers de pixels), même niveau de détail et d'usure, même liseré de lumière fin sur les bords éclairés. Ne recopie NI son lieu NI ses objets NI ses couleurs dominantes : ici on est ailleurs, et on doit le voir tout de suite.\n\nLe nouveau lieu est LE HANGAR, un skatepark couvert installé dans une ancienne usine, en pleine journée : grande pénombre fraîche BLEU PÉTROLE (couleur dominante, du bleu-vert très sombre au bleu-gris), traversée par des rayons de soleil DORÉ PÂLE qui tombent en biais du haut à gauche. Touches de couleur : bois de contreplaqué miel, graffitis turquoise, rose et jaune. Aucun coucher de soleil, aucun ciel orange, rouge ou mauve.\n\nDessine LE FOND LE PLUS LOINTAIN du décor, vu parfaitement de face, comme dans un jeu de plateforme 2D : l'immense mur du fond du hangar, qui remplit toute l'image. Tôle ondulée et briques peintes, bleu pétrole très sombre, avec des piliers métalliques réguliers. Dans la moitié haute, une rangée de très grandes verrières d'usine à petits carreaux, quelques carreaux cassés ou remplacés par du carton ; derrière, seulement une lumière jaune pâle presque blanche, sans paysage. De chaque verrière descend un large rayon de lumière en biais, dessiné en bandes tramées, avec quelques grains de poussière. La moitié basse est plus sombre et très calme, avec quelques tuyaux et une vieille horloge sans chiffres, car l'action se passe devant. Peu de contraste partout, sauf les verrières. Aucun sol, aucune rampe, aucun personnage.\n\nLe bord gauche se raccorde parfaitement au bord droit pour qu'on puisse répéter l'image à l'horizontale sans couture. Vrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, aucune lettre, aucun chiffre. Image opaque, format paysage 1536×864."
-        },
-        {
           "id": "hangar-charpente",
           "name": "Charpente, lampes et banderoles",
           "opaque": false,
