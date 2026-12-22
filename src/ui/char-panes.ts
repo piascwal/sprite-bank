@@ -4,7 +4,8 @@
 import { importedSheets } from '../assets/sheet-store';
 import { hasSprite, importSpriteFile, localEntry, spriteCount } from '../assets/sprite-store';
 import { escapeHtml } from '../core/text';
-import { buildSheetPrompt, sheetById } from '../catalog/anim-sheets';
+import { sheetById } from '../catalog/anim-sheets';
+import { promptToCopy } from './anim-prompt';
 import { buildPrompt, spritePosesFor } from '../catalog/prompts';
 import { SPRITE_BY_KEY, isSpriteKey } from '../catalog/sprite-poses';
 import type { Character } from '../catalog/types';
@@ -155,7 +156,7 @@ function recopy(): void {
   const sheet = copied.kind === 'anim' ? sheetById(c, copied.id) : undefined;
   // une pose de décor a un prompt à part : il se recopie depuis sa fenêtre
   const pose = isSpriteKey(copied.id) && !SPRITE_BY_KEY[copied.id].stage ? copied.id : undefined;
-  const text = sheet ? buildSheetPrompt(c, sheet) : pose ? buildPrompt(c, pose) : '';
+  const text = sheet ? promptToCopy(c, sheet) : pose ? buildPrompt(c, pose) : '';
   if (!text) return toast('Ouvre la pose pour recopier son prompt');
   rememberCopied(c.id, copied);
   void copyText(text, 'Prompt recopié');

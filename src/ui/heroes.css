@@ -321,3 +321,22 @@ body.withSub #ui .screen {
   box-shadow: inset 4px 0 0 var(--y);
   font-size: 13px;
 }
+/* prompt de la planche, lisible et retouchable dans son volet */
+.anPrompt {
+  margin: 6px 0;
+}
+.anPrompt summary {
+  font-weight: 700;
+  min-height: 36px;
+  cursor: pointer;
+}
+.anPrompt textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #1e153a;
+  border: 2px solid var(--ln);
+  border-radius: 8px;
+  padding: 8px;
+  color: #fff;
+  font: 13px/1.4 system-ui;
+}

@@ -18,7 +18,7 @@ import { spriteEntry } from '../assets/sprite-store';
 import type { ZipFile } from '../assets/zip';
 import { escapeHtml } from '../core/text';
 import { GENRES, genrePath, sheetsByGenre, type SheetGenre } from '../catalog/anim-groups';
-import { buildSheetPrompt, sheetById, sheetsFor } from '../catalog/anim-sheets';
+import { sheetById, sheetsFor } from '../catalog/anim-sheets';
 import type { AnimationsFile, SheetEntry, SheetSpec } from '../catalog/anim-types';
 import type { Character } from '../catalog/types';
 import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
@@ -29,6 +29,7 @@ import { PREVIEW_HTML, startPreview, stopPreview, zoomPreview } from './anim-pre
 import { lastCopied, rememberCopied } from './resume';
 import { wantsSheet } from '../catalog/game-needs';
 import { chosenGame } from './heroes-home';
+import { promptHtml, promptToCopy, promptUsed, resetPrompt, savePromptEdit } from './anim-prompt';
 import { basketable } from '../catalog/anim-basket';
 import {
   basketBarHtml,
@@ -225,6 +226,7 @@ function renderPanel(c: Character): void {
   const frames = sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
   panel.innerHTML = `<div data-sheet="${sheet.id}">
       <h3>${escapeHtml(sheet.label)} <small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images</small></h3>
+      ${promptHtml(c, sheet)}
       <div class="row"><button class="nav sm" data-act="copy">COPIER LE PROMPT</button>
         <label class="nav sm">IMPORTER<input type="file" accept="image/*" data-import="${sheet.id}" hidden /></label>
         <button class="nav sm" data-act="paste">COLLER</button>
@@ -308,7 +310,12 @@ export async function importAnimFile(c: Character, sheetId: string, file: File):
   try {
     const result = await importReviewed(file, sheet, c.styleId);
     if (!result) return toast('Import annulé');
-    await saveImportedSheet(c.id, sheet.id, result);
+    const prompt = promptUsed(c, sheet.id);
+    await saveImportedSheet(
+      c.id,
+      sheet.id,
+      prompt ? { ...result, entry: { ...result.entry, prompt } } : result,
+    );
     openId = sheet.id;
     toast(
       result.retravailler
@@ -325,7 +332,7 @@ export async function importAnimFile(c: Character, sheetId: string, file: File):
 
 function copyPrompt(c: Character, sheet: SheetSpec): void {
   rememberCopied(c.id, { kind: 'anim', id: sheet.id, label: sheet.label });
-  void copyText(buildSheetPrompt(c, sheet), 'Prompt copié : joins l’image de garde du personnage');
+  void copyText(promptToCopy(c, sheet), 'Prompt copié : joins l’image de garde du personnage');
   render();
 }
 
@@ -374,7 +381,10 @@ function onListClick(event: Event): void {
     renderPanel(char);
   } else if (act === 'copy') copyPrompt(char, sheet);
   else if (act === 'paste') void pasteInto(char, sheet.id);
-  else if (act === 'forget') {
+  else if (act === 'prompt-reset') {
+    resetPrompt(sheet.id);
+    renderPanel(char);
+  } else if (act === 'forget') {
     void forgetImportedSheet(char.id, sheet.id).then(render);
     toast('Import retiré de l’appareil');
   }
@@ -427,6 +437,11 @@ export function initAnimations(onChange: () => void): void {
     on(where, onListClick);
     $(where).addEventListener('change', (event) => {
       const field = event.target as HTMLInputElement;
+      if (field.dataset.prompt && char) {
+        const edited = sheetById(char, field.dataset.prompt);
+        if (edited) savePromptEdit(char, edited, field.value);
+        return;
+      }
       if (field.dataset.cart && char)
         return void (setInBasket(char, field.dataset.cart, field.checked), render());
       const file = field.files?.[0];

@@ -81,6 +81,8 @@ export interface SheetEntry {
   animations: SheetAnimation[];
   /** Style de combat du personnage au moment de la génération (planches de ses coups spéciaux). */
   style?: string;
+  /** Le prompt qui a donné cette planche (copié depuis l'atelier juste avant l'import). */
+  prompt?: string;
   updated: number;
 }
 
