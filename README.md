@@ -56,6 +56,7 @@ icones/                      icônes d'interface (HUD) : Kenney, CC0, blanc sur 
   <clé>.png                  l'icône, à teinter dans le jeu
 games/<jeu>.json             besoins d'un jeu : poses communes, poses et accessoire de chaque style
                              (publié par le jeu lui-même, ex. `npm run needs` dans Fighting Friends)
+references/                  images de style à joindre aux prompts, et a-generer.json : les images qui manquent encore
 format.json                  version du format des fichiers (numéro majeur des versions)
 scripts/validate.mjs         vérification des images et des fiches (lancée avant chaque version)
 scripts/copy-for-game.mjs    copie dans un jeu des seules images qu'il demande
@@ -195,6 +196,14 @@ personnage y mesure environ 21 unités de haut, une vache 19 de large, une voitu
 Un objet ou un PNJ généré par IA garde dans sa fiche (`prop.json`, `npc.json`) le champ **`prompt`** : le texte
 exact envoyé au générateur, avec l'image à joindre s'il y en avait une. On peut ainsi refaire le même objet
 (autre lieu, autre personnage) et savoir ce qui manque.
+
+### Images à générer
+
+`references/a-generer.json` liste, lot par lot (un lot = un lieu), les images qui n'existent pas encore : futur
+identifiant, nom, prompt complet et image de style à joindre (`references/skate-aventure-style.png` : le
+niveau 1 de Skate Aventure, ciel passé en gris pour transmettre le trait et le grain sans le coucher de soleil).
+Quand une image arrive, elle est rangée dans `props/` ou `npcs/` avec son prompt dans sa fiche, et sa ligne est
+retirée de la liste. Ce dossier n'est jamais copié dans les jeux. Vérifié par `tests/a-generer.test.ts`.
 
 ## Ennemis, PNJ et boss
 
