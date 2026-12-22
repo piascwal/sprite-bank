@@ -100,7 +100,14 @@
     "hangar-premier-plan",
     "hangar-sol",
     "hangar-mur",
-    "hangar-kit-rampe"
+    "hangar-kit-rampe",
+    "plage-kit-beton",
+    "plage-mur",
+    "plage-tour-sauveteur",
+    "plage-tremplin",
+    "plage-arche",
+    "plage-surfs",
+    "fise-ciel"
   ],
   "npcs": [
     "pigeon",
@@ -133,7 +140,17 @@
     "public-surfeuse",
     "public-sauveteur",
     "public-glacier",
-    "public-touriste"
+    "public-touriste",
+    "public-rider-skate-bleu",
+    "public-rider-skate-dreads",
+    "public-rider-skate-casquette",
+    "public-rider-skate-bonnet",
+    "public-rider-roller-patineuse",
+    "public-rider-roller-chemise",
+    "public-rider-roller-casque",
+    "public-rider-roller-sac",
+    "public-rider-trottinette-turquoise",
+    "public-rider-trottinette-rouge"
   ],
   "icones": [
     "etoile",
