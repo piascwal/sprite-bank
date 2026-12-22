@@ -6,7 +6,8 @@ import { loadImage, removeMagentaBackground } from './chroma-key';
 import { encodeImage, extensionOf } from './image-codec';
 import { pixelizeSheet, sheetGrid } from './pixel-grid';
 import { ANIM_NORM, normFor, type AnimNorm } from './sheet-norm';
-import { findFrames, layoutFrames, type SheetLayout } from './sheet-slicer';
+import { POSES_CLES } from '../catalog/prompts-eprouves';
+import { findFrames, findKeyPoses, keyPoseRows, layoutFrames, type SheetLayout } from './sheet-slicer';
 
 /** Plus grand côté gardé de l'image générée avant découpe. */
 const SOURCE_MAX_SIDE = 2400;
@@ -45,7 +46,9 @@ export async function prepareSheet(
     const keyed = removeMagentaBackground(await loadImage(url), SOURCE_MAX_SIDE);
     const pixels = keyed.getContext('2d')!.getImageData(0, 0, keyed.width, keyed.height).data;
     const expected = rowFrames(sheet).map((row) => row.reduce((a, b) => a + b, 0));
-    const found = findFrames(pixels, keyed.width, keyed.height, expected);
+    const found = POSES_CLES.has(sheet.id)
+      ? keyPoseRows(findKeyPoses(pixels, keyed.width, keyed.height, sheet.rows.flat().length), sheet.rows)
+      : findFrames(pixels, keyed.width, keyed.height, expected);
     const vehicle = !!sheet.vehicle;
     // le panier combiné range tout au gabarit commun (32 bits), sans case élargie (pas de véhicule au panier)
     const norm = normFor(pixel8Norm ? sheet.family : 'vie', vehicle);
