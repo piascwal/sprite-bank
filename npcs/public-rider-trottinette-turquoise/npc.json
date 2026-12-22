@@ -1,0 +1,17 @@
+{
+  "id": "public-rider-trottinette-turquoise",
+  "name": "Rideuse de trottinette turquoise (public)",
+  "category": "public",
+  "height": 22,
+  "variants": [
+    {
+      "image": "regarde.png"
+    },
+    {
+      "image": "crie.png"
+    }
+  ],
+  "source": "IA (Mathieu, 22/12/2026), prompts de skate-aventure/prompts/commun, image de style references/skate-aventure-style.png",
+  "note": "Rider spectateur, de trois quarts tourné vers la droite ; variantes regarde et crie. Pieds au bas de l’image.",
+  "prompt": "L'image jointe est la RÉFÉRENCE DE STYLE : c'est le niveau 1 du même jeu de skate en pixel art. Reprends exactement sa façon de dessiner : même taille de pixel, mêmes contours sombres violet nuit, mêmes ombres en aplats et en tramage (petits damiers de pixels), même niveau de détail et d'usure, même liseré de lumière fin sur les bords éclairés. Ne recopie NI son lieu NI ses objets NI ses couleurs dominantes : ici on est ailleurs, et on doit le voir tout de suite.\n\nCes personnages serviront dans TOUS les lieux du jeu, de la plage au skatepark couvert, de jour comme de nuit : lumière de jour NEUTRE et blanche venant du haut, sans aucune teinte de coucher de soleil, couleurs de vêtements franches et naturelles.\n\nDessine une planche de 2 RIDERS DE TROTTINETTE FREESTYLE qui regardent un ami rouler, tous adultes, vus de profil et tournés vers la droite, avec les mêmes proportions de corps et de tête, les mêmes contours et la même taille que les spectateurs de l'image de référence (un peu plus petits que le skateur). CHAQUE IMAGE MONTRE UNE TROTTINETTE ENTIÈRE ET BIEN VISIBLE : petite et robuste, grand guidon large en forme de T, plateau court en métal, deux petites roues pleines. Personne ne porte de rollers ni de skate : ils ont tous des baskets. Chacun apparaît deux fois, côte à côte, avec exactement la même tenue et la même trottinette : d'abord il regarde calmement, puis il l'acclame.\nÀ gauche, une rideuse casquée de turquoise, queue de cheval, maillot rayé et legging noir, trottinette violette : les deux mains sur le guidon, un pied sur le plateau (acclame : un bras levé, l'autre main sur le guidon, toujours un pied sur le plateau).\nÀ droite, un rider en casque rouge, t-shirt bleu roi et short gris, trottinette jaune tenue debout à côté de lui, une main sur le guidon (acclame : trottinette brandie à deux mains au-dessus de la tête).\nGrille de 4 colonnes et 1 ligne, images bien séparées, sans jamais se toucher, pieds ou roues alignés sur la même ligne. Lumière blanche venant du haut. Aucun sol, aucune ombre au sol, aucun décor, aucune marque, aucun logo.\n\nVrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, aucune lettre, aucun chiffre. Image PNG à FOND TRANSPARENT (canal alpha), sans damier gris et blanc ni couleur de fond. Format 1536×1024."
+}

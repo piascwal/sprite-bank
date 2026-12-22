@@ -1,0 +1,17 @@
+{
+  "id": "public-rider-roller-sac",
+  "name": "Roller au sac à dos (public)",
+  "category": "public",
+  "height": 23,
+  "variants": [
+    {
+      "image": "regarde.png"
+    },
+    {
+      "image": "crie.png"
+    }
+  ],
+  "source": "IA (Mathieu, 22/12/2026), prompts de skate-aventure/prompts/commun, image de style references/skate-aventure-style.png",
+  "note": "Rider spectateur, de trois quarts tourné vers la droite ; variantes regarde et crie. Pieds au bas de l’image.",
+  "prompt": "L'image jointe est la RÉFÉRENCE DE STYLE : c'est le niveau 1 du même jeu de skate en pixel art. Reprends exactement sa façon de dessiner : même taille de pixel, mêmes contours sombres violet nuit, mêmes ombres en aplats et en tramage (petits damiers de pixels), même niveau de détail et d'usure, même liseré de lumière fin sur les bords éclairés. Ne recopie NI son lieu NI ses objets NI ses couleurs dominantes : ici on est ailleurs, et on doit le voir tout de suite.\n\nCes personnages serviront dans TOUS les lieux du jeu, de la plage au skatepark couvert, de jour comme de nuit : lumière de jour NEUTRE et blanche venant du haut, sans aucune teinte de coucher de soleil, couleurs de vêtements franches et naturelles.\n\nDessine une planche de 4 RIDERS qui regardent un ami rouler, tous adultes, vus de profil et tournés vers la droite, avec les mêmes proportions de corps et de tête, les mêmes contours et la même taille que les spectateurs de l'image de référence (un peu plus petits que le skateur). Chacun apparaît deux fois, côte à côte, avec exactement la même tenue et le même matériel : d'abord il regarde calmement, puis il l'acclame. Leur matériel doit se reconnaître au premier coup d'œil.\nLigne du haut, deux personnes en ROLLERS, debout sur leurs roues : une patineuse en patins à quatre roues blancs à roues roses, short en jean taille haute, chaussettes montantes et blouson violet, genouillères (acclame : les deux bras levés, sur la pointe d'un patin) ; puis un rider de roller agressif, gros patins en ligne noirs à quatre petites roues alignées, casque rond gris, t-shirt orange et pantalon large (acclame : les deux poings levés).\nLigne du bas, deux riders de TROTTINETTE FREESTYLE, une petite trottinette robuste à guidon large en T et deux petites roues : une rideuse casquée de turquoise, queue de cheval, maillot rayé et legging noir, les deux mains sur le guidon, un pied sur le plateau (acclame : un bras levé, l'autre main sur le guidon) ; puis un rider en casque rouge, t-shirt bleu roi et short gris, trottinette tenue debout à côté de lui (acclame : trottinette brandie à deux mains au-dessus de la tête).\nGrille de 4 colonnes et 2 lignes, images bien séparées, sans jamais se toucher, pieds ou roues alignés sur chaque ligne. Lumière blanche venant du haut. Aucun sol, aucune ombre au sol, aucun décor, aucune marque, aucun logo.\n\nVrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, aucune lettre, aucun chiffre. Image PNG à FOND TRANSPARENT (canal alpha), sans damier gris et blanc ni couleur de fond. Format 1536×1024."
+}
