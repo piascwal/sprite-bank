@@ -22,7 +22,7 @@ import { buildSheetPrompt, sheetById, sheetsFor } from '../catalog/anim-sheets';
 import type { AnimationsFile, SheetEntry, SheetSpec } from '../catalog/anim-types';
 import type { Character } from '../catalog/types';
 import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
-import { $, copyText, on, shareOrDownloadImage, toast } from './dom';
+import { $, copyText, on, pastedImage, shareOrDownloadImage, toast } from './dom';
 import { BENCH_HTML, initBench, showBench } from './anim-bench';
 import { importReviewed } from './pixel-review';
 import { PREVIEW_HTML, startPreview, stopPreview, zoomPreview } from './anim-preview';
@@ -223,6 +223,7 @@ function renderPanel(c: Character): void {
       <h3>${escapeHtml(sheet.label)} <small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images</small></h3>
       <div class="row"><button class="nav sm" data-act="copy">COPIER LE PROMPT</button>
         <label class="nav sm">IMPORTER<input type="file" accept="image/*" data-import="${sheet.id}" hidden /></label>
+        <button class="nav sm" data-act="paste">COLLER</button>
         <button class="nav sm alt" data-act="close">FERMER</button></div>
       ${bodyHtml(c, sheet)}</div>`;
   if (!sheetOpen(panel))
@@ -274,9 +275,11 @@ function renderBench(): void {
 export async function importAnimFile(c: Character, sheetId: string, file: File): Promise<void> {
   const sheet = sheetById(c, sheetId);
   if (!sheet) return;
+  // retour immédiat : sur téléphone, préparer une grande image prend quelques secondes
+  toast('Image reçue, préparation…', 15000);
   try {
     const result = await importReviewed(file, sheet, c.styleId);
-    if (!result) return;
+    if (!result) return toast('Import annulé');
     await saveImportedSheet(c.id, sheet.id, result);
     openId = sheet.id;
     toast(
@@ -321,6 +324,13 @@ async function exportCharacters(ids: string[], name: string): Promise<void> {
   downloadZip(withImportSources(files), name);
 }
 
+/** COLLER : l'image copiée dans l'appli d'IA, sans passer par la galerie. */
+export async function pasteInto(c: Character, sheetId: string): Promise<void> {
+  const file = await pastedImage();
+  if (!file) return toast('Aucune image à coller : copie d’abord l’image dans l’appli d’IA', 4000);
+  await importAnimFile(c, sheetId, file);
+}
+
 function onListClick(event: Event): void {
   const target = event.target as HTMLElement;
   const act = target.closest<HTMLElement>('[data-act]')?.dataset.act;
@@ -333,6 +343,7 @@ function onListClick(event: Event): void {
     openId = sheet.id;
     renderPanel(char);
   } else if (act === 'copy') copyPrompt(char, sheet);
+  else if (act === 'paste') void pasteInto(char, sheet.id);
   else if (act === 'forget') {
     void forgetImportedSheet(char.id, sheet.id).then(render);
     toast('Import retiré de l’appareil');

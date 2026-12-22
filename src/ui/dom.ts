@@ -19,13 +19,29 @@ export function on<K extends keyof HTMLElementEventMap>(
 
 let toastTimer: ReturnType<typeof setTimeout> | undefined;
 
-/** Message bref en bas de l'écran. */
-export function toast(message: string): void {
+/** Message bref en bas de l'écran (`ms` : durée d'affichage, plus longue pour un travail en cours). */
+export function toast(message: string, ms = 2200): void {
   const el = $('#toast');
   el.textContent = message;
   el.classList.add('on');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+  toastTimer = setTimeout(() => el.classList.remove('on'), ms);
+}
+
+/**
+ * Lit une image copiée dans le presse-papiers (copiée depuis l'appli d'IA) : évite de passer par la
+ * galerie, dont le retour recharge parfois la page sur Android. null : aucune image, ou accès refusé.
+ */
+export async function pastedImage(): Promise<File | null> {
+  try {
+    for (const item of await navigator.clipboard.read()) {
+      const type = item.types.find((t) => t.startsWith('image/'));
+      if (type) return new File([await item.getType(type)], 'colle.png', { type });
+    }
+  } catch {
+    // presse-papiers illisible (refusé, ou navigateur sans lecture d'images)
+  }
+  return null;
 }
 
 /** Copie un texte dans le presse-papiers, avec une solution de secours pour les vieux navigateurs. */

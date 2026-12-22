@@ -11,7 +11,7 @@ import type { Character } from '../catalog/types';
 import { redoCountWith } from '../assets/redo-list';
 import { animCounts, hideAnimations, importAnimFile, preloadAnimations, showAnimations } from './animations';
 import type { QuartierElement } from '../catalog/quartiers';
-import { $, copyText, on, toast } from './dom';
+import { $, copyText, on, pastedImage, toast } from './dom';
 import { HERO_ATTAQUES, HERO_QUARTIER, isHeroElement } from './quartiers';
 import { forgetCopied, lastCopied, rememberCopied, type CopiedPrompt } from './resume';
 
@@ -59,6 +59,7 @@ function renderResume(c: Character): void {
   box.innerHTML =
     `<span class="resumeText">Prompt copié · ${kind} : <b>${escapeHtml(copied.label)}</b></span>` +
     `<label class="nav sm">IMPORTER<input type="file" accept="image/*" id="resumeFile" hidden /></label>` +
+    `<button class="nav sm" data-resume="paste">COLLER</button>` +
     `<button class="nav sm alt" data-resume="copy">RECOPIER</button>` +
     `<button class="nav sm alt" data-resume="close" aria-label="Fermer">✕</button>`;
 }
@@ -162,6 +163,12 @@ export function initPanes(refresh: () => void): void {
   on('#chResume', (event) => {
     const act = (event.target as HTMLElement).closest<HTMLElement>('[data-resume]')?.dataset.resume;
     if (act === 'copy') recopy();
+    if (act === 'paste')
+      void pastedImage().then((file) =>
+        file
+          ? importResumed(file)
+          : toast('Aucune image à coller : copie d’abord l’image dans l’appli d’IA', 4000),
+      );
     if (act === 'close' && current) {
       forgetCopied(current.id);
       renderResume(current);
