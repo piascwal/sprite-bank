@@ -39,7 +39,7 @@ Ligne 1, image 2 « Complètement fou » : il bondit de joie au-dessus de sa pla
 Ligne 2, image 1 « Surpris » : buste rejeté en arrière, sourcils très hauts, yeux ronds, bouche en O, l'autre main plaquée sur le dessus de la tête, la caméra un peu baissée.
 Ligne 2, image 2 « Il a peur pour lui » : recroquevillé, épaules remontées, genoux rentrés, dents serrées en grimace, l'autre main devant les yeux avec les doigts écartés pour regarder quand même, la caméra tenue à bout de bras le plus loin possible.
 Ligne 3, image 1 « Il se moque » : plié en deux de rire, yeux fermés, bouche grande ouverte, l'autre main qui se tient le ventre, la caméra qui pend au bout du bras avant mais filme toujours vers la droite.
-Ligne 3, image 2 « Respect » : bien campé, menton relevé, sourire en coin, l'autre bras tendu devant lui, pouce levé, la caméra tenue contre l'épaule.`,
+Ligne 3, image 2 « Respect » : bien campé, la tête et le corps tournés vers la DROITE comme sur les autres images, menton relevé, sourire en coin, l'autre bras tendu vers la DROITE, pouce levé, la caméra tenue contre l'épaule.`,
   ),
   p8_skate_duo: planche(
     'la moitié d’une figure à DEUX en skate : il fait le geste vers un copain qui n’est PAS dessiné (le jeu le placera en face de lui)',
