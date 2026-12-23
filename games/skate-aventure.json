@@ -108,7 +108,13 @@
     "plage-arche",
     "plage-surfs",
     "fise-ciel",
-    "fise-lointain"
+    "fise-lointain",
+    "fise-milieu",
+    "fise-premier-plan",
+    "san-francisco-ciel",
+    "san-francisco-lointain",
+    "san-francisco-milieu",
+    "san-francisco-premier-plan"
   ],
   "npcs": [
     "pigeon",
