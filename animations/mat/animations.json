@@ -2486,6 +2486,69 @@
       "prompt": "À partir des DEUX images de référence jointes, « MAT » (le grand, barbe grise, t-shirt noir, jean) et « MAR-1 » (casque blanc, maillot bleu marine et orange), garde exactement les mêmes visages, les mêmes corpulences, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel. Dessine UNE planche de 6 FIGURES ACROBATIQUES À DEUX, en plein vol : à chaque fois MAT et MAR-1 ENSEMBLE, accrochés l'un à l'autre, comme une seule silhouette. Vu de côté, tournés vers la DROITE.\n\nAUCUNE PLANCHE DE SKATE : les références en montrent une, ne la dessine JAMAIS. Le jeu l'ajoutera ensuite. Les pieds sont bien visibles, à plat comme s'ils étaient posés sur une planche invisible. Rien dans les mains : pas de caméra, pas d'accessoire.\n\nDisposition : 3 lignes de 2 figures, bien espacées, sans que deux figures se touchent (même bras et jambes tendus). Exactement 2 personnages par figure, soit 12 en tout. MAT est toujours un peu plus grand que MAR-1, et l'échelle est la même partout. Expressions exagérées, façon dessin animé. Chaque figure se reconnaît à sa silhouette seule.\n\nLigne 1, figure 1 « Rocket Launch » : MAT, accroupi, les deux bras tendus vers le ciel, propulse MAR-1 en le poussant sous les pieds. MAR-1 est à la verticale au-dessus, tout droit comme une fusée, bras collés le long du corps, menton levé, joues gonflées.\nLigne 1, figure 2 « Human Flag » : MAT est debout, tout droit comme un mât, un bras levé. MAR-1 s'accroche à ce bras avec ses deux mains et flotte à l'horizontale vers la droite comme un drapeau, jambes tendues.\nLigne 2, figure 1 « Zombie Train » : l'un derrière l'autre, MAR-1 devant à droite, MAT derrière. MAT a les deux bras raides posés sur les épaules de MAR-1, MAR-1 a les deux bras raides tendus devant lui. Têtes penchées sur le côté, yeux vides, langue pendante, genoux pliés.\nLigne 2, figure 2 « Turtle Shell » : dos contre dos, bras accrochés par les coudes. MAT est penché en avant, plié en deux, et porte MAR-1 couché sur son dos, ventre vers le ciel, bras et jambes qui gigotent en l'air comme une tortue retournée.\nLigne 3, figure 1 « Disco Fever » : côte à côte, une jambe tendue sur le côté et le bassin déhanché. Chacun a un doigt pointé vers le ciel en diagonale et l'autre main sur la hanche, MAR-1 en miroir de MAT. Sourires de star.\nLigne 3, figure 2 « Double Thinker » : assis dos à dos dans le vide, chacun le coude sur le genou et le menton posé sur le poing, sourcils froncés, plongés dans leurs pensées comme deux statues.\n\nINTERDIT : planche de skate, roues, caméra, troisième personnage, membre en trop, texte, nom des figures, ombre au sol, effets, traits de vitesse, décor.\n\nRappel : vrai pixel art sur une grille régulière, aucun anticrénelage ; PNG à FOND TRANSPARENT (pas de fond gris, pas de damier, pas de couleur unie).",
       "updated": 1798048786753,
       "file": "p8_skate_tandem_c.webp"
+    },
+    "p8_skate_tandem_d": {
+      "label": "8 bits skate : figures à deux corps (4)",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_tandem_peche",
+          "label": "Catch of the Day",
+          "row": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_papa",
+          "label": "Reverse Dad",
+          "row": 1,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_semelles",
+          "label": "Sole Mates",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_bombe",
+          "label": "Double Cannonball",
+          "row": 3,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_crabes",
+          "label": "Crab Stack",
+          "row": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_sieste",
+          "label": "Nap Time",
+          "row": 5,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "prompt": "À partir des DEUX images de référence jointes, « MAT » (le grand, barbe grise, t-shirt noir, jean) et « MAR-1 » (casque blanc, maillot bleu marine et orange), garde exactement les mêmes visages, les mêmes corpulences, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel. Dessine UNE planche de 6 FIGURES ACROBATIQUES À DEUX, en plein vol : à chaque fois MAT et MAR-1 ENSEMBLE, accrochés l'un à l'autre, comme une seule silhouette. Vu de côté, tournés vers la DROITE.\n\nAUCUNE PLANCHE DE SKATE : les références en montrent une, ne la dessine JAMAIS. Le jeu l'ajoutera ensuite. Les pieds sont bien visibles, à plat comme s'ils étaient posés sur une planche invisible. Rien dans les mains : pas de caméra, pas d'accessoire.\n\nDisposition : 3 lignes de 2 figures, bien espacées, sans que deux figures se touchent (même bras et jambes tendus). Exactement 2 personnages par figure, soit 12 en tout. MAT est toujours un peu plus grand que MAR-1, et l'échelle est la même partout. Expressions exagérées, façon dessin animé. Chaque figure se reconnaît à sa silhouette seule.\n\nLigne 1, figure 1 « Catch of the Day » : MAT, très fier, le torse bombé, tient MAR-1 à bout de bras par une cheville, la tête en bas, comme un énorme poisson qu'il vient de pêcher. MAR-1 a les bras croisés et boude.\nLigne 1, figure 2 « Reverse Dad » : les rôles sont inversés : MAR-1 porte MAT couché dans ses deux bras, genoux qui tremblent, dents serrées. MAT a un bras autour de son cou, l'autre main derrière la tête, une jambe levée, tout à fait à l'aise.\nLigne 2, figure 1 « Sole Mates » : coup de pied sauté l'un vers l'autre : MAT à gauche, MAR-1 à droite, une jambe tendue à l'horizontale, les semelles collées l'une contre l'autre au milieu. L'autre jambe est repliée, poings de karaté, bouches qui crient.\nLigne 2, figure 2 « Double Cannonball » : côte à côte, roulés en boule, genoux serrés contre la poitrine avec un bras. De l'autre main, chacun se pince le nez comme avant de sauter dans l'eau, joues gonflées, yeux fermés.\nLigne 3, figure 1 « Crab Stack » : MAT est en crabe, ventre vers le ciel, bras et jambes pliés vers le bas. MAR-1 est dans la même position, juste au-dessus, les pieds et les mains posés sur MAT. Tous les deux regardent vers la droite, ravis.\nLigne 3, figure 2 « Nap Time » : allongés sur le dos dans le vide, l'un contre l'autre, jambes croisées. MAR-1 dort la tête posée sur le ventre de MAT, MAT ronfle bouche grande ouverte, un bras qui pend.\n\nINTERDIT : planche de skate, roues, caméra, troisième personnage, membre en trop, texte, nom des figures, ombre au sol, effets, traits de vitesse, décor.\n\nRappel : vrai pixel art sur une grille régulière, aucun anticrénelage ; PNG à FOND TRANSPARENT (pas de fond gris, pas de damier, pas de couleur unie).",
+      "updated": 1798049765810,
+      "file": "p8_skate_tandem_d.webp"
     }
   }
 }
