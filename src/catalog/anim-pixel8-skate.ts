@@ -8,6 +8,10 @@ import { seg, type SheetSpec } from './anim-types';
 const PLANCHE =
   'chaque trick a sa propre image clé, jamais recopiée d’une autre ligne ; la planche de skate est dessinée, toujours la même sur chaque image : une planche 8 bits simple (plateau, deux paires de roues), aux couleurs du personnage';
 
+/** Rappel de la planche « il filme » : la caméra dans les mains, et rien d'autre (pas de crosse). */
+const CAMERA =
+  'il tient à deux mains une petite caméra de poing noire à poignée, objectif rond bien visible pointé vers la DROITE, à hauteur de poitrine, toujours la même et à la même taille sur chaque image, les yeux sur ce qu’il filme ; aucun autre objet dans les mains, ni crosse ni accessoire';
+
 const skate = (
   spec: Omit<SheetSpec, 'family' | 'view' | 'priority'>,
 ): Omit<SheetSpec, 'family' | 'view'> => ({
@@ -390,6 +394,65 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           4,
           12,
           `il pose le second pied sur la planche et part en trombe, penché en avant, la fumée restée derrière (${PLANCHE})`,
+        ),
+      ],
+    ],
+  }),
+  skate({
+    id: 'p8_skate_filme',
+    label: '8 bits skate : il suit et filme',
+    use: 'Le copain qui suit le rider en le filmant : il roule, pousse, saute et fait des flips, la caméra toujours dans les mains.',
+    rows: [
+      [
+        seg(
+          'p8_sk_filme_roule',
+          'Rouler en filmant',
+          2,
+          4,
+          `les deux pieds sur la planche, genoux souples ; ${CAMERA} (${PLANCHE})`,
+          true,
+        ),
+        seg(
+          'p8_sk_filme_pousse',
+          'Pousser en filmant',
+          4,
+          8,
+          `le pied avant sur la planche, il pousse au sol avec le pied arrière puis le remet dessus, le haut du corps stable ; ${CAMERA} (${PLANCHE})`,
+          true,
+        ),
+      ],
+      [
+        seg(
+          'p8_sk_filme_saut',
+          'Ollie en filmant',
+          4,
+          10,
+          `accroupi, il claque l’arrière de la planche, monte en l’air la planche à plat sous ses pieds, puis genoux repliés tout en haut ; ${CAMERA} (${PLANCHE})`,
+        ),
+        seg(
+          'p8_sk_filme_flip',
+          'Kickflip en filmant',
+          4,
+          12,
+          `en l’air, la planche se détache de ses pieds et fait un tour complet sur sa longueur sous lui, il la rattrape ; IMAGE CLÉ : image 2, planche retournée, roues vers nous ; ${CAMERA} (${PLANCHE})`,
+        ),
+      ],
+      [
+        seg(
+          'p8_sk_filme_bas',
+          'Filmer au ras du sol',
+          2,
+          4,
+          `très accroupi sur la planche qui roule, un bras tendu vers l’avant, la caméra au ras du sol pour filmer les roues de l’autre ; ${CAMERA.replace('à deux mains', 'd’une main').replace('à hauteur de poitrine', 'au ras du sol')} (${PLANCHE})`,
+          true,
+        ),
+        seg(
+          'p8_sk_filme_attend',
+          'Attendre en filmant',
+          2,
+          3,
+          `à l’arrêt, un pied sur la planche et l’autre au sol, il continue de filmer en se balançant un peu ; ${CAMERA} (${PLANCHE})`,
+          true,
         ),
       ],
     ],
