@@ -616,6 +616,131 @@
         }
       ],
       "updated": 1797922495047
+    },
+    "p8_gags": {
+      "label": "8 bits : assommé, électrocuté, brûlé, aplati",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_etourdi",
+          "label": "Étourdi",
+          "row": 0,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_electrocute",
+          "label": "Électrocuté",
+          "row": 1,
+          "frames": 2,
+          "fps": 12,
+          "loop": true
+        },
+        {
+          "name": "p8_brule",
+          "label": "Fesses brûlées",
+          "row": 2,
+          "frames": 2,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_glisse_tombe",
+          "label": "Glisser et tomber",
+          "row": 3,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_aplati",
+          "label": "Aplati",
+          "row": 4,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_defaite_retro",
+          "label": "Perdre une vie",
+          "row": 5,
+          "frames": 3,
+          "fps": 6,
+          "loop": false
+        }
+      ],
+      "updated": 1798013481501,
+      "file": "p8_gags.webp"
+    },
+    "p8_skate_street": {
+      "label": "8 bits skate : grinds et slides",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_5050",
+          "label": "50-50",
+          "row": 0,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_boardslide",
+          "label": "Boardslide",
+          "row": 1,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_noseslide",
+          "label": "Noseslide",
+          "row": 2,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_crooked",
+          "label": "Crooked grind",
+          "row": 3,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_entree_rail",
+          "label": "Sauter sur le rail",
+          "row": 4,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_sortie_rail",
+          "label": "Sortir du rail",
+          "row": 5,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "updated": 1798013106488,
+      "file": "p8_skate_street.webp",
+      "prompt": "À partir de l'image de référence jointe du personnage « MAR-1 » (garde exactement le même visage, la même coiffure, la même corpulence, les mêmes vêtements, les mêmes accessoires et les mêmes couleurs), génère UNE planche d'animation (sprite sheet) de ce personnage : « 8 bits skate : grinds et slides ». Point de vue : vu de côté (profil 3/4), tourné vers la DROITE, comme dans un jeu de combat ou de plateforme. Accessoire : Il garde sa crosse de hockey en main : serrée dans le poing ARRIÈRE (celui qui ne frappe pas), lame vers le bas, entière et bien visible, sans cacher le visage.\nDisposition : exactement 3 lignes horizontales d'images, séparées par une large bande de fond vide. Dans chaque ligne, les images se suivent de gauche à droite dans l'ordre du mouvement, régulièrement espacées, sans jamais se toucher ni se chevaucher : entre deux images, toujours un espace de fond vide d'au moins un quart de la largeur du personnage, même quand un bras ou une jambe est tendu. Si un mouvement prend beaucoup de place (coup tendu, ruée, charge), réduis un peu toutes les images plutôt que de les rapprocher. Exactement le nombre d'images demandé sur chaque ligne, ni plus ni moins.\nLigne 1 — 4 images au total : « 50-50 », 2 images, en boucle : les deux axes de la planche posés sur un rail invisible, il glisse droit, bras écartés ; IMAGE CLÉ qui le distingue des autres tricks : planche bien à plat, droite, debout bien droit (chaque trick a sa propre image clé, jamais recopiée d’une autre ligne ; la planche de skate est dessinée, toujours la même sur chaque image : une planche 8 bits simple (plateau, deux paires de roues), aux couleurs du personnage) ; puis « Boardslide », 2 images, en boucle : la planche en travers sur le rail (on voit le plateau de dessus), le milieu du plateau sur le rail, il glisse de côté ; IMAGE CLÉ qui le distingue des autres tricks : planche EN TRAVERS (vue de dessus, un trait court), corps tourné de face (chaque trick a sa propre image clé, jamais recopiée d’une autre ligne ; la planche de skate est dessinée, toujours la même sur chaque image : une planche 8 bits simple (plateau, deux paires de roues), aux couleurs du personnage). Laisse un espace un peu plus large entre les deux mouvements.\nLigne 2 — 4 images au total : « Noseslide », 2 images, en boucle : seul le bout avant de la planche frotte sur le rebord, l’arrière levé, le poids sur le pied avant ; IMAGE CLÉ qui le distingue des autres tricks : planche penchée nez en bas, queue levée haut, accroupi sur le pied avant (chaque trick a sa propre image clé, jamais recopiée d’une autre ligne ; la planche de skate est dessinée, toujours la même sur chaque image : une planche 8 bits simple (plateau, deux paires de roues), aux couleurs du personnage) ; puis « Crooked grind », 2 images, en boucle : sur l’axe avant seulement, la planche un peu de travers, l’arrière levé, penché vers l’avant ; IMAGE CLÉ qui le distingue des autres tricks : planche penchée nez en bas et un peu en travers, il se penche vers l’avant, bras en avant (chaque trick a sa propre image clé, jamais recopiée d’une autre ligne ; la planche de skate est dessinée, toujours la même sur chaque image : une planche 8 bits simple (plateau, deux paires de roues), aux couleurs du personnage). Laisse un espace un peu plus large entre les deux mouvements.\nLigne 3 — 6 images au total : « Sauter sur le rail », 3 images : ollie, il monte en l’air, puis pose la planche sur un rail invisible plus haut que le sol (chaque trick a sa propre image clé, jamais recopiée d’une autre ligne ; la planche de skate est dessinée, toujours la même sur chaque image : une planche 8 bits simple (plateau, deux paires de roues), aux couleurs du personnage) ; puis « Sortir du rail », 3 images : il saute du rail, la planche à plat sous ses pieds, et retombe plus bas en pliant les genoux (chaque trick a sa propre image clé, jamais recopiée d’une autre ligne ; la planche de skate est dessinée, toujours la même sur chaque image : une planche 8 bits simple (plateau, deux paires de roues), aux couleurs du personnage). Laisse un espace un peu plus large entre les deux mouvements.\nRègles : le sujet est identique sur toutes les images (même taille, même échelle, mêmes couleurs, mêmes détails) ; dans une même ligne, les pieds au repos sont sur une même ligne de sol invisible, et il monte ou descend vraiment quand il saute. Chaque image est complète, rien n'est coupé. Même échelle partout : allongé, accroupi, à l'horizontale (ramper, nager, KO) ou en l'air, sa tête et son corps gardent exactement la taille qu'ils ont debout sur les autres lignes ; seule la place occupée change. Orientation : dans une même ligne, le sujet regarde TOUJOURS du côté indiqué, sur chaque image sans exception (aucune image retournée en miroir, même la dernière) ; un déplacement vers l'arrière se fait à reculons, toujours tourné du côté indiqué. Chaque coup de poing ou de pied part VERS L'AVANT, du côté où il regarde, jamais vers l'arrière, même quand le buste s'incline en arrière pour l'équilibre. Les mouvements sont fluides : chaque image est une étape intermédiaire entre la précédente et la suivante ; une animation en boucle revient naturellement à sa première image.\nAUCUN texte, titre, étiquette, numéro, cadre ni quadrillage. Aucun effet spécial (ni flammes, ni éclairs, ni énergie, ni traînées de mouvement, ni ombre au sol, ni onomatopées).\nStyle : sprites de jeu vidéo en VRAI pixel art 8 bits façon console des années 80 (NES, Master System) : TRÈS gros pixels carrés bien visibles, palette réduite (4 couleurs au plus par personnage, plus un contour noir d'un gros pixel), aucun dégradé, aucun ombrage fin, très peu de détails (les yeux font 1 ou 2 gros pixels, la bouche 1 trait), silhouette lisible. Ce n'est PAS du pixel art fin ni détaillé : si un détail demande des pixels plus petits, supprime le détail. C'est le même personnage que l'image de référence, simplifié : l'image de référence ne sert que pour ses couleurs principales, sa coiffure et ses vêtements, pas pour son niveau de détail. vrai pixel art sur une grille régulière : chaque pixel est un carré d'une seule couleur unie, tous les pixels ont exactement la même taille et sont alignés en lignes et en colonnes droites (aucun demi-pixel, aucun pixel plus petit pour un détail) ; aucun anticrénelage, aucun flou, aucun dégradé lisse, aucun bord semi-transparent ni halo autour du sujet : chaque pixel est soit entièrement opaque, soit entièrement transparent ; palette limitée de couleurs franches ; debout, le personnage mesure environ 40 gros pixels de haut, pas plus.\nFormat : image PNG avec FOND TRANSPARENT (canal alpha), sans détourage à faire. Ne dessine PAS de damier gris et blanc pour simuler la transparence ; aucun sol, aucun décor, aucune ombre portée, aucun texte, aucun cadre.\nFichier PNG, format paysage 16:9 (par exemple 1792×1024), assez grand pour que chaque image soit détaillée."
     }
   }
 }
