@@ -5,7 +5,33 @@ import { seg, type SheetSpec } from './anim-types';
 
 const pose = (anim: string, label: string, desc: string) => seg(anim, label, 1, 4, desc);
 
+const DUO_CORPS: Omit<SheetSpec, 'family' | 'view'> = {
+  id: 'p8_skate_duo_corps',
+  label: '8 bits skate : figures à deux, sans la planche',
+  use: 'Les mêmes poses que « figures à deux », sans la planche de skate : le jeu la dessine, et elle seule bouge. Tirée de p8_skate_duo, rien à générer.',
+  priority: 3,
+  rows: [
+    [
+      pose('p8_sk_duo_corps_tope', 'High five, sans planche', 'paume ouverte tendue vers la droite'),
+      pose('p8_sk_duo_corps_poing', 'Fist bump, sans planche', 'poing tendu vers la droite'),
+    ],
+    [
+      pose(
+        'p8_sk_duo_corps_calin',
+        'Accolade, sans planche',
+        'les deux bras qui se referment vers la droite',
+      ),
+      pose('p8_sk_duo_corps_torse', 'Choc de torses, sans planche', 'torse bombé, bras en arrière'),
+    ],
+    [
+      pose('p8_sk_duo_corps_dos', 'Dos à dos, sans planche', 'bras croisés, le dos appuyé vers la gauche'),
+      pose('p8_sk_duo_corps_porte', 'Porté, sans planche', 'les deux bras à la verticale'),
+    ],
+  ],
+};
+
 export const PIXEL8_DUO_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] = [
+  DUO_CORPS,
   {
     id: 'p8_skate_filme_vie',
     label: '8 bits skate : il filme et réagit',

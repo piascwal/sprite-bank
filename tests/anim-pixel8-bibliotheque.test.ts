@@ -47,7 +47,9 @@ describe('bibliothèque 8 bits', () => {
   it('skate : flips, grabs et grinds, la planche dessinée', () => {
     for (const anim of ['p8_sk_ollie', 'p8_sk_kickflip', 'p8_sk_treflip', 'p8_sk_indy', 'p8_sk_5050'])
       expect(names).toContain(anim);
-    for (const s of PIXEL8_SHEETS.filter((x) => x.id.startsWith('p8_skate')))
+    // les « corps » du duo sont tirés d'une autre planche, exprès sans leur skate
+    const avecPlanche = PIXEL8_SHEETS.filter((x) => x.id.startsWith('p8_skate') && !x.id.endsWith('_corps'));
+    for (const s of avecPlanche)
       expect(buildSheetPrompt(char, s)).toContain('la planche de skate est dessinée');
   });
 
