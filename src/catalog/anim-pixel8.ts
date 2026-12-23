@@ -9,6 +9,7 @@ import { PIXEL8_TOGETHER_SHEETS } from './anim-pixel8-ensemble';
 import { PIXEL8_EMOTION_SHEETS } from './anim-pixel8-emotions';
 import { PIXEL8_MOVE_SHEETS } from './anim-pixel8-mouvements';
 import { PIXEL8_DUO_SHEETS } from './anim-pixel8-duo';
+import { PIXEL8_TANDEM_SHEETS } from './anim-pixel8-tandem';
 import { PIXEL8_SKATE_SHEETS } from './anim-pixel8-skate';
 import { PIXEL8_SKATE_SPECIAUX } from './anim-pixel8-skate-speciaux';
 import { seg, type SheetSpec } from './anim-types';
@@ -92,5 +93,6 @@ export const PIXEL8_SHEETS: readonly SheetSpec[] = [
   ...PIXEL8_TOGETHER_SHEETS.map(pixel8),
   ...PIXEL8_SKATE_SHEETS.map(pixel8),
   ...PIXEL8_DUO_SHEETS.map(pixel8),
+  ...PIXEL8_TANDEM_SHEETS.map(pixel8),
   pixel8(PIXEL8_SKATE_SPECIAUX),
 ];

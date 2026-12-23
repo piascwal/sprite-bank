@@ -50,28 +50,4 @@ export const PIXEL8_DUO_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] = 
       ],
     ],
   },
-  {
-    id: 'p8_skate_tandem',
-    label: '8 bits skate : figures à deux corps',
-    use: 'MAT et MAR-1 dessinés ensemble, accrochés l’un à l’autre en plein vol. Générés sans planche de skate : elle est ajoutée ensuite. Poses clés.',
-    priority: 2,
-    rows: [
-      [
-        pose(
-          'p8_sk_tandem_piggyback',
-          'Piggyback Grab',
-          'le fils sur le dos du père, qui attrape la planche',
-        ),
-        pose('p8_sk_tandem_cross', 'Cross Grab', 'face à face, chacun attrape la planche de l’autre'),
-      ],
-      [
-        pose('p8_sk_tandem_superman', 'Double Superman', 'tous les deux à l’horizontale, poing devant'),
-        pose('p8_sk_tandem_brouette', 'Wheelbarrow', 'le père tient les chevilles du fils, bras en avion'),
-      ],
-      [
-        pose('p8_sk_tandem_helico', 'Helicopter', 'le père fait tournoyer son fils par les mains'),
-        pose('p8_sk_tandem_mouton', 'Leapfrog', 'le fils saute par-dessus son père'),
-      ],
-    ],
-  },
 ];

@@ -201,7 +201,7 @@ exact envoyé au générateur, avec l'image à joindre s'il y en avait une. On p
 
 Planches de skate du duo (`src/catalog/prompts-duo.ts`) : joindre `references/reference-8bits-mat.png` ou
 `references/reference-8bits-mar-1.png`, le personnage en 8 bits sur sa planche, découpé dans `p8_skate_base`.
-`p8_skate_tandem` montre les deux ensemble : joindre les deux références.
+`p8_skate_tandem` et ses suites (`src/catalog/prompts-tandem.ts`) montrent les deux ensemble : joindre les deux références.
 
 `references/a-generer.json` liste, lot par lot (un lot = un lieu), les images qui n'existent pas encore : futur
 identifiant, nom, prompt complet et image de style à joindre (`references/skate-aventure-style.png` : le
