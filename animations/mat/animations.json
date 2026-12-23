@@ -2234,6 +2234,69 @@
       "prompt": "À partir de l'image de référence jointe du personnage « MAT » (garde exactement le même visage, la même coiffure ou le même casque, la même corpulence, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel), dessine UNE planche de 6 POSES CLÉS : il filme son copain en skate et RÉAGIT à ce qu’il voit, avec des expressions très exagérées, façon dessin animé. Une seule image par pose, chacune unique. Vu de côté, tourné vers la DROITE.\n\nSur les 6 images, il tient dans sa main AVANT (celle de droite) une petite caméra de skate : un boîtier noir compact, un gros objectif rond gris clair pointé vers la DROITE, une poignée sur le dessus et un petit point rouge allumé. Toujours la même caméra, à la même taille, bien lisible. L’autre main est libre. Aucun autre objet dans les mains, ni crosse ni téléphone. Il est debout sur sa planche qui roule, les deux pieds dessus, sauf quand c'est précisé. La planche de skate est celle de la référence (même forme, mêmes couleurs, deux paires de roues), dessinée sur chaque image.\n\nDisposition : 3 lignes de 2 images, bien espacées, sans jamais se toucher (même bras et jambes tendus). Toutes les images à la même échelle que la référence, et toujours tournées vers la DROITE. Chaque pose se reconnaît à sa silhouette seule. Pas de texte, pas d’ombre au sol, pas d’effets, pas de traits de vitesse.\n\nLigne 1, image 1 « Content » : l'autre poing levé bien haut au-dessus de la tête, grand sourire bouche ouverte, la caméra toujours pointée vers la droite.\nLigne 1, image 2 « Complètement fou » : il bondit de joie au-dessus de sa planche restée au sol, genoux pliés, l'autre bras tendu vers le ciel, bouche grande ouverte qui crie, la caméra brandie à bout de bras.\nLigne 2, image 1 « Surpris » : buste rejeté en arrière, sourcils très hauts, yeux ronds, bouche en O, l'autre main plaquée sur le dessus de la tête, la caméra un peu baissée.\nLigne 2, image 2 « Il a peur pour lui » : recroquevillé, épaules remontées, genoux rentrés, dents serrées en grimace, l'autre main devant les yeux avec les doigts écartés pour regarder quand même, la caméra tenue à bout de bras le plus loin possible.\nLigne 3, image 1 « Il se moque » : plié en deux de rire, yeux fermés, bouche grande ouverte, l'autre main qui se tient le ventre, la caméra qui pend au bout du bras avant mais filme toujours vers la droite.\nLigne 3, image 2 « Respect » : bien campé, menton relevé, sourire en coin, l'autre bras tendu devant lui, pouce levé, la caméra tenue contre l'épaule.\n\nFond : PNG à fond transparent (pas de fond gris, pas de damier, pas de couleur unie). Le personnage est toujours SEUL : ne dessine jamais un deuxième personnage, ni une main qui ne soit pas à lui.\n\nRappel : la planche de skate est dessinée sur chaque image ; vrai pixel art sur une grille régulière, aucun anticrénelage ; AUCUN texte ; PNG avec FOND TRANSPARENT.",
       "updated": 1798046952716,
       "file": "p8_skate_filme_vie.webp"
+    },
+    "p8_skate_duo": {
+      "label": "8 bits skate : figures à deux",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_duo_tope",
+          "label": "High five",
+          "row": 0,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_poing",
+          "label": "Fist bump",
+          "row": 1,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_calin",
+          "label": "Accolade",
+          "row": 2,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_torse",
+          "label": "Choc de torses",
+          "row": 3,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_dos",
+          "label": "Dos à dos",
+          "row": 4,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_porte",
+          "label": "Porté",
+          "row": 5,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        }
+      ],
+      "prompt": "À partir de l'image de référence jointe du personnage « MAT » (garde exactement le même visage, la même coiffure ou le même casque, la même corpulence, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel), dessine UNE planche de 6 POSES CLÉS : la moitié d’une figure à DEUX en skate : il fait le geste vers un copain qui n’est PAS dessiné (le jeu le placera en face de lui). Une seule image par pose, chacune unique. Vu de côté, tourné vers la DROITE.\n\nSur les 6 images il n'a RIEN dans les mains. La planche de skate est celle de la référence (même forme, mêmes couleurs, deux paires de roues), dessinée sur chaque image.\n\nDisposition : 3 lignes de 2 images, bien espacées, sans jamais se toucher (même bras et jambes tendus). Toutes les images à la même échelle que la référence, et toujours tournées vers la DROITE. Chaque pose se reconnaît à sa silhouette seule. Pas de texte, pas d’ombre au sol, pas d’effets, pas de traits de vitesse.\n\nLigne 1, image 1 « High five » : en l'air, la planche collée sous ses pieds, genoux pliés, le bras avant tendu vers la droite et vers le haut, paume grande ouverte à hauteur de sa tête, prêt à claquer, grand sourire.\nLigne 1, image 2 « Fist bump » : en l'air, la planche collée sous ses pieds, le bras avant tendu bien droit vers la droite à hauteur d'épaule, poing fermé, l'autre bras en arrière, air déterminé.\nLigne 2, image 1 « Accolade » : en l'air, la planche collée sous ses pieds, les deux bras grands ouverts qui se referment vers la droite comme pour serrer quelqu'un très fort, tête penchée sur le côté, yeux fermés, grand sourire.\nLigne 2, image 2 « Choc de torses » : en l'air, corps cambré, le torse bombé projeté vers la droite, les deux bras rejetés en arrière, poings fermés, la planche collée sous ses pieds, bouche ouverte qui crie.\nLigne 3, image 1 « Dos à dos » : debout sur la planche, bras croisés sur la poitrine, le dos appuyé vers la gauche contre quelqu'un qu'on ne voit pas, un genou plié, menton levé, sourire de star.\nLigne 3, image 2 « Porté » : debout bien droit sur sa planche, jambes écartées et solides, les deux bras tendus à la verticale au-dessus de la tête, paumes à plat vers le ciel comme s'il portait un trophée, bouche ouverte, fier.\n\nFond : PNG à fond transparent (pas de fond gris, pas de damier, pas de couleur unie). Le personnage est toujours SEUL : ne dessine jamais un deuxième personnage, ni une main qui ne soit pas à lui.\n\nRappel : la planche de skate est dessinée sur chaque image ; vrai pixel art sur une grille régulière, aucun anticrénelage ; AUCUN texte ; PNG avec FOND TRANSPARENT.",
+      "updated": 1798047223741,
+      "file": "p8_skate_duo.webp"
     }
   }
 }
