@@ -10,7 +10,7 @@ const PLANCHE =
 
 /** Rappel de la planche « il filme » : la caméra dans les mains, et rien d'autre (pas de crosse). */
 const CAMERA =
-  'il tient à deux mains une petite caméra de poing noire à poignée, objectif rond bien visible pointé vers la DROITE, à hauteur de poitrine, toujours la même et à la même taille sur chaque image, les yeux sur ce qu’il filme ; aucun autre objet dans les mains, ni crosse ni accessoire';
+  'il tient d’une main (la main avant) une petite caméra de poing noire à poignée, objectif rond bien visible pointé vers la DROITE, à hauteur de poitrine, toujours la même et à la même taille sur chaque image, les yeux sur ce qu’il filme ; aucun autre objet dans les mains, ni crosse ni accessoire';
 
 const skate = (
   spec: Omit<SheetSpec, 'family' | 'view' | 'priority'>,
@@ -443,7 +443,7 @@ export const PIXEL8_SKATE_SHEETS: readonly Omit<SheetSpec, 'family' | 'view'>[] 
           'Filmer au ras du sol',
           2,
           4,
-          `très accroupi sur la planche qui roule, un bras tendu vers l’avant, la caméra au ras du sol pour filmer les roues de l’autre ; ${CAMERA.replace('à deux mains', 'd’une main').replace('à hauteur de poitrine', 'au ras du sol')} (${PLANCHE})`,
+          `très accroupi sur la planche qui roule, un bras tendu vers l’avant, la caméra au ras du sol pour filmer les roues de l’autre ; ${CAMERA.replace('à hauteur de poitrine', 'au ras du sol')} (${PLANCHE})`,
           true,
         ),
         seg(
