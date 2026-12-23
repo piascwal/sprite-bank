@@ -88,19 +88,6 @@
       ]
     },
     {
-      "id": "big-one",
-      "name": "The Big One (stade de nuit, méga-rampe)",
-      "reference": "references/skate-aventure-style.png",
-      "images": [
-        {
-          "id": "big-one-premier-plan",
-          "name": "Premier plan des coulisses",
-          "opaque": false,
-          "prompt": "Dessine SEULEMENT QUATRE PETITS OBJETS DÉTOURÉS, pas une scène. Image PNG à FOND TRANSPARENT (canal alpha), très allongée, 1536×512, presque entièrement VIDE.\n\nRÉFÉRENCE DE STYLE : l'image jointe sert UNIQUEMENT à montrer le style de dessin : même taille de pixel, mêmes contours sombres, mêmes ombres en aplats et en tramage (petits damiers de pixels). Ne recopie rien de ce qu'on y voit : ni la composition, ni le skateur, ni la piste, ni les barres.\n\nCe sont les objets de premier plan d'un jeu 2D, tout près de la caméra, vus de face : une caisse de matériel de concert à coins métalliques et roulettes ; un casque de skate et des genouillères posés sur un sac ; un petit projecteur posé au sol, éteint ; un rouleau de gros câbles. Ils sont presque en silhouette, violet presque noir, avec un fin liseré blanc froid sur leur bord du haut.\n\nIls sont alignés en bas, coupés net par le bord inférieur de l'image, très espacés, loin des bords gauche et droit, et occupent ensemble moins d'un quart de la largeur. Aucun ne dépasse le QUART de la hauteur de l'image.\n\nINTERDIT : ciel, sol, trait ou ombre au sol, personnage, décor derrière les objets, scène, barrière, rampe, fumée.\n\nLe bord gauche se raccorde parfaitement au bord droit pour qu'on puisse répéter l'image à l'horizontale sans couture. Vrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, aucune lettre, aucun chiffre, aucun logo. Aucun damier gris et blanc ni couleur de fond à la place de la transparence."
-        }
-      ]
-    },
-    {
       "id": "commun",
       "name": "Commun à tous les niveaux",
       "reference": "references/skate-aventure-style.png",
