@@ -114,7 +114,10 @@
     "san-francisco-ciel",
     "san-francisco-lointain",
     "san-francisco-milieu",
-    "san-francisco-premier-plan"
+    "san-francisco-premier-plan",
+    "big-one-ciel",
+    "big-one-lointain",
+    "big-one-milieu"
   ],
   "npcs": [
     "pigeon",

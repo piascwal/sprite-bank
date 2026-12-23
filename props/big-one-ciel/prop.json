@@ -1,0 +1,12 @@
+{
+  "id": "big-one-ciel",
+  "name": "Ciel de The Big One",
+  "category": "fond",
+  "width": 172,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 22-23/12/2026), mis à la taille du jeu ; prompt : prompts/big-one/1-ciel.txt du projet",
+  "note": "Fond opaque, raccordable en largeur ; parallaxe 0.",
+  "prompt": "L'image jointe est le fond du niveau 1 de mon jeu de skate en pixel art. Ce qui compte, c'est son ÂME : des bandes franches, UNE forme géante et simple qu'on retient, et le lieu en grandes silhouettes sombres très contrastées, qu'on reconnaît d'un seul coup d'œil avec très peu de détails. Dessine un calque d'un autre niveau, de la même main, avec la même taille de pixel et la même force. Ne recopie ni ses grues, ni son phare, ni ses bateaux, ni son soleil, ni ses couleurs.\n\nLE LIEU : THE BIG ONE, un stade géant EN PLEINE NUIT, plein à craquer, pour le plus gros show de skate du monde. Dominantes : VIOLET PROFOND, silhouettes violet presque noir, lumière BLANC FROID des projecteurs, touches de JAUNE vif. Aucun coucher de soleil, aucun orange, aucun ciel bleu. Aucune marque réelle.\n\nLE CIEL SEUL : de larges bandes horizontales franches, tramées entre elles : violet presque noir en haut, puis violet profond, violet vif, et lilas lumineux tout en bas, là où monte la lumière du stade. La forme géante : un éventail de cinq énormes FAISCEAUX de projecteurs, larges, en aplats blanc froid et lilas tramés, qui partent d'un même point en bas au centre et s'ouvrent dans tout le ciel, sans toucher les bords gauche et droit. Deux nappes de fumée plates et effilées passent devant, claires au ventre et sombres au dos. Quelques grosses étoiles en croix tout en haut.\n\nINTERDIT : bâtiment, relief, eau, sol, personnage. La forme géante est entière et loin des bords gauche et droit.\n\nLe bord gauche se raccorde parfaitement au bord droit pour répéter l'image sans couture. Vrai pixel art 8 bits : gros pixels carrés, chacun d'une seule couleur, 24 couleurs au plus, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, lettre, chiffre ni logo. Image opaque, format paysage 1536×864."
+}
