@@ -126,7 +126,12 @@
     "big-one-ciel",
     "big-one-lointain",
     "big-one-milieu",
-    "big-one-premier-plan"
+    "big-one-premier-plan",
+    "contest-ciel",
+    "contest-mairie",
+    "contest-foule",
+    "contest-public",
+    "contest-jury"
   ],
   "npcs": [
     "pigeon",
