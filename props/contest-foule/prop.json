@@ -1,0 +1,12 @@
+{
+  "id": "contest-foule",
+  "name": "La foule derrière la rampe (contest)",
+  "category": "fond",
+  "width": 197,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 24/12/2026), mis à la taille du jeu ; prompt : prompts/fise-contest/3-public-derriere.txt du projet",
+  "note": "Raccordable en largeur, fond transparent ; parallaxe 0,72.",
+  "prompt": "Dessine UN SEUL ÉLÉMENT DE DÉCOR DÉTOURÉ, pas une scène complète. Image PNG à FOND TRANSPARENT (canal alpha), très allongée, 1536×512. Tout ce qui n'est pas décrit ci-dessous reste VIDE et transparent.\n\nRÉFÉRENCE DE STYLE : l'image jointe sert UNIQUEMENT à montrer le style de dessin : même taille de pixel, mêmes contours sombres, mêmes ombres en aplats et en tramage (petits damiers de pixels). Ne recopie rien de ce qu'on y voit : ni la composition, ni le skateur, ni la piste, ni les barres.\n\nDessine LA FOULE DERRIÈRE LA RAMPE, debout sur la place, vue parfaitement de face et tournée vers nous : une marée de centaines de petits spectateurs serrés, sur toute la largeur, en rangées qui se superposent et rapetissent vers le haut. Visages éclairés par la lumière blanche de la scène au premier rang, de plus en plus sombres vers le fond, où l'on ne voit plus que des points et quelques téléphones allumés. Casquettes, bobs, capuches, bras levés, quelques enfants sur des épaules. Aucun gradin. Au-dessus de la foule dépassent seulement une petite tente et deux lampadaires. La foule occupe le tiers bas de l'image, jusqu'au bord bas ; le reste est transparent. Moins contrastée que le skateur qui passe devant. Aucun ciel, aucun logo.\n\nNuit noire, lumière blanche et froide.\n\nINTERDIT : ciel, scène, rampe, barre, projecteur, sol au premier plan.\n\nLe bord gauche se raccorde parfaitement au bord droit pour qu'on puisse répéter l'image à l'horizontale sans couture. Vrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, aucune lettre, aucun chiffre, aucun logo. Aucun damier gris et blanc ni couleur de fond à la place de la transparence."
+}
