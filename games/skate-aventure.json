@@ -130,7 +130,8 @@
     "contest-ciel",
     "contest-mairie",
     "contest-foule",
-    "contest-public"
+    "contest-public",
+    "contest-jury"
   ],
   "npcs": [
     "pigeon",
