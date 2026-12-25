@@ -1,0 +1,12 @@
+{
+  "id": "contest-public",
+  "name": "La foule de dos devant la scène (contest)",
+  "category": "fond",
+  "width": 197,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 24/12/2026), mis à la taille du jeu ; prompt : prompts/fise-contest/4-public-en-bas.txt du projet",
+  "note": "Raccordable en largeur, fond transparent ; devant le joueur, parallaxe 1,07.",
+  "prompt": "Dessine UN SEUL ÉLÉMENT DE DÉCOR DÉTOURÉ, pas une scène complète. Image PNG à FOND TRANSPARENT (canal alpha), très allongée, 1536×512. Tout ce qui n'est pas décrit ci-dessous reste VIDE et transparent.\n\nRÉFÉRENCE DE STYLE : l'image jointe sert UNIQUEMENT à montrer le style de dessin : même taille de pixel, mêmes contours sombres, mêmes ombres en aplats et en tramage (petits damiers de pixels). Ne recopie rien de ce qu'on y voit : ni la composition, ni le skateur, ni la piste, ni les barres.\n\nDessine LA FOULE DEVANT LA SCÈNE, tout près de la caméra, vue DE DOS : un public serré sur toute la largeur, coupé par le bord bas de l'image. On voit seulement des têtes, des épaules et quelques bras levés, à des hauteurs variées, sur deux ou trois rangs : casquettes, chignons, capuches, un enfant sur des épaules, des mains qui filment avec un téléphone allumé, une planche de skate brandie. Presque en silhouette, noir bleuté, avec un fin liseré blanc froid sur le contour des têtes et des bras, éclairés par la scène devant eux. La foule n'occupe que le quart bas de l'image, bras compris ; tout le haut est vide et transparent. Aucun visage visible, aucun sol, aucun logo.\n\nNuit noire, lumière blanche et froide.\n\nINTERDIT : ciel, scène, rampe, barre, projecteur, sol au premier plan.\n\nLe bord gauche se raccorde parfaitement au bord droit pour qu'on puisse répéter l'image à l'horizontale sans couture. Vrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, aucune lettre, aucun chiffre, aucun logo. Aucun damier gris et blanc ni couleur de fond à la place de la transparence."
+}

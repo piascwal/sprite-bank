@@ -1,0 +1,12 @@
+{
+  "id": "big-one-premier-plan",
+  "name": "Premier plan de The Big One",
+  "category": "fond",
+  "width": 197,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 23/12/2026), mis à la taille du jeu, silhouettes éclaircies ; prompt : prompts/big-one/4-premier-plan.txt du projet",
+  "note": "Devant le joueur ; parallaxe 1,35.",
+  "prompt": "L'image jointe est le fond du niveau 1 de mon jeu de skate en pixel art. Ce qui compte, c'est son ÂME : des bandes franches, UNE forme géante et simple qu'on retient, et le lieu en grandes silhouettes sombres très contrastées, qu'on reconnaît d'un seul coup d'œil avec très peu de détails. Dessine un calque d'un autre niveau, de la même main, avec la même taille de pixel et la même force. Ne recopie ni ses grues, ni son phare, ni ses bateaux, ni son soleil, ni ses couleurs.\n\nLE LIEU : THE BIG ONE, un stade géant EN PLEINE NUIT, plein à craquer, pour le plus gros show de skate du monde. Dominantes : VIOLET PROFOND, silhouettes violet presque noir, lumière BLANC FROID des projecteurs, touches de JAUNE vif. Aucun coucher de soleil, aucun orange, aucun ciel bleu. Aucune marque réelle.\n\nLE CALQUE DE PREMIER PLAN, SANS CIEL NI SOL : SEULEMENT QUATRE OBJETS, tout près de la caméra, vus de face : un groupe de trois têtes de spectateurs vues de dos, avec un bras levé qui tient un téléphone allumé ; une caisse de concert à roulettes ; un casque de skate posé sur un sac ; un gros projecteur posé au sol, éteint. Ils sont presque en silhouette, en deux ou trois aplats, violet presque noir, avec un liseré blanc froid sur leur bord du haut.\n\nCADRAGE : image très allongée, 1536×512, presque entièrement VIDE. Les objets sont alignés en bas, coupés net par le bord inférieur, très espacés, loin des bords gauche et droit. Ils occupent ensemble moins d'un quart de la largeur et aucun ne dépasse le QUART de la hauteur. Image PNG à FOND TRANSPARENT (canal alpha) réellement vide, sans damier gris et blanc ni couleur de fond.\n\nINTERDIT : ciel, sol, trait ou ombre au sol, décor derrière les objets, scène, barrière, rampe, fumée.\n\nLe bord gauche se raccorde parfaitement au bord droit pour répéter l'image sans couture. Vrai pixel art 8 bits : gros pixels carrés, chacun d'une seule couleur, 24 couleurs au plus, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, lettre, chiffre ni logo."
+}

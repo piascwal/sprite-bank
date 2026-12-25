@@ -2108,6 +2108,604 @@
       ],
       "updated": 1797756474955,
       "file": "p8_skate_speciaux.webp"
+    },
+    "p8_skate_filme": {
+      "label": "8 bits skate : il suit et filme",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_filme_roule",
+          "label": "Rouler en filmant",
+          "row": 0,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_filme_pousse",
+          "label": "Pousser en filmant",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_filme_saut",
+          "label": "Ollie en filmant",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_filme_flip",
+          "label": "Kickflip en filmant",
+          "row": 3,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_filme_bas",
+          "label": "Filmer au ras du sol",
+          "row": 4,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_filme_attend",
+          "label": "Attendre en filmant",
+          "row": 5,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        }
+      ],
+      "prompt": "À partir de l'image de référence jointe du personnage « MAT » (garde exactement le même visage, la même coiffure ou le même casque, la même corpulence, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel), dessine UNE planche de 6 POSES CLÉS : il suit son copain en skate et le FILME, comme dans une vidéo de skate. Une seule image par pose, chacune unique. Vu de côté, tourné vers la DROITE.\n\nSur les 6 images, il tient dans sa main AVANT (celle de droite) une petite caméra de skate : un boîtier noir compact, un gros objectif rond gris clair pointé vers la DROITE, une poignée sur le dessus et un petit point rouge allumé. Toujours la même caméra, à la même taille, bien lisible. L’autre main est libre. Aucun autre objet dans les mains, ni crosse ni téléphone. La planche de skate est celle de la référence (même forme, mêmes couleurs, deux paires de roues), dessinée sur chaque image.\n\nDisposition : 3 lignes de 2 images, bien espacées, sans jamais se toucher (même bras et jambes tendus). Toutes les images à la même échelle que la référence, et toujours tournées vers la DROITE. Chaque pose se reconnaît à sa silhouette seule. Pas de texte, pas d’ombre au sol, pas d’effets, pas de traits de vitesse.\n\nLigne 1, image 1 « Il roule et filme » : les deux pieds sur la planche, genoux souples, le bras avant tendu vers la droite avec la caméra à hauteur de poitrine, l'autre bras écarté derrière pour l'équilibre, les yeux sur ce qu'il filme, petit sourire.\nLigne 1, image 2 « Il pousse et filme » : le pied avant sur la planche, le pied arrière qui pousse loin derrière lui au sol, buste penché en avant, la caméra toujours tendue devant lui, bien stable.\nLigne 2, image 1 « Il saute et filme » : en l'air, genoux repliés contre lui, la planche à plat collée sous ses pieds, la caméra tendue devant lui, l'autre bras levé derrière.\nLigne 2, image 2 « Il fait un kickflip et filme » : en l'air, genoux très hauts, la planche détachée de ses pieds, retournée sous lui avec ses quatre roues visibles, la caméra toujours tendue devant lui.\nLigne 3, image 1 « Il filme au ras du sol » : très accroupi sur la planche qui roule, presque assis sur ses talons, le bras avant tendu vers le bas et l'avant, la caméra juste au-dessus du sol, l'autre main posée sur l'arrière de la planche.\nLigne 3, image 2 « Il attend et filme » : à l'arrêt, le pied arrière au sol, le pied avant posé sur la planche, bien droit, la caméra levée devant ses yeux, un œil fermé pour viser.\n\nFond : PNG à fond transparent (pas de fond gris, pas de damier, pas de couleur unie). Le personnage est toujours SEUL : ne dessine jamais un deuxième personnage, ni une main qui ne soit pas à lui.\n\nRappel : la planche de skate est dessinée sur chaque image ; vrai pixel art sur une grille régulière, aucun anticrénelage ; AUCUN texte ; PNG avec FOND TRANSPARENT.",
+      "updated": 1798046652197,
+      "file": "p8_skate_filme.webp"
+    },
+    "p8_skate_filme_vie": {
+      "label": "8 bits skate : il filme et réagit",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_filme_content",
+          "label": "Content",
+          "row": 0,
+          "frames": 2,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_filme_fou",
+          "label": "Complètement fou",
+          "row": 1,
+          "frames": 4,
+          "fps": 9,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_filme_surpris",
+          "label": "Surpris",
+          "row": 2,
+          "frames": 2,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_filme_peur",
+          "label": "Il a peur pour lui",
+          "row": 3,
+          "frames": 2,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_filme_moque",
+          "label": "Il se moque",
+          "row": 4,
+          "frames": 2,
+          "fps": 7,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_filme_respect",
+          "label": "Respect",
+          "row": 5,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        }
+      ],
+      "prompt": "À partir de l'image de référence jointe du personnage « MAT » (garde exactement le même visage, la même coiffure ou le même casque, la même corpulence, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel), dessine UNE planche de 6 POSES CLÉS : il filme son copain en skate et RÉAGIT à ce qu’il voit, avec des expressions très exagérées, façon dessin animé. Une seule image par pose, chacune unique. Vu de côté, tourné vers la DROITE.\n\nSur les 6 images, il tient dans sa main AVANT (celle de droite) une petite caméra de skate : un boîtier noir compact, un gros objectif rond gris clair pointé vers la DROITE, une poignée sur le dessus et un petit point rouge allumé. Toujours la même caméra, à la même taille, bien lisible. L’autre main est libre. Aucun autre objet dans les mains, ni crosse ni téléphone. Il est debout sur sa planche qui roule, les deux pieds dessus, sauf quand c'est précisé. La planche de skate est celle de la référence (même forme, mêmes couleurs, deux paires de roues), dessinée sur chaque image.\n\nDisposition : 3 lignes de 2 images, bien espacées, sans jamais se toucher (même bras et jambes tendus). Toutes les images à la même échelle que la référence, et toujours tournées vers la DROITE. Chaque pose se reconnaît à sa silhouette seule. Pas de texte, pas d’ombre au sol, pas d’effets, pas de traits de vitesse.\n\nLigne 1, image 1 « Content » : l'autre poing levé bien haut au-dessus de la tête, grand sourire bouche ouverte, la caméra toujours pointée vers la droite.\nLigne 1, image 2 « Complètement fou » : il bondit de joie au-dessus de sa planche restée au sol, genoux pliés, l'autre bras tendu vers le ciel, bouche grande ouverte qui crie, la caméra brandie à bout de bras.\nLigne 2, image 1 « Surpris » : buste rejeté en arrière, sourcils très hauts, yeux ronds, bouche en O, l'autre main plaquée sur le dessus de la tête, la caméra un peu baissée.\nLigne 2, image 2 « Il a peur pour lui » : recroquevillé, épaules remontées, genoux rentrés, dents serrées en grimace, l'autre main devant les yeux avec les doigts écartés pour regarder quand même, la caméra tenue à bout de bras le plus loin possible.\nLigne 3, image 1 « Il se moque » : plié en deux de rire, yeux fermés, bouche grande ouverte, l'autre main qui se tient le ventre, la caméra qui pend au bout du bras avant mais filme toujours vers la droite.\nLigne 3, image 2 « Respect » : bien campé, menton relevé, sourire en coin, l'autre bras tendu devant lui, pouce levé, la caméra tenue contre l'épaule.\n\nFond : PNG à fond transparent (pas de fond gris, pas de damier, pas de couleur unie). Le personnage est toujours SEUL : ne dessine jamais un deuxième personnage, ni une main qui ne soit pas à lui.\n\nRappel : la planche de skate est dessinée sur chaque image ; vrai pixel art sur une grille régulière, aucun anticrénelage ; AUCUN texte ; PNG avec FOND TRANSPARENT.",
+      "updated": 1798046952716,
+      "file": "p8_skate_filme_vie.webp"
+    },
+    "p8_skate_duo": {
+      "label": "8 bits skate : figures à deux",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_duo_tope",
+          "label": "High five",
+          "row": 0,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_poing",
+          "label": "Fist bump",
+          "row": 1,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_calin",
+          "label": "Accolade",
+          "row": 2,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_torse",
+          "label": "Choc de torses",
+          "row": 3,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_dos",
+          "label": "Dos à dos",
+          "row": 4,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_porte",
+          "label": "Porté",
+          "row": 5,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        }
+      ],
+      "prompt": "À partir de l'image de référence jointe du personnage « MAT » (garde exactement le même visage, la même coiffure ou le même casque, la même corpulence, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel), dessine UNE planche de 6 POSES CLÉS : la moitié d’une figure à DEUX en skate : il fait le geste vers un copain qui n’est PAS dessiné (le jeu le placera en face de lui). Une seule image par pose, chacune unique. Vu de côté, tourné vers la DROITE.\n\nSur les 6 images il n'a RIEN dans les mains. La planche de skate est celle de la référence (même forme, mêmes couleurs, deux paires de roues), dessinée sur chaque image.\n\nDisposition : 3 lignes de 2 images, bien espacées, sans jamais se toucher (même bras et jambes tendus). Toutes les images à la même échelle que la référence, et toujours tournées vers la DROITE. Chaque pose se reconnaît à sa silhouette seule. Pas de texte, pas d’ombre au sol, pas d’effets, pas de traits de vitesse.\n\nLigne 1, image 1 « High five » : en l'air, la planche collée sous ses pieds, genoux pliés, le bras avant tendu vers la droite et vers le haut, paume grande ouverte à hauteur de sa tête, prêt à claquer, grand sourire.\nLigne 1, image 2 « Fist bump » : en l'air, la planche collée sous ses pieds, le bras avant tendu bien droit vers la droite à hauteur d'épaule, poing fermé, l'autre bras en arrière, air déterminé.\nLigne 2, image 1 « Accolade » : en l'air, la planche collée sous ses pieds, les deux bras grands ouverts qui se referment vers la droite comme pour serrer quelqu'un très fort, tête penchée sur le côté, yeux fermés, grand sourire.\nLigne 2, image 2 « Choc de torses » : en l'air, corps cambré, le torse bombé projeté vers la droite, les deux bras rejetés en arrière, poings fermés, la planche collée sous ses pieds, bouche ouverte qui crie.\nLigne 3, image 1 « Dos à dos » : debout sur la planche, bras croisés sur la poitrine, le dos appuyé vers la gauche contre quelqu'un qu'on ne voit pas, un genou plié, menton levé, sourire de star.\nLigne 3, image 2 « Porté » : debout bien droit sur sa planche, jambes écartées et solides, les deux bras tendus à la verticale au-dessus de la tête, paumes à plat vers le ciel comme s'il portait un trophée, bouche ouverte, fier.\n\nFond : PNG à fond transparent (pas de fond gris, pas de damier, pas de couleur unie). Le personnage est toujours SEUL : ne dessine jamais un deuxième personnage, ni une main qui ne soit pas à lui.\n\nRappel : la planche de skate est dessinée sur chaque image ; vrai pixel art sur une grille régulière, aucun anticrénelage ; AUCUN texte ; PNG avec FOND TRANSPARENT.",
+      "updated": 1798047223741,
+      "file": "p8_skate_duo.webp"
+    },
+    "p8_skate_tandem": {
+      "label": "8 bits skate : figures à deux corps",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_tandem_piggyback",
+          "label": "Piggyback Grab",
+          "row": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_cross",
+          "label": "Cross Grab",
+          "row": 1,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_superman",
+          "label": "Double Superman",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_brouette",
+          "label": "Wheelbarrow",
+          "row": 3,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_helico",
+          "label": "Helicopter",
+          "row": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_mouton",
+          "label": "Leapfrog",
+          "row": 5,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "prompt": "À partir des DEUX images de référence jointes, « MAT » (le grand, barbe grise, t-shirt noir, jean) et « MAR-1 » (casque blanc, maillot bleu marine et orange), garde exactement les mêmes visages, les mêmes corpulences, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel. Dessine UNE planche de 6 FIGURES ACROBATIQUES À DEUX, en plein vol : à chaque fois MAT et MAR-1 ENSEMBLE, accrochés l'un à l'autre, comme une seule silhouette. Vu de côté, tournés vers la DROITE.\n\nAUCUNE PLANCHE DE SKATE : les références en montrent une, ne la dessine JAMAIS. Le jeu l'ajoutera ensuite. Les pieds sont bien visibles, à plat comme s'ils étaient posés sur une planche invisible. Rien dans les mains : pas de caméra, pas d'accessoire.\n\nDisposition : 3 lignes de 2 figures, bien espacées, sans que deux figures se touchent (même bras et jambes tendus). Exactement 2 personnages par figure, soit 12 en tout. MAT est toujours un peu plus grand que MAR-1, et l'échelle est la même partout. Expressions exagérées, façon dessin animé. Chaque figure se reconnaît à sa silhouette seule.\n\nLigne 1, figure 1 « Piggyback Grab » : MAR-1 est accroché sur le dos de MAT, un bras autour de ses épaules, l'autre poing levé vers le ciel, il rit. MAT est très accroupi, genoux contre lui, une main descendue juste sous ses pieds, doigts refermés comme s'il attrapait une planche, l'autre bras tendu derrière.\nLigne 1, figure 2 « Cross Grab » : face à face, tous les deux accroupis en l'air, genoux remontés, front contre front. Chacun tend un bras vers le bas pour attraper sous les pieds de l'autre, les deux bras se croisent en X. L'autre bras est levé derrière.\nLigne 2, figure 1 « Double Superman » : les deux corps à l'horizontale, allongés dans le vide vers la droite, MAR-1 juste au-dessus de MAT, une main posée sur son épaule. Chacun a l'autre poing tendu devant, jambes tendues derrière, bouche ouverte qui crie.\nLigne 2, figure 2 « Wheelbarrow » : MAT est debout, genoux fléchis, et tient les deux chevilles de MAR-1. MAR-1 est à l'horizontale devant lui, vers la droite, les bras grands ouverts comme un avion, très fier.\nLigne 3, figure 1 « Helicopter » : MAT, penché en arrière, tient MAR-1 par les deux mains et le fait tournoyer. MAR-1 vole à l'horizontale vers la droite, jambes tendues au loin. Tous les deux ont la bouche grande ouverte.\nLigne 3, figure 2 « Leapfrog » : MAR-1 passe par-dessus MAT à saute-mouton, les deux mains appuyées sur ses épaules, jambes écartées en grand écart. MAT est accroupi dessous, il rentre la tête et lève les yeux vers lui, inquiet.\n\nINTERDIT : planche de skate, roues, caméra, troisième personnage, membre en trop, texte, nom des figures, ombre au sol, effets, traits de vitesse, décor.\n\nRappel : vrai pixel art sur une grille régulière, aucun anticrénelage ; PNG à FOND TRANSPARENT (pas de fond gris, pas de damier, pas de couleur unie).",
+      "updated": 1798048066555,
+      "file": "p8_skate_tandem.webp"
+    },
+    "p8_skate_tandem_b": {
+      "label": "8 bits skate : figures à deux corps (2)",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_tandem_guitare",
+          "label": "Human Guitar",
+          "row": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_surf",
+          "label": "Dad Surfer",
+          "row": 1,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_bowling",
+          "label": "Dad Bowling",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_canape",
+          "label": "Couch Potatoes",
+          "row": 3,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_yinyang",
+          "label": "Yin Yang",
+          "row": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_totem",
+          "label": "Totem Pole",
+          "row": 5,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "prompt": "À partir des DEUX images de référence jointes, « MAT » (le grand, barbe grise, t-shirt noir, jean) et « MAR-1 » (casque blanc, maillot bleu marine et orange), garde exactement les mêmes visages, les mêmes corpulences, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel. Dessine UNE planche de 6 FIGURES ACROBATIQUES À DEUX, en plein vol : à chaque fois MAT et MAR-1 ENSEMBLE, accrochés l'un à l'autre, comme une seule silhouette. Vu de côté, tournés vers la DROITE.\n\nAUCUNE PLANCHE DE SKATE : les références en montrent une, ne la dessine JAMAIS. Le jeu l'ajoutera ensuite. Les pieds sont bien visibles, à plat comme s'ils étaient posés sur une planche invisible. Rien dans les mains : pas de caméra, pas d'accessoire.\n\nDisposition : 3 lignes de 2 figures, bien espacées, sans que deux figures se touchent (même bras et jambes tendus). Exactement 2 personnages par figure, soit 12 en tout. MAT est toujours un peu plus grand que MAR-1, et l'échelle est la même partout. Expressions exagérées, façon dessin animé. Chaque figure se reconnaît à sa silhouette seule.\n\nLigne 1, figure 1 « Human Guitar » : MAT tient MAR-1 à l'horizontale en travers de son ventre, comme une guitare : une main sous ses épaules, l'autre qui gratte son ventre comme des cordes. MAT rejette la tête en arrière, bouche ouverte de rockeur, une jambe lancée devant. MAR-1 est raide comme une planche, bras collés au corps, mort de rire.\nLigne 1, figure 2 « Dad Surfer » : MAT est à plat ventre à l'horizontale, bras tendus devant et jambes tendues derrière, comme une planche de surf, l'air résigné. MAR-1 est debout sur son dos, genoux fléchis, bras écartés comme un surfeur, grand sourire.\nLigne 2, figure 1 « Dad Bowling » : MAT, une jambe pliée devant et l'autre tendue loin derrière, lance MAR-1 vers la droite, le bras tendu devant lui. MAR-1 est roulé en boule bien ronde, genoux contre la poitrine, posé sur la main de MAT, les yeux écarquillés.\nLigne 2, figure 2 « Couch Potatoes » : assis côte à côte dans le vide comme sur un canapé invisible, jambes croisées. MAT a un bras autour des épaules de MAR-1, MAR-1 a les deux mains derrière la tête. Tous les deux ont l'air complètement détendus, yeux mi-clos.\nLigne 3, figure 1 « Yin Yang » : les deux corps courbés forment un grand cercle, tête-bêche : MAT en haut, la tête vers la droite, MAR-1 en bas, la tête vers la gauche. Chacun tient les chevilles de l'autre. Le milieu du cercle est vide.\nLigne 3, figure 2 « Totem Pole » : MAR-1 est assis sur les épaules de MAT, qui est accroupi en tailleur dans le vide. Tous les deux ont les bras croisés sur la poitrine, le menton levé et le même air très sérieux.\n\nINTERDIT : planche de skate, roues, caméra, troisième personnage, membre en trop, texte, nom des figures, ombre au sol, effets, traits de vitesse, décor.\n\nRappel : vrai pixel art sur une grille régulière, aucun anticrénelage ; PNG à FOND TRANSPARENT (pas de fond gris, pas de damier, pas de couleur unie).",
+      "updated": 1798048576408,
+      "file": "p8_skate_tandem_b.webp"
+    },
+    "p8_skate_tandem_c": {
+      "label": "8 bits skate : figures à deux corps (3)",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_tandem_fusee",
+          "label": "Rocket Launch",
+          "row": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_drapeau",
+          "label": "Human Flag",
+          "row": 1,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_zombies",
+          "label": "Zombie Train",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_tortue",
+          "label": "Turtle Shell",
+          "row": 3,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_disco",
+          "label": "Disco Fever",
+          "row": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_penseurs",
+          "label": "Double Thinker",
+          "row": 5,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "prompt": "À partir des DEUX images de référence jointes, « MAT » (le grand, barbe grise, t-shirt noir, jean) et « MAR-1 » (casque blanc, maillot bleu marine et orange), garde exactement les mêmes visages, les mêmes corpulences, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel. Dessine UNE planche de 6 FIGURES ACROBATIQUES À DEUX, en plein vol : à chaque fois MAT et MAR-1 ENSEMBLE, accrochés l'un à l'autre, comme une seule silhouette. Vu de côté, tournés vers la DROITE.\n\nAUCUNE PLANCHE DE SKATE : les références en montrent une, ne la dessine JAMAIS. Le jeu l'ajoutera ensuite. Les pieds sont bien visibles, à plat comme s'ils étaient posés sur une planche invisible. Rien dans les mains : pas de caméra, pas d'accessoire.\n\nDisposition : 3 lignes de 2 figures, bien espacées, sans que deux figures se touchent (même bras et jambes tendus). Exactement 2 personnages par figure, soit 12 en tout. MAT est toujours un peu plus grand que MAR-1, et l'échelle est la même partout. Expressions exagérées, façon dessin animé. Chaque figure se reconnaît à sa silhouette seule.\n\nLigne 1, figure 1 « Rocket Launch » : MAT, accroupi, les deux bras tendus vers le ciel, propulse MAR-1 en le poussant sous les pieds. MAR-1 est à la verticale au-dessus, tout droit comme une fusée, bras collés le long du corps, menton levé, joues gonflées.\nLigne 1, figure 2 « Human Flag » : MAT est debout, tout droit comme un mât, un bras levé. MAR-1 s'accroche à ce bras avec ses deux mains et flotte à l'horizontale vers la droite comme un drapeau, jambes tendues.\nLigne 2, figure 1 « Zombie Train » : l'un derrière l'autre, MAR-1 devant à droite, MAT derrière. MAT a les deux bras raides posés sur les épaules de MAR-1, MAR-1 a les deux bras raides tendus devant lui. Têtes penchées sur le côté, yeux vides, langue pendante, genoux pliés.\nLigne 2, figure 2 « Turtle Shell » : dos contre dos, bras accrochés par les coudes. MAT est penché en avant, plié en deux, et porte MAR-1 couché sur son dos, ventre vers le ciel, bras et jambes qui gigotent en l'air comme une tortue retournée.\nLigne 3, figure 1 « Disco Fever » : côte à côte, une jambe tendue sur le côté et le bassin déhanché. Chacun a un doigt pointé vers le ciel en diagonale et l'autre main sur la hanche, MAR-1 en miroir de MAT. Sourires de star.\nLigne 3, figure 2 « Double Thinker » : assis dos à dos dans le vide, chacun le coude sur le genou et le menton posé sur le poing, sourcils froncés, plongés dans leurs pensées comme deux statues.\n\nINTERDIT : planche de skate, roues, caméra, troisième personnage, membre en trop, texte, nom des figures, ombre au sol, effets, traits de vitesse, décor.\n\nRappel : vrai pixel art sur une grille régulière, aucun anticrénelage ; PNG à FOND TRANSPARENT (pas de fond gris, pas de damier, pas de couleur unie).",
+      "updated": 1798048786753,
+      "file": "p8_skate_tandem_c.webp"
+    },
+    "p8_skate_tandem_d": {
+      "label": "8 bits skate : figures à deux corps (4)",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_tandem_peche",
+          "label": "Catch of the Day",
+          "row": 0,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_papa",
+          "label": "Reverse Dad",
+          "row": 1,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_semelles",
+          "label": "Sole Mates",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_bombe",
+          "label": "Double Cannonball",
+          "row": 3,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_crabes",
+          "label": "Crab Stack",
+          "row": 4,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tandem_sieste",
+          "label": "Nap Time",
+          "row": 5,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "prompt": "À partir des DEUX images de référence jointes, « MAT » (le grand, barbe grise, t-shirt noir, jean) et « MAR-1 » (casque blanc, maillot bleu marine et orange), garde exactement les mêmes visages, les mêmes corpulences, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel. Dessine UNE planche de 6 FIGURES ACROBATIQUES À DEUX, en plein vol : à chaque fois MAT et MAR-1 ENSEMBLE, accrochés l'un à l'autre, comme une seule silhouette. Vu de côté, tournés vers la DROITE.\n\nAUCUNE PLANCHE DE SKATE : les références en montrent une, ne la dessine JAMAIS. Le jeu l'ajoutera ensuite. Les pieds sont bien visibles, à plat comme s'ils étaient posés sur une planche invisible. Rien dans les mains : pas de caméra, pas d'accessoire.\n\nDisposition : 3 lignes de 2 figures, bien espacées, sans que deux figures se touchent (même bras et jambes tendus). Exactement 2 personnages par figure, soit 12 en tout. MAT est toujours un peu plus grand que MAR-1, et l'échelle est la même partout. Expressions exagérées, façon dessin animé. Chaque figure se reconnaît à sa silhouette seule.\n\nLigne 1, figure 1 « Catch of the Day » : MAT, très fier, le torse bombé, tient MAR-1 à bout de bras par une cheville, la tête en bas, comme un énorme poisson qu'il vient de pêcher. MAR-1 a les bras croisés et boude.\nLigne 1, figure 2 « Reverse Dad » : les rôles sont inversés : MAR-1 porte MAT couché dans ses deux bras, genoux qui tremblent, dents serrées. MAT a un bras autour de son cou, l'autre main derrière la tête, une jambe levée, tout à fait à l'aise.\nLigne 2, figure 1 « Sole Mates » : coup de pied sauté l'un vers l'autre : MAT à gauche, MAR-1 à droite, une jambe tendue à l'horizontale, les semelles collées l'une contre l'autre au milieu. L'autre jambe est repliée, poings de karaté, bouches qui crient.\nLigne 2, figure 2 « Double Cannonball » : côte à côte, roulés en boule, genoux serrés contre la poitrine avec un bras. De l'autre main, chacun se pince le nez comme avant de sauter dans l'eau, joues gonflées, yeux fermés.\nLigne 3, figure 1 « Crab Stack » : MAT est en crabe, ventre vers le ciel, bras et jambes pliés vers le bas. MAR-1 est dans la même position, juste au-dessus, les pieds et les mains posés sur MAT. Tous les deux regardent vers la droite, ravis.\nLigne 3, figure 2 « Nap Time » : allongés sur le dos dans le vide, l'un contre l'autre, jambes croisées. MAR-1 dort la tête posée sur le ventre de MAT, MAT ronfle bouche grande ouverte, un bras qui pend.\n\nINTERDIT : planche de skate, roues, caméra, troisième personnage, membre en trop, texte, nom des figures, ombre au sol, effets, traits de vitesse, décor.\n\nRappel : vrai pixel art sur une grille régulière, aucun anticrénelage ; PNG à FOND TRANSPARENT (pas de fond gris, pas de damier, pas de couleur unie).",
+      "updated": 1798049765810,
+      "file": "p8_skate_tandem_d.webp"
+    },
+    "p8_skate_duo_corps": {
+      "label": "8 bits skate : figures à deux, sans la planche",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_duo_corps_tope",
+          "label": "High five, sans planche",
+          "row": 0,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_corps_poing",
+          "label": "Fist bump, sans planche",
+          "row": 1,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_corps_calin",
+          "label": "Accolade, sans planche",
+          "row": 2,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_corps_torse",
+          "label": "Choc de torses, sans planche",
+          "row": 3,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_corps_dos",
+          "label": "Dos à dos, sans planche",
+          "row": 4,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_duo_corps_porte",
+          "label": "Porté, sans planche",
+          "row": 5,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        }
+      ],
+      "prompt": "À partir de l'image de référence jointe du personnage « MAT » (garde exactement le même visage, la même coiffure ou le même casque, la même corpulence, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel), dessine UNE planche de 6 POSES CLÉS : la moitié d’une figure à DEUX en skate : il fait le geste vers un copain qui n’est PAS dessiné (le jeu le placera en face de lui). Une seule image par pose, chacune unique. Vu de côté, tourné vers la DROITE.\n\nSur les 6 images il n'a RIEN dans les mains. La planche de skate est celle de la référence (même forme, mêmes couleurs, deux paires de roues), dessinée sur chaque image.\n\nDisposition : 3 lignes de 2 images, bien espacées, sans jamais se toucher (même bras et jambes tendus). Toutes les images à la même échelle que la référence, et toujours tournées vers la DROITE. Chaque pose se reconnaît à sa silhouette seule. Pas de texte, pas d’ombre au sol, pas d’effets, pas de traits de vitesse.\n\nLigne 1, image 1 « High five » : en l'air, la planche collée sous ses pieds, genoux pliés, le bras avant tendu vers la droite et vers le haut, paume grande ouverte à hauteur de sa tête, prêt à claquer, grand sourire.\nLigne 1, image 2 « Fist bump » : en l'air, la planche collée sous ses pieds, le bras avant tendu bien droit vers la droite à hauteur d'épaule, poing fermé, l'autre bras en arrière, air déterminé.\nLigne 2, image 1 « Accolade » : en l'air, la planche collée sous ses pieds, les deux bras grands ouverts qui se referment vers la droite comme pour serrer quelqu'un très fort, tête penchée sur le côté, yeux fermés, grand sourire.\nLigne 2, image 2 « Choc de torses » : en l'air, corps cambré, le torse bombé projeté vers la droite, les deux bras rejetés en arrière, poings fermés, la planche collée sous ses pieds, bouche ouverte qui crie.\nLigne 3, image 1 « Dos à dos » : debout sur la planche, bras croisés sur la poitrine, le dos appuyé vers la gauche contre quelqu'un qu'on ne voit pas, un genou plié, menton levé, sourire de star.\nLigne 3, image 2 « Porté » : debout bien droit sur sa planche, jambes écartées et solides, les deux bras tendus à la verticale au-dessus de la tête, paumes à plat vers le ciel comme s'il portait un trophée, bouche ouverte, fier.\n\nFond : PNG à fond transparent (pas de fond gris, pas de damier, pas de couleur unie). Le personnage est toujours SEUL : ne dessine jamais un deuxième personnage, ni une main qui ne soit pas à lui.\n\nRappel : la planche de skate est dessinée sur chaque image ; vrai pixel art sur une grille régulière, aucun anticrénelage ; AUCUN texte ; PNG avec FOND TRANSPARENT.",
+      "updated": 1798062931846,
+      "file": "p8_skate_duo_corps.webp"
+    },
+    "p8_check": {
+      "label": "8 bits : le check, gestes 1 à 4",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_check_poing",
+          "label": "Poing contre poing",
+          "row": 0,
+          "frames": 2,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_check_paume",
+          "label": "Paume en l’air",
+          "row": 1,
+          "frames": 2,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_check_paume_basse",
+          "label": "Paume en bas",
+          "row": 2,
+          "frames": 2,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_check_coude",
+          "label": "Coude contre coude",
+          "row": 3,
+          "frames": 2,
+          "fps": 4,
+          "loop": false
+        }
+      ],
+      "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAT, le père ». Garde exactement le même personnage (même visage, cheveux noirs, barbe grise, t-shirt noir, jean bleu, baskets blanches), les mêmes proportions, les mêmes couleurs et la même taille de pixel.\n\nGénère UNE planche de 8 poses de ce personnage : « le check, gestes 1 à 4 ». Vrai pixel art 8 bits, vu de côté, tourné vers la DROITE.\n\nDisposition : 2 lignes de 4 poses, dans une grille régulière. Un espace vide d'au moins une demi-largeur de personnage sépare les poses, rien ne se touche. Même taille de personnage partout, pieds alignés sur la même hauteur dans chaque ligne, sauf quand il saute. Chaque pose se reconnaît à sa silhouette seule.\n\nLigne 1 :\n1. POING, préparation : bien campé sur ses jambes, le poing droit ramené contre la poitrine, coude en arrière, petit sourire en coin.\n2. POING, contact : bras tendu à l'horizontale vers la droite, poing fermé, à hauteur d'épaule.\n3. PAUME HAUTE, préparation : bien campé, un bras levé et plié, main ouverte près de l'épaule, air moqueur.\n4. PAUME HAUTE, contact : debout, bras tendu vers la droite et vers le haut, main ouverte à plat, à hauteur du sommet de sa tête, comme pour la mettre trop haut exprès.\n\nLigne 2 :\n5. PAUME BASSE, préparation : buste un peu penché, bras levé en arrière, main ouverte, prêt à taper vers le bas.\n6. PAUME BASSE, contact : penché en avant, bras tendu vers la droite et vers le bas, main ouverte à plat, à hauteur de hanche.\n7. COUDE, préparation : bras droit plié devant lui, poing près du menton, buste tourné vers l'arrière.\n8. COUDE, contact : bras droit plié à angle droit, le COUDE pointé vers la droite, à hauteur d'épaule, buste lancé en avant.\n\nIMPORTANT : ces gestes se font à deux. L'autre personnage est en face, à droite, et le jeu l'ajoute lui-même : les deux doivent se toucher pile au même endroit. Dans chaque pose « contact », la main, le coude, l'épaule ou le pied qui touche est donc le point le plus à DROITE de la silhouette, à la hauteur indiquée. Jamais de planche de skate ni d'objet dans les mains.\n\nLe personnage est TOUJOURS SEUL : ne dessine jamais l'autre personnage, ni une main ou un bras qui ne soit pas à lui.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, flèche, trait de vitesse, étoile, cadre, ombre ni sol.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
+      "updated": 1798191265642,
+      "file": "p8_check.webp"
+    },
+    "p8_check_2": {
+      "label": "8 bits : le check, gestes 5 à 8",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_check_epaule",
+          "label": "Épaule contre épaule",
+          "row": 0,
+          "frames": 2,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_check_dos",
+          "label": "Dos à dos",
+          "row": 1,
+          "frames": 2,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_check_pied",
+          "label": "Semelle contre semelle",
+          "row": 2,
+          "frames": 2,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_check_final",
+          "label": "Pose finale",
+          "row": 3,
+          "frames": 2,
+          "fps": 4,
+          "loop": false
+        }
+      ],
+      "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAT, le père ». Garde exactement le même personnage (même visage, cheveux noirs, barbe grise, t-shirt noir, jean bleu, baskets blanches), les mêmes proportions, les mêmes couleurs et la même taille de pixel.\n\nGénère UNE planche de 8 poses de ce personnage : « le check, gestes 5 à 8 ». Vrai pixel art 8 bits, vu de côté, tourné vers la DROITE.\n\nDisposition : 2 lignes de 4 poses, dans une grille régulière. Un espace vide d'au moins une demi-largeur de personnage sépare les poses, rien ne se touche. Même taille de personnage partout, pieds alignés sur la même hauteur dans chaque ligne, sauf quand il saute. Chaque pose se reconnaît à sa silhouette seule.\n\nLigne 1 :\n1. ÉPAULE, préparation : genoux très pliés, bras en arrière, prêt à sauter.\n2. ÉPAULE, contact : en plein saut, pieds décollés, l'ÉPAULE lancée vers la droite, bras le long du corps, visage qui rit.\n3. DOS À DOS, mise en place : il est tourné vers la GAUCHE et recule d'un pas vers la droite, tête un peu tournée en arrière.\n4. DOS À DOS, contact : tourné vers la GAUCHE, bien droit, bras croisés sur la poitrine, menton levé, air très fier ; son DOS, bien vertical, est le bord droit de la silhouette.\n\nLigne 2 :\n5. PIED, préparation : en équilibre sur une jambe, l'autre genou levé, bras écartés.\n6. PIED, contact : en équilibre sur une jambe, l'autre jambe tendue vers la droite, la SEMELLE en avant, à hauteur de genou.\n7. POSE FINALE, élan : genoux pliés, un bras ramené contre lui, regard vers le ciel.\n8. POSE FINALE : bien droit, jambes écartées, un bras tendu vers le CIEL, index pointé, l'autre poing sur la hanche, grand sourire.\n\nIMPORTANT : ces gestes se font à deux. L'autre personnage est en face, à droite, et le jeu l'ajoute lui-même : les deux doivent se toucher pile au même endroit. Dans chaque pose « contact », la main, le coude, l'épaule ou le pied qui touche est donc le point le plus à DROITE de la silhouette, à la hauteur indiquée. Jamais de planche de skate ni d'objet dans les mains.\n\nLe personnage est TOUJOURS SEUL : ne dessine jamais l'autre personnage, ni une main ou un bras qui ne soit pas à lui.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, flèche, trait de vitesse, étoile, cadre, ombre ni sol.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
+      "updated": 1798191268189,
+      "file": "p8_check_2.webp"
     }
   }
 }

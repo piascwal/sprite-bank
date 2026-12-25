@@ -1,0 +1,12 @@
+{
+  "id": "san-francisco-premier-plan",
+  "name": "Premier plan de San Francisco",
+  "category": "fond",
+  "width": 197,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 22-23/12/2026), mis à la taille du jeu ; prompt : prompts/san-francisco/4-premier-plan.txt du projet",
+  "note": "Devant le joueur ; parallaxe 1,35.",
+  "prompt": "L'image jointe est le fond du niveau 1 de mon jeu de skate en pixel art. Ce qui compte, c'est son ÂME : des bandes franches, UNE forme géante et simple qu'on retient, et le lieu en grandes silhouettes sombres très contrastées, qu'on reconnaît d'un seul coup d'œil avec très peu de détails. Dessine un calque d'un autre niveau, de la même main, avec la même taille de pixel et la même force. Ne recopie ni ses grues, ni son phare, ni ses bateaux, ni son soleil, ni ses couleurs.\n\nLE LIEU : SAN FRANCISCO, un MATIN DE BRUME sur la baie. Dominantes : PÊCHE et VERT MENTHE, silhouettes BLEU CANARD très sombre, touches de ROUGE ORANGÉ. Ce n'est pas un coucher de soleil : aucun ciel orange vif, rouge ou mauve. Aucune neige.\n\nLE CALQUE DE PREMIER PLAN, SANS CIEL NI SOL : SEULEMENT QUATRE OBJETS, tout près de la caméra, vus de face : une grosse bouche d'incendie ; un plot de chantier avec une planche de skate posée contre lui ; une boîte aux lettres ronde ; un pot d'agapanthes en fleur. Ils sont presque en silhouette, en deux ou trois aplats, bleu canard presque noir, avec un liseré pêche sur leur bord du haut.\n\nCADRAGE : image très allongée, 1536×512, presque entièrement VIDE. Les objets sont alignés en bas, coupés net par le bord inférieur, très espacés, loin des bords gauche et droit. Ils occupent ensemble moins d'un quart de la largeur et aucun ne dépasse le QUART de la hauteur. Image PNG à FOND TRANSPARENT (canal alpha) réellement vide, sans damier gris et blanc ni couleur de fond.\n\nINTERDIT : ciel, sol, trait ou ombre au sol, décor derrière les objets, route, trottoir, brouillard, maison, personnage.\n\nLe bord gauche se raccorde parfaitement au bord droit pour répéter l'image sans couture. Vrai pixel art 8 bits : gros pixels carrés, chacun d'une seule couleur, 24 couleurs au plus, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, lettre, chiffre ni logo."
+}

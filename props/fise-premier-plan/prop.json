@@ -1,0 +1,12 @@
+{
+  "id": "fise-premier-plan",
+  "name": "Premier plan du FISE",
+  "category": "fond",
+  "width": 197,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 22-23/12/2026), mis à la taille du jeu ; prompt : prompts/fise/4-premier-plan.txt du projet",
+  "note": "Devant le joueur ; parallaxe 1,35.",
+  "prompt": "L'image jointe a exactement LE STYLE que je veux : garde la même main, la même taille de pixel, les mêmes grandes masses simples, les mêmes contours violet nuit, les mêmes ombres en aplats et en tramage (petits damiers de pixels). Ne garde ni son ciel, ni son soleil, ni ses monuments, ni son contre-jour : dessine un AUTRE CALQUE du même jeu, plus proche du joueur.\n\nLE LIEU : le FISE, un grand festival de sports de glisse sur les berges du Lez, à Montpellier, dans le quartier de Port Marianne. PLEIN JOUR : un après-midi de juillet, soleil haut dans notre dos, tout est éclairé de face. Couleurs franches et lumineuses ; le violet nuit reste seulement dans les contours et les ombres courtes.\n\nLE CALQUE DE PREMIER PLAN, SANS CIEL NI SOL : SEULEMENT QUATRE OBJETS, tout près de la caméra, vus de face : un groupe de trois têtes de spectateurs vues de dos, avec une casquette et un bras levé ; une glacière ouverte avec des bouteilles ; un sac à dos avec un casque de skate posé dessus ; un vélo de BMX couché. Ils sont presque en silhouette, en deux ou trois aplats, violet nuit, avec un liseré blanc de soleil sur leur bord du haut.\n\nCADRAGE : image très allongée, 1536×512, presque entièrement VIDE. Les objets sont alignés en bas, coupés net par le bord inférieur, très espacés, loin des bords gauche et droit. Ils occupent ensemble moins d'un quart de la largeur et aucun ne dépasse le QUART de la hauteur. Image PNG à FOND TRANSPARENT (canal alpha) réellement vide, sans damier gris et blanc ni couleur de fond.\n\nINTERDIT : ciel, sol, trait ou ombre au sol, décor derrière les objets, arbre, tente, gradin, rivière.\n\nLe bord gauche se raccorde parfaitement au bord droit pour répéter l'image sans couture. Vrai pixel art 8 bits : gros pixels carrés, chacun d'une seule couleur, 24 couleurs au plus, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, lettre, chiffre ni logo."
+}

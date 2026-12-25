@@ -1,0 +1,20 @@
+{
+  "id": "legende-joe",
+  "name": "Joe, casquette jaune et sweat vert",
+  "category": "public",
+  "height": 20,
+  "variants": [
+    {
+      "image": "parle.png"
+    },
+    {
+      "image": "montre.png"
+    },
+    {
+      "image": "roule.png"
+    }
+  ],
+  "source": "IA (Mathieu, 25/12/2026), prompt films/8-legendes, image jointe references/reference-legendes.png",
+  "note": "Une légende du skate, tournée vers la droite : elle parle, montre du doigt, roule sur sa planche. Pieds ou roues au bas de l’image.",
+  "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGES : l'image jointe montre cinq riders du jeu, de gauche à droite : 1. NORA (bonnet orange, longs cheveux châtains, débardeur noir, chemise nouée à la taille) ; 2. TOMAS (dreadlocks, chemise à carreaux rouge ouverte sur un t-shirt gris, jean troué) ; 3. LANI (longs cheveux noirs, combinaison de surf turquoise, pieds nus) ; 4. JOE (casquette jaune à l'envers, large carrure, sweat vert sans manches, short) ; 5. VICTOR (bandana noir, débardeur noir, bras tatoués, pantalon noir). Garde exactement les mêmes personnages (visages, habits, couleurs, proportions) et la même taille de pixel.\n\nGénère UNE planche de ces cinq personnages, trois poses chacun : une grille régulière de 5 COLONNES (une par personnage, dans l'ordre de l'image jointe) et 3 LIGNES (une par pose). Un large espace vide sépare toutes les poses, rien ne se touche. Même taille de personnage partout, pieds alignés sur la même hauteur dans chaque ligne. Tous vus de côté ou de trois quarts, tournés vers la DROITE.\n\nLigne 1, IL PARLE : debout, sans planche ni objet dans les mains, bouche ouverte, une main ouverte devant soi, l'air sûr de soi et bienveillant.\nLigne 2, IL MONTRE : debout, sans planche ni objet, bras tendu vers la droite, l'index pointé, regard dans la même direction, sourire en coin.\nLigne 3, IL ROULE : sur sa planche de skate vue de profil, genoux pliés, bras écartés pour l'équilibre, regard loin devant ; chacun avec son attitude : Nora ramassée et basse, Tomas décontracté et presque droit, Lani comme sur une vague, bras souples, Joe large et solide, Victor penché en avant, prêt à décoller.\n\nStyle : vrai pixel art : chaque pixel est un carré net d'une seule couleur, aligné sur une grille régulière, contour sombre d'un pixel, peu de couleurs par zone, aucun dégradé lisse, aucun flou, aucun anticrénelage. Aucun contour blanc.\n\nAUCUN texte, logo, marque, numéro, flèche, cadre, ombre, sol ni décor. Aucun autre personnage.\n\nFormat : 1536×1024, PNG à FOND TRANSPARENT (canal alpha), sans damier gris et blanc ni couleur de fond."
+}

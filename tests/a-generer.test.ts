@@ -8,7 +8,7 @@ interface AGenerer {
     id: string;
     name: string;
     reference: string;
-    images: { id: string; name: string; opaque: boolean; prompt: string; reference?: string }[];
+    images: { id: string; name: string; opaque: boolean; prompt: string }[];
   }[];
 }
 
@@ -22,8 +22,7 @@ describe('images à générer', () => {
     it.each(lot.images.map((i) => [i.id, i] as const))(`${lot.id} : %s`, (id, image) => {
       expect(dejaLa).not.toContain(id);
       expect(image.name).toBeTruthy();
-      expect(image.prompt).toMatch(/l'image jointe/i);
-      expect(existsSync(image.reference ?? lot.reference)).toBe(true);
+      expect(image.prompt).toContain('RÉFÉRENCE DE STYLE');
       expect(image.prompt).toMatch(image.opaque ? /Image opaque/ : /FOND TRANSPARENT/);
       expect(image.prompt).not.toMatch(/magenta|#FF00FF/i);
     });

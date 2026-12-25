@@ -1,0 +1,20 @@
+{
+  "id": "kit-rampe-noir",
+  "name": "Kit de rampe gris clair à flancs noirs (pièces détachées)",
+  "category": "module",
+  "width": 149,
+  "files": [
+    "revetement.png",
+    "facade.png",
+    "crete.png",
+    "flanc.png",
+    "muret.png",
+    "barriere.png",
+    "panneaux.png",
+    "escalier.png",
+    "parasol.png"
+  ],
+  "source": "IA (Mathieu, 24/12/2026), deux planches (la seconde avec le prompt ci-dessous), image de style references/skate-aventure-style.png ; pièces découpées par outils/kit_rampe_noir.py ; 2 pixels d’image pour 1 pixel de MAT",
+  "note": "En réserve pour de futurs niveaux : la rampe du contest de Skate and Son reste dessinée par le jeu. revetement et facade : longues bandes de 8 plaques, raccord des bords à vérifier avant de les répéter ; crete, flanc : vues un peu en biais ; muret : panneaux rouge, blanc et cyan vides ; panneaux : mur noir. escalier (bois) et parasol viennent de la première planche.",
+  "prompt": "TROIS images sont jointes. L'image 1 est la RÉFÉRENCE DE STYLE : le niveau 1 de mon jeu de skate en pixel art. Reprends sa façon de dessiner : même taille de pixel, contours sombres violet nuit, ombres en aplats et en tramage, fin liseré de lumière. Ne recopie ni son lieu, ni ses objets, ni ses couleurs. Les images 2 et 3 sont des PHOTOS de la vraie rampe à dessiner : une double mini-rampe de compétition, la nuit, sous des projecteurs. Elles donnent les MATÉRIAUX et les COULEURS. Ne recopie aucun de leurs logos ni aucune personne.\n\nCE QU'IL FAUT RETENIR DES PHOTOS : une rampe moderne, massive et PLEINE. La surface de roulage est un revêtement lisse et mat GRIS MOYEN légèrement chaud, presque blanc là où les projecteurs tapent. Tout le reste, les flancs, les côtés et la scène, est habillé de grands panneaux NOIRS lisses et fermés. On ne voit JAMAIS la structure : aucun poteau, aucune poutre, aucun croisillon, aucun bois apparent, aucun espace vide dessous.\n\nDessine une planche de 6 PIÈCES DÉTACHÉES pour un jeu 2D, toutes vues STRICTEMENT DE FACE, à plat, comme des façades : aucune perspective, aucun biais, aucun dessus visible. Elles sont séparées par de larges marges vides et ne se touchent jamais.\nLigne 1 : le REVÊTEMENT DE LA RAMPE, un long rectangle plein, 8 fois plus long que haut, sans cadre ni bordure : gris mat lisse, avec de fins joints verticaux très espacés entre les plaques, de légères traces de roues et quelques longues griffures claires. Rien dessous. Son bord gauche continue exactement son bord droit. Le jeu le pliera pour faire les courbes.\nLigne 2 : la FAÇADE DE SCÈNE, un long rectangle noir mat, 8 fois plus long que haut, en grands panneaux lisses à joints à peine visibles, avec un fin liseré blanc froid tout en haut. Son bord gauche continue exactement son bord droit.\nLigne 3, à gauche : la CRÊTE CENTRALE, là où les deux courbes se rejoignent : un triangle NOIR plein et symétrique, à la pointe très fine et aux deux côtés concaves, avec un liseré gris clair épais le long des deux côtés et un petit tube d'acier à la pointe. À droite : un FLANC DE RAMPE, un grand bloc noir plein dont le bord gauche est un quart de cercle concave, bordé du même liseré gris clair, avec un tube d'acier au coin du haut.\nLigne 4, à gauche : le MURET DU PLATEAU, une paroi noire pleine, 4 fois plus longue que haute, dessus parfaitement droit, avec trois grands panneaux rectangulaires unis, un rouge, un blanc et un cyan, totalement vides. À droite : une BARRIÈRE DE SÉCURITÉ basse en métal gris clair, à barreaux verticaux, vue de face.\n\nINTERDIT : bois, charpente, pieds, poteaux sous la rampe, vue de trois quarts, personnage, sol, ciel, ombre portée, logo, marque.\n\nVrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, aucune lettre, aucun chiffre. Image PNG à FOND TRANSPARENT (canal alpha) réellement vide, sans damier gris et blanc ni couleur de fond. Format 1536×1024."
+}

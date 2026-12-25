@@ -199,10 +199,13 @@ exact envoyé au générateur, avec l'image à joindre s'il y en avait une. On p
 
 ### Images à générer
 
+Planches de skate du duo (`src/catalog/prompts-duo.ts`) : joindre `references/reference-8bits-mat.png` ou
+`references/reference-8bits-mar-1.png`, le personnage en 8 bits sur sa planche, découpé dans `p8_skate_base`.
+`p8_skate_tandem` et ses suites (`src/catalog/prompts-tandem.ts`) montrent les deux ensemble : joindre les deux références.
+
 `references/a-generer.json` liste, lot par lot (un lot = un lieu), les images qui n'existent pas encore : futur
 identifiant, nom, prompt complet et image de style à joindre (`references/skate-aventure-style.png` : le
-niveau 1 de Skate Aventure, ciel passé en gris pour transmettre le trait et le grain sans le coucher de soleil). Une image peut avoir sa propre
-`reference`, qui remplace celle du lot : le fond du port (`style-port-ambiance.png`) pour les fonds en couches.
+niveau 1 de Skate Aventure, ciel passé en gris pour transmettre le trait et le grain sans le coucher de soleil).
 Quand une image arrive, elle est rangée dans `props/` ou `npcs/` avec son prompt dans sa fiche, et sa ligne est
 retirée de la liste. Ce dossier n'est jamais copié dans les jeux. Vérifié par `tests/a-generer.test.ts`.
 

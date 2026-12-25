@@ -1,0 +1,12 @@
+{
+  "id": "contest-mairie",
+  "name": "L’hôtel de ville de Montpellier, la nuit (contest)",
+  "category": "fond",
+  "width": 107,
+  "files": [
+    "image.png"
+  ],
+  "source": "IA (Mathieu, 24/12/2026), mis à la taille du jeu ; prompt : prompts/fise-contest/2-mairie.txt du projet",
+  "note": "Fond transparent, réduit par 3 ; le bâtiment est posé une seule fois, ses deux bords (18,75 % de la largeur) se répètent. Le nom du bâtiment est écrit par le jeu.",
+  "prompt": "Dessine UN SEUL ÉLÉMENT DE DÉCOR DÉTOURÉ, pas une scène complète. Image PNG à FOND TRANSPARENT (canal alpha), 1536×1024. Tout ce qui n'est pas décrit ci-dessous reste VIDE et transparent.\n\nRÉFÉRENCE DE STYLE : l'image jointe sert UNIQUEMENT à montrer le style de dessin : même taille de pixel, mêmes contours sombres, mêmes ombres en aplats et en tramage (petits damiers de pixels). Ne recopie rien de ce qu'on y voit : ni la composition, ni le skateur, ni la piste, ni les barres.\n\nDessine LE FOND DE LA PLACE, vu parfaitement de face. Au centre, un hôtel de ville contemporain : un immense bloc rectangulaire BLEU NUIT, lisse et massif, d'une douzaine d'étages, dont la façade est un quadrillage serré de fines lames et de vitres bleues ; quelques fenêtres allumées çà et là ; en bas, un grand hall vitré éclairé en bleu électrique et blanc. De chaque côté, des bâtiments blancs très bas et longs, à deux niveaux, avec de grands auvents plats portés par des poteaux, des vitrines allumées en jaune pâle et des arbres sombres derrière leur toit. L'hôtel de ville occupe le tiers central de la largeur et presque toute la hauteur, sans toucher le bord haut ; les bâtiments bas ne dépassent pas le quart de la hauteur. Tout est dans la pénombre et peu contrasté, car c'est derrière l'action. Le tout est posé sur le bas de l'image ; le reste est transparent. Aucun ciel, aucun personnage, aucun drapeau, aucun logo.\n\nNuit noire, lumière blanche et froide.\n\nINTERDIT : ciel, scène, rampe, barre, projecteur, sol au premier plan.\n\nVrai pixel art sur une grille régulière : chaque pixel est un carré net d'une seule couleur, sans flou, sans anticrénelage ni dégradé lisse. Aucun texte, aucune lettre, aucun chiffre, aucun logo. Aucun damier gris et blanc ni couleur de fond à la place de la transparence."
+}

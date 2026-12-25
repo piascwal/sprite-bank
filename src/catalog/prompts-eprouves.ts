@@ -1,7 +1,11 @@
 /* Prompts éprouvés : pour certaines planches, le prompt construit à partir du catalogue a raté, et c'est
    ce texte-ci, écrit à la main, qui a donné la planche gardée dans la banque. L'atelier le donne tel quel
    (« {nom} » remplacé par le nom du personnage) pour refaire la même planche avec un autre personnage.
+   Les planches du duo de skate (prompts-duo.ts) sont écrites sur le même modèle.
    Les images obtenues se rangent ensuite au format de la planche (une ligne par animation). */
+
+import { PROMPTS_CHECK } from './prompts-check';
+import { PROMPTS_DUO } from './prompts-duo';
 
 export const PROMPTS_EPROUVES: Readonly<Record<string, string>> = {
   p8_skate_grabs:
@@ -12,11 +16,17 @@ export const PROMPTS_EPROUVES: Readonly<Record<string, string>> = {
     "À partir de l'image de référence jointe du personnage « {nom} » (garde exactement le même visage, la même coiffure, la même corpulence, les mêmes vêtements et les mêmes couleurs, et la même planche de skate), génère UNE planche d'animation (sprite sheet) : « 8 bits skate : élan sur place, il fait chauffer les roues ». Point de vue : vu de côté, tourné vers la DROITE, comme dans un jeu de plateforme.\n\nDisposition : exactement 2 lignes horizontales d'images, séparées par une large bande de fond vide. Dans chaque ligne, les images se suivent de gauche à droite dans l'ordre du mouvement, régulièrement espacées, sans jamais se toucher : entre deux images, toujours un espace vide d'au moins un quart de la largeur du personnage. Exactement le nombre d'images demandé, ni plus ni moins.\n\nLigne 1 — 6 images, une boucle : « Il fait chauffer les roues ». Il reste sur place, très penché en avant, buste bas, bras qui moulinent. Le pied AVANT reste posé sur la planche, à l'avant. Le pied ARRIÈRE court au sol à toute vitesse derrière la planche, comme s'il poussait mais sans avancer : une foulée complète sur les 6 images (pied posé loin derrière, ramené, levé, reposé). Derrière la roue arrière, un petit nuage de fumée en gros pixels gris clair et blancs, qui grossit d'image en image. Les roues ont deux petits traits de vitesse. Chaque image est différente : la jambe arrière n'est jamais au même endroit deux fois.\n\nLigne 2 — 4 images : « Il part en trombe ». Image 1 : il est tout recroquevillé sur la planche, les deux pieds dessus, accroupi au maximum. Image 2 : il se jette en avant, la planche a déjà bondi d'un pas, grosse bouffée de fumée derrière. Image 3 : il est accroupi, lancé, les cheveux et le t-shirt tirés vers l'arrière par la vitesse. Image 4 : la même pose, plus basse, comme une boule prête à rouler.\n\nAUCUN texte, titre, étiquette, numéro, cadre ni quadrillage. Pas d'autre effet que la fumée et les petits traits de vitesse des roues (ni flammes, ni éclairs, ni ombre au sol).\n\nStyle : sprites de jeu vidéo en VRAI pixel art 8 bits façon console des années 80 : TRÈS gros pixels carrés bien visibles, palette réduite (4 couleurs au plus pour le personnage, plus un contour noir d'un gros pixel), aucun dégradé, aucun ombrage fin, très peu de détails. Vrai pixel art sur une grille régulière : chaque pixel est un carré d'une seule couleur, tous de la même taille et alignés ; aucun anticrénelage, aucun flou, aucun halo : chaque pixel est soit entièrement opaque, soit entièrement transparent. Debout, le personnage mesure environ 40 gros pixels de haut, pas plus, et il garde exactement la même taille que sur l'image de référence.\n\nFormat : image PNG avec FOND TRANSPARENT (canal alpha). Ne dessine PAS de damier gris et blanc pour simuler la transparence ; aucun sol, aucun décor, aucune ombre portée. Format paysage 16:9 (par exemple 1792×1024).",
   p8_skate_speciaux:
     "À partir de l'image de référence jointe du personnage « {nom} » (garde exactement le même visage, la même coiffure, la même barbe, la même corpulence, les mêmes vêtements et les mêmes couleurs, dans le même pixel art 8 bits, avec la même taille de pixel), dessine UNE planche de 6 POSES CLÉS de figures spéciales de skate, très exagérées, façon jeu d'arcade : une seule image par figure, chacune unique et immédiatement reconnaissable en silhouette. Vu de côté, tourné vers la DROITE. La planche de skate est toujours la même : une planche 8 bits simple (plateau, deux paires de roues), aux couleurs de la référence.\n\nDisposition : 3 lignes de 2 images, bien espacées, sans jamais se toucher (même bras et jambes tendus). Toutes les images à la même échelle que la référence. Pas de texte, pas d'ombre au sol, pas d'effets.\n\nLigne 1, image 1 « L'Étoile » : en plein saut, il tient la planche d'une main au-dessus de sa tête, bras tendu vers le ciel, l'autre bras grand ouvert, les deux jambes écartées en grand X, bouche ouverte qui crie de joie.\nLigne 1, image 2 « Le Superman » : corps à l'horizontale, allongé dans les airs, les deux bras tendus devant lui qui tiennent la planche par le nez, jambes tendues et serrées derrière lui comme s'il volait.\nLigne 2, image 1 « Le Christ Air » : corps vertical, bras écartés à l'horizontale en croix, une main tient la planche à la verticale au bout du bras, jambes serrées et tendues, tête en arrière.\nLigne 2, image 2 « Le Hélico » : il tourne sur lui-même, à moitié de dos, la planche tenue sous les pieds par une main entre ses jambes repliées, l'autre bras tendu en l'air qui fait tourner son poing, cheveux et vêtements qui volent.\nLigne 3, image 1 « Le Saut de l'Ange » : la tête en bas, les pieds en l'air, le corps cambré en arc, les bras écartés comme des ailes, la planche restée collée sous ses pieds.\nLigne 3, image 2 « Le Pogo Fou » : debout sur la planche tenue à la verticale (la queue en bas, le nez contre son ventre, tenu à deux mains), les deux genoux tirés vers le haut, grimace de folie, comme sur un bâton sauteur.\n\nFond : PNG à fond transparent (pas de fond gris, pas de damier, pas de couleur unie).",
+  ...PROMPTS_DUO,
+  ...PROMPTS_CHECK,
 };
 
 /** Planches dont le prompt éprouvé demande une seule POSE CLÉ par animation, disposée librement : l'import
     les retrouve dans l'ordre de lecture et répète chaque pose sur toutes les images de son animation. */
-export const POSES_CLES: ReadonlySet<string> = new Set(['p8_skate_grabs', 'p8_skate_speciaux']);
+export const POSES_CLES: ReadonlySet<string> = new Set([
+  'p8_skate_grabs',
+  'p8_skate_speciaux',
+  ...Object.keys(PROMPTS_DUO),
+]);
 
 /** Rappel ajouté à la fin de chaque prompt éprouvé : les règles communes à toutes les planches de la banque. */
 const RAPPEL =
@@ -26,5 +36,7 @@ const RAPPEL =
 /** Le prompt éprouvé d'une planche pour ce personnage, s'il y en a un. */
 export function promptEprouve(sheetId: string, nom: string): string | null {
   const texte = PROMPTS_EPROUVES[sheetId];
+  // le check se fait à pied : son prompt est complet, et le rappel parle d'une planche de skate
+  if (texte && sheetId in PROMPTS_CHECK) return texte.replaceAll('{nom}', nom);
   return texte ? `${texte.replaceAll('{nom}', nom)}\n\n${RAPPEL}` : null;
 }
