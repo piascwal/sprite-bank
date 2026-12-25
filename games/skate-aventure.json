@@ -28,6 +28,13 @@
     "p8_base",
     "p8_dialogue",
     "p8_ensemble",
+    "p8_check",
+    "p8_check_2",
+    "p8_rate",
+    "p8_fou_rire",
+    "p8_mal_dos",
+    "p8_telephone",
+    "p8_reactions",
     "p8_humeurs",
     "p8_acrobaties",
     "p8_eau",
@@ -174,7 +181,12 @@
     "public-rider-roller-casque",
     "public-rider-roller-sac",
     "public-rider-trottinette-turquoise",
-    "public-rider-trottinette-rouge"
+    "public-rider-trottinette-rouge",
+    "legende-nora",
+    "legende-tomas",
+    "legende-lani",
+    "legende-joe",
+    "legende-victor"
   ],
   "icones": [
     "etoile",
