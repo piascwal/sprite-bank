@@ -138,7 +138,8 @@
     "contest-mairie",
     "contest-foule",
     "contest-public",
-    "contest-jury"
+    "contest-jury",
+    "contest-portique"
   ],
   "npcs": [
     "pigeon",
@@ -156,6 +157,11 @@
     "etudiant",
     "champion",
     "goeland",
+    "contest-speaker",
+    "contest-rider-skate",
+    "contest-rider-bmx",
+    "contest-rider-trottinette",
+    "contest-cadreur",
     "public-ado",
     "public-filmeuse",
     "public-pecheur",
