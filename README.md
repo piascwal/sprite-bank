@@ -206,6 +206,7 @@ Planches de skate du duo (`src/catalog/prompts-duo.ts`) : joindre `references/re
 `references/a-generer.json` liste, lot par lot (un lot = un lieu), les images qui n'existent pas encore : futur
 identifiant, nom, prompt complet et image de style à joindre (`references/skate-aventure-style.png` : le
 niveau 1 de Skate Aventure, ciel passé en gris pour transmettre le trait et le grain sans le coucher de soleil).
+Le lot « planches » a la sienne : les dix planches de skate que le jeu dessine en code (`references/skate-aventure-planches.png`).
 Quand une image arrive, elle est rangée dans `props/` ou `npcs/` avec son prompt dans sa fiche, et sa ligne est
 retirée de la liste. Ce dossier n'est jamais copié dans les jeux. Vérifié par `tests/a-generer.test.ts`.
 
