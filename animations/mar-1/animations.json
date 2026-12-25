@@ -1227,6 +1227,92 @@
       "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAR-1, le fils ». Garde exactement le même personnage (même visage, casque de hockey blanc, maillot bleu marine à bandes orange et blanches, gants bleu marine, culotte et chaussettes assorties, chaussures noires, AUCUNE crosse), les mêmes proportions, les mêmes couleurs et la même taille de pixel.\n\nGénère UNE planche de 8 poses de ce personnage : « il chambre son père ». Vrai pixel art 8 bits, vu de côté, tourné vers la DROITE.\n\nDisposition : 2 lignes de 4 poses, dans une grille régulière. Un espace vide d'au moins une demi-largeur de personnage sépare les poses, rien ne se touche. Même taille de personnage partout, pieds alignés sur la même hauteur dans chaque ligne, sauf quand il saute. Chaque pose se reconnaît à sa silhouette seule.\n\nLigne 1 :\n1. MOQUERIE, image 1 : bras tendu vers la droite, il montre du doigt en riant, l'autre main sur le ventre.\n2. MOQUERIE, image 2 : même geste, buste renversé en arrière, bouche grande ouverte.\n3. BLASÉ : bras croisés, tête un peu penchée, yeux mi-clos, bouche plate.\n4. HAUSSE LES ÉPAULES : épaules remontées, deux paumes ouvertes vers le haut, sourcils levés.\n\nLigne 2 :\n5. PARLE, image 1 : bouche ouverte, une main ouverte devant lui.\n6. PARLE, image 2 : bouche fermée, la même main redescendue, sourire en coin.\n7. IL FILME, image 1 : debout, un téléphone tenu à l'horizontale à deux mains devant les yeux, vers la droite.\n8. IL FILME, image 2 : accroupi, le même téléphone levé vers le haut pour filmer d'en bas.\n\nLe téléphone (petit rectangle noir, sans logo) n'apparaît QUE dans les poses 7 et 8. Expressions très lisibles, exagérées comme dans un dessin animé, toujours complices, jamais méchantes.\n\nLe personnage est TOUJOURS SEUL : ne dessine jamais l'autre personnage, ni une main ou un bras qui ne soit pas à lui.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, flèche, trait de vitesse, étoile, cadre, ombre ni sol.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
       "updated": 1798221487638,
       "file": "p8_telephone.webp"
+    },
+    "p8_skate_elan": {
+      "label": "8 bits skate : élan sur place, départ",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_elan_debut",
+          "label": "Début de l’élan",
+          "row": 0,
+          "frames": 3,
+          "fps": 14,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_elan",
+          "label": "Élan sur place",
+          "row": 1,
+          "frames": 3,
+          "fps": 14,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_depart",
+          "label": "Départ",
+          "row": 2,
+          "frames": 4,
+          "fps": 12,
+          "loop": false
+        }
+      ],
+      "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAR-1 », un jeune skateur. Garde exactement le même personnage : même visage, casque de hockey blanc, maillot bleu marine à bandes orange et blanches, gants bleu marine, culotte et chaussettes assorties, chaussures noires. Mêmes proportions (grosse tête, corps court), mêmes couleurs, même taille de pixel.\n\nIMPORTANT : ce sont des chaussures de skate à SEMELLE PLATE, SANS LAME DE PATIN. Il n'a AUCUNE CROSSE, sur aucune image. Il garde toujours son casque.\n\nGénère UNE planche d'animation : « élan sur place, il fait chauffer les roues ». Vu de côté, tourné vers la DROITE.\n\nDisposition : exactement 2 lignes d'images, séparées par une large bande vide. Dans chaque ligne, les images se suivent de gauche à droite dans l'ordre du mouvement, régulièrement espacées, sans jamais se toucher. Toutes les images à la même échelle : la tête a partout la même taille. Exactement le nombre d'images demandé.\n\nLigne 1, 6 images, une boucle, « Il fait chauffer les roues ». Il reste sur place, très penché en avant, buste bas, bras qui moulinent, dents serrées. Le pied AVANT reste posé sur la planche, à l'avant. Le pied ARRIÈRE court au sol à toute vitesse derrière la planche, sans avancer : une foulée complète sur les 6 images (pied posé loin derrière, ramené, levé, reposé). Derrière la roue arrière, un petit nuage de fumée en gros pixels gris clair et blancs, collé à la roue, qui grossit d'image en image. Chaque image est différente : la jambe arrière n'est jamais au même endroit deux fois.\n\nLigne 2, 4 images, « Il part en trombe ». Image 1 : tout recroquevillé sur la planche, les deux pieds dessus, accroupi au maximum. Image 2 : il se jette en avant, l'avant de la planche se lève, grosse bouffée de fumée derrière. Image 3 : accroupi, lancé, le maillot tiré vers l'arrière par la vitesse. Image 4 : la même pose, encore plus basse, comme une boule prête à rouler.\n\nLa planche de skate est toujours celle de la référence : plateau gris foncé, tranche orange, deux paires de roues grises, même longueur partout. Le personnage est TOUJOURS SEUL.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, cadre, ombre ni sol. Pas d'autre effet que la fumée : ni flammes, ni éclairs, ni traits de vitesse.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
+      "updated": 1798221944830,
+      "file": "p8_skate_elan.webp"
+    },
+    "p8_skate_rampe": {
+      "label": "8 bits skate : rampe, wallride, handplant",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_drop",
+          "label": "Drop in",
+          "row": 0,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_handplant",
+          "label": "Handplant",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_wallride",
+          "label": "Wallride",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_boneless",
+          "label": "Boneless",
+          "row": 3,
+          "frames": 3,
+          "fps": 10,
+          "loop": false
+        }
+      ],
+      "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAR-1 », un jeune skateur. Garde exactement le même personnage : même visage, casque de hockey blanc, maillot bleu marine à bandes orange et blanches, gants bleu marine, culotte et chaussettes assorties, chaussures noires. Mêmes proportions (grosse tête, corps court), mêmes couleurs, même taille de pixel.\n\nIMPORTANT : ce sont des chaussures de skate à SEMELLE PLATE, SANS LAME DE PATIN. Il n'a AUCUNE CROSSE, sur aucune image. Il garde toujours son casque.\n\nGénère UNE planche de 8 images de ce personnage : « les figures de rampe et de mur ». Vu de côté, tourné vers la DROITE.\n\nDisposition : 2 lignes de 4 images, dans une grille régulière. Un espace vide d'au moins une demi-largeur de personnage sépare les images, rien ne se touche, même bras et jambes tendus. Toutes les images à la même échelle : la tête a partout la même taille. Exactement le nombre d'images demandé.\n\nLigne 1 :\n1. DROP IN, au bord : debout, bien droit, le pied arrière sur la queue de la planche, l'avant de la planche levé dans le vide, bras écartés, regard vers le bas.\n2. DROP IN, il plonge : la planche penchée nez vers le BAS à 45°, genoux très pliés, buste jeté en avant, bras en arrière.\n3. HANDPLANT, il se lance : accroupi très bas sur la planche, une main tient le bord de la planche entre ses pieds, l'autre main descend vers le sol à droite.\n4. HANDPLANT, tête en bas : le corps complètement RENVERSÉ, en équilibre sur UN SEUL bras bien tendu, le casque en bas, les pieds en haut, genoux pliés, la planche au-dessus de ses pieds, roues vers le ciel, tenue par l'autre main.\n\nLigne 2 :\n5. HANDPLANT, jambes tendues : la même pose renversée sur un bras, mais les deux jambes tendues bien droites vers le ciel, la planche tout en haut, collée à ses semelles.\n6. WALL RIDE : il roule sur un mur invisible placé à DROITE. La planche est VERTICALE, ses roues tournées vers la DROITE ; le corps est presque à l'horizontale, accroupi, la tête vers la gauche, un bras tendu vers l'arrière.\n7. BONELESS, appui : le pied AVANT posé au sol, jambe tendue, l'autre genou levé ; la main arrière tient la planche par le milieu, en l'air contre sa cuisse.\n8. BONELESS, en l'air : en plein saut, très haut, genoux remontés contre lui, il ramène la planche sous ses pieds avec la main, l'autre bras levé vers le ciel, bouche ouverte.\n\nLa planche de skate est toujours celle de la référence : plateau gris foncé, tranche orange, deux paires de roues grises, même longueur partout. La rampe et le mur sont INVISIBLES : ne les dessine pas. Chaque pose se reconnaît à sa silhouette seule. Le personnage est TOUJOURS SEUL.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, flèche, trait de vitesse, étoile, cadre, ombre ni sol.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
+      "updated": 1798224215097,
+      "file": "p8_skate_rampe.webp"
     }
   }
 }
