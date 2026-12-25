@@ -1313,6 +1313,124 @@
       "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAR-1 », un jeune skateur. Garde exactement le même personnage : même visage, casque de hockey blanc, maillot bleu marine à bandes orange et blanches, gants bleu marine, culotte et chaussettes assorties, chaussures noires. Mêmes proportions (grosse tête, corps court), mêmes couleurs, même taille de pixel.\n\nIMPORTANT : ce sont des chaussures de skate à SEMELLE PLATE, SANS LAME DE PATIN. Il n'a AUCUNE CROSSE, sur aucune image. Il garde toujours son casque.\n\nGénère UNE planche de 8 images de ce personnage : « les figures de rampe et de mur ». Vu de côté, tourné vers la DROITE.\n\nDisposition : 2 lignes de 4 images, dans une grille régulière. Un espace vide d'au moins une demi-largeur de personnage sépare les images, rien ne se touche, même bras et jambes tendus. Toutes les images à la même échelle : la tête a partout la même taille. Exactement le nombre d'images demandé.\n\nLigne 1 :\n1. DROP IN, au bord : debout, bien droit, le pied arrière sur la queue de la planche, l'avant de la planche levé dans le vide, bras écartés, regard vers le bas.\n2. DROP IN, il plonge : la planche penchée nez vers le BAS à 45°, genoux très pliés, buste jeté en avant, bras en arrière.\n3. HANDPLANT, il se lance : accroupi très bas sur la planche, une main tient le bord de la planche entre ses pieds, l'autre main descend vers le sol à droite.\n4. HANDPLANT, tête en bas : le corps complètement RENVERSÉ, en équilibre sur UN SEUL bras bien tendu, le casque en bas, les pieds en haut, genoux pliés, la planche au-dessus de ses pieds, roues vers le ciel, tenue par l'autre main.\n\nLigne 2 :\n5. HANDPLANT, jambes tendues : la même pose renversée sur un bras, mais les deux jambes tendues bien droites vers le ciel, la planche tout en haut, collée à ses semelles.\n6. WALL RIDE : il roule sur un mur invisible placé à DROITE. La planche est VERTICALE, ses roues tournées vers la DROITE ; le corps est presque à l'horizontale, accroupi, la tête vers la gauche, un bras tendu vers l'arrière.\n7. BONELESS, appui : le pied AVANT posé au sol, jambe tendue, l'autre genou levé ; la main arrière tient la planche par le milieu, en l'air contre sa cuisse.\n8. BONELESS, en l'air : en plein saut, très haut, genoux remontés contre lui, il ramène la planche sous ses pieds avec la main, l'autre bras levé vers le ciel, bouche ouverte.\n\nLa planche de skate est toujours celle de la référence : plateau gris foncé, tranche orange, deux paires de roues grises, même longueur partout. La rampe et le mur sont INVISIBLES : ne les dessine pas. Chaque pose se reconnaît à sa silhouette seule. Le personnage est TOUJOURS SEUL.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, flèche, trait de vitesse, étoile, cadre, ombre ni sol.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
       "updated": 1798224215097,
       "file": "p8_skate_rampe.webp"
+    },
+    "p8_skate_vie": {
+      "label": "8 bits skate : ramasser, gamelle, fête",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_kickup",
+          "label": "Ramasser la planche",
+          "row": 0,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_gamelle_rail",
+          "label": "Gamelle sur le rail",
+          "row": 1,
+          "frames": 4,
+          "fps": 10,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_wobble",
+          "label": "Déséquilibre",
+          "row": 2,
+          "frames": 2,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_fete",
+          "label": "Fêter un trick",
+          "row": 3,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        },
+        {
+          "name": "p8_sk_tape_planche",
+          "label": "Taper la planche",
+          "row": 4,
+          "frames": 2,
+          "fps": 8,
+          "loop": true
+        }
+      ],
+      "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAR-1 », un jeune skateur. Garde exactement le même personnage : même visage, casque de hockey blanc, maillot bleu marine à bandes orange et blanches, gants bleu marine, culotte et chaussettes assorties, chaussures noires. Mêmes proportions (grosse tête, corps court), mêmes couleurs, même taille de pixel.\n\nIMPORTANT : ce sont des chaussures de skate à SEMELLE PLATE, SANS LAME DE PATIN. Il n'a AUCUNE CROSSE, sur aucune image. Il garde toujours son casque.\n\nGénère UNE planche de 12 images de ce personnage : « la vie du skateur entre deux figures ». Vu de côté, tourné vers la DROITE.\n\nDisposition : 3 lignes de 4 images, dans une grille régulière. Un espace vide d'au moins une demi-largeur de personnage sépare les images, rien ne se touche, même bras et jambes tendus. Toutes les images à la même échelle : la tête a partout la même taille. Exactement le nombre d'images demandé.\n\nLigne 1 :\n1. RAMASSER, il appuie : à pied, une jambe au sol, l'autre pied qui écrase la queue de la planche, dont le nez se lève en diagonale.\n2. RAMASSER, il attrape : la planche est dressée presque à la verticale devant lui, il se penche et tend la main vers le nez de la planche.\n3. RAMASSER, il la tient : bien droit, la planche debout à la verticale à côté de lui, une main posée sur son nez.\n4. FÊTER : debout sur sa planche, le poing avant levé très haut vers le ciel, bouche grande ouverte de joie, yeux fermés.\n\nLigne 2 :\n5. GAMELLE, ça bloque : debout sur la planche qui s'arrête net, buste projeté en avant, bras qui moulinent, yeux écarquillés.\n6. GAMELLE, il décolle : projeté vers la droite, corps en diagonale tête en avant, bras écartés, jambes derrière. SANS planche.\n7. GAMELLE, vol plané : complètement à l'horizontale dans les airs, bras tendus devant lui, bouche ouverte qui crie. SANS planche.\n8. GAMELLE, à plat ventre : étalé au sol sur le ventre, tête à droite, joue par terre, bras devant lui, une jambe pliée en l'air. SANS planche.\n\nLigne 3 :\n9. TAPER, planche levée : à pied, il tient la planche par le nez, à la verticale, la queue levée au-dessus du sol, l'air admiratif.\n10. TAPER, planche au sol : la même pose, un peu plus penché, la queue de la planche qui frappe le sol, bouche ouverte qui encourage.\n11. DÉSÉQUILIBRE, en arrière : debout sur la planche penchée, buste rejeté en arrière, un bras très haut, l'autre très bas, grimace.\n12. DÉSÉQUILIBRE, en avant : debout sur la planche, buste plié en avant, les deux bras qui font l'hélice, un genou rentré, grimace.\n\nLa planche de skate est toujours celle de la référence : plateau gris foncé, tranche orange, deux paires de roues grises, même longueur partout. Elle est absente des images 6, 7 et 8 : seul le corps est dessiné. Expressions très lisibles, exagérées comme dans un dessin animé, sans blessure. Le personnage est TOUJOURS SEUL.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, flèche, trait de vitesse, étoile, cadre, ombre ni sol.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
+      "updated": 1798224667810,
+      "file": "p8_skate_vie.webp"
+    },
+    "p8_skate_speciaux": {
+      "label": "8 bits skate : figures spéciales",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_sk_etoile",
+          "label": "L’Étoile",
+          "row": 0,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_superman",
+          "label": "Le Superman",
+          "row": 1,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_christ",
+          "label": "Le Christ Air",
+          "row": 2,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_helico",
+          "label": "L’Avion, bras écartés sur la planche",
+          "row": 3,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_ange",
+          "label": "Le Saut de l’Ange",
+          "row": 4,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_sk_pogo",
+          "label": "Le Trophée, planche brandie à deux mains",
+          "row": 5,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        }
+      ],
+      "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAR-1 », un jeune skateur. Garde exactement le même personnage : même visage, casque de hockey blanc, maillot bleu marine à bandes orange et blanches, gants bleu marine, culotte et chaussettes assorties, chaussures noires. Mêmes proportions (grosse tête, corps court), mêmes couleurs, même taille de pixel.\n\nIMPORTANT : ce sont des chaussures de skate à SEMELLE PLATE, SANS LAME DE PATIN. Il n'a AUCUNE CROSSE, sur aucune image. Il garde toujours son casque.\n\nGénère UNE planche de 6 images de ce personnage : « 6 figures spéciales de skate, très exagérées, façon jeu d'arcade ». Vu de côté, tourné vers la DROITE.\n\nDisposition : 2 lignes de 3 images, dans une grille régulière. Un espace vide d'au moins une demi-largeur de personnage sépare les images, rien ne se touche, même bras et jambes tendus. Toutes les images à la même échelle : la tête a partout la même taille. Exactement le nombre d'images demandé.\n\nLigne 1 :\n1. L'ÉTOILE : en plein saut, il tient la planche d'une main au-dessus de sa tête, bras tendu vers le ciel, l'autre bras grand ouvert, les deux jambes écartées en grand X, bouche ouverte qui crie de joie.\n2. LE SUPERMAN : le corps à l'horizontale, allongé dans les airs, les deux bras tendus devant lui qui tiennent la planche par le nez, jambes tendues et serrées derrière lui, comme s'il volait.\n3. LE CHRIST AIR : le corps vertical, bras écartés à l'horizontale en croix, une main tient la planche à la verticale au bout du bras, jambes serrées et tendues, tête en arrière.\n\nLigne 2 :\n4. L'HÉLICO : il tourne sur lui-même, à moitié de dos, jambes repliées, une main tient la planche sous ses pieds, l'autre poing levé très haut, le maillot qui vole.\n5. LE SAUT DE L'ANGE : la tête en bas, les pieds en l'air, le corps cambré en arc, les bras écartés comme des ailes, la planche collée sous ses pieds, roues vers le ciel.\n6. LE POGO FOU : accroupi sur la planche dressée à la VERTICALE, la queue en bas, le nez contre son ventre tenu à deux mains, les genoux remontés, grimace de folie, comme sur un bâton sauteur.\n\nLa planche de skate est toujours celle de la référence : plateau gris foncé, tranche orange, deux paires de roues grises, même longueur partout. Une seule image par figure, chacune unique, reconnaissable à sa silhouette seule. Aucune pose debout ni neutre. Le personnage est TOUJOURS SEUL.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, flèche, trait de vitesse, étoile, cadre, ombre ni sol.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
+      "updated": 1798224746976,
+      "file": "p8_skate_speciaux.webp"
     }
   }
 }
