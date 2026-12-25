@@ -330,6 +330,8 @@ règles communes, pour refaire la même planche avec un autre personnage.
 Les grabs et les figures spéciales ont une seule POSE CLÉ par figure (`POSES_CLES`) : l'IA les dispose
 comme elle veut (2 lignes de 3, 3 lignes de 2…). L'import les retrouve dans l'ordre de lecture
 (`findKeyPoses`) et répète chaque pose sur toutes les images de son animation (`keyPoseRows`).
+La rampe, la vie du skateur et l'attente (`prompts-poses-skate.ts`) sont des grilles de poses clés plus courtes que leur
+planche : elles se rangent à la main, chaque pose répartie sur les images de son animation.
 
 ### Jeu choisi, prompt de référence, coller
 
