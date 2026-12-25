@@ -2706,6 +2706,91 @@
       "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAT, le père ». Garde exactement le même personnage (même visage, cheveux noirs, barbe grise, t-shirt noir, jean bleu, baskets blanches), les mêmes proportions, les mêmes couleurs et la même taille de pixel.\n\nGénère UNE planche de 8 poses de ce personnage : « le check, gestes 5 à 8 ». Vrai pixel art 8 bits, vu de côté, tourné vers la DROITE.\n\nDisposition : 2 lignes de 4 poses, dans une grille régulière. Un espace vide d'au moins une demi-largeur de personnage sépare les poses, rien ne se touche. Même taille de personnage partout, pieds alignés sur la même hauteur dans chaque ligne, sauf quand il saute. Chaque pose se reconnaît à sa silhouette seule.\n\nLigne 1 :\n1. ÉPAULE, préparation : genoux très pliés, bras en arrière, prêt à sauter.\n2. ÉPAULE, contact : en plein saut, pieds décollés, l'ÉPAULE lancée vers la droite, bras le long du corps, visage qui rit.\n3. DOS À DOS, mise en place : il est tourné vers la GAUCHE et recule d'un pas vers la droite, tête un peu tournée en arrière.\n4. DOS À DOS, contact : tourné vers la GAUCHE, bien droit, bras croisés sur la poitrine, menton levé, air très fier ; son DOS, bien vertical, est le bord droit de la silhouette.\n\nLigne 2 :\n5. PIED, préparation : en équilibre sur une jambe, l'autre genou levé, bras écartés.\n6. PIED, contact : en équilibre sur une jambe, l'autre jambe tendue vers la droite, la SEMELLE en avant, à hauteur de genou.\n7. POSE FINALE, élan : genoux pliés, un bras ramené contre lui, regard vers le ciel.\n8. POSE FINALE : bien droit, jambes écartées, un bras tendu vers le CIEL, index pointé, l'autre poing sur la hanche, grand sourire.\n\nIMPORTANT : ces gestes se font à deux. L'autre personnage est en face, à droite, et le jeu l'ajoute lui-même : les deux doivent se toucher pile au même endroit. Dans chaque pose « contact », la main, le coude, l'épaule ou le pied qui touche est donc le point le plus à DROITE de la silhouette, à la hauteur indiquée. Jamais de planche de skate ni d'objet dans les mains.\n\nLe personnage est TOUJOURS SEUL : ne dessine jamais l'autre personnage, ni une main ou un bras qui ne soit pas à lui.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, flèche, trait de vitesse, étoile, cadre, ombre ni sol.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
       "updated": 1798191268189,
       "file": "p8_check_2.webp"
+    },
+    "p8_rate": {
+      "label": "8 bits : le raté et le fou rire",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_rate_vol",
+          "label": "Il tombe",
+          "row": 0,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_rate_sonne",
+          "label": "Sonné, assis par terre",
+          "row": 1,
+          "frames": 1,
+          "fps": 4,
+          "loop": false
+        },
+        {
+          "name": "p8_rate_rire",
+          "label": "Fou rire, assis par terre",
+          "row": 2,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        }
+      ],
+      "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAT, le père ». Garde exactement le même personnage (même visage, cheveux noirs, barbe grise, t-shirt noir, jean bleu, baskets blanches), les mêmes proportions, les mêmes couleurs et la même taille de pixel.\n\nGénère UNE planche de 8 poses de ce personnage : « le raté, puis le fou rire ». Vrai pixel art 8 bits, vu de côté, tourné vers la DROITE.\n\nDisposition : 2 lignes de 4 poses, dans une grille régulière. Un espace vide d'au moins une demi-largeur de personnage sépare les poses, rien ne se touche. Même taille de personnage partout, pieds alignés sur la même hauteur dans chaque ligne, sauf quand il saute. Chaque pose se reconnaît à sa silhouette seule.\n\nLigne 1 :\n1. CHUTE EN L'AIR : il tombe à plat ventre vers l'avant, bras tendus devant lui, jambes en l'air, grimace énorme, sans planche.\n2. SONNÉ : assis par terre, jambes écartées devant lui, bras ballants, tête penchée, yeux qui louchent.\n3. FOU RIRE ASSIS, image 1 : assis par terre, une main sur le ventre, tête renversée en arrière, bouche grande ouverte, yeux fermés.\n4. FOU RIRE ASSIS, image 2 : assis par terre, plié en avant, une main qui tape le sol, yeux fermés, bouche ouverte.\n\nLigne 2 :\n5. MAL AU DOS, image 1 : debout, courbé en avant, une main sur les reins, grimace exagérée.\n6. MAL AU DOS, image 2 : il se redresse à moitié, les deux mains sur les reins, un œil fermé.\n7. IL FILME, image 1 : debout, un téléphone tenu à l'horizontale à deux mains devant les yeux, vers la droite.\n8. IL FILME, image 2 : genoux pliés, buste penché en avant, le même téléphone tenu plus bas, un œil fermé.\n\nLe téléphone (petit rectangle noir, sans logo) n'apparaît QUE dans les poses 7 et 8. Expressions très lisibles, exagérées comme dans un dessin animé, jamais de larmes de tristesse ni de blessure.\n\nLe personnage est TOUJOURS SEUL : ne dessine jamais l'autre personnage, ni une main ou un bras qui ne soit pas à lui.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, flèche, trait de vitesse, étoile, cadre, ombre ni sol.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
+      "updated": 1798221286592,
+      "file": "p8_rate.webp"
+    },
+    "p8_mal_dos": {
+      "label": "8 bits : mal au dos",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_mal_dos",
+          "label": "Mal au dos",
+          "row": 0,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        }
+      ],
+      "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAT, le père ». Garde exactement le même personnage (même visage, cheveux noirs, barbe grise, t-shirt noir, jean bleu, baskets blanches), les mêmes proportions, les mêmes couleurs et la même taille de pixel.\n\nGénère UNE planche de 8 poses de ce personnage : « le raté, puis le fou rire ». Vrai pixel art 8 bits, vu de côté, tourné vers la DROITE.\n\nDisposition : 2 lignes de 4 poses, dans une grille régulière. Un espace vide d'au moins une demi-largeur de personnage sépare les poses, rien ne se touche. Même taille de personnage partout, pieds alignés sur la même hauteur dans chaque ligne, sauf quand il saute. Chaque pose se reconnaît à sa silhouette seule.\n\nLigne 1 :\n1. CHUTE EN L'AIR : il tombe à plat ventre vers l'avant, bras tendus devant lui, jambes en l'air, grimace énorme, sans planche.\n2. SONNÉ : assis par terre, jambes écartées devant lui, bras ballants, tête penchée, yeux qui louchent.\n3. FOU RIRE ASSIS, image 1 : assis par terre, une main sur le ventre, tête renversée en arrière, bouche grande ouverte, yeux fermés.\n4. FOU RIRE ASSIS, image 2 : assis par terre, plié en avant, une main qui tape le sol, yeux fermés, bouche ouverte.\n\nLigne 2 :\n5. MAL AU DOS, image 1 : debout, courbé en avant, une main sur les reins, grimace exagérée.\n6. MAL AU DOS, image 2 : il se redresse à moitié, les deux mains sur les reins, un œil fermé.\n7. IL FILME, image 1 : debout, un téléphone tenu à l'horizontale à deux mains devant les yeux, vers la droite.\n8. IL FILME, image 2 : genoux pliés, buste penché en avant, le même téléphone tenu plus bas, un œil fermé.\n\nLe téléphone (petit rectangle noir, sans logo) n'apparaît QUE dans les poses 7 et 8. Expressions très lisibles, exagérées comme dans un dessin animé, jamais de larmes de tristesse ni de blessure.\n\nLe personnage est TOUJOURS SEUL : ne dessine jamais l'autre personnage, ni une main ou un bras qui ne soit pas à lui.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, flèche, trait de vitesse, étoile, cadre, ombre ni sol.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
+      "updated": 1798221287840,
+      "file": "p8_mal_dos.webp"
+    },
+    "p8_telephone": {
+      "label": "8 bits : il filme au téléphone",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_telephone",
+          "label": "Il filme au téléphone",
+          "row": 0,
+          "frames": 2,
+          "fps": 4,
+          "loop": true
+        }
+      ],
+      "prompt": "RÉFÉRENCE DE STYLE ET DE PERSONNAGE : l'image jointe montre « MAT, le père ». Garde exactement le même personnage (même visage, cheveux noirs, barbe grise, t-shirt noir, jean bleu, baskets blanches), les mêmes proportions, les mêmes couleurs et la même taille de pixel.\n\nGénère UNE planche de 8 poses de ce personnage : « le raté, puis le fou rire ». Vrai pixel art 8 bits, vu de côté, tourné vers la DROITE.\n\nDisposition : 2 lignes de 4 poses, dans une grille régulière. Un espace vide d'au moins une demi-largeur de personnage sépare les poses, rien ne se touche. Même taille de personnage partout, pieds alignés sur la même hauteur dans chaque ligne, sauf quand il saute. Chaque pose se reconnaît à sa silhouette seule.\n\nLigne 1 :\n1. CHUTE EN L'AIR : il tombe à plat ventre vers l'avant, bras tendus devant lui, jambes en l'air, grimace énorme, sans planche.\n2. SONNÉ : assis par terre, jambes écartées devant lui, bras ballants, tête penchée, yeux qui louchent.\n3. FOU RIRE ASSIS, image 1 : assis par terre, une main sur le ventre, tête renversée en arrière, bouche grande ouverte, yeux fermés.\n4. FOU RIRE ASSIS, image 2 : assis par terre, plié en avant, une main qui tape le sol, yeux fermés, bouche ouverte.\n\nLigne 2 :\n5. MAL AU DOS, image 1 : debout, courbé en avant, une main sur les reins, grimace exagérée.\n6. MAL AU DOS, image 2 : il se redresse à moitié, les deux mains sur les reins, un œil fermé.\n7. IL FILME, image 1 : debout, un téléphone tenu à l'horizontale à deux mains devant les yeux, vers la droite.\n8. IL FILME, image 2 : genoux pliés, buste penché en avant, le même téléphone tenu plus bas, un œil fermé.\n\nLe téléphone (petit rectangle noir, sans logo) n'apparaît QUE dans les poses 7 et 8. Expressions très lisibles, exagérées comme dans un dessin animé, jamais de larmes de tristesse ni de blessure.\n\nLe personnage est TOUJOURS SEUL : ne dessine jamais l'autre personnage, ni une main ou un bras qui ne soit pas à lui.\n\nStyle : vrai pixel art 8 bits façon vieille console : gros pixels carrés tous de la même taille, alignés sur une grille régulière, contour noir d'un pixel, 4 couleurs par zone au plus, aucun dégradé, aucun flou, aucun anticrénelage. Debout, le personnage fait environ 48 gros pixels de haut. Aucun contour blanc autour de lui.\n\nAUCUN texte, numéro, flèche, trait de vitesse, étoile, cadre, ombre ni sol.\n\nFormat : PNG à FOND TRANSPARENT (canal alpha), sans fond uni ni damier. Format paysage 1536×1024.",
+      "updated": 1798221289274,
+      "file": "p8_telephone.webp"
     }
   }
 }
