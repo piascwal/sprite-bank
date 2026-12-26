@@ -138,7 +138,9 @@
     "contest-foule",
     "contest-public",
     "contest-jury",
-    "contest-portique"
+    "contest-portique",
+    "boutique-fond",
+    "skate-coin"
   ],
   "npcs": [
     "pigeon",
