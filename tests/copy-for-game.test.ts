@@ -7,6 +7,7 @@ import {
   copyForGame,
   copyForNeeds,
   copyIconesForNeeds,
+  copyCartesForNeeds,
   copyMonde3dForNeeds,
   copyNpcsForNeeds,
   copyPropsForNeeds,
@@ -121,5 +122,14 @@ describe('copie des matières et modèles 3D', () => {
     expect(sheet.license).toBeTruthy();
     expect(existsSync(join(dest, 'herbe-c.webp'))).toBe(true);
     expect(existsSync(join(dest, 'nature.glb'))).toBe(false);
+  });
+
+  it('une carte peinte arrive entière dans son dossier, avec sa fiche', () => {
+    const dest = tmp();
+    const besoins = { game: 'g', label: 'G', common: [], cartes: ['twr-dfs-friend'] };
+    expect(copyCartesForNeeds(besoins, dest).cartes).toBe(1);
+    expect(read(join(dest, 'carte.json')).jeu).toBe('twr-dfs-friend');
+    expect(existsSync(join(dest, 'vue-0', 'loin.webp'))).toBe(true);
+    expect(copyCartesForNeeds({ ...besoins, cartes: [] }, tmp()).cartes).toBe(0);
   });
 });

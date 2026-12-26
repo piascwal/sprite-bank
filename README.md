@@ -59,6 +59,11 @@ monde3d/                     matières raccordables et modèles pour un monde en
   monde3d.json               licence, et fiche de chaque élément : nom, catégorie, fichiers, origine
   <clé>-c.webp, -n.webp      matière : couleur et relief (carte de normales OpenGL)
   nature.glb                 végétation et rochers, un modèle par nom (compression meshopt)
+cartes/                      cartes de jeu peintes d'avance (une image par morceau de carte)
+  index.json                 liste des cartes
+  <carte>/carte.json         jeu, date de cuisson, taille et pied de chaque vignette
+  <carte>/vue-<n>/           tuiles vues depuis le siège n : <x>_<y>.webp (couleur), <x>_<y>-h.webp (hauteurs), loin.webp
+  <carte>/vignettes/         bâtiments et objets détourés : <nom>.webp, <nom>-h.webp (hauteurs et étoffes d'équipe)
 games/<jeu>.json             besoins d'un jeu : poses communes, poses et accessoire de chaque style
                              (publié par le jeu lui-même, ex. `npm run needs` dans Fighting Friends)
 references/                  images de style à joindre aux prompts, et a-generer.json : les images qui manquent encore
@@ -495,6 +500,13 @@ npm run check      # images et fiches + types + lint + tests
 rochers de **Quaternius** (Stylized Nature MegaKit), tous sous licence **CC0**. Catégories : `matiere` et
 `modele`. Un jeu les demande dans ses besoins (`"monde3d": ["*"]`, des clés ou des catégories), et
 `copy-for-game.mjs` les copie à plat dans un 10e dossier.
+
+## Cartes peintes
+
+`cartes/<carte>/` contient une carte entière photographiée d'avance, avec ses bâtiments, pour qu'un jeu 2D ait le
+relief d'un monde en 3D sans rien calculer. Elle est fabriquée par le jeu (`npm run cuisson` dans
+twr-dfs-friend, à partir de `monde3d/`), jamais retouchée à la main. Un jeu la demande dans ses besoins
+(`"cartes": ["twr-dfs-friend"]`), et `copy-for-game.mjs` la copie dans un 11e dossier.
 
 ## Icônes d'interface
 
