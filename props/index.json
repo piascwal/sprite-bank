@@ -156,5 +156,12 @@
   "contest-portique",
   "fise-sol",
   "lettres-skate",
-  "point-stats"
+  "point-stats",
+  "fise-kit-rampe",
+  "fise-mur",
+  "fise-barriere",
+  "fise-portique",
+  "fise-arche",
+  "fise-drapeau",
+  "fise-kit-street"
 ]
