@@ -18,5 +18,7 @@
   avec son origine, clé ajoutée à `index.json`) ; uniquement des sources CC0 (Kenney).
 - Une matière ou un modèle 3D s'ajoute à `monde3d/` (WebP raccordable ou GLB, fiche dans `monde3d.json` avec son
   origine, clé ajoutée à `index.json`) ; uniquement des sources CC0.
+- Une carte peinte (`cartes/<jeu>/`) ne se retouche pas à la main : elle est fabriquée par l'outil du jeu
+  (`npm run cuisson` dans twr-dfs-friend), avec sa fiche `carte.json`.
 - Textes et commentaires en français.
 - Prompts d'images : toujours un PNG à fond transparent (`BACKGROUND` de `src/catalog/prompts.ts`), jamais de fond magenta, même en secours (vérifié par les tests).

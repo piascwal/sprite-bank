@@ -17,6 +17,8 @@
      catégorie connue, une origine, et son image PNG carrée de 64 px est présente (et inversement).
    - monde 3D (monde3d/) : index.json liste les clés de monde3d.json, chaque élément a un nom, une catégorie
      connue, une origine, et ses fichiers sont présents (et inversement).
+   - cartes peintes (cartes/) : index.json liste les dossiers, chacun a sa fiche carte.json (jeu, cuisson,
+     vignettes), ses vignettes et au moins une vue ; chaque tuile a sa couleur et ses hauteurs.
    Sans dépendance : node scripts/validate.mjs */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -31,6 +33,7 @@ const QUARTIERS = join(ROOT, 'quartiers');
 const ANIMATIONS = join(ROOT, 'animations');
 const ICONES = join(ROOT, 'icones');
 const MONDE3D = join(ROOT, 'monde3d');
+const CARTES = join(ROOT, 'cartes');
 /** Images acceptées dans un dossier de personnage. */
 const IMAGE = /\.(webp|png|jpe?g)$/i;
 /** Au-delà, une image est probablement restée en grand format par erreur (octets). */
@@ -462,6 +465,41 @@ function checkMonde3d() {
 }
 
 if (existsSync(MONDE3D)) checkMonde3d();
+
+/** Une vue d'une carte : la vue d'ensemble, et pour chaque tuile sa couleur et ses hauteurs. */
+function checkVue(id, vue) {
+  const files = new Set(readdirSync(join(CARTES, id, vue)));
+  if (!files.delete('loin.webp')) errors.push(`carte ${id} : ${vue}/loin.webp absent`);
+  for (const name of files) {
+    const [, tuile, h] = /^(-?\d+_-?\d+)(-h)?\.webp$/.exec(name) ?? [];
+    if (!tuile) errors.push(`carte ${id} : fichier inattendu : ${vue}/${name}`);
+    else if (!files.has(h ? `${tuile}.webp` : `${tuile}-h.webp`))
+      errors.push(`carte ${id} : il manque la jumelle de ${vue}/${name}`);
+  }
+  return files.size / 2;
+}
+
+function checkCartes() {
+  const ids = readJson(join(CARTES, 'index.json')) ?? [];
+  for (const name of readdirSync(CARTES))
+    if (name !== 'index.json' && !ids.includes(name)) errors.push(`cartes : ${name} absent de index.json`);
+  for (const id of ids) {
+    const card = readJson(join(CARTES, id, 'carte.json'));
+    if (!card?.jeu || !card.cuisson || !card.vignettes) {
+      errors.push(`carte ${id} : carte.json mal formé`);
+      continue;
+    }
+    for (const nom of Object.keys(card.vignettes))
+      if (!existsSync(join(CARTES, id, 'vignettes', `${nom}.webp`)))
+        errors.push(`carte ${id} : vignette absente : ${nom}`);
+    const vues = readdirSync(join(CARTES, id)).filter((d) => d.startsWith('vue-'));
+    if (!vues.length) errors.push(`carte ${id} : aucune vue`);
+    const tuiles = vues.reduce((n, v) => n + checkVue(id, v), 0);
+    console.log(`carte ${id} : ${vues.length} vues, ${tuiles} tuiles`);
+  }
+}
+
+if (existsSync(CARTES)) checkCartes();
 
 for (const w of warnings) console.warn(`⚠ ${w}`);
 if (errors.length) {

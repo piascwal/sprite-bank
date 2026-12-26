@@ -47,6 +47,8 @@ export interface GameNeeds {
   icones?: string[];
   /** Matières et modèles 3D (monde3d/) : clés, catégories, ou « * ». */
   monde3d?: string[];
+  /** Cartes peintes d'avance (cartes/) : identifiants, ou « * ». */
+  cartes?: string[];
 }
 
 /** Apparence du pantin (mannequin guide, et vignette d'un personnage sans image). */
