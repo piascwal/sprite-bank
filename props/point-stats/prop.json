@@ -1,0 +1,11 @@
+{
+  "id": "point-stats",
+  "name": "Point de stats : roue de skate verte à flèche",
+  "category": "bonus",
+  "width": 13,
+  "files": [
+    "roue.png"
+  ],
+  "source": "IA (Mathieu, 26/12/2026), image de style references/skate-aventure-style.png ; remise sur sa grille de pixels et découpée par outils/missions_images.py ; prompt : prompts/missions/1-lettres-et-jeton.txt du projet",
+  "note": "Même taille de pixel que lettres-skate ; le prompt est rangé avec elles."
+}

@@ -139,7 +139,9 @@
     "contest-foule",
     "contest-public",
     "contest-jury",
-    "contest-portique"
+    "contest-portique",
+    "lettres-skate",
+    "point-stats"
   ],
   "npcs": [
     "pigeon",
