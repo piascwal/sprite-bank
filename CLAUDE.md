@@ -16,5 +16,7 @@
   `animations/<perso>/` avec leur fiche `animations.json`.
 - Une nouvelle icône d'interface s'ajoute à `icones/` (PNG 64 px blanc sur transparent, fiche dans `icones.json`
   avec son origine, clé ajoutée à `index.json`) ; uniquement des sources CC0 (Kenney).
+- Une matière ou un modèle 3D s'ajoute à `monde3d/` (WebP raccordable ou GLB, fiche dans `monde3d.json` avec son
+  origine, clé ajoutée à `index.json`) ; uniquement des sources CC0.
 - Textes et commentaires en français.
 - Prompts d'images : toujours un PNG à fond transparent (`BACKGROUND` de `src/catalog/prompts.ts`), jamais de fond magenta, même en secours (vérifié par les tests).

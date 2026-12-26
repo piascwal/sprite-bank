@@ -15,6 +15,8 @@
      sol), et l'image a exactement la taille de sa grille.
    - icônes d'interface (icones/) : index.json liste les clés de icones.json, chaque icône a un nom, une
      catégorie connue, une origine, et son image PNG carrée de 64 px est présente (et inversement).
+   - monde 3D (monde3d/) : index.json liste les clés de monde3d.json, chaque élément a un nom, une catégorie
+     connue, une origine, et ses fichiers sont présents (et inversement).
    Sans dépendance : node scripts/validate.mjs */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -28,6 +30,7 @@ const MONDE = join(ROOT, 'monde-multimon');
 const QUARTIERS = join(ROOT, 'quartiers');
 const ANIMATIONS = join(ROOT, 'animations');
 const ICONES = join(ROOT, 'icones');
+const MONDE3D = join(ROOT, 'monde3d');
 /** Images acceptées dans un dossier de personnage. */
 const IMAGE = /\.(webp|png|jpe?g)$/i;
 /** Au-delà, une image est probablement restée en grand format par erreur (octets). */
@@ -431,6 +434,34 @@ function checkIcones() {
 }
 
 if (existsSync(ICONES)) checkIcones();
+
+/** Catégories du monde 3D : matières raccordables et modèles. */
+const MONDE3D_CATEGORIES = ['matiere', 'modele'];
+
+function checkMonde3d() {
+  const keys = readJson(join(MONDE3D, 'index.json'));
+  const sheet = readJson(join(MONDE3D, 'monde3d.json'));
+  if (!Array.isArray(keys) || !sheet?.elements)
+    return errors.push('monde3d : index.json ou monde3d.json mal formé');
+  if (!sheet.license) errors.push('monde3d : licence manquante dans monde3d.json');
+  if (keys.join() !== Object.keys(sheet.elements).join())
+    errors.push('monde3d : index.json doit lister les clés de monde3d.json, dans le même ordre');
+  const cited = new Set(['index.json', 'monde3d.json']);
+  for (const [key, e] of Object.entries(sheet.elements)) {
+    if (!e.name || !e.source) errors.push(`monde3d ${key} : nom ou origine manquant`);
+    if (!MONDE3D_CATEGORIES.includes(e.category)) errors.push(`monde3d ${key} : catégorie inconnue`);
+    if (!e.files?.length) errors.push(`monde3d ${key} : aucun fichier`);
+    for (const name of e.files ?? []) {
+      cited.add(name);
+      if (!existsSync(join(MONDE3D, name))) errors.push(`monde3d ${key} : fichier absent : ${name}`);
+    }
+  }
+  for (const name of readdirSync(MONDE3D))
+    if (!cited.has(name)) warnings.push(`monde3d : fichier non cité dans monde3d.json : ${name}`);
+  console.log(`monde3d : ${keys.length} éléments`);
+}
+
+if (existsSync(MONDE3D)) checkMonde3d();
 
 for (const w of warnings) console.warn(`⚠ ${w}`);
 if (errors.length) {

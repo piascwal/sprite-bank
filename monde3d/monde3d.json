@@ -1,0 +1,76 @@
+{
+  "license": "CC0 1.0 (domaine public) : https://creativecommons.org/publicdomain/zero/1.0/",
+  "style": "matières réalistes raccordables (couleur + relief OpenGL) et modèles stylisés, pour un monde en vraie 3D",
+  "elements": {
+    "herbe": {
+      "name": "Herbe et terre",
+      "category": "matiere",
+      "files": ["herbe-c.webp", "herbe-n.webp"],
+      "source": {
+        "author": "Poly Haven",
+        "asset": "rocky_terrain_02",
+        "url": "https://polyhaven.com/a/rocky_terrain_02"
+      }
+    },
+    "sousbois": {
+      "name": "Sous-bois sableux",
+      "category": "matiere",
+      "files": ["sousbois-c.webp", "sousbois-n.webp"],
+      "source": {
+        "author": "Poly Haven",
+        "asset": "coast_sand_rocks_02",
+        "url": "https://polyhaven.com/a/coast_sand_rocks_02"
+      }
+    },
+    "sentier": {
+      "name": "Sentier de forêt",
+      "category": "matiere",
+      "files": ["sentier-c.webp", "sentier-n.webp"],
+      "source": {
+        "author": "Poly Haven",
+        "asset": "forest_ground_04",
+        "url": "https://polyhaven.com/a/forest_ground_04"
+      }
+    },
+    "dalles": {
+      "name": "Dallage de pierre",
+      "category": "matiere",
+      "files": ["dalles-c.webp", "dalles-n.webp"],
+      "source": {
+        "author": "Poly Haven",
+        "asset": "monastery_stone_floor",
+        "url": "https://polyhaven.com/a/monastery_stone_floor"
+      }
+    },
+    "roche": {
+      "name": "Roche",
+      "category": "matiere",
+      "files": ["roche-c.webp", "roche-n.webp"],
+      "source": {
+        "author": "Poly Haven",
+        "asset": "dry_riverbed_rock",
+        "url": "https://polyhaven.com/a/dry_riverbed_rock"
+      }
+    },
+    "mur": {
+      "name": "Mur de pierre",
+      "category": "matiere",
+      "files": ["mur-c.webp", "mur-n.webp"],
+      "source": {
+        "author": "Poly Haven",
+        "asset": "japanese_stone_wall",
+        "url": "https://polyhaven.com/a/japanese_stone_wall"
+      }
+    },
+    "nature": {
+      "name": "Arbres, buissons, herbes, fleurs et rochers",
+      "category": "modele",
+      "files": ["nature.glb"],
+      "source": {
+        "author": "Quaternius",
+        "asset": "Stylized Nature MegaKit (standard)",
+        "url": "https://quaternius.com"
+      }
+    }
+  }
+}

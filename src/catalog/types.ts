@@ -45,6 +45,8 @@ export interface GameNeeds {
   quartiers?: string[];
   /** Icônes d'interface (icones/) : clés, catégories, ou « * ». */
   icones?: string[];
+  /** Matières et modèles 3D (monde3d/) : clés, catégories, ou « * ». */
+  monde3d?: string[];
 }
 
 /** Apparence du pantin (mannequin guide, et vignette d'un personnage sans image). */
