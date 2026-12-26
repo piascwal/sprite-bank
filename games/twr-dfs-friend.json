@@ -4,5 +4,6 @@
   "common": ["idle", "portrait"],
   "animations": ["iso_marche", "iso_actions", "iso_course", "iso_capacites"],
   "quartiers": ["*"],
-  "icones": ["*"]
+  "icones": ["*"],
+  "monde3d": ["*"]
 }

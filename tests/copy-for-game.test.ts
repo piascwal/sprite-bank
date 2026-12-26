@@ -7,6 +7,7 @@ import {
   copyForGame,
   copyForNeeds,
   copyIconesForNeeds,
+  copyMonde3dForNeeds,
   copyNpcsForNeeds,
   copyPropsForNeeds,
   npcFiles,
@@ -106,5 +107,19 @@ describe('copie pour un jeu', () => {
     const dest = tmp();
     expect(copyIconesForNeeds({ game: 'g', label: 'G', common: [] }, dest).icones).toBe(0);
     expect(read(join(dest, 'index.json'))).toEqual([]);
+  });
+});
+
+describe('copie des matières et modèles 3D', () => {
+  it('un jeu en 3D reçoit les matières et modèles demandés, à plat, avec leur licence', () => {
+    const dest = tmp();
+    const besoins = { game: 'g', label: 'G', common: [], monde3d: ['matiere'] };
+    const { elements, copied } = copyMonde3dForNeeds(besoins, dest);
+    const sheet = read(join(dest, 'monde3d.json'));
+    expect(elements).toBeGreaterThan(0);
+    expect(copied).toBe(elements * 2);
+    expect(sheet.license).toBeTruthy();
+    expect(existsSync(join(dest, 'herbe-c.webp'))).toBe(true);
+    expect(existsSync(join(dest, 'nature.glb'))).toBe(false);
   });
 });

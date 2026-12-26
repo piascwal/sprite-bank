@@ -54,6 +54,11 @@ icones/                      icônes d'interface (HUD) : Kenney, CC0, blanc sur 
   index.json                 liste des clés (une clé = un fichier <clé>.png)
   icones.json                licence, et fiche de chaque icône : nom, catégorie, image, origine (pack Kenney)
   <clé>.png                  l'icône, à teinter dans le jeu
+monde3d/                     matières raccordables et modèles pour un monde en vraie 3D (CC0)
+  index.json                 liste des clés
+  monde3d.json               licence, et fiche de chaque élément : nom, catégorie, fichiers, origine
+  <clé>-c.webp, -n.webp      matière : couleur et relief (carte de normales OpenGL)
+  nature.glb                 végétation et rochers, un modèle par nom (compression meshopt)
 games/<jeu>.json             besoins d'un jeu : poses communes, poses et accessoire de chaque style
                              (publié par le jeu lui-même, ex. `npm run needs` dans Fighting Friends)
 references/                  images de style à joindre aux prompts, et a-generer.json : les images qui manquent encore
@@ -483,6 +488,13 @@ npm install
 npm run dev        # atelier sur http://localhost:5173 (lit characters/ et games/ directement)
 npm run check      # images et fiches + types + lint + tests
 ```
+
+## Monde 3D
+
+`monde3d/` sert les jeux en vraie 3D (three.js) : matières de sol et de mur de **Poly Haven**, végétation et
+rochers de **Quaternius** (Stylized Nature MegaKit), tous sous licence **CC0**. Catégories : `matiere` et
+`modele`. Un jeu les demande dans ses besoins (`"monde3d": ["*"]`, des clés ou des catégories), et
+`copy-for-game.mjs` les copie à plat dans un 10e dossier.
 
 ## Icônes d'interface
 
