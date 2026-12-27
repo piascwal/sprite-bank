@@ -505,7 +505,9 @@ rochers de **Quaternius** (Stylized Nature MegaKit), tous sous licence **CC0**. 
 
 `cartes/<carte>/` contient une carte entière photographiée d'avance, avec ses bâtiments, pour qu'un jeu 2D ait le
 relief d'un monde en 3D sans rien calculer. Elle est fabriquée par le jeu (`npm run cuisson` dans
-twr-dfs-friend, à partir de `monde3d/`), jamais retouchée à la main. Un jeu la demande dans ses besoins
+twr-dfs-friend, à partir de `monde3d/`), jamais retouchée à la main. Son dossier
+`creatures/` range les planches animées des créatures sculptées avec elle (dragon, loups, araignées…), décrites dans
+`carte.json`. Un jeu la demande dans ses besoins
 (`"cartes": ["twr-dfs-friend"]`), et `copy-for-game.mjs` la copie dans un 11e dossier.
 
 ## Icônes d'interface

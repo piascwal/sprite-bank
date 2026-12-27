@@ -492,6 +492,9 @@ function checkCartes() {
     for (const nom of Object.keys(card.vignettes))
       if (!existsSync(join(CARTES, id, 'vignettes', `${nom}.webp`)))
         errors.push(`carte ${id} : vignette absente : ${nom}`);
+    for (const nom of Object.keys(card.creatures ?? {}))
+      if (!existsSync(join(CARTES, id, 'creatures', `${nom}.webp`)))
+        errors.push(`carte ${id} : créature absente : ${nom}`);
     const vues = readdirSync(join(CARTES, id)).filter((d) => d.startsWith('vue-'));
     if (!vues.length) errors.push(`carte ${id} : aucune vue`);
     const tuiles = vues.reduce((n, v) => n + checkVue(id, v), 0);
