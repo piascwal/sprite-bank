@@ -1,6 +1,6 @@
 {
   "jeu": "twr-dfs-friend",
-  "cuisson": "2026-12-27T09:04",
+  "cuisson": "2026-12-27T09:22",
   "vignettes": {
     "tour": {
       "largeur": 6.7,
@@ -624,6 +624,159 @@
       "pied": [
         2.0999999999999996,
         1.1999999999999993
+      ]
+    },
+    "fontaine": {
+      "largeur": 4.6,
+      "hauteur": 3.7,
+      "pied": [
+        2.0999999999999996,
+        1.5
+      ]
+    },
+    "fontaine-vide": {
+      "largeur": 4.6,
+      "hauteur": 3.6,
+      "pied": [
+        2.0999999999999996,
+        1.5
+      ]
+    }
+  },
+  "creatures": {
+    "loup": {
+      "cote": 4.6,
+      "pied": 1.4,
+      "parLigne": 5,
+      "animations": [
+        {
+          "nom": "Repos",
+          "images": 6,
+          "fps": 5
+        },
+        {
+          "nom": "Marche",
+          "images": 8,
+          "fps": 11
+        },
+        {
+          "nom": "Attaque",
+          "images": 6,
+          "fps": 12
+        },
+        {
+          "nom": "KO",
+          "images": 5,
+          "fps": 8
+        }
+      ]
+    },
+    "araignee": {
+      "cote": 5,
+      "pied": 1.75,
+      "parLigne": 5,
+      "animations": [
+        {
+          "nom": "Repos",
+          "images": 6,
+          "fps": 5
+        },
+        {
+          "nom": "Marche",
+          "images": 8,
+          "fps": 11
+        },
+        {
+          "nom": "Attaque",
+          "images": 6,
+          "fps": 12
+        },
+        {
+          "nom": "KO",
+          "images": 5,
+          "fps": 8
+        }
+      ]
+    },
+    "brute": {
+      "cote": 6,
+      "pied": 1.5,
+      "parLigne": 5,
+      "animations": [
+        {
+          "nom": "Repos",
+          "images": 6,
+          "fps": 5
+        },
+        {
+          "nom": "Marche",
+          "images": 8,
+          "fps": 11
+        },
+        {
+          "nom": "Attaque",
+          "images": 6,
+          "fps": 12
+        },
+        {
+          "nom": "KO",
+          "images": 5,
+          "fps": 8
+        }
+      ]
+    },
+    "dragon": {
+      "cote": 10.4,
+      "pied": 2.7,
+      "parLigne": 5,
+      "animations": [
+        {
+          "nom": "Repos",
+          "images": 6,
+          "fps": 5
+        },
+        {
+          "nom": "Marche",
+          "images": 8,
+          "fps": 11
+        },
+        {
+          "nom": "Attaque",
+          "images": 6,
+          "fps": 12
+        },
+        {
+          "nom": "KO",
+          "images": 5,
+          "fps": 8
+        }
+      ]
+    },
+    "dragonnet": {
+      "cote": 5.7,
+      "pied": 1.5,
+      "parLigne": 5,
+      "animations": [
+        {
+          "nom": "Repos",
+          "images": 6,
+          "fps": 5
+        },
+        {
+          "nom": "Marche",
+          "images": 8,
+          "fps": 11
+        },
+        {
+          "nom": "Attaque",
+          "images": 6,
+          "fps": 12
+        },
+        {
+          "nom": "KO",
+          "images": 5,
+          "fps": 8
+        }
       ]
     }
   }
