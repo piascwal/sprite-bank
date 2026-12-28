@@ -64,6 +64,7 @@ cartes/                      cartes de jeu peintes d'avance (une image par morce
   <carte>/carte.json         jeu, date de cuisson, taille et pied de chaque vignette
   <carte>/vue-<n>/           tuiles vues depuis le siège n : <x>_<y>.webp (couleur), <x>_<y>-h.webp (hauteurs), loin.webp
   <carte>/vignettes/         bâtiments et objets détourés : <nom>.webp, <nom>-h.webp (hauteurs et étoffes d'équipe)
+  <carte>/icone/             icône de l'application du jeu, en PNG (écran d'accueil du téléphone)
 games/<jeu>.json             besoins d'un jeu : poses communes, poses et accessoire de chaque style
                              (publié par le jeu lui-même, ex. `npm run needs` dans Fighting Friends)
 references/                  images de style à joindre aux prompts, et a-generer.json : les images qui manquent encore
@@ -507,7 +508,7 @@ rochers de **Quaternius** (Stylized Nature MegaKit), tous sous licence **CC0**. 
 relief d'un monde en 3D sans rien calculer. Elle est fabriquée par le jeu (`npm run cuisson` dans
 twr-dfs-friend, à partir de `monde3d/`), jamais retouchée à la main. Son dossier
 `creatures/` range les planches animées des créatures sculptées avec elle (dragon, loups, araignées…), décrites dans
-`carte.json`. Un jeu la demande dans ses besoins
+`carte.json`, et `icone/` l'icône de l'application du jeu. Un jeu la demande dans ses besoins
 (`"cartes": ["twr-dfs-friend"]`), et `copy-for-game.mjs` la copie dans un 11e dossier.
 
 ## Icônes d'interface
