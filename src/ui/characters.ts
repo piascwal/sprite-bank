@@ -53,9 +53,7 @@ export const CHARACTERS_HTML = `
     <div class="scroll">
       ${HOME_HTML}
       ${BULK_HTML}
-      <div id="chSheetView" class="hidden">
-      <div class="row" id="chTop"><button class="nav sm alt" id="chHomeBtn">◀ HÉROS</button><span id="chFace"></span><b id="chTitle"></b></div>
-      ${TENUES_HTML}
+      <!-- hors de la fiche : en création, seul ce formulaire reste affiché -->
       <div class="hidden" id="chNew">
         <h3>NOUVEAU PERSONNAGE</h3>
         <div class="row">
@@ -68,6 +66,9 @@ export const CHARACTERS_HTML = `
           <button class="nav sm alt" id="newCancel">ANNULER</button>
         </div>
       </div>
+      <div id="chSheetView" class="hidden">
+      <div class="row" id="chTop"><button class="nav sm alt" id="chHomeBtn">◀ HÉROS</button><span id="chFace"></span><b id="chTitle"></b></div>
+      ${TENUES_HTML}
       ${PANES_HTML}
       <div id="paneSprites">
       <div class="row" id="chEdit">
