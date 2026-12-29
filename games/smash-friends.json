@@ -49,7 +49,8 @@
     "padel": { "label": "Padel", "poses": ["sp_racket_drive", "sp_racket_smash", "pj_padel_ball"] },
     "yogi": { "label": "Yogi", "poses": ["sp_levitate", "sp_mudra", "pj_mandala", "pj_spirit"] },
     "drunken": { "label": "Poing ivre", "poses": ["sp_sway", "sp_lob_throw", "pj_bottle", "sp_spin_kick"] },
-    "lazy": { "label": "Flemmard", "poses": ["sp_ball_kick", "sp_nonchalant"] }
+    "lazy": { "label": "Flemmard", "poses": ["sp_ball_kick", "sp_nonchalant"] },
+    "chain": { "label": "Enchaîneur", "poses": ["sp_dash_punch", "sp_flip_kick", "sp_palm_strike"] }
   },
   "props": [
     "caisse",
