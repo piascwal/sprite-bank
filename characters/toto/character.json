@@ -7,14 +7,145 @@
   "title": "Nouveau challenger",
   "quote": "À qui le tour ?",
   "files": {
-    "idle": "idle.webp"
+    "idle": "idle.webp",
+    "walk1": "walk1.webp",
+    "walk2": "walk2.webp",
+    "crouch": "crouch.webp",
+    "jump": "jump.webp",
+    "block": "block.webp",
+    "crouch_block": "crouch_block.webp",
+    "uppercut": "uppercut.webp",
+    "jump_punch": "jump_punch.webp",
+    "jump_kick": "jump_kick.webp",
+    "super": "super.webp",
+    "hit": "hit.webp",
+    "fall": "fall.webp",
+    "punch_light": "punch_light.webp",
+    "punch_heavy": "punch_heavy.webp",
+    "kick_light": "kick_light.webp",
+    "kick_heavy": "kick_heavy.webp",
+    "crouch_punch": "crouch_punch.webp",
+    "crouch_kick": "crouch_kick.webp"
   },
   "adjust": {
     "idle": {
       "s": 1,
+      "dx": 6,
+      "dy": 0
+    },
+    "walk1": {
+      "s": 1,
+      "dx": 6,
+      "dy": 0
+    },
+    "walk2": {
+      "s": 1,
+      "dx": 12,
+      "dy": 0
+    },
+    "crouch": {
+      "s": 1.16,
+      "dx": 39,
+      "dy": 0
+    },
+    "jump": {
+      "s": 1.01,
+      "dx": 7,
+      "dy": 0
+    },
+    "block": {
+      "s": 0.98,
       "dx": 0,
+      "dy": 0
+    },
+    "crouch_block": {
+      "s": 1.01,
+      "dx": 27,
+      "dy": 0
+    },
+    "uppercut": {
+      "s": 0.97,
+      "dx": -13,
+      "dy": 0
+    },
+    "jump_punch": {
+      "s": 0.97,
+      "dx": 17,
+      "dy": 0
+    },
+    "jump_kick": {
+      "s": 0.92,
+      "dx": 6,
+      "dy": 0
+    },
+    "super": {
+      "s": 0.95,
+      "dx": 0,
+      "dy": 0
+    },
+    "hit": {
+      "s": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    "fall": {
+      "s": 0.98,
+      "dx": 6,
+      "dy": 0
+    },
+    "punch_light": {
+      "s": 1,
+      "dx": 0,
+      "dy": 0
+    },
+    "punch_heavy": {
+      "s": 0.95,
+      "dx": 0,
+      "dy": 0
+    },
+    "kick_light": {
+      "s": 0.99,
+      "dx": 7,
+      "dy": 0
+    },
+    "kick_heavy": {
+      "s": 0.97,
+      "dx": 0,
+      "dy": 0
+    },
+    "crouch_punch": {
+      "s": 1.16,
+      "dx": 43,
+      "dy": 0
+    },
+    "crouch_kick": {
+      "s": 1.26,
+      "dx": -35,
       "dy": 0
     }
   },
-  "updated": 1798557225072
+  "updated": 1798564405680,
+  "changes": {
+    "images": [
+      "walk1",
+      "walk2",
+      "crouch",
+      "jump",
+      "block",
+      "crouch_block",
+      "uppercut",
+      "jump_punch",
+      "jump_kick",
+      "super",
+      "hit",
+      "fall",
+      "punch_light",
+      "punch_heavy",
+      "kick_light",
+      "kick_heavy",
+      "crouch_punch",
+      "crouch_kick"
+    ],
+    "adjust": []
+  }
 }
