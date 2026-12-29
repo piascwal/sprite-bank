@@ -354,3 +354,15 @@ body.withSub #ui .screen {
   background: #3a2a0a33;
   box-shadow: inset 4px 0 0 var(--y);
 }
+
+/* Planches de poses : les boutons passent sous la liste des poses */
+#psSheet .bkItem {
+  grid-template-columns: auto 1fr;
+}
+#psSheet .bkItem small {
+  display: block;
+}
+#psSheet .anActs {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
+}

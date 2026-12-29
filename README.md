@@ -352,6 +352,15 @@ image de garde 32 bits, d'après une photo et un héros existant comme modèle d
 option), puis la posture de base de chaque autre look (8 bits, 16 bits, isométrique), d'après sa nouvelle
 image de garde et la même planche faite pour le modèle (**MODÈLE** la copie). Voir `src/catalog/hero-start.ts`.
 
+### Planches de poses
+
+Onglet Sprites, bouton **PLANCHES DE POSES** : les poses fixes qui manquent au héros (filtrées par le jeu choisi) sont
+regroupées par planches de 6 au plus (2 lignes de 3), une planche « corps » et une « grosse tête » à part ; décor,
+portrait, effets et animal gardent leur prompt d'une image (`src/catalog/pose-sheet.ts`). Une génération par planche :
+on joint l'image de garde au prompt, on importe la planche, l'atelier la redécoupe (`findFrames`) et range chaque image
+dans sa pose, exactement comme un import seul. Si le nombre d'images trouvées ne colle pas, rien n'est importé.
+Le format des poses ne change pas : les jeux reçoivent toujours une image par pose.
+
 ### Jeu choisi, prompt de référence, coller
 
 Le jeu choisi en haut de l'accueil filtre la fiche du héros : seulement ses planches (bandeau avec

@@ -35,13 +35,13 @@ import {
 } from './pose-modal';
 import { BULK_HTML, initBulkExport, openBulkExport } from './bulk-export';
 import { initCreation, refreshCreation } from './creation-prompt';
+import { POSE_SHEET_HTML, initPoseSheets, openPoseSheets } from './pose-sheet';
 import { START_HTML, initStart, openStart, renderStart } from './hero-start';
 import { ANIMS_HTML, hideAnimations, initAnimations } from './animations';
 import { HOME_HTML, initHome, renderHome } from './heroes-home';
 import { HERO_ATTAQUES, HERO_QUARTIER } from './quartiers';
 import { PANES_HTML, initPanes, showPane, updatePanes } from './char-panes';
-import { wantedPoses } from '../catalog/game-needs';
-import { chosenGame } from './heroes-home';
+import { chosenGame, shownPoses } from './heroes-home';
 import { TENUES_HTML, chosenTenue, initTenues, showTenues } from './tenues';
 
 const SIZE_OPTIONS = SIZES.map(
@@ -81,8 +81,10 @@ export const CHARACTERS_HTML = `
       </div>
       <div id="styleNote"></div>
       <div id="chInfo"></div>
+      ${POSE_SHEET_HTML}
       <div class="row">
-        <button class="nav sm" id="chCopyAll">COPIER TOUS LES PROMPTS MANQUANTS</button>
+        <button class="nav sm" id="chPoseSheets">PLANCHES DE POSES</button>
+        <button class="nav sm alt" id="chCopyAll">COPIER TOUS LES PROMPTS MANQUANTS</button>
         <button class="nav sm hidden" id="chSend">EXPORTER LES CHANGEMENTS</button>
         <button class="nav sm alt" id="chZip">EXPORTER .ZIP</button>
         <label class="chk"><input type="checkbox" id="chMiss"> Manquants seulement</label>
@@ -204,10 +206,8 @@ function refresh(): void {
     return;
   }
 
-  // le jeu choisi en haut de l'accueil : seulement les poses qu'il demande
   const game = chosenGame();
-  const asked = game && new Set(wantedPoses(char.styleId, game));
-  const poses = spritePosesFor(char).filter((p) => !asked || asked.has(p.key) || p.key === 'idle');
+  const poses = shownPoses(char);
   const provided = poses.filter((p) => hasSprite(char.id, p.key)).length;
   const display = hasSprite(char.id, 'idle')
     ? 'Ce personnage est affiché avec <b>tes images</b>.'
@@ -406,6 +406,22 @@ export function openCharacters(back?: () => void): void {
   showView(false);
 }
 
+/** Les aides à la génération : départ d'un héros, planches de poses. */
+function initGuides(): void {
+  initStart(refresh);
+  on('#chStartBtn', () => openStart(selected()));
+  initPoseSheets(refresh);
+  on('#chPoseSheets', () => {
+    const char = selected();
+    openPoseSheets(
+      char,
+      shownPoses(char)
+        .filter((p) => p.key !== 'idle' && !hasSprite(char.id, p.key))
+        .map((p) => p.key),
+    );
+  });
+}
+
 export function initCharacters(onBack: () => void): void {
   defaultBack = onBack;
   initPoseModal();
@@ -426,8 +442,7 @@ export function initCharacters(onBack: () => void): void {
     setCreating(false);
   });
   initCreation();
-  initStart(refresh);
-  on('#chStartBtn', () => openStart(selected()));
+  initGuides();
   on(
     '#edStyle',
     (e) => {
