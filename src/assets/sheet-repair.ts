@@ -234,7 +234,7 @@ const total = (a: Float32Array): number => a.reduce((sum, v) => sum + v, 0);
 const distance = (a: Float32Array, b: Float32Array): number =>
   a.reduce((sum, v, i) => sum + Math.abs(v - b[i]!), 0);
 
-/** Repère les images tournées du mauvais côté par rapport aux autres images de la ligne. */
+/** Repère les images tournées du mauvais côté par rapport aux autres images de la même animation. */
 export function markFlipped(rgba: ArrayLike<number>, w: number, frames: Frame[]): number {
   if (frames.length < 3) return 0;
   const half = Math.max(...frames.map((f) => Math.max(f.cx - f.x0, f.x1 - f.cx)));
