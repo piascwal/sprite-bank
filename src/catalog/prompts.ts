@@ -52,7 +52,7 @@ export function poseDescription(key: SpriteKey): string {
  * existe, sinon la pose commune suivie de la façon de tenir l'accessoire. Les images de coups spéciaux
  * décrivent déjà l'accessoire ; le portrait n'en a pas besoin.
  */
-function styledDescription(style: GameStyle, key: SpriteKey): string {
+export function styledDescription(style: GameStyle, key: SpriteKey): string {
   const gear = style.gear;
   const spec = SPRITE_BY_KEY[key];
   if (!gear || isSpecialKey(key) || spec.portrait) return poseDescription(key);

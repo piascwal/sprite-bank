@@ -8,7 +8,8 @@ import { escapeHtml } from '../core/text';
 import { sheetsFor } from '../catalog/anim-sheets';
 import { heroGames, wantedPoses, wantsElement, wantsSheet } from '../catalog/game-needs';
 import { roster } from '../catalog/roster';
-import { SPRITE_BY_KEY } from '../catalog/sprite-poses';
+import { SPRITE_BY_KEY, type SpritePoseSpec } from '../catalog/sprite-poses';
+import { spritePosesFor } from '../catalog/prompts';
 import type { Character, GameNeeds } from '../catalog/types';
 import { sheetTodo } from '../assets/redo-list';
 import { animCounts, hasSheet, preloadAnimations } from './animations';
@@ -117,4 +118,11 @@ export function initHome(open: (id: string) => void): void {
     },
     'change',
   );
+}
+
+/** Les poses de la fiche : celles du jeu choisi en haut de l'accueil (l'image de garde toujours). */
+export function shownPoses(char: Character): SpritePoseSpec[] {
+  const game = chosenGame();
+  const asked = game && new Set(wantedPoses(char.styleId, game));
+  return spritePosesFor(char).filter((p) => !asked || asked.has(p.key) || p.key === 'idle');
 }
