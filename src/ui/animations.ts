@@ -134,6 +134,12 @@ function sheetSource(id: string, sheetId: string): { src: string; entry: SheetEn
   return entry ? { src: `${DIR}${id}/${entry.file}`, entry, local: false } : null;
 }
 
+/** L'image d'une planche dans la banque (pour la donner en modèle à un autre héros), ou null. */
+export async function bankSheetUrl(id: string, sheetId: string): Promise<string | null> {
+  const entry = (await loadBank(id))?.sheets[sheetId];
+  return entry ? `${DIR}${id}/${entry.file}` : null;
+}
+
 export const hasSheet = (id: string, sheetId: string): boolean =>
   importedSheets(id).has(sheetId) || !!bank.get(id)?.sheets[sheetId];
 

@@ -34,7 +34,8 @@ import {
   openPoseModal,
 } from './pose-modal';
 import { BULK_HTML, initBulkExport, openBulkExport } from './bulk-export';
-import { CREATION_HTML, initCreation, refreshCreation } from './creation-prompt';
+import { initCreation, refreshCreation } from './creation-prompt';
+import { START_HTML, initStart, openStart, renderStart } from './hero-start';
 import { ANIMS_HTML, hideAnimations, initAnimations } from './animations';
 import { HOME_HTML, initHome, renderHome } from './heroes-home';
 import { HERO_ATTAQUES, HERO_QUARTIER } from './quartiers';
@@ -67,8 +68,9 @@ export const CHARACTERS_HTML = `
         </div>
       </div>
       <div id="chSheetView" class="hidden">
-      <div class="row" id="chTop"><button class="nav sm alt" id="chHomeBtn">◀ HÉROS</button><span id="chFace"></span><b id="chTitle"></b></div>
+      <div class="row" id="chTop"><button class="nav sm alt" id="chHomeBtn">◀ HÉROS</button><span id="chFace"></span><b id="chTitle"></b><button class="nav sm alt" id="chStartBtn">DÉPART</button></div>
       ${TENUES_HTML}
+      ${START_HTML}
       ${PANES_HTML}
       <div id="paneSprites">
       <div class="row" id="chEdit">
@@ -79,7 +81,6 @@ export const CHARACTERS_HTML = `
       </div>
       <div id="styleNote"></div>
       <div id="chInfo"></div>
-      ${CREATION_HTML}
       <div class="row">
         <button class="nav sm" id="chCopyAll">COPIER TOUS LES PROMPTS MANQUANTS</button>
         <button class="nav sm hidden" id="chSend">EXPORTER LES CHANGEMENTS</button>
@@ -206,7 +207,7 @@ function refresh(): void {
   // le jeu choisi en haut de l'accueil : seulement les poses qu'il demande
   const game = chosenGame();
   const asked = game && new Set(wantedPoses(char.styleId, game));
-  const poses = spritePosesFor(char).filter((p) => !asked || asked.has(p.key));
+  const poses = spritePosesFor(char).filter((p) => !asked || asked.has(p.key) || p.key === 'idle');
   const provided = poses.filter((p) => hasSprite(char.id, p.key)).length;
   const display = hasSprite(char.id, 'idle')
     ? 'Ce personnage est affiché avec <b>tes images</b>.'
@@ -216,6 +217,7 @@ function refresh(): void {
     `<b>${provided} / ${poses.length}</b> sprites${game ? ` demandés par <b>${escapeHtml(game.label)}</b>` : ''}. ${display}${gamesHtml(char)}${changesHtml(char)}`;
   $('#chSend').classList.toggle('hidden', !hasRepoLayer(char.id));
   refreshCreation(char);
+  renderStart(char);
 
   const grid = $('#chGrid');
   grid.innerHTML = '';
@@ -424,6 +426,8 @@ export function initCharacters(onBack: () => void): void {
     setCreating(false);
   });
   initCreation();
+  initStart(refresh);
+  on('#chStartBtn', () => openStart(selected()));
   on(
     '#edStyle',
     (e) => {

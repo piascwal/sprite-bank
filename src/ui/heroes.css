@@ -340,3 +340,17 @@ body.withSub #ui .screen {
   color: #fff;
   font: 13px/1.4 system-ui;
 }
+/* départ d'un héros : les boutons de chaque look passent sous son nom */
+#stLooks .anItem {
+  grid-template-columns: 1fr;
+}
+#stLooks .anActs {
+  flex-wrap: wrap;
+}
+#heroStart {
+  margin: 6px 0 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #3a2a0a33;
+  box-shadow: inset 4px 0 0 var(--y);
+}

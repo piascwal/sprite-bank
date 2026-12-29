@@ -345,6 +345,13 @@ comme elle veut (2 lignes de 3, 3 lignes de 2…). L'import les retrouve dans l'
 La rampe, la vie du skateur et l'attente (`prompts-poses-skate.ts`) sont des grilles de poses clés plus courtes que leur
 planche : elles se rangent à la main, chaque pose répartie sur les images de son animation.
 
+### Départ d'un héros
+
+Un nouveau héros s'ouvre sur **DÉPART DU HÉROS** (le bouton **DÉPART** de sa fiche le rouvre) : d'abord son
+image de garde 32 bits, d'après une photo et un héros existant comme modèle de style (avec la tenue en
+option), puis la posture de base de chaque autre look (8 bits, 16 bits, isométrique), d'après sa nouvelle
+image de garde et la même planche faite pour le modèle (**MODÈLE** la copie). Voir `src/catalog/hero-start.ts`.
+
 ### Jeu choisi, prompt de référence, coller
 
 Le jeu choisi en haut de l'accueil filtre la fiche du héros : seulement ses planches (bandeau avec
