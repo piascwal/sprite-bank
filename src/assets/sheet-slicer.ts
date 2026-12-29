@@ -138,8 +138,16 @@ export function frameIn(alpha: ArrayLike<number>, w: number, zone: Rect): Frame 
  * Trouve les images de la planche, ligne par ligne.
  * @param rgba pixels RGBA (le fond est transparent)
  * @param expected nombre d'images attendu sur chaque ligne
+ * @param groups nombre d'images de chaque animation, ligne par ligne : deux animations d'une même ligne peuvent
+ * regarder de deux côtés différents (isométrique), une image n'est donc comparée qu'à celles de son animation
  */
-export function findFrames(rgba: ArrayLike<number>, w: number, h: number, expected: number[]): Frame[][] {
+export function findFrames(
+  rgba: ArrayLike<number>,
+  w: number,
+  h: number,
+  expected: number[],
+  groups: readonly (readonly number[])[] = expected.map((n) => [n]),
+): Frame[][] {
   const profileY = new Array<number>(h).fill(0);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (opaque(rgba, w, x, y)) profileY[y]!++;
   const bands = settle(runsOf(profileY), expected.length);
@@ -162,7 +170,8 @@ export function findFrames(rgba: ArrayLike<number>, w: number, h: number, expect
       (zone) => frameIn(rgba, w, { ...zone, y0: band.start, y1: band.end }),
       (zone) => separateComponents(rgba, w, zone),
     );
-    markFlipped(rgba, w, frames);
+    let next = 0;
+    for (const size of groups[row] ?? []) markFlipped(rgba, w, frames.slice(next, (next += size)));
     return frames;
   });
 }

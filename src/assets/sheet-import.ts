@@ -45,10 +45,11 @@ export async function prepareSheet(
   try {
     const keyed = removeMagentaBackground(await loadImage(url), SOURCE_MAX_SIDE);
     const pixels = keyed.getContext('2d')!.getImageData(0, 0, keyed.width, keyed.height).data;
-    const expected = rowFrames(sheet).map((row) => row.reduce((a, b) => a + b, 0));
+    const groups = rowFrames(sheet);
+    const expected = groups.map((row) => row.reduce((a, b) => a + b, 0));
     const found = POSES_CLES.has(sheet.id)
       ? keyPoseRows(findKeyPoses(pixels, keyed.width, keyed.height, sheet.rows.flat().length), sheet.rows)
-      : findFrames(pixels, keyed.width, keyed.height, expected);
+      : findFrames(pixels, keyed.width, keyed.height, expected, groups);
     const vehicle = !!sheet.vehicle;
     // le panier combiné range tout au gabarit commun (32 bits), sans case élargie (pas de véhicule au panier)
     const norm = normFor(pixel8Norm ? sheet.family : 'vie', vehicle);

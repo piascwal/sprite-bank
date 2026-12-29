@@ -194,3 +194,18 @@ describe('copie vers un jeu', () => {
     expect(life.copied).toBeLessThanOrEqual(all.copied);
   });
 });
+
+describe('images retournées', () => {
+  it('ne retourne pas deux animations d’une même ligne qui regardent de deux côtés', () => {
+    // repos isométrique : 4 images vers la droite, puis 4 vers la gauche (une vraie planche de TOTO)
+    const L = (x: number, mirror: boolean): [number, number, number, number][] => [
+      [mirror ? x + 20 : x, 20, mirror ? x + 40 : x + 20, 120],
+      [mirror ? x : x + 20, 30, mirror ? x + 20 : x + 40, 45],
+    ];
+    const sheet = Array.from({ length: 8 }, (_, i) => L(10 + i * 60, i >= 4)).flat();
+    const flips = (groups?: number[][]) =>
+      findFrames(fakeSheet(500, 150, sheet), 500, 150, [8], groups)[0]!.filter((f) => f.flip).length;
+    expect(flips()).toBe(8);
+    expect(flips([[4, 4]])).toBe(0);
+  });
+});

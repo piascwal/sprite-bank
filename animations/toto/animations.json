@@ -1,0 +1,175 @@
+{
+  "id": "toto",
+  "sheets": {
+    "p8_base": {
+      "label": "8 bits : repos, marche, saut",
+      "family": "pixel8",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p8_repos",
+          "label": "Repos",
+          "row": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "p8_marche",
+          "label": "Marche",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p8_course",
+          "label": "Course",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p8_saut",
+          "label": "Saut",
+          "row": 3,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p8_accroupi",
+          "label": "Accroupi",
+          "row": 4,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p8_grimper",
+          "label": "Grimper",
+          "row": 5,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "updated": 1798557031982,
+      "file": "p8_base.webp"
+    },
+    "p16_base": {
+      "label": "16 bits : repos, marche, saut",
+      "family": "pixel16",
+      "view": "cote",
+      "regard": "droite",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "p16_repos",
+          "label": "Repos",
+          "row": 0,
+          "frames": 2,
+          "fps": 3,
+          "loop": true
+        },
+        {
+          "name": "p16_marche",
+          "label": "Marche",
+          "row": 1,
+          "frames": 4,
+          "fps": 8,
+          "loop": true
+        },
+        {
+          "name": "p16_course",
+          "label": "Course",
+          "row": 2,
+          "frames": 4,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "p16_saut",
+          "label": "Saut",
+          "row": 3,
+          "frames": 3,
+          "fps": 8,
+          "loop": false
+        },
+        {
+          "name": "p16_accroupi",
+          "label": "Accroupi",
+          "row": 4,
+          "frames": 1,
+          "fps": 1,
+          "loop": false
+        },
+        {
+          "name": "p16_grimper",
+          "label": "Grimper",
+          "row": 5,
+          "frames": 2,
+          "fps": 6,
+          "loop": true
+        }
+      ],
+      "updated": 1798557110759,
+      "file": "p16_base.webp"
+    },
+    "iso_marche": {
+      "label": "Isométrique : repos et marche",
+      "family": "vue",
+      "view": "iso",
+      "regard": "une ligne par direction",
+      "frameWidth": 256,
+      "frameHeight": 256,
+      "sol": 248,
+      "hauteurDebout": 192,
+      "animations": [
+        {
+          "name": "repos_se",
+          "label": "Repos bas-droite",
+          "row": 0,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "repos_ne",
+          "label": "Repos haut-droite",
+          "row": 1,
+          "frames": 4,
+          "fps": 5,
+          "loop": true
+        },
+        {
+          "name": "marche_se",
+          "label": "Marche bas-droite",
+          "row": 2,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        },
+        {
+          "name": "marche_ne",
+          "label": "Marche haut-droite",
+          "row": 3,
+          "frames": 8,
+          "fps": 10,
+          "loop": true
+        }
+      ],
+      "updated": 1798557185866,
+      "file": "iso_marche.webp"
+    }
+  }
+}
