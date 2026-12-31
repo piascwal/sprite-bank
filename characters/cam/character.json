@@ -1,0 +1,20 @@
+{
+  "id": "cam",
+  "name": "CAM",
+  "style": "mirror",
+  "color": "#570808",
+  "size": 1,
+  "title": "Nouveau challenger",
+  "quote": "À qui le tour ?",
+  "files": {
+    "idle": "idle.webp"
+  },
+  "adjust": {
+    "idle": {
+      "s": 1,
+      "dx": 8,
+      "dy": 0
+    }
+  },
+  "updated": 1798655983458
+}
