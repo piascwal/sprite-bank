@@ -13,6 +13,7 @@ import { escapeHtml } from '../core/text';
 import { CollectionStore } from './collection-store';
 import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
 import { $, copyText, on, toast } from './dom';
+import { icon } from './icons';
 
 /** Ce que l'onglet lit d'une fiche (element.json). */
 export interface CollectionElement {
@@ -89,12 +90,17 @@ function loadElements(dir: string): Promise<CollectionElement[]> {
   return all;
 }
 
+/** Dans la fiche d'un héros, « QG (le festival de glisse) » se lit « QG » : le lieu est le même partout. */
+const shortName = (name: string): string => name.replace(/ \([^)]*\)/, '');
+
 /** L'onglet d'une collection : son HTML, puis `init()` une fois dans la page, et `open()` à chaque ouverture. */
 export class CollectionTab<E extends CollectionElement> {
   private elements: E[] = [];
   /** Images importées sur cet appareil, par élément puis par variante. */
   private readonly imported: CollectionStore;
   private current: E | null = null;
+  /** Fiche d'un héros : voir ce qui existe, ou ce qui manque (les planches de groupe ne servent qu'à créer). */
+  private mode: 'voir' | 'creer' = 'creer';
   /** Les éléments de chaque groupe qui vont sur sa planche commune. */
   private readonly groupMembers = new Map<string, E[]>();
 
@@ -125,10 +131,10 @@ export class CollectionTab<E extends CollectionElement> {
 
   private card(e: E): string {
     const ready = this.countReady(e);
-    return `<button class="nav card ${ready === e.variants.length ? 'ok' : 'miss'} mmCard" data-el="${escapeHtml(e.id)}">
+    return `<button class="card${ready ? '' : ' miss'}" data-el="${escapeHtml(e.id)}">
         ${this.thumb(e, 0)}
-        <span class="cl">${escapeHtml(e.name)}</span>
-        <span class="badge">${escapeHtml(e.category)} · ${ready} / ${e.variants.length}</span>
+        <span class="cl">${escapeHtml(this.cfg.embedded ? shortName(e.name) : e.name)}</span>
+        <small>${ready} / ${e.variants.length}</small>
       </button>`;
   }
 
@@ -139,9 +145,12 @@ export class CollectionTab<E extends CollectionElement> {
   }
 
   /** Change les éléments montrés (fiche du héros) et redessine la liste. */
-  async show(filter: (element: E) => boolean): Promise<void> {
-    this.cfg.filter = filter;
+  async show(filter: (element: E) => boolean, mode: 'voir' | 'creer'): Promise<void> {
     await this.open();
+    // « voir » : ce qui a au moins une image ; « à créer » : ce à quoi il en manque
+    this.cfg.filter = (e) =>
+      filter(e) && (mode === 'voir' ? this.countReady(e) > 0 : this.countReady(e) < e.variants.length);
+    this.mode = mode;
     this.renderList();
   }
 
@@ -172,17 +181,18 @@ export class CollectionTab<E extends CollectionElement> {
       ? [...groups]
           .map(
             ([name, list]) =>
-              (name ? `<h3>${escapeHtml(name)}</h3>` : '') +
+              (name ? `<h3 class="secTitle">${escapeHtml(name)} <small>${list.length}</small></h3>` : '') +
               this.groupSheetRow(name, list) +
-              `<div class="propGrid">${list.map((e) => this.card(e)).join('')}</div>`,
+              `<div class="grid">${list.map((e) => this.card(e)).join('')}</div>`,
           )
           .join('')
-      : 'Aucun élément dans la banque.';
+      : `<p class="empty">${this.cfg.embedded ? (this.mode === 'voir' ? 'Rien pour l’instant.' : 'Rien à créer ici.') : 'Aucun élément dans la banque.'}</p>`;
     this.renderBulk();
   }
 
   /** Les blocs « planche du groupe » : tous ses éléments et leurs variantes sur une ou plusieurs images. */
   private groupSheetRow(name: string, list: E[]): string {
+    if (this.mode === 'voir') return '';
     const sheets = (this.cfg.groupSheet?.sheets(list) ?? []).filter((m) => m.length >= 2);
     return sheets
       .map((members, k) => {
@@ -191,14 +201,13 @@ export class CollectionTab<E extends CollectionElement> {
         const n = members.reduce((sum, e) => sum + e.variants.length, 0);
         const part = sheets.length > 1 ? ` (${k + 1}/${sheets.length})` : '';
         const label = escapeHtml(this.cfg.groupSheet?.label(members) ?? '');
-        return `<div class="mmStage"><div class="mmInfo">
+        return `<div class="todo"><div>
         <b>${label} et leurs ${n} versions sur une seule image${part}</b>
-        <small>${escapeHtml(members.map((e) => e.name).join(', '))} : une ligne par élément ; l'atelier découpe la planche et range chaque case.</small>
+        <small>${escapeHtml(members.map((e) => e.name).join(', '))} : une ligne par élément ; l'atelier découpe la planche et range chaque case.</small></div>
         <div class="row">
-          <button class="nav sm" data-group-copy="${key}">COPIER LE PROMPT DE LA PLANCHE</button>
-          <label class="nav sm alt">IMPORTER LA PLANCHE<input type="file" accept="image/*" data-group-import="${key}" hidden /></label>
-        </div>
-      </div></div>`;
+          <button class="nav sm" data-group-copy="${key}">Copier le prompt de la planche</button>
+          <label class="nav sm alt">Importer la planche<input type="file" accept="image/*" data-group-import="${key}" hidden /></label>
+        </div></div>`;
       })
       .join('');
   }
@@ -208,21 +217,21 @@ export class CollectionTab<E extends CollectionElement> {
     let n = 0;
     for (const indexes of this.imported.pending().values()) n += indexes.length;
     const button = $(`#${this.id('Bulk')}`);
-    button.textContent = `EXPORT GROUPÉ (${n})`;
-    button.classList.toggle('alt', n === 0);
+    button.textContent = `Export groupé (${n})`;
+    button.classList.toggle('hidden', n === 0);
   }
 
   private variantRow(e: E, index: number): string {
     const v = e.variants[index]!;
-    const local = this.localImages(e).has(index) ? ' <b class="mmNew">✎ À ENVOYER</b>' : '';
+    const local = this.localImages(e).has(index) ? ' <b class="mmNew">✎ À envoyer</b>' : '';
     return `<div class="mmStage">
         <div class="mmThumb">${this.thumb(e, index)}</div>
         <div class="mmInfo">
           <b>${index + 1}. ${escapeHtml(v.name)}</b>${local}
           <small>${escapeHtml(v.change ?? e.look)}</small>
           <div class="row">
-            <button class="nav sm" data-copy="${index}">COPIER LE PROMPT</button>
-            <label class="nav sm alt">IMPORTER<input type="file" accept="image/*" data-import="${index}" hidden /></label>
+            <button class="nav sm" data-copy="${index}">Copier le prompt</button>
+            <label class="nav sm alt">Importer<input type="file" accept="image/*" data-import="${index}" hidden /></label>
           </div>
         </div>
       </div>`;
@@ -231,15 +240,13 @@ export class CollectionTab<E extends CollectionElement> {
   /** Le bloc « planche complète », pour un élément à plusieurs variantes. */
   private sheetRow(e: E): string {
     if (!this.cfg.sheet || e.variants.length < 2) return '';
-    return `<div class="mmStage">
-        <div class="mmInfo">
+    return `<div class="todo"><div>
           <b>Planche complète : les ${e.variants.length} versions sur une seule image</b>
-          <small>Une seule génération ; l'atelier la découpe et range chaque case dans son emplacement.</small>
+          <small>Une seule génération ; l'atelier la découpe et range chaque case dans son emplacement.</small></div>
           <div class="row">
-            <button class="nav sm" data-copy-sheet="1">COPIER LE PROMPT DE LA PLANCHE</button>
-            <label class="nav sm alt">IMPORTER LA PLANCHE<input type="file" accept="image/*" data-import-sheet="1" hidden /></label>
+            <button class="nav sm" data-copy-sheet="1">Copier le prompt de la planche</button>
+            <label class="nav sm alt">Importer la planche<input type="file" accept="image/*" data-import-sheet="1" hidden /></label>
           </div>
-        </div>
       </div>`;
   }
 
@@ -247,12 +254,11 @@ export class CollectionTab<E extends CollectionElement> {
     this.current = e;
     const detail = $(`#${this.id('Detail')}`);
     detail.innerHTML =
-      `<h3>${escapeHtml(e.name)} <small>${escapeHtml(e.category)}</small></h3>` +
+      `<div class="sheetHead"><h3>${escapeHtml(e.name)}<small>${escapeHtml(e.category)}</small></h3><button class="iconBtn" id="${this.id('Close')}" aria-label="Fermer">${icon('close')}</button></div>` +
       `<p class="note">${escapeHtml(e.use)}</p>` +
       this.sheetRow(e) +
       e.variants.map((_, i) => this.variantRow(e, i)).join('') +
-      `<div class="row"><button class="nav sm" id="${this.id('Export')}">EXPORTER (${this.localImages(e).size})</button>` +
-      `<button class="nav sm alt" id="${this.id('Close')}">FERMER</button></div>`;
+      `<div class="row"><button class="nav sm" id="${this.id('Export')}">Exporter (${this.localImages(e).size})</button></div>`;
     if (!sheetOpen(detail)) openSheet(detail, () => (this.current = null));
   }
 
@@ -461,9 +467,9 @@ export class CollectionTab<E extends CollectionElement> {
       <div id="${this.id('List')}">Chargement…</div>
       <button class="hidden" id="${this.id('Bulk')}"></button></div>`;
     return `
-  <div class="screen panel" id="s-${screen}">
-    <div class="bar"><h2>${title}</h2><button class="nav sm alt" id="${this.id('Bulk')}" title="Tout ce qui n'a pas encore été exporté, dans un seul .zip">EXPORT GROUPÉ (0)</button></div>
+  <div class="screen" id="s-${screen}">
     <div class="scroll">
+      <div class="pageHead"><h1>${title}</h1><button class="nav sm alt" id="${this.id('Bulk')}" title="Tout ce qui n'a pas encore été exporté, dans un seul .zip">Export groupé (0)</button></div>
       <details class="help"><summary>Comment générer les éléments</summary>${help}</details>
       <div id="${this.id('Detail')}" class="hidden"></div>
       <div id="${this.id('List')}">Chargement…</div>

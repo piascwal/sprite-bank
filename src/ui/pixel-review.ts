@@ -20,10 +20,10 @@ export type ReviewChoice =
 
 const HTML = `
   <div class="pxBox">
-    <h2>VRAI PIXEL ART : <span id="pxTitle"></span></h2>
+    <h2>Vrai pixel art : <span id="pxTitle"></span></h2>
     <div class="row pxTabs">
-      <button class="nav sm" data-px-view="after">APRÈS</button>
-      <button class="nav sm alt" data-px-view="before">AVANT</button>
+      <button class="nav sm" data-px-view="after">Après</button>
+      <button class="nav sm alt" data-px-view="before">Avant</button>
       <label class="pxZoom">Zoom <input type="range" id="pxZoom" min="1" max="6" step="1" value="1" /></label>
     </div>
     <div class="pxView"><canvas id="pxCanvas"></canvas></div>
@@ -32,9 +32,9 @@ const HTML = `
     <label class="chk"><input type="checkbox" id="pxDetect" /> Chercher la grille du dessin</label>
     <label class="chk"><input type="checkbox" id="pxClean" /> Retirer les pixels seuls (poussières)</label>
     <div class="row">
-      <button class="nav sm" id="pxOk">GARDER LE PIXEL ART</button>
-      <button class="nav sm alt" id="pxOriginal">GARDER L’ORIGINAL</button>
-      <button class="nav sm alt" id="pxCancel">ANNULER</button>
+      <button class="nav sm" id="pxOk">Garder le pixel art</button>
+      <button class="nav sm alt" id="pxOriginal">Garder l’original</button>
+      <button class="nav sm alt" id="pxCancel">Annuler</button>
     </div>
     <p class="note">« Garder l’original » : la planche est enregistrée telle quelle et marquée à retravailler ;
       Claude la reprendra lui-même à l’intégration de l’export, jusqu’à un vrai pixel art propre.</p>

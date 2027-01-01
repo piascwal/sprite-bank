@@ -1,4 +1,4 @@
-/* Volet « Planches de poses » de l'onglet Sprites : les poses fixes qui manquent au héros, par planches de
+/* Les planches de poses, en tête de « À créer » : les poses fixes qui manquent au héros, par planches de
    6 au plus. Une génération donne une planche ; l'atelier la redécoupe et range chaque image dans sa pose,
    comme si elle avait été importée seule. */
 import { loadImage, removeMagentaBackground } from '../assets/chroma-key';
@@ -8,7 +8,6 @@ import { escapeHtml } from '../core/text';
 import { buildPoseSheetPrompt, poseSheets, rowCounts, type PoseSheetKind } from '../catalog/pose-sheet';
 import { SPRITE_BY_KEY, type SpriteKey } from '../catalog/sprite-poses';
 import type { Character } from '../catalog/types';
-import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
 import { $, copyText, on, pastedImage, toast } from './dom';
 
 export const POSE_SHEET_HTML = '<div id="psSheet" class="hidden"></div>';
@@ -17,28 +16,24 @@ let char: Character | null = null;
 let packs: { kind: PoseSheetKind; keys: SpriteKey[] }[] = [];
 let done: () => void = () => {};
 
-/** Ouvre le volet pour ces poses manquantes. */
-export function openPoseSheets(c: Character, missing: readonly SpriteKey[]): void {
+/** Dessine les planches pour ces poses manquantes. */
+export function renderPoseSheets(c: Character, missing: readonly SpriteKey[]): void {
   char = c;
   packs = poseSheets(missing);
-  const panel = $('#psSheet');
   const items = packs
-    .map(
-      (
-        p,
-        i,
-      ) => `<div class="bkItem" data-pack="${i}"><b>${i + 1}</b><span>${p.kind === 'tete' ? 'Grosse tête' : 'Corps'} · ${p.keys.length} pose${p.keys.length > 1 ? 's' : ''}
-        <small>${p.keys.map((k) => escapeHtml(SPRITE_BY_KEY[k].label)).join(', ')}</small></span>
-        <span class="anActs"><button class="nav sm" data-ps="copy">PROMPT</button>
-        <label class="nav sm alt">IMPORTER<input type="file" accept="image/*" data-ps-file hidden /></label>
-        <button class="nav sm alt" data-ps="paste">COLLER</button></span></div>`,
-    )
+    .map((p, i) => {
+      const names = p.keys.map((k) => escapeHtml(SPRITE_BY_KEY[k].label)).join(', ');
+      const title = `${p.kind === 'tete' ? 'Grosse tête' : 'Corps'} · ${p.keys.length} pose${p.keys.length > 1 ? 's' : ''}`;
+      return `<div class="todo" data-pack="${i}"><div><b>${title}</b><small>${names}</small></div>
+        <div class="row"><button class="nav sm" data-ps="copy">Copier le prompt</button>
+        <label class="nav sm alt">Importer<input type="file" accept="image/*" data-ps-file hidden /></label>
+        <button class="nav sm alt" data-ps="paste">Coller</button></div></div>`;
+    })
     .join('');
-  panel.innerHTML = `<h3>PLANCHES DE POSES <small>${missing.length} pose${missing.length > 1 ? 's' : ''} manquante${missing.length > 1 ? 's' : ''}</small></h3>
-    <p class="note">Une génération par planche au lieu d'une par pose : joins l'image de garde du héros au prompt, puis importe la planche, elle est redécoupée pose par pose.</p>
-    ${items || '<p class="note">Aucune pose à faire en planche (décor, portrait, effets et animal gardent leur prompt d’une image).</p>'}
-    <div class="row"><button class="nav sm alt" data-ps="close">FERMER</button></div>`;
-  if (!sheetOpen(panel)) openSheet(panel);
+  $('#psSheet').innerHTML = packs.length
+    ? `<h3 class="secTitle">En planches <small>${missing.length} poses, ${packs.length} image${packs.length > 1 ? 's' : ''} à générer</small></h3>
+      <p class="note">Une image générée donne jusqu'à 6 poses : l'atelier la découpe et range chaque pose.</p>${items}`
+    : '';
 }
 
 /** Découpe la planche et range chaque image dans sa pose ; refuse si le nombre d'images ne colle pas. */
@@ -68,7 +63,6 @@ async function importPack(c: Character, keys: SpriteKey[], file: Blob): Promise<
     toast(
       `Planche découpée : ${keys.length} pose${keys.length > 1 ? 's' : ''} importée${keys.length > 1 ? 's' : ''}`,
     );
-    closeSheet();
     done();
   } catch (error) {
     toast(error instanceof Error ? error.message : 'Image illisible', 5000);
@@ -85,7 +79,6 @@ export function initPoseSheets(refresh: () => void): void {
     const index = Number(target?.closest<HTMLElement>('[data-pack]')?.dataset.pack);
     const pack = packs[index];
     const act = target?.dataset.ps;
-    if (act === 'close') return closeSheet();
     if (!char || !pack) return;
     const c = char;
     if (act === 'copy')

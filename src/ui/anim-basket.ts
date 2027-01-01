@@ -25,6 +25,8 @@ import { importFailure } from '../assets/redo-list';
 import { rememberCopied } from './resume';
 
 const KEY = 'sb-basket';
+/** Identifiant du panier dans le bandeau « Prompt copié ». */
+export const BASKET_ID = 'panier';
 const GAUGE_KEY = 'sb-basket-gauge';
 
 interface Gauge {
@@ -83,7 +85,7 @@ export function basketBarHtml(c: Character): string {
   const sheets = basketSheets(c);
   if (!sheets.length) return '';
   const n = basketImages(sheets);
-  return `<button class="anBasketBar" data-basket="open"><b>Panier : ${sheets.length} planche${sheets.length > 1 ? 's' : ''} · ${n} images</b><span>OUVRIR</span></button>`;
+  return `<button class="anBasketBar" data-basket="open"><b>Panier : ${sheets.length} planche${sheets.length > 1 ? 's' : ''} · ${n} images</b><span>Ouvrir</span></button>`;
 }
 
 function gaugeHtml(images: number): string {
@@ -116,19 +118,19 @@ export function renderBasket(c: Character): void {
         <button class="nav sm alt" data-basket="remove" data-id="${s.id}" aria-label="Retirer du panier">✕</button></div>`,
     )
     .join('');
-  panel.innerHTML = `<h3>PANIER DE ${escapeHtml(c.name)} <small>${n} images · ${basketRows(sheets)} lignes</small></h3>
+  panel.innerHTML = `<h3>Panier de ${escapeHtml(c.name)} <small>${n} images · ${basketRows(sheets)} lignes</small></h3>
     ${gaugeHtml(n)}${items}
-    <p class="note">Joins l'image de garde (IMAGE DE GARDE en haut du volet) au prompt combiné.</p>
-    <div class="row"><button class="nav sm" data-basket="copy">COPIER LE PROMPT COMBINÉ</button>
-      <label class="nav sm">IMPORTER LA PLANCHE COMBINÉE<input type="file" accept="image/*" data-basket-file hidden /></label></div>
-    <div class="row"><button class="nav sm alt" data-basket="empty">VIDER</button><button class="nav sm alt" data-basket="close">FERMER</button></div>`;
+    <p class="note">Joins l'image de garde au prompt combiné.</p>
+    <div class="row"><button class="nav sm" data-basket="copy">Copier le prompt combiné</button>
+      <label class="nav sm">Importer la planche combinée<input type="file" accept="image/*" data-basket-file hidden /></label></div>
+    <div class="row"><button class="nav sm alt" data-basket="empty">Vider</button><button class="nav sm alt" data-basket="close">Fermer</button></div>`;
   if (!sheetOpen(panel)) openSheet(panel);
 }
 
 export function copyBasketPrompt(c: Character): void {
   const sheets = basketSheets(c);
   if (!sheets.length) return;
-  rememberCopied(c.id, { kind: 'anim', id: 'panier', label: `Panier (${sheets.length} planches)` });
+  rememberCopied(c.id, { kind: 'anim', id: BASKET_ID, label: `Panier (${sheets.length} planches)` });
   void copyText(buildBasketPrompt(c, sheets), 'Prompt combiné copié : joins l’image de garde');
 }
 
@@ -218,7 +220,7 @@ export async function importBasket(
 /** Pendant l'import du panier : le volet reste ouvert et dit ce qui se passe. */
 export function showBasketBusy(step: string): void {
   const panel = $('#anBasket');
-  panel.innerHTML = `<h3>IMPORT DU PANIER</h3>
+  panel.innerHTML = `<h3>Import du panier</h3>
     <p class="bkBusy"><span class="spin" aria-hidden="true"></span>${escapeHtml(step)}</p>
     <p class="note">Ne ferme pas : la découpe et le pixel art prennent quelques secondes par planche.</p>`;
   if (!sheetOpen(panel)) openSheet(panel);
@@ -226,27 +228,27 @@ export function showBasketBusy(step: string): void {
 
 function resultHtml(r: BasketResult): string {
   const [cls, text] = !r.animations
-    ? ['bad', 'RIEN TROUVÉ']
+    ? ['bad', 'Rien trouvé']
     : importFailure(r.warnings)
-      ? ['check', 'À VÉRIFIER']
+      ? ['check', 'À vérifier']
       : r.warnings.length
-        ? ['ok', 'RETOUCHÉE']
+        ? ['ok', 'Retouchée']
         : ['ok', 'OK'];
   const detail = r.animations
     ? `${r.animations} animation${r.animations > 1 ? 's' : ''} rangée${r.animations > 1 ? 's' : ''}`
     : 'aucune image de cette planche dans l’image importée : rien enregistré';
-  const see = r.animations ? `<button class="nav sm" data-basket="see" data-id="${r.id}">VOIR</button>` : '';
-  return `<div class="bkItem bkRes"><span class="anTag ${cls}">${text}</span><span>${escapeHtml(r.label)}<small>${detail}</small></span>${see}</div>`;
+  const see = r.animations ? `<button class="nav sm" data-basket="see" data-id="${r.id}">Voir</button>` : '';
+  return `<div class="bkItem bkRes"><span class="tag ${cls}">${text}</span><span>${escapeHtml(r.label)}<small>${detail}</small></span>${see}</div>`;
 }
 
 /** Après l'import du panier : chaque planche, ce qu'elle a donné, et VOIR pour ouvrir son aperçu. */
 export function showBasketResults(results: readonly BasketResult[]): void {
   const panel = $('#anBasket');
   const saved = results.filter((r) => r.animations).length;
-  panel.innerHTML = `<h3>PANIER IMPORTÉ <small>${saved}/${results.length} planche${results.length > 1 ? 's' : ''} enregistrée${saved > 1 ? 's' : ''}</small></h3>
+  panel.innerHTML = `<h3>Panier importé <small>${saved}/${results.length} planche${results.length > 1 ? 's' : ''} enregistrée${saved > 1 ? 's' : ''}</small></h3>
     ${results.map(resultHtml).join('')}
-    <p class="note">VOIR ouvre l'aperçu animé (zoom avant et arrière). Une planche À VÉRIFIER : regarde-la, puis
+    <p class="note">« Voir » ouvre l'aperçu animé (zoom avant et arrière). Une planche « À vérifier » : regarde-la, puis
       régénère-la ou exporte-la telle quelle pour avoir l'avis de Claude.</p>
-    <div class="row"><button class="nav sm alt" data-basket="close">FERMER</button></div>`;
+    <div class="row"><button class="nav sm alt" data-basket="close">Fermer</button></div>`;
   if (!sheetOpen(panel)) openSheet(panel);
 }

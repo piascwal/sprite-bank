@@ -14,17 +14,15 @@ import type { Character, GameNeeds } from '../catalog/types';
 import { sheetTodo } from '../assets/redo-list';
 import { animCounts, hasSheet, preloadAnimations } from './animations';
 import { $, on } from './dom';
+import { icon } from './icons';
 import { HERO_QUARTIER, isHeroElement } from './quartiers';
 
 const GAME_KEY = 'sb-hero-game';
 
 export const HOME_HTML = `
   <div id="chHome">
-    <div class="row heroTools">
-      <label class="heroGame">Jeu <select id="heroGame"></select></label>
-      <button class="nav sm" id="chNewBtn">＋ NOUVEAU HÉROS</button>
-    </div>
-    <p class="heroHint">Pastille orange : ce qui manque pour le jeu choisi. En jaune : ce qui attend l'export.</p>
+    <div class="pageHead"><h1>Héros</h1><button class="nav sm" id="chNewBtn">${icon('plus')}<span>Nouveau</span></button></div>
+    <div id="heroGame" class="chips" role="group" aria-label="Jeu"></div>
     <div id="heroGrid" class="heroGrid"></div>
   </div>`;
 
@@ -40,6 +38,16 @@ function readGame(): string {
 
 /** Le jeu choisi en haut (aucun : ce qu'au moins un jeu demande). */
 export const chosenGame = (): GameNeeds | undefined => heroGames().find((g) => g.game === gameId);
+
+/** Choisit le jeu (vide : tous), pour l'accueil et la fiche des héros. */
+export function chooseGame(id: string): void {
+  gameId = id;
+  try {
+    localStorage.setItem(GAME_KEY, id);
+  } catch {
+    // stockage indisponible : le choix vaut pour cette visite
+  }
+}
 
 interface HeroStatus {
   missing: number;
@@ -69,33 +77,32 @@ function face(c: Character): string {
   const src = repoImageUrl(c.id, 'head_ready') ?? repoImageUrl(c.id, 'portrait');
   return src
     ? `<img src="${src}" alt="" loading="lazy" />`
-    : `<span class="heroInitial" style="background:${c.color}">${escapeHtml(c.name.slice(0, 1))}</span>`;
+    : `<span class="heroInitial" style="--c:${c.color}">${escapeHtml(c.name.slice(0, 1))}</span>`;
 }
 
 function card(c: Character, s: HeroStatus | null): string {
-  const badge = !s
-    ? ''
-    : s.missing
-      ? `<span class="heroMiss">${s.missing}</span>`
-      : '<span class="heroOk">✓</span>';
-  const pending = s?.pending ? `<small class="heroPending">${s.pending} à envoyer</small>` : '';
-  return `<button class="heroCard" data-hero="${escapeHtml(c.id)}">${face(c)}<b>${escapeHtml(c.name)}</b>${pending}${badge}</button>`;
+  const todo = !s ? '&nbsp;' : s.missing ? `${s.missing} à créer` : 'Complet';
+  const pending = s?.pending ? `<i class="heroPending" title="À exporter">${s.pending}</i>` : '';
+  return `<button class="heroCard" data-hero="${escapeHtml(c.id)}">${face(c)}<b>${escapeHtml(c.name)}</b><small${s && !s.missing ? ' class="ok"' : ''}>${todo}</small>${pending}</button>`;
 }
 
 /** Dessine la grille tout de suite, puis ses pastilles une fois les planches et le quartier lus. */
 export async function renderHome(): Promise<void> {
-  const select = $<HTMLSelectElement>('#heroGame');
-  select.innerHTML =
-    '<option value="">Tous les jeux</option>' +
+  const current = chosenGame()?.game ?? '';
+  const chip = (id: string, label: string) =>
+    `<button class="chip" data-game="${id}" aria-pressed="${id === current}">${escapeHtml(label)}</button>`;
+  $('#heroGame').innerHTML =
+    chip('', 'Tous les jeux') +
     heroGames()
-      .map((g) => `<option value="${g.game}">${escapeHtml(g.label)}</option>`)
+      .map((g) => chip(g.game, g.label))
       .join('');
-  select.value = chosenGame() ? gameId : '';
   const grid = $('#heroGrid');
   grid.innerHTML = roster.map((c) => card(c, null)).join('');
   await Promise.all(roster.map((c) => preloadAnimations(c)));
   const game = chosenGame();
   const all = await Promise.all(roster.map((c) => statusOf(c, game)));
+  // un autre jeu a été choisi pendant le calcul : son propre passage écrira la grille
+  if (chosenGame() !== game) return;
   grid.innerHTML = roster.map((c, i) => card(c, all[i]!)).join('');
 }
 
@@ -105,19 +112,14 @@ export function initHome(open: (id: string) => void): void {
     const id = (event.target as HTMLElement).closest<HTMLElement>('[data-hero]')?.dataset.hero;
     if (id) open(id);
   });
-  on(
-    '#heroGame',
-    (event) => {
-      gameId = (event.target as HTMLSelectElement).value;
-      try {
-        localStorage.setItem(GAME_KEY, gameId);
-      } catch {
-        // stockage indisponible : le choix vaut pour cette visite
-      }
-      void renderHome();
-    },
-    'change',
-  );
+  on('#heroGame', (event) => {
+    const id = (event.target as HTMLElement).closest<HTMLElement>('[data-game]')?.dataset.game;
+    if (id === undefined) return;
+    const scroll = $('#heroGame').scrollLeft;
+    chooseGame(id);
+    void renderHome();
+    $('#heroGame').scrollLeft = scroll;
+  });
 }
 
 /** Les poses de la fiche : celles du jeu choisi en haut de l'accueil (l'image de garde toujours). */

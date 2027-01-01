@@ -3,6 +3,7 @@
 import { escapeHtml } from '../core/text';
 import { closeSheet, openSheet } from './bottom-sheet';
 import { $, on } from './dom';
+import { icon } from './icons';
 
 /** Fiche d'un objet de décor (props/<id>/prop.json). */
 interface Prop {
@@ -20,9 +21,9 @@ interface Prop {
 const PROPS_DIR = 'props/';
 
 export const PROPS_HTML = `
-  <div class="screen panel" id="s-props">
-    <div class="bar"><h2>OBJETS DE DÉCOR</h2></div>
+  <div class="screen" id="s-props">
     <div class="scroll">
+      <div class="pageHead"><h1>Objets de décor</h1></div>
       <p class="note">Objets de décor partagés entre les jeux (venus de DKK). Un jeu les demande dans ses besoins
         (<code>props</code> : identifiants, catégories ou « * »). La largeur est relative : un personnage
         mesure environ 21 unités de haut.</p>
@@ -52,10 +53,10 @@ const imageUrl = (prop: Prop, file: string) => `${PROPS_DIR}${prop.id}/${file}`;
 
 function card(prop: Prop): string {
   const variants = prop.files.length > 1 ? ` · ${prop.files.length} variantes` : '';
-  return `<button class="nav card ok propCard" data-prop="${escapeHtml(prop.id)}">
+  return `<button class="card" data-prop="${escapeHtml(prop.id)}">
       <img src="${imageUrl(prop, prop.files[0]!)}" alt="" loading="lazy" />
       <span class="cl">${escapeHtml(prop.name)}</span>
-      <span class="badge">largeur ${prop.width}${variants}</span>
+      <small>largeur ${prop.width}${variants}</small>
     </button>`;
 }
 
@@ -65,7 +66,7 @@ function renderList(): void {
     ? categories
         .map((c) => {
           const items = props.filter((p) => p.category === c);
-          return `<h3 class="gridTitle">${escapeHtml(c.toUpperCase())} (${items.length})</h3><div class="propGrid">${items.map(card).join('')}</div>`;
+          return `<h3 class="secTitle">${escapeHtml(c[0]!.toUpperCase() + c.slice(1))} <small>${items.length}</small></h3><div class="grid">${items.map(card).join('')}</div>`;
         })
         .join('')
     : 'Aucun objet de décor dans la banque.';
@@ -80,12 +81,12 @@ function showDetail(prop: Prop): void {
     )
     .join('');
   $('#propDetail').innerHTML =
-    `<h3>${escapeHtml(prop.name)} <small>(${escapeHtml(prop.id)})</small></h3>` +
+    `<div class="sheetHead"><h3>${escapeHtml(prop.name)}<small>${escapeHtml(prop.id)}</small></h3><button class="iconBtn" id="propClose" aria-label="Fermer">${icon('close')}</button></div>` +
     `<div class="propVariants">${images}</div>` +
     `<p>Catégorie : <b>${escapeHtml(prop.category)}</b> · largeur relative : <b>${prop.width}</b>` +
     (prop.source ? ` · origine : <code>${escapeHtml(prop.source)}</code>` : '') +
     (prop.note ? `<br>${escapeHtml(prop.note)}` : '') +
-    `</p><button class="nav sm alt" id="propClose">FERMER</button>`;
+    `</p>`;
   openSheet($('#propDetail'));
 }
 

@@ -1,0 +1,24 @@
+/* Couleurs et mesures de l'atelier. Interface neutre (encre et papier) : la couleur vient des sprites, et des
+   états seulement. Clair ou sombre selon l'appareil. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f7f7f8, #111214);
+  --surface: light-dark(#ffffff, #1a1c1f);
+  /* fond des sprites : assez moyen pour un personnage clair comme pour un foncé */
+  --stage: light-dark(#eaebee, #26292d);
+  /* le choix actif d'un groupe */
+  --raised: light-dark(#ffffff, #42464d);
+  --line: light-dark(#dfe0e4, #2f3237);
+  --ink: light-dark(#17181b, #f2f3f5);
+  --soft: light-dark(#5d616a, #a3a8b1);
+  --on-ink: light-dark(#ffffff, #111214);
+  --green: light-dark(#17734a, #63cf9b);
+  --amber: light-dark(#8a5300, #f0b453);
+  --amber-bg: light-dark(#fdf1d9, #352a14);
+  --red: light-dark(#b3261e, #ff8f85);
+  --red-bg: light-dark(#fdeae8, #3a1e1c);
+  --green-bg: light-dark(#e2f4ea, #17301f);
+  --radius: 12px;
+  --gap: 12px;
+  --page: 1120px;
+}

@@ -1,5 +1,5 @@
 /* Aperçu animé d'une planche, dans son volet : toutes ses animations jouent en grille, chacune à sa
-   vitesse. Dessiné une fois à la taille réelle de la planche ; le zoom (−, +, 1:1, AJUSTER) ne change que la
+   vitesse. Dessiné une fois à la taille réelle de la planche ; le zoom (−, +, 1:1, Ajuster) ne change que la
    taille affichée, au plus proche voisin : on voit les vrais pixels de près, ou le rendu en petit. */
 import { drawFrame } from '../assets/sheet-import';
 import type { SheetEntry } from '../catalog/anim-types';
@@ -18,7 +18,7 @@ export const PREVIEW_HTML = `<div class="anZoom">
     <span id="anZoomVal"></span>
     <button class="nav sm alt" data-act="zoom-in" aria-label="Zoomer">+</button>
     <button class="nav sm alt" data-act="zoom-1">1:1</button>
-    <button class="nav sm alt" data-act="zoom-fit">AJUSTER</button>
+    <button class="nav sm alt" data-act="zoom-fit">Ajuster</button>
   </div><div class="anPrevBox"><canvas id="anPreview"></canvas></div>`;
 
 export const stopPreview = (): void => clearInterval(timer);

@@ -16,43 +16,37 @@ import { drawSprite } from '../render/sprite-draw';
 import { arcadeText } from '../render/text';
 import { renderPoseGuide } from '../render/pose-guide';
 import { $, copyImage, copyText, on, shareOrDownloadImage, toast } from './dom';
+import { icon } from './icons';
 import { rememberCopied } from './resume';
 
 export const POSE_MODAL_HTML = `
   <div class="modal hidden" id="chModal"><div class="box">
-    <div class="mhead"><h3 id="mTitle"></h3><button class="nav sm alt" id="mClose">✕</button></div>
-    <div class="mbody">
-      <div class="mleft">
-        <canvas id="mPrev" width="320" height="300"></canvas>
-        <div id="mStatus"></div>
-        <div id="mAdj">
-          <label>Taille <input type="range" id="adS" min="0.5" max="1.7" step="0.01"></label>
-          <label>Décalage ↔ <input type="range" id="adX" min="-80" max="80" step="1"></label>
-          <label>Décalage ↕ <input type="range" id="adY" min="-80" max="80" step="1"></label>
-          <button class="nav sm alt hidden" id="mAdjReset">REVENIR AUX RÉGLAGES DU JEU</button>
-        </div>
+    <div class="sheetHead"><h3 id="mTitle"></h3><button class="iconBtn" id="mClose" aria-label="Fermer">${icon('close')}</button></div>
+    <canvas id="mPrev" width="320" height="300"></canvas>
+    <div id="mStatus"></div>
+    <details class="fold" id="mAdj"><summary>Ajuster taille et position</summary>
+      <label>Taille <input type="range" id="adS" min="0.5" max="1.7" step="0.01"></label>
+      <label>Décalage ↔ <input type="range" id="adX" min="-80" max="80" step="1"></label>
+      <label>Décalage ↕ <input type="range" id="adY" min="-80" max="80" step="1"></label>
+      <button class="nav sm alt hidden" id="mAdjReset">Revenir aux réglages de la banque</button>
+    </details>
+    <details class="fold" id="mMake"><summary id="mMakeT"></summary>
+      <div class="hidden" id="mStageBox">
+        <label>Décris ta scène : ce texte complète la fin du prompt (enregistré pour ce personnage).
+        <textarea id="mStageDesc" rows="3" placeholder="ex. un toit de Tokyo la nuit sous la pluie, néons roses et bleus, château d'eau au loin"></textarea></label>
+        <p class="warnBox"><b>Format 21:9</b> : règle ton IA sur <b>21:9</b> (ou le plus large proposé) avant de générer, le texte du prompt seul ne suffit pas toujours. Joins l'image guide en premier : elle a le bon format.</p>
       </div>
-      <div class="mright">
-        <div class="hidden" id="mStageBox">
-          <div class="lbl">Décris ta scène : ce texte complète la fin du prompt (enregistré pour ce personnage).</div>
-          <textarea id="mStageDesc" rows="3" placeholder="ex. un toit de Tokyo la nuit sous la pluie, néons roses et bleus, château d'eau au loin"></textarea>
-          <div class="changes"><b>⚠ FORMAT 21:9</b> : dans ton IA, règle le format sur <b>21:9</b> (ou le plus large proposé) avant de générer, le texte du prompt seul ne suffit pas toujours. Joins l'image guide en premier : elle a le bon format.</div>
-        </div>
-        <div class="lbl" id="mPromptLbl">1. Prompt à coller dans ton IA d'images, avec l'image de référence du personnage :</div>
-        <textarea id="mPrompt" readonly></textarea>
-        <div class="row"><button class="nav sm" id="mCopy">COPIER LE PROMPT</button></div>
-        <div class="lbl" id="mGuideLbl">2. Si l'IA ne trouve pas la posture, joins-lui aussi l'image guide (mannequin gris) :</div>
-        <div class="row" id="mGuideRow">
-          <button class="nav sm" id="mGuideCopy">COPIER L'IMAGE GUIDE</button>
-          <button class="nav sm alt" id="mGuideSave">PARTAGER / ENREGISTRER</button>
-        </div>
-        <div class="lbl">3. Récupère l'image générée :</div>
-        <div class="row">
-          <label class="nav sm filebtn">IMPORTER L'IMAGE<input type="file" id="mFile" accept="image/*"></label>
-          <button class="nav sm alt" id="mDel">SUPPRIMER L'IMAGE</button>
-        </div>
+      <div class="lbl" id="mPromptLbl"></div>
+      <div class="row"><button class="nav sm" id="mCopy">Copier le prompt</button>
+        <label class="nav sm alt">Importer l'image<input type="file" id="mFile" accept="image/*" hidden></label></div>
+      <details class="fold"><summary>Lire le prompt</summary><textarea id="mPrompt" rows="9" readonly></textarea></details>
+      <div class="lbl" id="mGuideLbl"></div>
+      <div class="row" id="mGuideRow">
+        <button class="nav sm alt" id="mGuideCopy">Copier l'image guide</button>
+        <button class="nav sm alt" id="mGuideSave">Partager / enregistrer</button>
       </div>
-    </div>
+    </details>
+    <button class="nav sm alt" id="mDel">Supprimer l'image</button>
   </div></div>`;
 
 type Ctx = CanvasRenderingContext2D;
@@ -148,10 +142,10 @@ function statusHtml(char: Character, spec: SpritePoseSpec): string {
     const change = pendingChange(char.id, spec.key);
     if (change?.kind === 'image') {
       const replaces = repoEntry(char.id, spec.key) ? ', elle remplace celle de la banque' : '';
-      return `<span class="okc">✓ Image importée sur cet appareil${replaces}</span><br><span class="send">✎ À ENVOYER</span>`;
+      return `<span class="okc">✓ Image importée sur cet appareil${replaces}</span><br><span class="send">À envoyer</span>`;
     }
     if (change?.kind === 'adjust')
-      return '<span class="okc">✓ Image de la banque</span><br><span class="send">✎ Réglage modifié — À ENVOYER</span>';
+      return '<span class="okc">✓ Image de la banque</span><br><span class="send">Réglage modifié, à envoyer</span>';
     const origin = entry.src === 'repo' ? 'de la banque' : 'importée sur cet appareil';
     return `<span class="okc">✓ Image ${origin}</span>${spec.stage ? stageFormatNote(entry.img) : ''}`;
   }
@@ -174,17 +168,18 @@ function refresh(): void {
   $('#mStageBox').classList.toggle('hidden', !stage);
   if (stage) $<HTMLTextAreaElement>('#mStageDesc').value = readStageDesc(char.id);
   $('#mPromptLbl').textContent = stage
-    ? "1. Prompt à coller dans ton IA d'images, avec une image de référence pour la direction artistique (le sprite du personnage ou un autre décor de la banque) :"
-    : "1. Prompt à coller dans ton IA d'images, avec l'image de référence du personnage :";
+    ? "Colle le prompt dans ton IA d'images, avec une image de référence pour la direction artistique (le sprite du personnage ou un autre décor de la banque)."
+    : "Colle le prompt dans ton IA d'images, avec l'image de garde du personnage.";
   updatePrompt();
   $('#mGuideLbl').textContent = stage
-    ? "2. Joins l'image guide EN PREMIER : elle a le bon format (21:9) et montre le sol et la taille des combattants."
-    : "2. Si l'IA ne trouve pas la posture, joins-lui aussi l'image guide (mannequin gris) :";
+    ? "Joins l'image guide EN PREMIER : elle a le bon format (21:9) et montre le sol et la taille des combattants."
+    : "Si l'IA ne trouve pas la posture, joins-lui aussi l'image guide (mannequin gris) :";
   $('#mStatus').innerHTML = statusHtml(char, spec);
+  $('#mMakeT').textContent = entry ? 'Refaire cette image' : 'Créer cette image';
   // les réglages n'ont de sens que pour une pose de combat déjà fournie
   $('#mAdj').classList.toggle('hidden', !entry || !!spec.portrait || stage);
   $('#mDel').classList.toggle('hidden', !entry || entry.src === 'repo');
-  $('#mDel').textContent = repoEntry(char.id, key) ? "REVENIR À L'IMAGE DU JEU" : "SUPPRIMER L'IMAGE";
+  $('#mDel').textContent = repoEntry(char.id, key) ? "Revenir à l'image de la banque" : "Supprimer l'image";
   $('#mAdjReset').classList.toggle('hidden', !entry || entry.src !== 'repo' || !entry.adjAt);
   $('#mGuideLbl').classList.toggle('hidden', !open.guide);
   $('#mGuideRow').classList.toggle('hidden', !open.guide);
@@ -206,6 +201,9 @@ function updatePrompt(): void {
 export function openPoseModal(char: Character, key: SpriteKey, closed: () => void): void {
   open = { char, key, guide: renderPoseGuide(key) };
   onClose = closed;
+  // l'image existe : on la regarde ; elle manque : on a tout de suite de quoi la créer
+  $<HTMLDetailsElement>('#mMake').open = !spriteEntry(char.id, key);
+  $<HTMLDetailsElement>('#mAdj').open = false;
   refresh();
   $('#chModal').classList.remove('hidden');
 }
@@ -228,7 +226,7 @@ export function tickPoseModal(): void {
   // damier, pour bien voir les zones transparentes
   for (let x = 0; x < width; x += 20) {
     for (let y = 0; y < height; y += 20) {
-      ctx.fillStyle = ((x + y) / 20) % 2 ? '#2a2440' : '#221c36';
+      ctx.fillStyle = ((x + y) / 20) % 2 ? '#3a3c42' : '#33353a';
       ctx.fillRect(x, y, 20, 20);
     }
   }
@@ -304,7 +302,7 @@ export function initPoseModal(): void {
   on('#mGuideCopy', async () => {
     if (!open?.guide) return;
     if (await copyImage(open.guide)) toast('Image guide copiée : colle-la dans ton IA avec le prompt');
-    else toast("Copie d'image impossible ici : utilise PARTAGER / ENREGISTRER");
+    else toast("Copie d'image impossible ici : utilise Partager / enregistrer");
   });
   on('#mGuideSave', () => {
     if (!open?.guide) return;

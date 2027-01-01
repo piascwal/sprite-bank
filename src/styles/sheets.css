@@ -1,0 +1,310 @@
+/* Par-dessus les écrans : volet du bas, fenêtre d'une pose, export, avant/après du pixel art. */
+.bsBack,
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgb(0 0 0 / 0.45);
+}
+.bsheet,
+.modal .box {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 901;
+  max-width: 680px;
+  max-height: 90dvh;
+  margin: 0 auto;
+  padding: 0 16px calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 18px 18px 0 0;
+  background: var(--bg);
+}
+.sheetHead {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 10px 8px 8px 16px;
+  background: inherit;
+}
+#heroStart .sheetHead {
+  position: static;
+}
+.bsheet > [data-sheet] {
+  background: inherit;
+}
+h3 > small {
+  margin-left: 6px;
+}
+.sheetHead h3 > small {
+  display: block;
+  margin: 2px 0 0;
+}
+@media (min-width: 800px) {
+  .bsheet,
+  .modal .box {
+    bottom: 5dvh;
+    max-height: 88dvh;
+    border-radius: 18px;
+  }
+}
+.bsheet > h3 {
+  padding-top: 18px;
+}
+
+/* menu d'actions */
+.menuList {
+  display: grid;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.menuList button {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font-size: 15px;
+  text-align: left;
+}
+.menuList button:last-child {
+  border-bottom: 0;
+}
+.menuList .danger {
+  color: var(--red);
+}
+.games {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.games li {
+  padding: 4px 0;
+}
+.games b {
+  font-weight: 550;
+}
+.changes,
+.styleInfo {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.changes ul {
+  margin: 4px 0;
+  padding-left: 18px;
+}
+.styleInfo .warn,
+#mStatus .warn {
+  color: var(--amber);
+}
+.styleInfo .tag {
+  margin: 0 4px 4px 0;
+  background: var(--stage);
+  color: var(--ink);
+}
+
+/* une pose */
+#mPrev {
+  display: block;
+  width: 100%;
+  max-height: 46dvh;
+  border-radius: var(--radius);
+  background: #33353a;
+  object-fit: contain;
+}
+#mStatus {
+  margin: 10px 0;
+  font-size: 14px;
+  color: var(--soft);
+}
+.okc {
+  color: var(--green);
+}
+.send {
+  color: var(--amber);
+}
+#mAdjReset {
+  margin-bottom: 14px;
+}
+
+/* une planche : ses lignes, son aperçu */
+.anRows {
+  margin: 4px 0 12px;
+  padding-left: 20px;
+  font-size: 14px;
+  color: var(--soft);
+}
+.anRows b {
+  font-weight: 550;
+  color: var(--ink);
+}
+.anPrevBox {
+  max-height: 56dvh;
+  overflow: auto;
+  border-radius: var(--radius);
+  /* toujours sombre : les noms des mouvements y sont écrits en blanc */
+  background: #33353a;
+}
+#anPreview {
+  display: block;
+}
+.anZoom {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 8px;
+}
+.anZoom .nav {
+  min-width: 44px;
+  padding: 0 12px;
+}
+.anZoom span {
+  flex: 1;
+  font-size: 13px;
+  text-align: center;
+  color: var(--soft);
+}
+
+/* panier de génération */
+.bkItem {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.bkItem small {
+  display: block;
+}
+.bkRes {
+  grid-template-columns: auto 1fr auto;
+}
+.gauge {
+  margin: 14px 0;
+}
+.gBar {
+  position: relative;
+  height: 10px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  background: var(--stage);
+}
+.gBar b {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 5px;
+  background: var(--ink);
+}
+.gBar i {
+  position: absolute;
+  top: -4px;
+  width: 3px;
+  height: 18px;
+}
+.gOk {
+  background: var(--green);
+}
+.gFail {
+  background: var(--red);
+}
+.gOkT {
+  color: var(--green);
+  font-weight: 700;
+}
+.gFailT {
+  color: var(--red);
+  font-weight: 700;
+}
+.bkBusy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0;
+  font-weight: 600;
+}
+.spin {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--line);
+  border-top-color: var(--ink);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* plein écran : export global, avant/après du pixel art */
+#gx,
+#px {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  padding: env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom));
+  background: var(--bg);
+}
+#px {
+  z-index: 1001;
+  padding-top: calc(16px + env(safe-area-inset-top));
+}
+.gxBox,
+.pxBox {
+  max-width: 640px;
+  margin: 0 auto;
+  background: inherit;
+}
+#gxList h3 {
+  margin: 18px 0 4px;
+  font-size: 15px;
+}
+.gxRow {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.gxRow small {
+  display: block;
+}
+.gxDone {
+  color: var(--amber);
+  font-size: 13px;
+}
+.gxBox > .row {
+  position: sticky;
+  bottom: 0;
+  margin: 16px 0 0;
+  padding: 10px 0;
+  background: inherit;
+}
+.gxBox > .row .nav {
+  flex: 1;
+}
+.pxView {
+  overflow: auto;
+  max-height: 55dvh;
+  margin: 10px 0;
+  border-radius: var(--radius);
+  background: repeating-conic-gradient(#3a3c42 0% 25%, #33353a 0% 50%) 0 0 / 16px 16px;
+}
+.pxView canvas {
+  display: block;
+}
+.pxZoom {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

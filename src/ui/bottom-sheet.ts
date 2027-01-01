@@ -28,14 +28,16 @@ export function openSheet(el: HTMLElement, closed?: () => void): void {
   onClose = closed;
 }
 
-export function closeSheet(): void {
-  if (!current) return;
+/** Ferme le volet ouvert ; faux s'il n'y en avait pas. */
+export function closeSheet(): boolean {
+  if (!current) return false;
   current.classList.add('hidden');
   backdrop?.classList.add('hidden');
   const done = onClose;
   current = null;
   onClose = undefined;
   done?.();
+  return true;
 }
 
 export const sheetOpen = (el: HTMLElement): boolean => current === el;
