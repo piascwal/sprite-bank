@@ -138,12 +138,13 @@ export function initStart(redraw: () => void): void {
   });
   $('#heroStart').addEventListener('change', (event) => {
     const field = event.target as HTMLInputElement;
-    const file = field.files?.[0];
     const kind = field.dataset.startFile;
+    if (!kind) return; // le modèle de style ou la description : surtout ne pas les vider
+    const file = field.files?.[0];
     const sheetId = field.closest<HTMLElement>('[data-start-sheet]')?.dataset.startSheet;
     field.value = '';
     const c = char;
-    if (!file || !c || !kind) return;
+    if (!file || !c) return;
     if (kind === 'garde') void importGarde(c, file);
     else if (sheetId) void importAnimFile(c, sheetId, file).then(() => renderStart(c));
   });
