@@ -27,7 +27,7 @@ import { $, copyText, on, shareOrDownloadImage, toast } from './dom';
 
 const CHOICE_KEY = 'sb-tenue';
 
-export const TENUES_HTML = `<div id="tenueBar" class="tenueBar"></div><div id="tenuePane" class="hidden"></div>`;
+export const TENUES_HTML = `<div id="tenueBar" class="chips"></div><div id="tenuePane" class="hidden"></div>`;
 
 let char: Character | null = null;
 /** Formulaire de nouvelle tenue ouvert. */
@@ -91,25 +91,28 @@ function gardeUrl(c: Character, id: string): string | null {
 
 function barHtml(c: Character, current: string): string {
   const chip = (id: string, label: string, pending = false) =>
-    `<button class="nav sm${id === current && !creating ? '' : ' alt'}" data-tenue="${id}">${escapeHtml(label)}${pending ? ' ✎' : ''}</button>`;
+    `<button class="chip" aria-pressed="${id === current && !creating}" data-tenue="${id}">${escapeHtml(label)}${pending ? ' ✎' : ''}</button>`;
   const tenues = tenueIds(c).map((id) => chip(id, tenueOf(c, id)!.nom, localTenues(c.id).has(id)));
-  return `<span class="tenueLbl">Tenue</span>${chip('', 'ACTUELLE')}${tenues.join('')}<button class="nav sm alt" data-tenue-act="new">+ TENUE</button>`;
+  return `${chip('', 'Tenue actuelle')}${tenues.join('')}<button class="chip" data-tenue-act="new">+ Tenue</button>`;
 }
 
-const FORM_HTML = `<h3>NOUVELLE TENUE</h3>
+const FORM_HTML = `<h3>Nouvelle tenue</h3>
   <label>Nom <input type="text" id="tnNom" maxlength="24" placeholder="Plage, hiver, soirée…"></label>
   <label>Description <textarea id="tnDesc" rows="3" placeholder="Short à fleurs, tongs, lunettes de soleil…"></textarea></label>
   <label class="chk"><input type="checkbox" id="tnPhoto"> D'après une photo de la personne (visage caché sur le sprite actuel…)</label>
-  <div class="row"><button class="nav sm" data-tenue-act="create">CRÉER</button><button class="nav sm alt" data-tenue-act="cancel">ANNULER</button></div>`;
+  <div class="row"><button class="nav sm" data-tenue-act="create">Créer</button><button class="nav sm alt" data-tenue-act="cancel">Annuler</button></div>`;
 
 function sheetRow(c: Character, id: string, sheetId: string, label: string): string {
   const local = !!localTenues(c.id).get(id)?.sheets[sheetId];
   const inBank = !!bankTenues(c.id)?.tenues[id]?.sheets[sheetId];
-  const state = local ? 'local' : inBank ? 'ok' : 'miss';
-  const mark = { local: '✎', ok: '✓', miss: '○' }[state];
-  return `<div class="anItem ${state}" data-tsheet="${sheetId}"><span class="anName"><span class="anMark">${mark}</span><span class="anLabel">${escapeHtml(label)}</span></span>
-    <div class="anActs"><button class="nav sm alt" data-tenue-act="sheet-copy">PROMPT</button>
-    <label class="nav sm alt">IMPORTER<input type="file" accept="image/*" data-tenue-file="sheet" hidden /></label></div></div>`;
+  const tag = local
+    ? '<span class="tag local">Pas encore exportée</span>'
+    : inBank
+      ? '<span class="tag ok">Fait</span>'
+      : '';
+  return `<div class="anItem two" data-tsheet="${sheetId}"><div class="anName"><b>${escapeHtml(label)}</b>${tag}</div>
+    <div class="row"><button class="nav sm alt" data-tenue-act="sheet-copy">Prompt</button>
+    <label class="nav sm alt">Importer<input type="file" accept="image/*" data-tenue-file="sheet" hidden /></label></div></div>`;
 }
 
 function paneHtml(c: Character, id: string): string {
@@ -121,11 +124,11 @@ function paneHtml(c: Character, id: string): string {
   const groups = sheetsByGenre(sheetsFor(c).filter(basketable))
     .map(
       ([genre, sheets]) =>
-        `<details class="anGroup"><summary><b>${escapeHtml(GENRES[genre].label)}</b></summary>${sheets.map((s) => sheetRow(c, id, s.id, s.label)).join('')}</details>`,
+        `<details class="fold"><summary><b>${escapeHtml(GENRES[genre].label)}</b></summary>${sheets.map((s) => sheetRow(c, id, s.id, s.label)).join('')}</details>`,
     )
     .join('');
   const remove = localTenues(c.id).has(id)
-    ? '<button class="nav sm alt" data-tenue-act="forget">RETIRER LES IMPORTS DE CETTE TENUE</button>'
+    ? '<button class="nav sm alt" data-tenue-act="forget">Retirer les imports de cette tenue</button>'
     : '';
   return `<h3>${escapeHtml(tenue.nom)}</h3><p class="note">${escapeHtml(tenue.description) || 'Pas de description'}</p>
     <h4>1. Image de garde</h4>${garde}
@@ -134,10 +137,10 @@ function paneHtml(c: Character, id: string): string {
         ? 'Joins au prompt <b>une photo de la personne</b>, puis l’image de garde <b>actuelle</b> du héros (pour le style).'
         : 'Joins l’image de garde <b>actuelle</b> du héros au prompt.'
     }</p>
-    <div class="row"><button class="nav sm" data-tenue-act="garde-copy">PROMPT</button>
-      <label class="nav sm">IMPORTER<input type="file" accept="image/*" data-tenue-file="garde" hidden /></label>
-      <button class="nav sm alt" data-tenue-act="garde-ref">IMAGE DE GARDE ACTUELLE</button>
-      ${url ? '<button class="nav sm alt" data-tenue-act="garde-share">IMAGE DE GARDE DE LA TENUE</button>' : ''}</div>
+    <div class="row"><button class="nav sm" data-tenue-act="garde-copy">Prompt</button>
+      <label class="nav sm">Importer<input type="file" accept="image/*" data-tenue-file="garde" hidden /></label>
+      <button class="nav sm alt" data-tenue-act="garde-ref">Image de garde actuelle</button>
+      ${url ? '<button class="nav sm alt" data-tenue-act="garde-share">Image de garde de la tenue</button>' : ''}</div>
     <h4>2. Planches d'animation</h4><p class="note">Joins l'image de garde <b>de la tenue</b> à chaque prompt.</p>
     ${groups}${remove}`;
 }
@@ -147,6 +150,8 @@ export function renderTenues(c: Character): void {
   char = c;
   const current = chosenTenue(c);
   $('#tenueBar').innerHTML = barHtml(c, current);
+  // un seul look : pas de sélecteur, la première tenue se crée depuis les réglages
+  $('#tenueBar').classList.toggle('hidden', !creating && !tenueIds(c).length);
   const pane = $('#tenuePane');
   const open = creating || !!current;
   pane.classList.toggle('hidden', !open);
@@ -161,7 +166,6 @@ export function renderTenues(c: Character): void {
 /** Les tenues de ce héros (banque et appareil), puis le sélecteur. */
 export async function showTenues(c: Character): Promise<void> {
   char = c;
-  if (!$('#tenueBar').innerHTML) $('#tenueBar').innerHTML = barHtml(c, '');
   await Promise.all([loadLocalTenues(), loadBankTenues(c.id)]);
   if (char === c) renderTenues(c);
 }
@@ -239,8 +243,11 @@ async function shareGarde(c: Character, id: string | null): Promise<void> {
 function onAction(act: string, c: Character, id: string, sheetId: string | undefined): void {
   const tenue = tenueOf(c, id);
   if (act === 'new') creating = true;
-  else if (act === 'cancel') creating = false;
-  else if (act === 'create')
+  else if (act === 'cancel') {
+    creating = false;
+    renderTenues(c);
+    return onSwitch();
+  } else if (act === 'create')
     return void create(c)
       .catch((error: unknown) => toast(error instanceof Error ? error.message : 'Tenue non créée'))
       .then(() => (renderTenues(c), onSwitch()));
@@ -263,6 +270,11 @@ function onAction(act: string, c: Character, id: string, sheetId: string | undef
   } else if (act === 'forget' && confirm('Retirer de l’appareil les imports de cette tenue ?'))
     return void forgetTenue(c.id, id).then(() => renderTenues(c));
   renderTenues(c);
+}
+
+/** Ouvre le formulaire d'une nouvelle tenue (depuis les réglages du héros). */
+export function newTenue(): void {
+  if (char) onAction('new', char, '', undefined);
 }
 
 /** @param switched appelé quand on passe d'une tenue à l'autre (la fiche se redessine) */

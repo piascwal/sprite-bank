@@ -18,11 +18,11 @@ export const CREATION_HTML = `
     </label>
     <div class="row">
       <label>Modèle de style <select id="crRef"></select></label>
-      <button class="nav sm" id="crCopy">COPIER LE PROMPT</button>
+      <button class="nav sm" id="crCopy">Copier le prompt</button>
     </div>
     <div class="row">
-      <button class="nav sm" id="crImg">COPIER L'IMAGE DE RÉFÉRENCE</button>
-      <button class="nav sm alt" id="crShare">PARTAGER / ENREGISTRER</button>
+      <button class="nav sm" id="crImg">Copier l'image de référence</button>
+      <button class="nav sm alt" id="crShare">Partager / enregistrer</button>
     </div>
   </details>`;
 
@@ -107,7 +107,7 @@ export function initCreation(): void {
     const image = ref && referenceImage(ref);
     if (!image) return toast('Choisis un modèle de style');
     if (await copyImage(image)) toast(`Image de ${ref.name} copiée`);
-    else toast("Copie d'image impossible ici : utilise PARTAGER / ENREGISTRER");
+    else toast("Copie d'image impossible ici : utilise Partager / enregistrer");
   });
   on('#crShare', () => {
     const ref = selectedReference();

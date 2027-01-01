@@ -4,6 +4,7 @@
 import { escapeHtml } from '../core/text';
 import { closeSheet, openSheet } from './bottom-sheet';
 import { $, on } from './dom';
+import { icon } from './icons';
 
 interface Animation {
   name: string;
@@ -33,9 +34,9 @@ const NPCS_DIR = 'npcs/';
 const PREVIEW = 120;
 
 export const NPCS_HTML = `
-  <div class="screen panel" id="s-npcs">
-    <div class="bar"><h2>ENNEMIS &amp; PNJ</h2></div>
+  <div class="screen" id="s-npcs">
     <div class="scroll">
+      <div class="pageHead"><h1>Ennemis &amp; PNJ</h1></div>
       <p class="note">Ennemis, personnages non joueurs et boss partagés entre les jeux (venus de DKK). Un jeu les
         demande dans ses besoins (<code>npcs</code> : identifiants, catégories ou « * »). La taille est relative :
         un héros mesure 20 de haut.</p>
@@ -74,10 +75,10 @@ function thumbnail(npc: Npc, v: Variant): string {
 function card(npc: Npc): string {
   const variants = npc.variants.length > 1 ? ` · ${npc.variants.length} variantes` : '';
   const animated = npc.variants.some((v) => v.animation) ? ' · animé' : '';
-  return `<button class="nav card ok propCard" data-npc="${escapeHtml(npc.id)}">
+  return `<button class="card" data-npc="${escapeHtml(npc.id)}">
       ${thumbnail(npc, npc.variants[0]!)}
       <span class="cl">${escapeHtml(npc.name)}</span>
-      <span class="badge">${sizeLabel(npc)}${variants}${animated}</span>
+      <small>${sizeLabel(npc)}${variants}${animated}</small>
     </button>`;
 }
 
@@ -87,7 +88,7 @@ function renderList(): void {
     ? categories
         .map((c) => {
           const items = npcs.filter((n) => n.category === c);
-          return `<h3 class="gridTitle">${escapeHtml(c.toUpperCase())} (${items.length})</h3><div class="propGrid">${items.map(card).join('')}</div>`;
+          return `<h3 class="secTitle">${escapeHtml(c[0]!.toUpperCase() + c.slice(1))} <small>${items.length}</small></h3><div class="grid">${items.map(card).join('')}</div>`;
         })
         .join('')
     : 'Aucun ennemi ni PNJ dans la banque.';
@@ -143,11 +144,11 @@ function showDetail(npc: Npc): void {
     return `<h4>Variante ${i + 1}</h4><div class="propVariants" data-variant="${i}">${source}${canvases}</div>`;
   });
   $('#npcDetail').innerHTML =
-    `<h3>${escapeHtml(npc.name)} <small>(${escapeHtml(npc.id)})</small></h3>${blocks.join('')}` +
+    `<div class="sheetHead"><h3>${escapeHtml(npc.name)}<small>${escapeHtml(npc.id)}</small></h3><button class="iconBtn" id="npcClose" aria-label="Fermer">${icon('close')}</button></div>${blocks.join('')}` +
     `<p>Catégorie : <b>${escapeHtml(npc.category)}</b> · ${sizeLabel(npc)}` +
     (npc.source ? ` · origine : <code>${escapeHtml(npc.source)}</code>` : '') +
     (npc.note ? `<br>${escapeHtml(npc.note)}` : '') +
-    `</p><button class="nav sm alt" id="npcClose">FERMER</button>`;
+    `</p>`;
   npc.variants.forEach((v, i) => {
     if (!v.animation) return;
     const canvases = [...$(`#npcDetail [data-variant="${i}"]`).querySelectorAll('canvas')];

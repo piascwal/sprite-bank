@@ -11,13 +11,14 @@ import { buildMultimonPrompt, stageFileName, type Multimon } from '../catalog/mu
 import { CollectionStore } from './collection-store';
 import { closeSheet, openSheet } from './bottom-sheet';
 import { $, copyText, on, toast } from './dom';
+import { icon } from './icons';
 
 const DIR = 'multimons/';
 
 export const MULTIMONS_HTML = `
-  <div class="screen panel" id="s-multimons">
-    <div class="bar"><h2>MULTIMON</h2></div>
+  <div class="screen" id="s-multimons">
     <div class="scroll">
+      <div class="pageHead"><h1>Multimon</h1></div>
       <details class="help"><summary>Comment générer les évolutions</summary>
         <p>Chaque multimon a 12 évolutions, du bébé tout mignon à la forme ultime. Le prompt de
         l'évolution 1 donne la définition complète (style, identité, fond, format).</p>
@@ -77,30 +78,30 @@ function thumb(m: Multimon, index: number): string {
 
 function card(m: Multimon): string {
   const ready = countReady(m);
-  return `<button class="nav card ${ready === m.stages.length ? 'ok' : 'miss'} mmCard" data-mm="${escapeHtml(m.id)}">
+  return `<button class="card${ready ? '' : ' miss'}" data-mm="${escapeHtml(m.id)}">
       ${thumb(m, 0)}
       <span class="cl">${escapeHtml(m.name)}</span>
-      <span class="badge">${escapeHtml(m.typeLabel)} · ${ready} / ${m.stages.length}</span>
+      <small>${escapeHtml(m.typeLabel)} · ${ready} / ${m.stages.length}</small>
     </button>`;
 }
 
 function renderList(): void {
   $('#mmList').innerHTML = multimons.length
-    ? `<div class="propGrid">${multimons.map(card).join('')}</div>`
+    ? `<div class="grid">${multimons.map(card).join('')}</div>`
     : 'Aucun multimon dans la banque.';
 }
 
 function stageRow(m: Multimon, index: number): string {
   const stage = m.stages[index]!;
-  const local = localImages(m).has(index) ? ' <b class="mmNew">✎ À ENVOYER</b>' : '';
+  const local = localImages(m).has(index) ? ' <b class="mmNew">✎ À envoyer</b>' : '';
   return `<div class="mmStage">
       <div class="mmThumb">${thumb(m, index)}</div>
       <div class="mmInfo">
         <b>${index + 1}. ${escapeHtml(stage.name)}</b>${local}
         <small>${escapeHtml(stage.look)}</small>
         <div class="row">
-          <button class="nav sm" data-copy="${index}">COPIER LE PROMPT</button>
-          <label class="nav sm alt">IMPORTER<input type="file" accept="image/*" data-import="${index}" hidden /></label>
+          <button class="nav sm" data-copy="${index}">Copier le prompt</button>
+          <label class="nav sm alt">Importer<input type="file" accept="image/*" data-import="${index}" hidden /></label>
         </div>
       </div>
     </div>`;
@@ -109,11 +110,10 @@ function stageRow(m: Multimon, index: number): string {
 function showDetail(m: Multimon): void {
   current = m;
   $('#mmDetail').innerHTML =
-    `<h3 style="color:${m.color}">${escapeHtml(m.name)} <small>type ${escapeHtml(m.typeLabel)}</small></h3>` +
+    `<div class="sheetHead"><h3>${escapeHtml(m.name)}<small>type ${escapeHtml(m.typeLabel)}</small></h3><button class="iconBtn" id="mmClose" aria-label="Fermer">${icon('close')}</button></div>` +
     `<p class="note">${escapeHtml(m.identity)}</p>` +
     m.stages.map((_, i) => stageRow(m, i)).join('') +
-    `<div class="row"><button class="nav sm" id="mmExport">EXPORTER (${localImages(m).size})</button>` +
-    `<button class="nav sm alt" id="mmClose">FERMER</button></div>`;
+    `<div class="row"><button class="nav sm" id="mmExport">Exporter (${localImages(m).size})</button></div>`;
   openSheet($('#mmDetail'));
 }
 

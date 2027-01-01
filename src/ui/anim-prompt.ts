@@ -43,11 +43,11 @@ export const promptEdited = (sheetId: string): boolean => read(sheetId) !== null
 /** Le bloc du volet : le texte modifiable, et de quoi revenir au prompt de la banque. */
 export function promptHtml(c: Character, sheet: SheetSpec): string {
   const edited = promptEdited(sheet.id);
-  const tag = edited ? 'Prompt retouché (gardé sur cet appareil)' : 'Prompt de référence';
+  const tag = edited ? 'Prompt retouché (gardé sur cet appareil)' : 'Lire ou modifier le prompt';
   const reset = edited
-    ? '<button class="nav sm alt" data-act="prompt-reset">REVENIR À LA RÉFÉRENCE</button>'
+    ? '<button class="nav sm alt" data-act="prompt-reset">Revenir à la référence</button>'
     : '';
-  return `<details class="anPrompt"${edited ? ' open' : ''}><summary>${tag}</summary>
+  return `<details class="fold"${edited ? ' open' : ''}><summary>${tag}</summary>
     <textarea data-prompt="${sheet.id}" rows="10">${escapeHtml(sheetPrompt(c, sheet))}</textarea>${reset}</details>`;
 }
 

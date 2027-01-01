@@ -1,0 +1,281 @@
+/* Fiche d'un héros : en-tête, barre Voir / À créer, listes de ce qui reste à faire. */
+#chTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 8px -12px;
+}
+#chFace img,
+#chFace .heroInitial {
+  display: grid;
+  width: 48px;
+  height: 48px;
+}
+#chTitle {
+  flex: 1;
+  min-width: 0;
+}
+#chTitle b {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+#chTitle small {
+  display: block;
+}
+/* reste en vue pendant le défilement */
+.chSticky {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  margin: 0 -16px;
+  padding: 6px 16px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.seg small {
+  margin-left: 2px;
+  color: inherit;
+}
+.paneTabs {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+}
+.paneTabs button {
+  min-height: 46px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--soft);
+  font-size: 14px;
+  font-weight: 550;
+}
+.paneTabs small {
+  margin-left: 4px;
+  font-size: 12px;
+}
+.paneTabs [aria-selected='true'] {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.gameLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  color: var(--soft);
+}
+.gameLine select {
+  width: auto;
+  margin: 0;
+  color: var(--ink);
+}
+#chSheetView.inTenue :is(.chSticky, .gameLine, #makeHint, #paneSprites, #paneAnims, #hqPane, #haPane),
+#chSheetView.blank :is(.chSticky, .gameLine, #makeHint, #paneSprites, #paneAnims, #hqPane, #haPane) {
+  display: none;
+}
+
+/* l'image de garde, à joindre à chaque prompt */
+#makeHint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--soft);
+}
+#makeHint p {
+  flex: 1;
+}
+#makeHint b {
+  color: var(--ink);
+}
+#makeHint canvas {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  background: var(--stage);
+}
+/* retour de l'appli d'IA : l'image attendue s'importe d'ici */
+#chResume {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px -16px 0;
+  padding: 10px 16px;
+  background: var(--amber-bg);
+  font-size: 14px;
+}
+.resumeText {
+  flex: 1 1 100%;
+}
+#chResume .iconBtn {
+  margin-left: auto;
+}
+
+/* une génération à faire : ce qu'elle donne, puis ses boutons */
+.todo {
+  margin: 10px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.todo small {
+  display: block;
+  margin-top: 2px;
+}
+.todo .row {
+  margin-bottom: 0;
+}
+/* les trois boutons tiennent sur une ligne de téléphone */
+.todo .nav {
+  padding: 0 12px;
+}
+.list {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.anItem {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 6px 6px 4px;
+}
+.anItem + .anItem {
+  border-top: 1px solid var(--line);
+}
+.anItem.last {
+  background: var(--amber-bg);
+}
+.anItem.two {
+  grid-template-columns: 1fr;
+  padding: 10px 14px;
+}
+.anItem.two .row {
+  margin: 4px 0 0;
+}
+.anName {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.anName b {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.anCart {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  min-height: 48px;
+}
+.fold .list {
+  margin-bottom: 14px;
+}
+.fold > .grid {
+  margin-bottom: 14px;
+}
+
+/* panier : collé au bas de la liste tant qu'il contient quelque chose */
+#anBasketBar:not(:empty) {
+  position: sticky;
+  bottom: -20px;
+  z-index: 2;
+  margin-top: 16px;
+}
+.anBasketBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 14px;
+}
+
+/* départ d'un héros, et autre tenue */
+#heroStart {
+  margin: 8px 0 20px;
+  padding: 6px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+#stLooks .anItem {
+  grid-template-columns: 1fr;
+  padding: 10px 0;
+}
+#stLooks .row {
+  margin: 4px 0 0;
+}
+.tnGarde {
+  display: block;
+  max-height: 220px;
+  margin: 10px auto;
+  image-rendering: pixelated;
+}
+#tenueBar {
+  margin-bottom: 8px;
+}
+#tenuePane > label {
+  display: block;
+  margin: 12px 0;
+}
+#tenuePane > .chk {
+  display: flex;
+}
+
+/* banc d'essai */
+#anParade {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  aspect-ratio: 21 / 9;
+  border-radius: var(--radius);
+}
+.anBenchGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 8px 0 14px;
+}
+.anCell {
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+}
+.anCell canvas {
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  background: var(--stage);
+}
+.anCell b {
+  font-weight: 600;
+}
+#anBench [data-bench]:not(.alt) {
+  border-color: var(--ink);
+}

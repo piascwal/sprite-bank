@@ -50,7 +50,7 @@ const CONFIG = {
         <p>Les images importées (PNG à fond transparent) restent sur cet appareil.
         <b>Exporter</b> sur un élément, ou <b>Export groupé</b> en haut pour tout ce qui n'a pas encore été
         exporté, tous quartiers confondus : le .zip se dépose dans <code>quartiers/</code> de la banque.</p>`,
-  title: 'QUARTIERS ISOMÉTRIQUES',
+  title: 'Quartiers isométriques',
   prompt: buildQuartierPrompt,
   fileName: quartierFileName,
   sheet: { prompt: buildQuartierSheetPrompt, layout: sheetLayout, cell: quartierCell },
@@ -75,7 +75,7 @@ const CONFIG = {
 export const QUARTIERS = new CollectionTab<QuartierElement>({
   ...CONFIG,
   key: 'qt',
-  title: 'ÉLÉMENTS COMMUNS',
+  title: 'Éléments communs',
   filter: (e) => !isHeroElement(e),
 });
 

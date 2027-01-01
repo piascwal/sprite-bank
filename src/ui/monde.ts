@@ -7,7 +7,7 @@ export const MONDE = new CollectionTab<MondeElement>({
   key: 'md',
   screen: 'monde',
   dir: 'monde-multimon/',
-  title: 'MONDE DES MULTIMON',
+  title: 'Monde des multimon',
   color: '#b967ff',
   help: `<p>Le dresseur, les gardiens de zone, les badges, l'œuf et le coffre de l'Aventure. La 1re variante
         de chaque élément a le prompt complet ; pour les suivantes, <b>joins l'image de la 1re</b>.</p>

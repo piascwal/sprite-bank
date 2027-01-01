@@ -122,29 +122,44 @@ L'atelier est publié sur **https://piascwal.github.io/sprite-bank/**. Pour chaq
 images de la banque, ce qui manque **jeu par jeu** (« Fighting Friends : 26 / 28 »), le prompt de chaque
 pose, le mannequin guide, et permet d'importer, régler et exporter.
 
-Pensé pour le téléphone, il est rangé en **univers** (barre du haut) : **Héros** (les personnages),
+Pensé pour le téléphone, il est rangé en **univers** (barre du bas) : **Héros** (les personnages),
 **Multix** (multimon et leur monde), **DKK** (décor, ennemis et PNJ) et **Communs** (éléments communs des
 cartes isométriques). L'univers Héros s'ouvre sur une **grille de têtes** (`src/ui/heroes-home.ts`) : pour
-le jeu choisi en haut (ou tous), chaque tête dit ce qui manque (poses, planches d'animation, éléments de
-quartier, d'après `games/<jeu>.json`, voir `src/catalog/game-needs.ts`) et ce qui attend l'export. La fiche
-d'un héros a quatre volets : **Sprites**, **Animations**, **Quartier** (ses bâtiments et sa recrue) et
-**Attaques**. Le détail d'une planche ou d'un élément (prompt, import, aperçu) s'ouvre dans un **volet du
-bas** (`src/ui/bottom-sheet.ts`) : la liste derrière ne bouge pas.
+le jeu choisi en haut (ou tous), chaque tête dit ce qu'il reste à créer (poses, planches d'animation, éléments
+de quartier, d'après `games/<jeu>.json`, voir `src/catalog/game-needs.ts`) et, en jaune, ce qui attend l'export.
 
-Les images importées restent sur l'appareil (IndexedDB, marquées ✎ À ENVOYER) jusqu'à ce que la banque les
+La fiche d'un héros (`src/ui/char-panes.ts`) sépare deux usages :
+
+- **Voir** : seulement ce que la banque a déjà, en grand. Les animations y jouent dans leurs vignettes
+  (`src/ui/anim-gallery.ts`) ; toucher une image ouvre son détail, où la refaire est replié.
+- **À créer** : seulement ce que les jeux demandent et qui manque, avec les prompts et l'import. Les poses sont
+  d'abord proposées en planches de 6 (`src/ui/poses-pane.ts`) ; les animations qu'aucun jeu ne demande sont
+  dans le repli « Reste du catalogue ».
+
+Dans les deux, quatre types d'images (**Poses**, **Animations**, **Quartier**, **Attaques**) avec leur compte, et le jeu
+choisi. Le reste (style, taille, couleur, départ guidé, tenues, .zip) est dans le volet **Réglages**
+(`src/ui/hero-settings.ts`). Le détail d'une planche ou d'un élément s'ouvre dans un **volet du bas**
+(`src/ui/bottom-sheet.ts`) : la liste derrière ne bouge pas. Chaque héros a son adresse (`#heros/mat`,
+`src/ui/router.ts`) : le bouton Retour du téléphone ferme le volet ou revient aux têtes, et une page rechargée
+rouvre le même héros.
+
+L'apparence est neutre, claire ou sombre selon l'appareil : la couleur vient des sprites et des états. Les
+couleurs sont dans `src/styles/tokens.css` ; les libellés s'écrivent en minuscules, sans capitales.
+
+Les images importées restent sur l'appareil (IndexedDB, marquées « À envoyer » ou « Pas encore exportée ») jusqu'à ce que la banque les
 ait, dans tous les onglets (multimon compris). Au démarrage, l'atelier demande au navigateur un **stockage
 protégé** (`navigator.storage.persist()`), pour qu'il ne les efface pas de lui-même quand il manque de place ;
 fermer ou recharger la page avec des images en attente demande confirmation.
 
 ### Export global
 
-Le bouton **EXPORTER (n)**, toujours en tête des onglets, compte les images importées et pas encore
+Le bouton **Exporter**, toujours en haut à droite, compte les images importées et pas encore
 exportées, tous onglets confondus (`src/ui/global-export.ts`). Il ouvre la liste de tout ce qui est à envoyer,
 cochée par défaut ; ce qui est déjà parti dans un `.zip` (en attente d'intégration) est décoché. La sélection
 part dans **un seul `.zip` rangé comme la banque** (`characters/`, `animations/`, `quartiers/`,
 `monde-multimon/`, `multimons/`), à déposer à la racine du dépôt. Chaque partie de l'atelier y déclare ce
-qu'elle a à envoyer (`src/assets/export-sources.ts`). Les exports par onglet (**Exporter les changements**,
-**Export en masse**, **Export groupé**…) restent possibles.
+qu'elle a à envoyer (`src/assets/export-sources.ts`). Un .zip d'un seul héros (volet
+**Réglages**) ou d'un seul élément reste possible.
 
 ### Les jeux se reconstruisent tout seuls
 
@@ -272,7 +287,7 @@ monument) mais un look à lui (le bar du Lez de LOLO, le festival de glisse de M
 ajoutent les éléments communs aux cartes : tours d'avenue, camps neutres, boss, colis, antenne relais,
 textures de sol (`tuiles`, `"texture": true` : carrés vus de dessus, raccordables, en style peint et non en pixel art, que le jeu répète et projette lui-même ; `src/catalog/textures-sol.ts`), relief, ruines, objets de décor (catégorie `decor` : végétation, mobilier, rochers, fleurs, bord de l'eau, place, fête, véhicules, panneaux, lisière de forêt), objectifs neutres (camps, mascottes géantes et leur scène, stand de la boutique, plantes à cueillir), hautes herbes, objets de la boutique (catégorie `objet` : icônes d'inventaire), effets (une variante par image de l'effet) et éléments par défaut (`defaut-*`, groupe « Par défaut (tous les héros) » : les 8 bâtiments avec un EMBLÈME lisible par type, la recrue de mêlée et la recrue tireur avec leurs animations, et deux planches d'attaques génériques ; le drapeau, les toiles et les vêtements d'équipe y sont en blanc pur, seul blanc de l'image, pour que le jeu les peigne à la couleur de l'équipe ; un jeu s'en sert quand un héros n'a pas encore les siens) et attaques des héros (catégorie `attaque`, `<perso>-attaques` : une planche par héros, une ligne par attaque — attaque de base, capacité 1, capacité 2, ultime — et 4 images par ligne : départ, en vol ou pleine amplitude, impact, dissipation ; projectiles dessinés vers la droite ; visibles dans le groupe « Attaques » et dans le quartier du héros). Les
 fiches `element.json` ont le même format que celles du monde des multimon, avec en plus `hero` (le
-personnage du quartier). L'onglet **Quartiers** de l'atelier donne les prompts (`src/catalog/quartiers.ts`)
+personnage du quartier). L'atelier (fiche du héros, ou **Communs**) donne les prompts (`src/catalog/quartiers.ts`)
 et importe les images. Pour économiser les générations, chaque élément a un prompt de **planche** : toutes
 ses variantes sur une seule image, en grille (2 × 1, 2 × 2 ou 4 × 2, `sheetLayout`). À l'import, l'atelier
 découpe la planche (`src/assets/grid-cut.ts` : coupes régulières décalées vers les bandes de fond vides),
@@ -310,28 +325,27 @@ Les planches du catalogue sont :
 - **Hors combat** : repos/marche/course, émotions, postures (s'asseoir, s'allonger, se relever), sauts,
   célébrations, effort, dépassement de soi, objets, relations, acrobaties… (`anim-life.ts`, `anim-life-2.ts`).
 
-La liste montre par défaut les planches **manquantes seulement**, une ligne par planche avec ses boutons
-**PROMPT** et **IMPORTER** : copier le prompt, le coller dans l'IA avec l'image de garde du personnage, puis
-importer l'image obtenue sur la même ligne, ou depuis le bandeau **Prompt copié** en haut de la fiche, qui
-garde la dernière pose ou planche copiée (pratique sur téléphone, en revenant de l'appli d'IA). Les planches
+**À créer** donne une ligne par planche manquante, avec son bouton **Prompt** et son import : copier le prompt,
+le coller dans l'IA avec l'image de garde du personnage (rappelée en haut), puis importer l'image obtenue sur la
+même ligne, ou depuis le bandeau **Prompt copié** en haut de la fiche, qui garde la dernière pose, planche ou
+panier copié (pratique sur téléphone, en revenant de l'appli d'IA). Les planches
 importées sont gardées sur l'appareil jusqu'à l'export, et oubliées d'elles-mêmes une fois dans la banque. Le prompt demande un PNG à fond transparent, jamais de fond magenta. L'atelier retrouve chaque image grâce aux bandes de
 fond vide (les étiquettes de texte éventuelles sont ignorées) et range la planche en **grille régulière** :
 une ligne par animation, chaque image centrée sur le personnage et posée sur la ligne de sol de sa ligne
 d'origine (un saut garde sa hauteur). Un aperçu animé permet de vérifier ; un avertissement signale une
 image manquante ou en trop, des images collées (séparées automatiquement) ou une image retournée (remise
-à l'endroit). Le **banc d'essai** (bouton VOIR LES ANIMATIONS) fait jouer toutes les planches du personnage (un défilé, puis
+à l'endroit). Le **banc d'essai** (lien sous les genres, dans **Voir**) fait jouer toutes les planches du personnage (un défilé, puis
 chaque animation seule, avec ralenti, cases et ligne de sol, pelure d'oignon) pour repérer ce qui accroche. **Exporter** donne un `.zip` à déposer dans `animations/`.
 
 ### Planches à refaire
 
 `animations/a-refaire.json` liste, par personnage, les planches abîmées et la raison (taille fausse, pixels en
 pâtés, dessin irrégulier). Claude la remplit à l'intégration d'un export, en mesurant chaque case. L'atelier
-marque ces planches d'une étiquette rouge **À RÉGÉNÉRER** (pastille ↻), bien distincte de l'étiquette jaune
-**EN LOCAL** (crayon ✎ : importée sur l'appareil, pas encore exportée), avec le compte sur l'onglet Animations, sur
-le groupe et sur la carte du héros, et les garde visibles avec « Manquantes seulement ». La raison s'affiche dans le volet de la planche. La
+marque ces planches d'une étiquette rouge **À régénérer**, bien distincte de l'étiquette jaune **Pas encore
+exportée** (importée sur l'appareil), et les compte dans **À créer**. La raison s'affiche dans le volet de la planche. La
 ligne est retirée quand une nouvelle version est intégrée. Un import fait sur l'appareil qui a raté (images manquantes, ou image coupée ou
-abaissée de 32 px ou plus) porte lui aussi l'étiquette **À RÉGÉNÉRER**, à côté de **EN LOCAL**, avant même
-l'export (`importFailure` de `src/assets/redo-list.ts`). Le fichier n'est pas copié dans les jeux.
+abaissée de 32 px ou plus) est marqué **À vérifier**, avant même l'export
+(`importFailure` de `src/assets/redo-list.ts`). Le fichier n'est pas copié dans les jeux.
 
 ### Prompts éprouvés
 
@@ -347,14 +361,14 @@ planche : elles se rangent à la main, chaque pose répartie sur les images de s
 
 ### Départ d'un héros
 
-Un nouveau héros s'ouvre sur **DÉPART DU HÉROS** (le bouton **DÉPART** de sa fiche le rouvre) : d'abord son
+Un nouveau héros s'ouvre sur **Départ du héros** (le volet **Réglages** le rouvre) : d'abord son
 image de garde 32 bits, d'après une photo et un héros existant comme modèle de style (avec la tenue en
 option), puis la posture de base de chaque autre look (8 bits, 16 bits, isométrique), d'après sa nouvelle
-image de garde et la même planche faite pour le modèle (**MODÈLE** la copie). Voir `src/catalog/hero-start.ts`.
+image de garde et la même planche faite pour le modèle (**Modèle** la copie). Voir `src/catalog/hero-start.ts`.
 
 ### Planches de poses
 
-Onglet Sprites, bouton **PLANCHES DE POSES** : les poses fixes qui manquent au héros (filtrées par le jeu choisi) sont
+En tête de **À créer**, **Poses** : les poses fixes qui manquent au héros (filtrées par le jeu choisi) sont
 regroupées par planches de 6 au plus (2 lignes de 3), une planche « corps » et une « grosse tête » à part ; décor,
 portrait, effets et animal gardent leur prompt d'une image (`src/catalog/pose-sheet.ts`). Une génération par planche :
 on joint l'image de garde au prompt, on importe la planche, l'atelier la redécoupe (`findFrames`) et range chaque image
@@ -363,13 +377,13 @@ Le format des poses ne change pas : les jeux reçoivent toujours une image par p
 
 ### Jeu choisi, prompt de référence, coller
 
-Le jeu choisi en haut de l'accueil filtre la fiche du héros : seulement ses planches (bandeau avec
-**TOUT VOIR**), ses poses et ses éléments de quartier. Le skate a ses propres groupes (Skate 8 bits,
+Le jeu choisi à l'accueil ou dans la fiche (« Pour ») filtre tout ce qu'elle montre : planches, poses et quartier.
+Le skate a ses propres groupes (Skate 8 bits,
 Skate 16 bits). Le volet d'une planche montre son **prompt de référence** en entier : on peut le
 retoucher (gardé sur l'appareil pour cette planche, donc pour ce look, avec « {nom} » à la place du
 héros) et revenir à la référence. Le texte copié part avec l'import suivant (champ `prompt` de la planche
 dans `animations.json`) : à l'intégration, un prompt qui a donné une bonne planche peut rejoindre
-`src/catalog/prompts-eprouves.ts`. **COLLER** importe l'image copiée dans l'appli d'IA sans passer par
+`src/catalog/prompts-eprouves.ts`. **Coller** importe l'image copiée dans l'appli d'IA sans passer par
 la galerie.
 
 ### Panier : plusieurs planches en une génération
@@ -382,10 +396,10 @@ découpée et chaque bloc est rangé dans sa planche, comme un import ordinaire 
 (images manquantes ou en trop), retenues sur l'appareil : elle guide sans rien interdire.
 
 Pendant l'import du panier, le volet montre l'étape en cours ; ensuite il liste chaque planche avec son état
-(OK, RETOUCHÉE, À VÉRIFIER, RIEN TROUVÉ) et un bouton VOIR qui ouvre son aperçu. Chaque planche ne garde que
-les alertes de ses lignes et de ses animations. L'aperçu animé d'une planche a un zoom (−, +, 1:1, AJUSTER) au
+(OK, Retouchée, À vérifier, Rien trouvé) et un bouton Voir qui ouvre son aperçu. Chaque planche ne garde que
+les alertes de ses lignes et de ses animations. L'aperçu animé d'une planche a un zoom (−, +, 1:1, Ajuster) au
 plus proche voisin, pour voir les vrais pixels de près ou le rendu en petit. Un import local douteux est
-marqué **À VÉRIFIER** (orange) : le régénérer, ou l'exporter tel quel pour l'avis de Claude.
+marqué **À vérifier** : le régénérer, ou l'exporter tel quel pour l'avis de Claude.
 
 ### Gabarit commun
 

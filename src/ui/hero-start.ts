@@ -13,18 +13,18 @@ import type { Character } from '../catalog/types';
 import { bankSheetUrl, hasSheet, importAnimFile, preloadAnimations } from './animations';
 import { CREATION_HTML } from './creation-prompt';
 import { $, copyImage, copyText, on, pastedImage, shareOrDownloadImage, toast } from './dom';
+import { icon } from './icons';
 import { rememberCopied } from './resume';
 
 export const START_HTML = `<div id="heroStart" class="hidden">
-    <h3>DÉPART DU HÉROS</h3>
+    <div class="sheetHead"><h3>Départ du héros</h3><button class="iconBtn" data-start="close" aria-label="Fermer">${icon('close')}</button></div>
     <h4 id="stGardeT"></h4>
     ${CREATION_HTML}
-    <div class="row"><label class="nav sm">IMPORTER L'IMAGE DE GARDE<input type="file" accept="image/*" data-start-file="garde" hidden /></label>
-      <button class="nav sm" data-start="paste-garde">COLLER</button></div>
+    <div class="row"><label class="nav sm">Importer l'image de garde<input type="file" accept="image/*" data-start-file="garde" hidden /></label>
+      <button class="nav sm" data-start="paste-garde">Coller</button></div>
     <h4>2. Les autres looks</h4>
     <p class="note">Joins l'image de garde du héros puis la planche du modèle (même modèle de style qu'au-dessus).</p>
     <div id="stLooks"></div>
-    <div class="row"><button class="nav sm alt" data-start="close">FERMER</button></div>
   </div>`;
 
 let char: Character | null = null;
@@ -47,17 +47,17 @@ async function modelFor(c: Character, sheetId: string): Promise<{ hero: Characte
 
 function lookRow(c: Character, id: string, label: string): string {
   const done = hasSheet(c.id, id);
-  return `<div class="anItem ${done ? 'ok' : 'miss'}" data-start-sheet="${id}"><span class="anName"><span class="anMark">${done ? '✓' : '○'}</span><span class="anLabel">${escapeHtml(label)}</span></span>
-    <div class="anActs"><button class="nav sm alt" data-start="model">MODÈLE</button><button class="nav sm${done ? ' alt' : ''}" data-start="copy">PROMPT</button>
-    <label class="nav sm alt">IMPORTER<input type="file" accept="image/*" data-start-file="sheet" hidden /></label>
-    <button class="nav sm alt" data-start="paste">COLLER</button></div></div>`;
+  return `<div class="anItem ${done ? 'ok' : 'miss'}" data-start-sheet="${id}"><div class="anName"><b>${escapeHtml(label)}</b>${done ? '<span class="tag ok">Fait</span>' : ''}</div>
+    <div class="row"><button class="nav sm alt" data-start="model">Modèle</button><button class="nav sm${done ? ' alt' : ''}" data-start="copy">Prompt</button>
+    <label class="nav sm alt">Importer<input type="file" accept="image/*" data-start-file="sheet" hidden /></label>
+    <button class="nav sm alt" data-start="paste">Coller</button></div></div>`;
 }
 
 /** Montre le départ pour ce héros (ouvert d'office tant qu'il n'a pas d'image de garde). */
 export function renderStart(c: Character): void {
   char = c;
   const garde = !!spriteEntry(c.id, 'idle');
-  // ouvert d'office sans image de garde, puis il reste ouvert pour la suite du parcours (jusqu'à FERMER)
+  // ouvert d'office sans image de garde, puis il reste ouvert pour la suite du parcours (jusqu'à Fermer)
   if (!garde) opened.add(c.id);
   const show = opened.has(c.id);
   $('#heroStart').classList.toggle('hidden', !show);

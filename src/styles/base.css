@@ -1,0 +1,307 @@
+/* Base : texte, boutons, champs, repères communs à tous les écrans. */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.45 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+}
+.hidden {
+  display: none !important;
+}
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: 20px;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+h4 {
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 650;
+}
+small {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--soft);
+}
+code {
+  font-size: 0.92em;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: var(--stage);
+}
+button,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* boutons : plein (l'action principale), discret (.alt), icône seule, lien */
+.nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 600;
+  font-size: 14px;
+  text-align: center;
+  cursor: pointer;
+}
+.nav.alt {
+  border-color: var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.nav:active,
+.iconBtn:active,
+.card:active,
+.heroCard:active {
+  opacity: 0.7;
+}
+.iconBtn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.link {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--soft);
+  font-size: 14px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ico {
+  flex: none;
+  /* le clic vise toujours le bouton, jamais le tracé */
+  pointer-events: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nav .ico {
+  width: 18px;
+  height: 18px;
+}
+@media (hover: hover) {
+  .nav:hover {
+    opacity: 0.88;
+  }
+  .iconBtn:hover,
+  .nav.alt:hover {
+    background: var(--stage);
+    opacity: 1;
+  }
+}
+
+/* champs */
+label {
+  font-size: 14px;
+}
+select,
+textarea,
+input:not([type]),
+input[type='text'] {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  /* 16 px : sous cette taille, l'iPhone zoome sur le champ */
+  font-size: 16px;
+}
+textarea {
+  resize: vertical;
+  line-height: 1.45;
+}
+input[type='color'] {
+  display: block;
+  width: 64px;
+  height: 44px;
+  margin-top: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+input[type='range'] {
+  width: 100%;
+  min-height: 32px;
+}
+input[type='checkbox'] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+input,
+progress {
+  accent-color: var(--ink);
+}
+.chk {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin: 12px 0;
+}
+.fields .wide {
+  grid-column: 1 / -1;
+}
+
+/* mise en page */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+.note,
+.lbl {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--soft);
+}
+.empty {
+  padding: 28px 0;
+  color: var(--soft);
+}
+.warnBox {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  font-size: 14px;
+}
+.tag {
+  display: inline-block;
+  width: fit-content;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.tag.ok {
+  background: var(--green-bg);
+  color: var(--green);
+}
+.tag.local,
+.tag.check,
+.mmNew {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+.tag.redo,
+.tag.bad {
+  background: var(--red-bg);
+  color: var(--red);
+}
+/* repli : ce qui est utile parfois ne prend qu'une ligne */
+.fold,
+.help {
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.fold > summary,
+.help > summary {
+  min-height: 44px;
+  padding: 11px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.fold > :not(summary),
+.help > :not(summary) {
+  margin-left: 14px;
+  margin-right: 14px;
+}
+.fold > textarea {
+  width: calc(100% - 28px);
+  margin-bottom: 14px;
+}
+.fold > label,
+.help > label {
+  display: block;
+}
+.help {
+  font-size: 14px;
+}
+.help p {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -21,9 +21,9 @@ export const BENCH_HTML = `
     <canvas id="anParade" class="hidden"></canvas>
     <p class="note" id="anParadeName"></p>
     <div class="row">
-      <button class="nav sm alt" data-bench="slow">RALENTI ×4</button>
-      <button class="nav sm alt" data-bench="grid">CASES ET SOL</button>
-      <button class="nav sm alt" data-bench="onion">PELURE D'OIGNON</button>
+      <button class="nav sm alt" data-bench="slow">Ralenti ×4</button>
+      <button class="nav sm alt" data-bench="grid">Cases et sol</button>
+      <button class="nav sm alt" data-bench="onion">Pelure d'oignon</button>
     </div>
     <div id="anBenchGrid"></div>
   </div>`;
@@ -193,8 +193,8 @@ function treeHtml(items: (readonly [Clip, number])[], depth: number): string {
     const inside = items.filter(([c]) => c.path.slice(0, depth + 1).join(' › ') === key);
     const label = inside[0]![0].path[depth]!;
     out.push(
-      `<details class="anFold depth${depth}" data-fold="${escapeHtml(key)}"${opened.has(key) ? ' open' : ''}>` +
-        `<summary><span>${escapeHtml(label)}</span><span class="anCount">${inside.length}</span></summary>` +
+      `<details class="fold depth${depth}" data-fold="${escapeHtml(key)}"${opened.has(key) ? ' open' : ''}>` +
+        `<summary><span>${escapeHtml(label)}</span> <small>${inside.length}</small></summary>` +
         `${treeHtml(inside, depth + 1)}</details>`,
     );
   }

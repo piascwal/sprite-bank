@@ -1,12 +1,11 @@
-/* Volet « Animations » de la fiche d'un personnage : ses planches d'animation (animations/<perso>/).
-   Pensé pour le téléphone et les allers-retours avec l'appli d'IA : une liste compacte rangée par type de
-   jeu (point de vue), les manquantes seulement par défaut, et sur chaque ligne de quoi COPIER le prompt et
-   IMPORTER l'image, sans quitter la ligne. Une ligne touchée s'ouvre sur place (à quoi sert la planche, ses
-   lignes, l'aperçu animé). Les aperçus de toutes les planches (banc d'essai) ne s'affichent qu'à la demande.
-   Les planches importées restent sur l'appareil (sheet-store.ts) jusqu'à l'export en .zip. */
+/* Les animations d'un héros : ses planches (animations/<perso>/). « Voir » les fait jouer en galerie, rangées
+   par genre de jeu ; « À créer » liste celles qu'un jeu demande et qui manquent, le reste du catalogue étant
+   dans un repli. Une planche touchée ouvre son volet : aperçu, prompt, import. Le banc d'essai (toutes les
+   animations en grand, ralenti, cases…) ne s'affiche qu'à la demande.
+   Les planches importées restent sur l'appareil (sheet-store.ts) jusqu'à l'export. */
 import { downloadZip } from '../assets/character-files';
 import { sheetFiles, withImportSources } from '../assets/import-sources';
-import { importFailure, loadRedoList, sheetRedo } from '../assets/redo-list';
+import { importFailure, loadRedoList, sheetRedo, sheetTodo } from '../assets/redo-list';
 import {
   dropSheetsInBank,
   forgetImportedSheet,
@@ -14,7 +13,6 @@ import {
   loadImportedSheets,
   saveImportedSheet,
 } from '../assets/sheet-store';
-import { spriteEntry } from '../assets/sprite-store';
 import type { ZipFile } from '../assets/zip';
 import { escapeHtml } from '../core/text';
 import { GENRES, genrePath, sheetsByGenre, type SheetGenre } from '../catalog/anim-groups';
@@ -22,7 +20,10 @@ import { sheetById, sheetsFor } from '../catalog/anim-sheets';
 import type { AnimationsFile, SheetEntry, SheetSpec } from '../catalog/anim-types';
 import type { Character } from '../catalog/types';
 import { closeSheet, openSheet, sheetOpen } from './bottom-sheet';
-import { $, copyText, on, pastedImage, shareOrDownloadImage, toast } from './dom';
+import { $, copyText, on, pastedImage, toast } from './dom';
+import { icon } from './icons';
+import { creating } from './hero-mode';
+import { cardHtml, playGallery, stopGallery, type GalleryCard } from './anim-gallery';
 import { BENCH_HTML, initBench, showBench } from './anim-bench';
 import { importReviewed } from './pixel-review';
 import { PREVIEW_HTML, startPreview, stopPreview, zoomPreview } from './anim-preview';
@@ -44,31 +45,10 @@ import {
 } from './anim-basket';
 
 const DIR = 'animations/';
-const MISSING_KEY = 'sb-anim-missing';
-const CLOSED_KEY = 'sb-anim-closed';
 
 export const ANIMS_HTML = `
   <div id="paneAnims" class="hidden">
-    <div class="row anTools">
-      <label class="chk"><input type="checkbox" id="anMiss"> Manquantes seulement</label>
-      <button class="nav sm alt" id="anBenchBtn">▶ VOIR LES ANIMATIONS</button>
-      <button class="nav sm alt" id="anGarde">IMAGE DE GARDE</button>
-      <button class="nav sm" id="anExport">EXPORTER</button>
-    </div>
-    <details class="help"><summary>Comment générer une planche</summary>
-      <ol>
-        <li><b>PROMPT</b> copie le prompt de la planche : colle-le dans ton IA d'images avec <b>l'image de garde</b>
-        du personnage en pièce jointe (bouton IMAGE DE GARDE pour l'enregistrer ou la partager).</li>
-        <li>De retour ici, <b>IMPORTER</b> sur la même ligne, ou dans le bandeau « Prompt copié » en haut : il garde
-        la dernière planche copiée. Le fond est retiré, chaque image est retrouvée et la planche est rangée en
-        grille ; l'aperçu animé s'ouvre pour vérifier.</li>
-        <li>Les planches importées sont gardées sur l'appareil (✎, étiquette jaune EN LOCAL) jusqu'à l'export. Une
-        étiquette rouge À RÉGÉNÉRER (↻) signale une planche de la banque à refaire : copier le PROMPT et réimporter. <b>EXPORTER</b> donne le .zip
-        à déposer dans <code>animations/</code> de la banque.</li>
-        <li>Les groupes rangent les planches par type de jeu : tout ce qui est vu de côté (combat, plateforme,
-        hors combat) va ensemble ; les vues de dessus et l'isométrique demandent leurs propres planches.</li>
-      </ol>
-    </details>
+    <div id="anTools"></div>
     ${BENCH_HTML}
     <div id="anList"></div>
     <div id="anSheet" class="hidden"></div>
@@ -79,38 +59,14 @@ export const ANIMS_HTML = `
 /** Fiches de la banque, par personnage (null : aucune planche encore). */
 const bank = new Map<string, AnimationsFile | null>();
 let char: Character | null = null;
-/** « Tout voir » : le catalogue entier malgré le jeu choisi (le temps de la visite). */
-let showAll = false;
-/** Ligne ouverte (son aperçu joue). */
+/** Genre montré dans la galerie (vide : tous). */
+let genreShown = '';
+/** Repli « le reste du catalogue » ouvert (il reste ouvert quand la liste se redessine). */
+let libraryOpen = false;
+/** Planche ouverte (son aperçu joue). */
 let openId = '';
-let missingOnly = readFlag(MISSING_KEY, true);
 let benchOn = false;
 let changed: () => void = () => {};
-
-function readFlag(key: string, fallback: boolean): boolean {
-  try {
-    const value = localStorage.getItem(key);
-    return value === null ? fallback : value === '1';
-  } catch {
-    return fallback;
-  }
-}
-
-function readClosed(): Set<string> {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(CLOSED_KEY) ?? '[]') as string[]);
-  } catch {
-    return new Set();
-  }
-}
-
-function store(key: string, value: string): void {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // stockage indisponible : le réglage vaut pour cette visite
-  }
-}
 
 async function loadBank(id: string): Promise<AnimationsFile | null> {
   if (bank.has(id)) return bank.get(id)!;
@@ -143,13 +99,6 @@ export async function bankSheetUrl(id: string, sheetId: string): Promise<string 
 export const hasSheet = (id: string, sheetId: string): boolean =>
   importedSheets(id).has(sheetId) || !!bank.get(id)?.sheets[sheetId];
 
-/** Planches fournies sur planches du catalogue (null tant que la banque n'est pas lue). */
-export function animCounts(c: Character): { done: number; total: number } | null {
-  if (!bank.has(c.id)) return null;
-  const sheets = sheetsFor(c);
-  return { done: sheets.filter((s) => hasSheet(c.id, s.id)).length, total: sheets.length };
-}
-
 function rowsHtml(sheet: SheetSpec): string {
   return `<ol class="anRows">${sheet.rows
     .map(
@@ -159,85 +108,73 @@ function rowsHtml(sheet: SheetSpec): string {
     .join('')}</ol>`;
 }
 
-function bodyHtml(c: Character, sheet: SheetSpec): string {
+/** Les étiquettes d'état : « pas encore exportée » n'a rien à voir avec « à régénérer ». */
+function tagsHtml(c: Character, sheetId: string): string {
+  const local = importedSheets(c.id).get(sheetId);
+  return (
+    (sheetRedo(c.id, sheetId, local) ? '<span class="tag redo">À régénérer</span>' : '') +
+    (local && importFailure(local.warnings) ? '<span class="tag check">À vérifier</span>' : '') +
+    (local ? '<span class="tag local">Pas encore exportée</span>' : '')
+  );
+}
+
+function warningsHtml(c: Character, sheet: SheetSpec): string {
   const local = importedSheets(c.id).get(sheet.id);
   const redo = sheetRedo(c.id, sheet.id, local);
   const doubt = local && importFailure(local.warnings);
   const todo = redo ? [`À régénérer : ${redo}`] : doubt ? [`À vérifier : ${doubt}`] : [];
-  const warnings = [...todo, ...(local?.warnings ?? [])].map(
-    (w) => `<p class="note anWarn">⚠ ${escapeHtml(w)}</p>`,
-  );
-  const preview = hasSheet(c.id, sheet.id) ? PREVIEW_HTML : '';
-  const remove = local ? '<button class="nav sm alt" data-act="forget">RETIRER L’IMPORT</button>' : '';
-  return `<div class="anBody"><p class="note">${escapeHtml(sheet.use)}</p>${rowsHtml(sheet)}${warnings.join('')}${preview}${remove}</div>`;
+  const box = (w: string) => `<p class="warnBox">${escapeHtml(w)}</p>`;
+  const details = local?.warnings ?? [];
+  // au-delà de deux, le détail des alertes cacherait l'aperçu : il se replie
+  const list =
+    details.length > 2
+      ? `<details class="fold"><summary>Voir les ${details.length} alertes de l’import</summary>${details.map(box).join('')}</details>`
+      : details.map(box).join('');
+  return todo.map(box).join('') + list;
 }
 
-function itemHtml(c: Character, sheet: SheetSpec, lastId: string | undefined): string {
-  const imported = importedSheets(c.id).get(sheet.id);
-  const local = !!imported;
-  // un import raté sur cet appareil est à régénérer lui aussi, même pas encore exporté
-  const redo = !!sheetRedo(c.id, sheet.id, imported);
-  // import douteux : à regarder, puis régénérer ou exporter pour avis (le choix reste à faire ici)
-  const check = !!imported && !!importFailure(imported.warnings);
-  const state = redo ? 'redo' : check ? 'check' : local ? 'local' : hasSheet(c.id, sheet.id) ? 'ok' : 'miss';
-  const mark = { local: '✎', check: '?', redo: '↻', ok: '✓', miss: '○' }[state];
-  // étiquettes visibles d'un coup d'œil : « en local » (à exporter) n'a rien à voir avec « à régénérer »
-  const tag =
-    (redo ? '<span class="anTag redo">À RÉGÉNÉRER</span>' : '') +
-    (check ? '<span class="anTag check">À VÉRIFIER</span>' : '') +
-    (local ? '<span class="anTag local">EN LOCAL</span>' : '');
+const metaOf = (sheet: SheetSpec): string => {
+  const moves = new Set(sheet.rows.flat().map((s) => s.anim)).size;
   const frames = sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
-  const open = openId === sheet.id;
-  const classes = `anItem ${state}${open ? ' open' : ''}${lastId === sheet.id ? ' last' : ''}`;
+  return `${moves} mouvement${moves > 1 ? 's' : ''} · ${frames} images`;
+};
+
+/** Une ligne de « À créer » : la cocher (panier), l'ouvrir, copier son prompt, importer. */
+function itemHtml(c: Character, sheet: SheetSpec): string {
+  const copied = lastCopied(c.id);
+  const last = copied?.kind === 'anim' && copied.id === sheet.id ? ' last' : '';
   const inCart = basketIds(c).includes(sheet.id) ? ' checked' : '';
   const cart = basketable(sheet)
-    ? `<label class="anCart" title="Mettre au panier"><input type="checkbox" data-cart="${sheet.id}"${inCart} /></label>`
-    : '';
-  return `<div class="${classes}" data-sheet="${sheet.id}">${cart}
-      <button class="anName" data-act="open" aria-expanded="${open}"><span class="anMark">${mark}</span>
-        <span class="anLabel">${escapeHtml(sheet.label)}${tag}<small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images${local ? ' · à exporter' : ''}</small></span></button>
-      <div class="anActs"><button class="nav sm${state === 'miss' || state === 'redo' ? '' : ' alt'}" data-act="copy">PROMPT</button>
-        <label class="nav sm alt">IMPORTER<input type="file" accept="image/*" data-import="${sheet.id}" hidden /></label></div>
+    ? `<label class="anCart" title="Générer plusieurs planches en une image"><input type="checkbox" data-cart="${sheet.id}"${inCart} aria-label="Ajouter ${escapeHtml(sheet.label)} au panier" /></label>`
+    : '<span class="anCart"></span>';
+  return `<div class="anItem${last}" data-sheet="${sheet.id}">${cart}
+      <button class="anName" data-act="open"><b>${escapeHtml(sheet.label)}</b><small>${metaOf(sheet)}</small>${tagsHtml(c, sheet.id)}</button>
+      <button class="nav sm alt" data-act="copy">Prompt</button>
+      <label class="iconBtn" title="Importer l'image">${icon('import')}<input type="file" accept="image/*" data-import="${sheet.id}" aria-label="Importer" hidden /></label>
     </div>`;
 }
 
-function groupHtml(c: Character, genre: SheetGenre, sheets: SheetSpec[], closed: Set<string>): string {
-  const lastId = lastCopied(c.id)?.kind === 'anim' ? lastCopied(c.id)?.id : undefined;
-  const done = sheets.filter((s) => hasSheet(c.id, s.id)).length;
-  const redoOf = (s: SheetSpec) => sheetRedo(c.id, s.id, importedSheets(c.id).get(s.id));
-  const todo = (s: SheetSpec) => !hasSheet(c.id, s.id) || !!redoOf(s);
-  const shown = sheets.filter(
-    // les planches importées ici restent visibles jusqu'à l'export : on peut les vérifier ou les refaire
-    (s) => !missingOnly || todo(s) || importedSheets(c.id).has(s.id) || openId === s.id,
-  );
-  const redo = sheets.filter(redoOf).length;
-  const check = sheets.filter((s) => {
-    const l = importedSheets(c.id).get(s.id);
-    return l && importFailure(l.warnings);
-  }).length;
-  const items = shown.length
-    ? shown.map((s) => itemHtml(c, s, lastId)).join('')
-    : '<p class="note">Toutes les planches de ce groupe sont là ✓</p>';
-  const complete = done === sheets.length && !redo ? ' complete' : '';
-  return `<details class="anGroup${complete}" data-genre="${genre}"${closed.has(genre) ? '' : ' open'}>
-      <summary><b>${escapeHtml(GENRES[genre].label)}</b><span class="anCount">${redo ? `<span class="anTag redo">${redo} À RÉGÉNÉRER</span> ` : ''}${check ? `<span class="anTag check">${check} À VÉRIFIER</span> ` : ''}${done} / ${sheets.length}</span></summary>
-      <p class="note">${escapeHtml(GENRES[genre].hint)}</p>${items}</details>`;
-}
+const groupHtml = (c: Character, genre: SheetGenre, sheets: SheetSpec[]): string =>
+  `<h3 class="secTitle">${escapeHtml(GENRES[genre].label)} <small>${sheets.length}</small></h3>
+    <div class="list">${sheets.map((s) => itemHtml(c, s)).join('')}</div>`;
 
-/** Le volet du bas d'une planche : à quoi elle sert, prompt, import, avertissements et aperçu animé. */
+/** Le volet d'une planche : l'aperçu d'abord si elle existe (la refaire est replié), sinon de quoi la créer. */
 function renderPanel(c: Character): void {
   const sheet = openId ? sheetById(c, openId) : undefined;
   const panel = $('#anSheet');
-  if (!sheet) return closeSheet();
-  const frames = sheet.rows.flat().reduce((n, s) => n + s.frames, 0);
+  if (!sheet) return void closeSheet();
+  const has = hasSheet(c.id, sheet.id);
+  const make = `<div class="row"><button class="nav sm" data-act="copy">Copier le prompt</button>
+        <label class="nav sm alt">Importer<input type="file" accept="image/*" data-import="${sheet.id}" hidden /></label>
+        <button class="nav sm alt" data-act="paste">Coller</button></div>${promptHtml(c, sheet)}`;
+  const local = importedSheets(c.id).has(sheet.id);
+  const redo = !!sheetTodo(c.id, sheet.id, importedSheets(c.id).get(sheet.id));
+  const remove = local ? '<button class="nav sm alt" data-act="forget">Retirer l’import</button>' : '';
   panel.innerHTML = `<div data-sheet="${sheet.id}">
-      <h3>${escapeHtml(sheet.label)} <small>${sheet.rows.length} ligne${sheet.rows.length > 1 ? 's' : ''} · ${frames} images</small></h3>
-      ${promptHtml(c, sheet)}
-      <div class="row"><button class="nav sm" data-act="copy">COPIER LE PROMPT</button>
-        <label class="nav sm">IMPORTER<input type="file" accept="image/*" data-import="${sheet.id}" hidden /></label>
-        <button class="nav sm" data-act="paste">COLLER</button>
-        <button class="nav sm alt" data-act="close">FERMER</button></div>
-      ${bodyHtml(c, sheet)}</div>`;
+      <div class="sheetHead"><h3>${escapeHtml(sheet.label)}<small>${metaOf(sheet)}</small></h3><button class="iconBtn" data-act="close" aria-label="Fermer">${icon('close')}</button></div>
+      ${warningsHtml(c, sheet)}${has ? PREVIEW_HTML : make}
+      <p class="note">${escapeHtml(sheet.use)}</p>${rowsHtml(sheet)}
+      ${has ? `<details class="fold"${redo ? ' open' : ''}><summary>Refaire cette planche</summary>${make}</details>` : ''}${remove}</div>`;
   if (!sheetOpen(panel))
     openSheet(panel, () => {
       openId = '';
@@ -247,45 +184,102 @@ function renderPanel(c: Character): void {
   if (source) void startPreview(source.src, source.entry);
 }
 
-/**
- * Le jeu choisi en haut de l'accueil : seules ses planches sont montrées (on passe d'un jeu à l'autre, et
- * une partie de la banque ne sert pas du tout pour un moment). « Tout voir » montre tout le catalogue.
- */
-function gameFilter(c: Character): { sheets: SheetSpec[]; banner: string } {
-  const all = sheetsFor(c);
+/** Les planches du jeu choisi ; tout le catalogue sans jeu choisi. */
+const ofGame = (c: Character): SheetSpec[] => {
   const game = chosenGame();
-  if (!game?.animations?.length) return { sheets: all, banner: '' };
-  const mine = all.filter((s) => wantsSheet(s, game));
-  const label = escapeHtml(game.label ?? game.game);
-  if (showAll)
-    return {
-      sheets: all,
-      banner: `<div class="anFilter">Tout le catalogue <button class="nav sm" data-filter="game">SEULEMENT ${label} (${mine.length})</button></div>`,
-    };
+  return game ? sheetsFor(c).filter((s) => wantsSheet(s, game)) : sheetsFor(c);
+};
+
+/** À faire : absente, à régénérer, ou importée ici et douteuse. */
+const isTodo = (c: Character, s: SheetSpec): boolean =>
+  !hasSheet(c.id, s.id) || !!sheetTodo(c.id, s.id, importedSheets(c.id).get(s.id));
+
+/** Ce que les jeux demandent et qui reste à faire, et le reste du catalogue qu'aucun d'eux ne demande. */
+function todoSheets(c: Character): { wanted: SheetSpec[]; library: SheetSpec[] } {
+  const todo = sheetsFor(c).filter((s) => isTodo(c, s));
+  const game = chosenGame();
   return {
-    sheets: mine,
-    banner: `<div class="anFilter">Planches de <b>${label}</b> (${mine.length}) <button class="nav sm alt" data-filter="all">TOUT VOIR</button></div>`,
+    wanted: todo.filter((s) => wantsSheet(s, game)),
+    library: todo.filter((s) => !wantsSheet(s, game)),
   };
+}
+
+/** Planches prêtes et planches à créer, pour le jeu choisi (null tant que la banque n'est pas lue). */
+export function animCounts(c: Character): { ready: number; todo: number } | null {
+  if (!bank.has(c.id)) return null;
+  return {
+    ready: ofGame(c).filter((s) => hasSheet(c.id, s.id)).length,
+    todo: todoSheets(c).wanted.length,
+  };
+}
+
+const askedBy = (): string => chosenGame()?.label ?? 'un jeu';
+
+/** « Voir » : les planches qui existent, en vignettes animées, avec un choix de genre. */
+function renderGallery(c: Character): void {
+  const groups = sheetsByGenre(ofGame(c).filter((s) => hasSheet(c.id, s.id)));
+  if (!groups.some(([g]) => g === genreShown)) genreShown = '';
+  const count = groups.reduce((n, [, list]) => n + list.length, 0);
+  const chip = (id: string, label: string, n: number) =>
+    `<button class="chip" data-genre="${id}" aria-pressed="${id === genreShown}">${escapeHtml(label)} <small>${n}</small></button>`;
+  const scroll = document.querySelector('#anTools .chips')?.scrollLeft ?? 0;
+  $('#anTools').innerHTML = count
+    ? `<div class="chips" role="group" aria-label="Genre">${chip('', 'Tout', count)}${groups.map(([g, list]) => chip(g, GENRES[g].label.replace('De côté · ', ''), list.length)).join('')}</div>
+      <button class="link" id="anBenchBtn">${benchOn ? 'Fermer le banc d’essai' : 'Ouvrir le banc d’essai (en grand, ralenti, cases)'}</button>`
+    : '';
+  const scroller = document.querySelector('#anTools .chips');
+  if (scroller) scroller.scrollLeft = scroll;
+  const cards: GalleryCard[] = [];
+  const html = groups
+    .filter(([g]) => !genreShown || g === genreShown)
+    .map(([g, list]) => {
+      const mine = list.map((s): GalleryCard => {
+        const { src, entry } = sheetSource(c.id, s.id)!;
+        return { id: s.id, label: s.label, src, entry, tags: tagsHtml(c, s.id) };
+      });
+      cards.push(...mine);
+      return `<h3 class="secTitle">${escapeHtml(GENRES[g].label)} <small>${list.length}</small></h3><div class="grid">${mine.map(cardHtml).join('')}</div>`;
+    })
+    .join('');
+  const game = chosenGame();
+  const none =
+    game && !game.animations?.length
+      ? `${escapeHtml(game.label)} n’utilise pas d’animations : ce jeu se sert des poses. Choisis « Tous les jeux » pour voir celles du héros.`
+      : 'Aucune animation pour l’instant. Passe dans « À créer ».';
+  $('#anList').innerHTML = benchOn && count ? '' : html || `<p class="empty">${none}</p>`;
+  playGallery($('#anList'), cards);
+}
+
+/** « À créer » : ce que les jeux demandent, puis le reste du catalogue dans un repli. */
+function renderTodo(c: Character): void {
+  $('#anTools').innerHTML = '';
+  const { wanted, library } = todoSheets(c);
+  const lists = (sheets: SheetSpec[]) =>
+    sheetsByGenre(sheets)
+      .map(([genre, list]) => groupHtml(c, genre, list))
+      .join('');
+  const main = wanted.length
+    ? `<p class="note">Coche plusieurs planches pour les générer en une seule image.</p>${lists(wanted)}`
+    : `<p class="empty">Aucune animation demandée par ${escapeHtml(askedBy())} ne manque.</p>`;
+  const rest = library.length
+    ? `<details class="fold" id="anLibrary"${libraryOpen ? ' open' : ''}><summary>Reste du catalogue <small>${library.length}</small></summary>
+        <p class="note">Ces animations ne sont demandées par aucun ${chosenGame() ? 'autre besoin de ce jeu' : 'jeu'} : à faire seulement si tu en as envie.</p>${lists(library)}</details>`
+    : '';
+  $('#anList').innerHTML = main + rest;
 }
 
 function render(): void {
   stopPreview();
+  stopGallery();
   if (!char) return;
   const c = char;
-  const closed = readClosed();
   // la liste est redessinée sans bouger : on garde la position du défilement
   const scroller = $('#anList').closest<HTMLElement>('.scroll');
   const top = scroller?.scrollTop ?? 0;
-  const { sheets, banner } = gameFilter(c);
-  $('#anList').innerHTML =
-    banner +
-    sheetsByGenre(sheets)
-      .map(([genre, list]) => groupHtml(c, genre, list, closed))
-      .join('');
+  if (creating()) renderTodo(c);
+  else renderGallery(c);
   if (scroller) scroller.scrollTop = top;
-  $('#anExport').textContent = `EXPORTER (${importedSheets(c.id).size})`;
-  $('#anBasketBar').innerHTML = basketBarHtml(c);
-  $<HTMLInputElement>('#anMiss').checked = missingOnly;
+  $('#anBasketBar').innerHTML = creating() ? basketBarHtml(c) : '';
   renderBench();
   if (openId) renderPanel(c);
   changed();
@@ -295,16 +289,13 @@ function renderBench(): void {
   if (!char) return;
   const c = char;
   // rangées comme la liste : par type de jeu (point de vue)
-  const sources = sheetsByGenre(sheetsFor(c)).flatMap(([genre, sheets]) =>
+  const sources = sheetsByGenre(ofGame(c)).flatMap(([genre, sheets]) =>
     sheets
       .map((s) => sheetSource(c.id, s.id))
       .filter((s) => s !== null)
       .map((s) => ({ ...s, path: genrePath(genre) })),
   );
-  $('#anBenchBtn').textContent = benchOn
-    ? '■ MASQUER LES ANIMATIONS'
-    : `▶ VOIR LES ANIMATIONS (${sources.length})`;
-  showBench(benchOn ? sources : []);
+  showBench(benchOn && !creating() ? sources : []);
 }
 
 /** Importe l'image générée pour une planche (depuis sa ligne ou le bandeau « Prompt copié »). */
@@ -359,13 +350,14 @@ export async function characterFiles(id: string): Promise<ZipFile[]> {
   return files;
 }
 
-async function exportCharacters(ids: string[], name: string): Promise<void> {
-  const files = (await Promise.all(ids.map(characterFiles))).flat();
+/** Un .zip des animations importées de ce héros (l'export global reste la voie normale). */
+export async function exportSheets(c: Character): Promise<void> {
+  const files = await characterFiles(c.id);
   if (!files.length) return toast('Rien à exporter : importe d’abord une planche');
-  downloadZip(withImportSources(files), name);
+  downloadZip(withImportSources(files), `animations-${c.id}.zip`);
 }
 
-/** COLLER : l'image copiée dans l'appli d'IA, sans passer par la galerie. */
+/** Coller : l'image copiée dans l'appli d'IA, sans passer par la galerie. */
 export async function pasteInto(c: Character, sheetId: string): Promise<void> {
   const file = await pastedImage();
   if (!file) return toast('Aucune image à coller : copie d’abord l’image dans l’appli d’IA', 4000);
@@ -374,8 +366,6 @@ export async function pasteInto(c: Character, sheetId: string): Promise<void> {
 
 function onListClick(event: Event): void {
   const target = event.target as HTMLElement;
-  const filter = target.closest<HTMLElement>('[data-filter]')?.dataset.filter;
-  if (filter) return void ((showAll = filter === 'all'), render());
   const act = target.closest<HTMLElement>('[data-act]')?.dataset.act;
   const id = target.closest<HTMLElement>('[data-sheet]')?.dataset.sheet;
   const sheet = char && id ? sheetById(char, id) : undefined;
@@ -396,6 +386,18 @@ function onListClick(event: Event): void {
   }
 }
 
+/** Importe la planche combinée du panier (depuis son volet ou le bandeau « Prompt copié »). */
+export async function importBasketFile(c: Character, file: File): Promise<void> {
+  showBasketBusy('Lecture de l’image…');
+  try {
+    showBasketResults(await importBasket(c, file, showBasketBusy));
+  } catch (error) {
+    toast(error instanceof Error ? error.message : 'Image illisible');
+    renderBasket(c);
+  }
+  if (char?.id === c.id) render();
+}
+
 /** Le panier : la barre (ouvrir) et son volet (copier, retirer, vider, importer). */
 function initBasketEvents(): void {
   for (const where of ['#anBasketBar', '#anBasket'])
@@ -404,8 +406,11 @@ function initBasketEvents(): void {
       const act = button?.dataset.basket;
       if (!char || !act) return;
       if (act === 'open') renderBasket(char);
-      else if (act === 'copy') copyBasketPrompt(char);
-      else if (act === 'close') closeSheet();
+      else if (act === 'copy') {
+        copyBasketPrompt(char);
+        // le bandeau « Prompt copié » attend la planche combinée
+        changed();
+      } else if (act === 'close') closeSheet();
       else if (act === 'see') {
         // le volet de la planche remplace celui du panier : aperçu animé et alertes
         openId = button.dataset.id ?? '';
@@ -423,15 +428,7 @@ function initBasketEvents(): void {
     const file = field.files?.[0];
     field.value = '';
     if (!file || !char) return;
-    const c = char;
-    showBasketBusy('Lecture de l’image…');
-    void importBasket(c, file, showBasketBusy)
-      .then(showBasketResults)
-      .catch((error: unknown) => {
-        toast(error instanceof Error ? error.message : 'Image illisible');
-        renderBasket(c);
-      })
-      .then(() => char?.id === c.id && render());
+    void importBasketFile(char, file);
   });
 }
 
@@ -457,35 +454,22 @@ export function initAnimations(onChange: () => void): void {
     });
   }
   initBasketEvents();
-  // un groupe replié le reste d'une visite à l'autre
+  // le repli du catalogue reste comme on l'a laissé quand la liste se redessine
   $('#anList').addEventListener(
     'toggle',
     (event) => {
-      const group = (event.target as HTMLElement).closest<HTMLDetailsElement>('[data-genre]');
-      if (!group) return;
-      const closed = readClosed();
-      if (group.open) closed.delete(group.dataset.genre!);
-      else closed.add(group.dataset.genre!);
-      store(CLOSED_KEY, JSON.stringify([...closed]));
+      const fold = event.target as HTMLDetailsElement;
+      if (fold.id === 'anLibrary') libraryOpen = fold.open;
     },
     true,
   );
-  on(
-    '#anMiss',
-    (event) => {
-      missingOnly = (event.target as HTMLInputElement).checked;
-      store(MISSING_KEY, missingOnly ? '1' : '0');
-      render();
-    },
-    'change',
-  );
-  on('#anBenchBtn', () => ((benchOn = !benchOn), renderBench()));
-  on('#anGarde', () => {
-    const garde = char && spriteEntry(char.id, 'idle');
-    if (!char || !garde) return toast('Ce personnage n’a pas encore d’image de garde');
-    void shareOrDownloadImage(garde.img, `${char.id}-garde.png`);
+  on('#anTools', (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLElement>('button');
+    if (!button) return;
+    if (button.id === 'anBenchBtn') benchOn = !benchOn;
+    else genreShown = button.dataset.genre ?? '';
+    render();
   });
-  on('#anExport', () => char && void exportCharacters([char.id], `animations-${char.id}.zip`));
 }
 
 /** Montre les planches de ce personnage (la banque est lue au premier passage). */
@@ -499,6 +483,7 @@ export async function showAnimations(c: Character): Promise<void> {
 /** Le volet est caché : plus d'animation qui tourne pour rien. */
 export function hideAnimations(): void {
   stopPreview();
+  stopGallery();
   if (openId) closeSheet();
   showBench([]);
 }

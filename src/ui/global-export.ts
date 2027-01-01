@@ -15,22 +15,23 @@ import type { ZipFile } from '../assets/zip';
 import { protectStorage } from '../core/persist';
 import { escapeHtml } from '../core/text';
 import { $, $$, on, toast } from './dom';
+import { icon } from './icons';
+import { onBack } from './router';
 
-export const GLOBAL_EXPORT_BUTTON = `<button class="nav sm alt" id="gxOpen">EXPORT (0)</button>`;
+export const GLOBAL_EXPORT_BUTTON = `<button class="nav sm alt" id="gxOpen">${icon('export')}<span id="gxCount">Exporter</span></button>`;
 
 export const GLOBAL_EXPORT_HTML = `
   <div class="hidden" id="gx">
     <div class="gxBox">
-      <h2>EXPORT GLOBAL</h2>
+      <div class="sheetHead"><h3>Exporter vers la banque</h3><button class="iconBtn" id="gxClose" aria-label="Fermer">${icon('close')}</button></div>
       <p class="note">Tout ce qui est importé sur cet appareil et pas encore exporté, tous onglets confondus.
         Décoche une image ratée pour la garder ici. Le .zip est rangé comme la banque : donne-le à Claude
         dans le projet sprite-bank, les jeux seront reconstruits tout seuls.</p>
       <p class="note" id="gxStore"></p>
-      <label class="chk"><input type="checkbox" id="gxAll" /> <b>TOUT SÉLECTIONNER</b></label>
+      <label class="chk"><input type="checkbox" id="gxAll" /> <b>Tout sélectionner</b></label>
       <div id="gxList">Chargement…</div>
       <div class="row">
-        <button class="nav sm" id="gxGo">EXPORTER LA SÉLECTION</button>
-        <button class="nav sm alt" id="gxClose">FERMER</button>
+        <button class="nav sm" id="gxGo">Exporter la sélection</button>
       </div>
     </div>
   </div>`;
@@ -58,7 +59,7 @@ export async function refreshGlobalExport(): Promise<void> {
   const all = await collect();
   pending = all.reduce((n, [, items]) => n + pendingCount(items), 0);
   const button = $('#gxOpen');
-  button.textContent = `EXPORT (${pending})`;
+  $('#gxCount').textContent = pending ? `Exporter ${pending}` : 'Exporter';
   button.classList.toggle('alt', pending === 0);
 }
 
@@ -142,6 +143,7 @@ export function initGlobalExport(): void {
   // par-dessus tout l'atelier, hors des écrans des onglets
   document.body.appendChild($('#gx'));
   void protectStorage().then((ok) => (protectedStore = ok));
+  onBack(() => !$('#gx').classList.contains('hidden') && (open(false), true));
   on('#gxOpen', () => open(true));
   on('#gxClose', () => open(false));
   on('#gxGo', () => void exportSelection());

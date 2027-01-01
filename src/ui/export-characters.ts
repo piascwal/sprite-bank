@@ -10,7 +10,7 @@ import { SPRITE_BY_KEY } from '../catalog/sprite-poses';
 import { characterById } from '../catalog/roster';
 import type { Character } from '../catalog/types';
 import { characterFiles } from './animations';
-import { candidates, isNew } from './bulk-export';
+import { candidates, isNew } from '../assets/to-export';
 
 const plural = (n: number, word: string) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
