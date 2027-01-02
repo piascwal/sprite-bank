@@ -37,6 +37,8 @@ export interface GameNeeds {
   props?: string[];
   /** Ennemis, PNJ et boss demandés (npcs/) : identifiants, catégories, ou « * » pour tous. */
   npcs?: string[];
+  /** Autres héros demandés (`autres-heros/`) : identifiants, ou « * ». */
+  autresHeros?: string[];
   /** Multimon demandés (multimons/) : identifiants, types, ou « * » pour tous. */
   multimons?: string[];
   /** Planches d'animation des personnages (animations/) : identifiants de planche, familles, ou « * ». */

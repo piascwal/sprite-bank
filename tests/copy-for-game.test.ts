@@ -4,6 +4,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  autreHerosFiles,
+  copyAutresHerosForNeeds,
   copyForGame,
   copyForNeeds,
   copyIconesForNeeds,
@@ -131,5 +133,23 @@ describe('copie des matières et modèles 3D', () => {
     expect(read(join(dest, 'carte.json')).jeu).toBe('twr-dfs-friend');
     expect(existsSync(join(dest, 'vue-0', 'loin.webp'))).toBe(true);
     expect(copyCartesForNeeds({ ...besoins, cartes: [] }, tmp()).cartes).toBe(0);
+  });
+});
+
+describe('autres héros', () => {
+  it('un autre héros ne va qu’au jeu qui le demande, sans ses scènes de référence', () => {
+    const none = tmp();
+    expect(copyAutresHerosForNeeds({ game: 'g', label: 'G', common: [] }, none).heros).toBe(0);
+    const dest = tmp();
+    const needs = { game: 'g', label: 'G', common: [], autresHeros: ['tom-dkk'] };
+    expect(copyAutresHerosForNeeds(needs, dest).heros).toBe(1);
+    const card = read(join(dest, 'tom-dkk', 'heros.json'));
+    expect(card.scenes).toBeUndefined();
+    const images = readdirSync(join(dest, 'tom-dkk')).filter((n) => n !== 'heros.json');
+    expect(images.sort()).toEqual(autreHerosFiles(card).sort());
+    // le Tom de DKK n'est pas un personnage commun : aucun jeu de combat ne le reçoit
+    const common = tmp();
+    copyForNeeds({ game: 'g', label: 'G', common: ['idle'] }, common);
+    expect(read(join(common, 'index.json'))).not.toContain('tom-dkk');
   });
 });

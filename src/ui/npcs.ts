@@ -12,9 +12,16 @@ interface Animation {
   frames: number;
   fps: number;
 }
+/** Planche d'animation : taille d'une image et ligne de chaque mouvement. */
+export interface SheetAnimation {
+  sheet: string;
+  frameWidth: number;
+  frameHeight: number;
+  animations: Animation[];
+}
 interface Variant {
   image?: string;
-  animation?: { sheet: string; frameWidth: number; frameHeight: number; animations: Animation[] };
+  animation?: SheetAnimation;
 }
 /** Fiche d'un ennemi ou PNJ (npcs/<id>/npc.json). */
 interface Npc {
@@ -49,7 +56,7 @@ let npcs: Npc[] = [];
 /** Aperçus animés du détail ouvert : arrêtés à la fermeture. */
 let stopAnimations: (() => void) | null = null;
 
-async function fetchJson<T>(url: string): Promise<T | null> {
+export async function fetchJson<T>(url: string): Promise<T | null> {
   try {
     const response = await fetch(url, { cache: 'no-cache' });
     return response.ok ? ((await response.json()) as T) : null;
@@ -95,8 +102,11 @@ function renderList(): void {
 }
 
 /** Fait jouer en boucle chaque animation d'une planche dans son canvas. */
-function animate(canvases: HTMLCanvasElement[], sheet: HTMLImageElement, v: Variant): () => void {
-  const a = v.animation!;
+export function animate(
+  canvases: HTMLCanvasElement[],
+  sheet: HTMLImageElement,
+  a: SheetAnimation,
+): () => void {
   let frame = 0;
   const start = performance.now();
   const tick = (now: number) => {
@@ -150,11 +160,12 @@ function showDetail(npc: Npc): void {
     (npc.note ? `<br>${escapeHtml(npc.note)}` : '') +
     `</p>`;
   npc.variants.forEach((v, i) => {
-    if (!v.animation) return;
+    const animation = v.animation;
+    if (!animation) return;
     const canvases = [...$(`#npcDetail [data-variant="${i}"]`).querySelectorAll('canvas')];
     const sheet = new Image();
-    sheet.onload = () => stops.push(animate(canvases, sheet, v));
-    sheet.src = url(npc, v.animation.sheet);
+    sheet.onload = () => stops.push(animate(canvases, sheet, animation));
+    sheet.src = url(npc, animation.sheet);
   });
   stopAnimations = () => stops.forEach((stop) => stop());
   openSheet($('#npcDetail'), () => stopAnimations?.());

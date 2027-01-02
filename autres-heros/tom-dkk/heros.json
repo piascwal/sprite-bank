@@ -1,0 +1,221 @@
+{
+  "id": "tom-dkk",
+  "name": "TOM (DKK Rock)",
+  "description": "Le premier Tom de DKK Rock : colosse chauve à lunettes rondes, barbe de trois jours, maillot bleu numéro 10 avec le coq, survêtement marine à bandes blanches, guitare sunburst. À ne pas confondre avec TOM (characters/tom) ni avec TOTO (characters/toto), qui reprend son rôle dans DKK Rock.",
+  "color": "#1f5fbf",
+  "poses": [
+    {
+      "name": "Sans guitare",
+      "images": [
+        "sans-guitare.webp"
+      ]
+    },
+    {
+      "name": "Portrait",
+      "images": [
+        "portrait.webp"
+      ]
+    },
+    {
+      "name": "Avec sa guitare",
+      "images": [
+        "guitare.webp"
+      ],
+      "animation": {
+        "sheet": "guitare-anim.webp",
+        "frameWidth": 125,
+        "frameHeight": 144,
+        "pied": 73,
+        "densite": 6,
+        "animations": [
+          {
+            "name": "repos",
+            "row": 0,
+            "frames": 4,
+            "fps": 4
+          },
+          {
+            "name": "course",
+            "row": 1,
+            "frames": 6,
+            "fps": 12
+          },
+          {
+            "name": "saut",
+            "row": 2,
+            "frames": 1,
+            "fps": 1
+          },
+          {
+            "name": "échelle",
+            "row": 3,
+            "frames": 2,
+            "fps": 6
+          },
+          {
+            "name": "tyrolienne",
+            "row": 4,
+            "frames": 1,
+            "fps": 1
+          },
+          {
+            "name": "mur",
+            "row": 5,
+            "frames": 1,
+            "fps": 1
+          },
+          {
+            "name": "mort",
+            "row": 6,
+            "frames": 1,
+            "fps": 1
+          },
+          {
+            "name": "tir",
+            "row": 10,
+            "frames": 2,
+            "fps": 8
+          },
+          {
+            "name": "course, vise en diagonale haut",
+            "row": 11,
+            "frames": 6,
+            "fps": 12
+          },
+          {
+            "name": "course, vise en haut",
+            "row": 12,
+            "frames": 6,
+            "fps": 12
+          },
+          {
+            "name": "course, vise en diagonale bas",
+            "row": 13,
+            "frames": 6,
+            "fps": 12
+          },
+          {
+            "name": "course, vise en bas",
+            "row": 14,
+            "frames": 6,
+            "fps": 12
+          }
+        ]
+      }
+    },
+    {
+      "name": "Saut, guitare brandie",
+      "images": [
+        "saut.webp",
+        "saut-jeu.webp"
+      ]
+    },
+    {
+      "name": "Échelle, de dos",
+      "images": [
+        "echelle-1.webp",
+        "echelle-2.webp"
+      ],
+      "animation": {
+        "sheet": "echelle-anim.webp",
+        "frameWidth": 87,
+        "frameHeight": 145,
+        "pied": 43,
+        "densite": 6,
+        "animations": [
+          {
+            "name": "grimpe",
+            "row": 0,
+            "frames": 2,
+            "fps": 6
+          }
+        ]
+      }
+    },
+    {
+      "name": "Accroché au mur",
+      "images": [
+        "mur.webp",
+        "mur-jeu.webp"
+      ]
+    },
+    {
+      "name": "Tyrolienne",
+      "images": [
+        "tyrolienne.webp"
+      ],
+      "animation": {
+        "sheet": "tyrolienne-anim.webp",
+        "frameWidth": 120,
+        "frameHeight": 128,
+        "pied": 60,
+        "densite": 6,
+        "animations": [
+          {
+            "name": "se balance",
+            "row": 0,
+            "frames": 2,
+            "fps": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "Casse sa guitare",
+      "images": [
+        "casse-1.webp",
+        "casse-2.webp",
+        "casse-3.webp"
+      ],
+      "animation": {
+        "sheet": "casse-anim.webp",
+        "frameWidth": 112,
+        "frameHeight": 132,
+        "pied": 59,
+        "densite": 4.6,
+        "animations": [
+          {
+            "name": "lève, frappe, casse",
+            "row": 0,
+            "frames": 3,
+            "fps": 2
+          }
+        ]
+      }
+    },
+    {
+      "name": "Plongeon, en slip de bain",
+      "images": [
+        "plongeon-1.webp",
+        "plongeon-2.webp",
+        "plongeon-1-jeu.webp",
+        "plongeon-2-jeu.webp"
+      ]
+    },
+    {
+      "name": "Au volant de la Renault 11",
+      "images": [
+        "voiture-biais.webp",
+        "voiture-dos.webp",
+        "voiture-biais-jeu.webp",
+        "voiture-dos-jeu.webp"
+      ]
+    },
+    {
+      "name": "Vu de dessus (kart)",
+      "images": [
+        "dessus.webp",
+        "dessus-voiture.webp"
+      ]
+    }
+  ],
+  "scenes": [
+    "scene-clos-derapage.webp",
+    "scene-tronc-soiree.webp",
+    "scene-repas-clos.webp",
+    "scene-concert-clos.webp",
+    "scene-batterie-cape.webp",
+    "scene-gouttes.webp"
+  ],
+  "source": "piascwal/dkk-rock@61fe732 : assets-sources/, public/sprites/"
+}
