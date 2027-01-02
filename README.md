@@ -17,7 +17,9 @@ d'image, jamais par jeu : un même sprite sert à tous les jeux.
 - **Personnages** (`characters/`) : pixel art 32 bits détaillé, utilisés par Fighting Friends, Foot Friends
   (foot en un contre un), Friend Toss (lancer de potes) et les futurs jeux qui reprennent ces personnages.
 - **Objets de décor** (`props/`) : ceux de DKK (arbres, barils, barrières, stands du festival…), pour être
-  réutilisés par d'autres jeux. Les héros de DKK, eux, restent dans DKK.
+  réutilisés par d'autres jeux.
+- **Autres héros** (`autres-heros/`) : des héros gardés à part pour leur direction artistique, comme le premier Tom
+  de DKK Rock.
 - **Ennemis, PNJ et boss** (`npcs/`) : ceux de DKK (fêtards, videurs, yétis, pigeons, DJ Boucle…), avec leurs
   planches d'animation.
 
@@ -37,6 +39,10 @@ npcs/                        ennemis, PNJ et boss (images sources de DKK), un do
   <id>/npc.json              fiche : nom, catégorie, taille relative, variantes (image, animation), origine
   <id>/<n>.png               image source d'une variante
   <id>/<n>-anim.png          sa planche d'animation (décrite dans npc.json : taille d'une image, lignes, vitesse)
+autres-heros/                héros à part, avec leur propre direction artistique
+  index.json                 liste des identifiants
+  <id>/heros.json            fiche : nom, description, poses (images, planche d'animation), scènes, origine
+  <id>/<nom>.webp            image d'une pose ; <nom>-jeu : sa version de jeu ; <nom>-anim : sa planche
 multimons/                   multimon : créatures compagnons qui évoluent (12 évolutions chacune)
   index.json                 liste des identifiants
   <id>/multimon.json         fiche : nom, type, couleurs, identité, et chaque évolution (nom, apparence, image)
@@ -122,7 +128,7 @@ L'atelier est publié sur **https://piascwal.github.io/sprite-bank/**. Pour chaq
 images de la banque, ce qui manque **jeu par jeu** (« Fighting Friends : 26 / 28 »), le prompt de chaque
 pose, le mannequin guide, et permet d'importer, régler et exporter.
 
-Pensé pour le téléphone, il est rangé en **univers** (barre du bas) : **Héros** (les personnages),
+Pensé pour le téléphone, il est rangé en **univers** (barre du bas) : **Héros** (les personnages, et les **Autres héros** gardés à part),
 **Multix** (multimon et leur monde), **DKK** (décor, ennemis et PNJ) et **Communs** (éléments communs des
 cartes isométriques). L'univers Héros s'ouvre sur une **grille de têtes** (`src/ui/heroes-home.ts`) : pour
 le jeu choisi en haut (ou tous), chaque tête dit ce qu'il reste à créer (poses, planches d'animation, éléments
@@ -247,6 +253,24 @@ mesure 20) ou, pour les grands boss, `width`. L'onglet **Ennemis & PNJ** de l'at
 
 Un jeu les demande dans ses besoins (`"npcs": ["boss", "fetard"]`, ou `"*"`), et `copy-for-game.mjs` les
 copie dans un 4e dossier.
+
+## Autres héros
+
+`autres-heros/` range des héros qui ne suivent pas le style commun de `characters/` et qu'aucun jeu ne doit recevoir
+sans le demander (un personnage de `characters/`, lui, part dans tous les jeux de combat). L'atelier les montre dans
+**Héros**, écran **Autres héros**.
+
+Le premier est **`tom-dkk`**, le Tom d'origine de DKK Rock (chauve, lunettes rondes, maillot bleu numéro 10, guitare
+sunburst), gardé pour un jeu à lui. Trois personnages à ne pas confondre : `tom-dkk` ; `tom` dans `characters/`, un
+autre Tom (roux, débardeur gris) ; et `toto`, qui reprend le rôle de Tom dans DKK Rock.
+
+Dans sa fiche, la première pose sert de vignette ; chaque pose a ses images (grand format, puis `-jeu` : la version de DKK) et parfois une planche
+(`animation`) : taille d'une image, `pied` (abscisse du milieu des pieds), `densite` (pixels d'image par pixel de jeu de
+DKK, pour garder les planches à la même échelle) et ses mouvements. Ces planches gardent leur propre grille, pas le
+gabarit commun. `scenes` liste les images où il apparaît avec d'autres : des références, jamais copiées dans un jeu.
+
+Un jeu les demande dans ses besoins (`"autresHeros": ["tom-dkk"]`, ou `"*"`), et `copy-for-game.mjs` les copie dans
+un 12e dossier.
 
 ## Multimon
 

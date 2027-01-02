@@ -13,6 +13,7 @@ import { addCharacter, roster } from './catalog/roster';
 import { STYLE_IDS } from './catalog/needs';
 import { CHARACTERS_HTML, initCharacters, openCharacters, openHero } from './ui/characters';
 import { closePoseModal, isPoseModalOpen, tickPoseModal } from './ui/pose-modal';
+import { AUTRES_HTML, initAutresHeros, openAutresHeros } from './ui/autres-heros';
 import { NPCS_HTML, initNpcs, openNpcs } from './ui/npcs';
 import { PROPS_HTML, initProps, openProps } from './ui/props';
 import { MULTIMONS_EXPORT, MULTIMONS_HTML, initMultimons, openMultimons } from './ui/multimons';
@@ -29,12 +30,20 @@ import { $, on } from './ui/dom';
 import { escapeHtml } from './core/text';
 
 /**
- * Univers de l'atelier : les héros (sprites, animations, quartier et attaques de chacun), Multix (multimon et
+ * Univers de l'atelier : les héros (sprites, animations, quartier et attaques de chacun ; et les « autres héros »,
+ * gardés à part), Multix (multimon et
  * leur monde), DKK (décor, ennemis et PNJ), et les éléments communs des cartes isométriques. Un univers à
  * plusieurs écrans les propose dans une seconde barre.
  */
 const UNIVERSES: { id: IconName; label: string; screens: [string, string][] }[] = [
-  { id: 'heros', label: 'Héros', screens: [['chars', '']] },
+  {
+    id: 'heros',
+    label: 'Héros',
+    screens: [
+      ['chars', 'Héros'],
+      ['autres', 'Autres héros'],
+    ],
+  },
   {
     id: 'multix',
     label: 'Multix',
@@ -67,6 +76,7 @@ const TABS_HTML = `
 
 const OPEN: Record<string, () => unknown> = {
   chars: () => openCharacters(),
+  autres: openAutresHeros,
   props: openProps,
   npcs: openNpcs,
   multimons: openMultimons,
@@ -139,6 +149,7 @@ async function boot(): Promise<void> {
   $('#ui').innerHTML =
     TOP_HTML +
     CHARACTERS_HTML +
+    AUTRES_HTML +
     PROPS_HTML +
     NPCS_HTML +
     MULTIMONS_HTML +
@@ -147,6 +158,7 @@ async function boot(): Promise<void> {
     TABS_HTML +
     GLOBAL_EXPORT_HTML;
   initTabs();
+  initAutresHeros();
   initProps();
   initNpcs();
   initMultimons();

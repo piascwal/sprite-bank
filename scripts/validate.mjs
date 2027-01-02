@@ -19,6 +19,9 @@
      connue, une origine, et ses fichiers sont présents (et inversement).
    - cartes peintes (cartes/) : index.json liste les dossiers, chacun a sa fiche carte.json (jeu, cuisson,
      vignettes), ses vignettes et au moins une vue ; chaque tuile a sa couleur et ses hauteurs.
+   - autres héros (autres-heros/) : index.json liste des héros qui existent, sans identifiant déjà pris par un
+     personnage ; chaque fiche heros.json a un nom, une description et des poses dont les images sont présentes,
+     et chaque planche a exactement la taille de sa grille.
    Sans dépendance : node scripts/validate.mjs */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -34,6 +37,7 @@ const ANIMATIONS = join(ROOT, 'animations');
 const ICONES = join(ROOT, 'icones');
 const MONDE3D = join(ROOT, 'monde3d');
 const CARTES = join(ROOT, 'cartes');
+const AUTRES_HEROS = join(ROOT, 'autres-heros');
 /** Images acceptées dans un dossier de personnage. */
 const IMAGE = /\.(webp|png|jpe?g)$/i;
 /** Au-delà, une image est probablement restée en grand format par erreur (octets). */
@@ -503,6 +507,56 @@ function checkCartes() {
 }
 
 if (existsSync(CARTES)) checkCartes();
+
+/** Planche d'un autre héros : sa propre grille (pas le gabarit commun), mais l'image doit y correspondre. */
+function checkAutreAnimation(label, dir, a) {
+  const good =
+    a.frameWidth > 0 &&
+    a.frameHeight > 0 &&
+    Array.isArray(a.animations) &&
+    a.animations.length &&
+    a.animations.every((m) => m.name && m.frames > 0 && m.fps > 0 && m.row >= 0);
+  if (!good) return errors.push(`${label} : planche « ${a.sheet} » mal décrite`);
+  const path = join(dir, a.sheet);
+  const size = existsSync(path) ? imageSize(path) : null;
+  if (!size) return;
+  const width = Math.max(...a.animations.map((m) => m.frames)) * a.frameWidth;
+  const height = (Math.max(...a.animations.map((m) => m.row)) + 1) * a.frameHeight;
+  if (size.width !== width || size.height !== height)
+    errors.push(`${label} : « ${a.sheet} » de ${size.width}×${size.height} au lieu de ${width}×${height}`);
+}
+
+function checkAutreHeros(id) {
+  const label = `autre héros ${id}`;
+  const dir = join(AUTRES_HEROS, id);
+  if (!existsSync(dir)) return errors.push(`${label} : listé dans index.json mais dossier absent`);
+  if (Array.isArray(index) && index.includes(id))
+    errors.push(`${label} : identifiant déjà pris par un personnage de characters/`);
+  const file = readJson(join(dir, 'heros.json'));
+  if (!file) return;
+  if (file.id !== id) errors.push(`${label} : heros.json annonce l'id « ${file.id} »`);
+  if (!file.name || !file.description) errors.push(`${label} : nom ou description manquant`);
+  if (!Array.isArray(file.poses) || !file.poses.length) return errors.push(`${label} : aucune pose`);
+  const cited = new Set(file.scenes ?? []);
+  for (const pose of file.poses) {
+    if (!pose.name || !pose.images?.length) errors.push(`${label} : pose sans nom ou sans image`);
+    for (const name of [...(pose.images ?? []), pose.animation?.sheet].filter(Boolean)) cited.add(name);
+    if (pose.animation) checkAutreAnimation(label, dir, pose.animation);
+  }
+  for (const name of cited)
+    if (!existsSync(join(dir, name))) errors.push(`${label} : image citée absente : ${name}`);
+  for (const name of readdirSync(dir))
+    if (IMAGE.test(name) && !cited.has(name)) warnings.push(`${label} : image non citée : ${name}`);
+}
+
+if (existsSync(AUTRES_HEROS)) {
+  const ids = readJson(join(AUTRES_HEROS, 'index.json'));
+  if (!Array.isArray(ids)) errors.push('autres-heros/index.json doit être une liste d’identifiants');
+  else {
+    for (const id of ids) checkAutreHeros(id);
+    console.log(`autres-heros : ${ids.length} héros`);
+  }
+}
 
 for (const w of warnings) console.warn(`⚠ ${w}`);
 if (errors.length) {
